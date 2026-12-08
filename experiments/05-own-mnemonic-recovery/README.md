@@ -4,7 +4,20 @@ Run:
 
 ```bash
 python3 recover_mnemonic.py
+python3 two_word_timing.py        # add --full to finish Stage B (hours)
 ```
+
+`two_word_timing.py` measures the two-missing-words curve on the
+same lab wallet, stage by stage (measured on the lab machine):
+
+- Stage A — enumerate all 2048² pairs and filter by checksum:
+  4,194,304 pairs in ~11 seconds (~397,000/second), leaving
+  261,955 survivors (theory ~2^18 = 262,144).
+- Stage B — BIP32 derivation per survivor: ~40 ms each in pure
+  Python, so a full Stage B is ~2.9 hours. This is the GPU
+  boundary: it is exactly the stage BTCRecover parallelizes.
+- Three missing words would leave ~2^29 survivors after the
+  checksum — impractical even for GPU recovery in most cases.
 
 The legitimate heart of BTCRecover-style tools, on the lab's own
 wallet:

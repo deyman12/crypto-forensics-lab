@@ -4,7 +4,23 @@ Run:
 
 ```bash
 python3 randstorm_mini.py
+python3 entropy_audit.py
 ```
+
+`entropy_audit.py` adds two measurements:
+
+- **Statistical uniformity:** across 65,536 consecutive seeds the
+  top output byte is distributed almost perfectly evenly
+  (chi-square ≈ 0) — in fact *suspiciously* perfect, because across
+  consecutive seeds the top byte is close to a permutation. A
+  structural artifact, not entropy.
+- **Effective state:** from only the top 16 bits of one output,
+  just 15 candidate seeds remain in a 1,000,000-seed window;
+  matching the full first output identifies the seed uniquely, and
+  the second output confirms it. A generator can pass every
+  frequency test and still be fully predictable — predictability
+  is about state size and seeding, not about how random the output
+  looks.
 
 What this shows, on synthetic data only:
 

@@ -23,7 +23,7 @@ title: Weak-Wallet Hunting — A Technical Reference
 - 5. Randstorm (2011–2015 browser wallets)
 - 6. The Bitcoin Puzzle (the 1000 BTC challenge)
 - 7. Brainwallets and passphrase search
-- 8. Milk Sad, Trust Wallet, Android SecureRandom, Profanity
+- 8. Milk Sad, Trust Wallet, Android SecureRandom, Profanity, Coldcard
 - 9. Deterministic master seeds chosen by hand
 - 10. ECDSA nonce reuse, R/S/Z/K, lattice attacks, polynonce claims
 - 11. WIF recovery (missing characters)
@@ -360,6 +360,11 @@ that weakness stay weak forever, until the funds are moved.
   across solved and unsolved prizes.
 - Status consistent across public trackers in late 2026: about
   903 BTC remain unclaimed across 77 unsolved addresses (of 160).
+  Re-verified against live trackers on 9 December 2026: still
+  83 of 160 solved, 903.02 BTC unsolved across 77 addresses, and
+  Puzzle #71 at 1.0714% scanned (359,509 of 33,554,432 ranges),
+  with pool speed fluctuating roughly 117–152 billion keys/second
+  between checks. No number has been solved since the snapshot.
 - Solved numbers include #1–#69 (with #66, #67, #68, #69 solved in
   sequence during 2024–2025) and every fifth number up to #135.
 
@@ -551,7 +556,43 @@ everyone in this field should know:
   *filters* full-entropy keys is safe but slow; one that *seeds
   small* is a weak-wallet factory.
 
-### 8.5 The common thread
+### 8.5 Coldcard seed generation flaw (2021–2026, disclosed 2026)
+
+- In late July 2026, wallets created by Coinkite's COLDCARD
+  hardware devices began being drained. Coinkite confirmed the
+  defect on 30 July 2026, shipped fixed firmware on 31 July, and
+  published a full postmortem on 24 November 2026.
+- Root cause: from the first affected signed firmware (v4.0.1,
+  29 March 2021), a configuration error — a macro set to zero
+  (`MICROPY_HW_ENABLE_RNG`) combined with a guard that tested
+  whether the macro was *defined* rather than *enabled* — caused
+  seed generation to resolve to MicroPython's Yasmarang software
+  PRNG instead of the STM32 hardware RNG. The intended hardware
+  path existed in the firmware; it was simply never reached.
+- Effective entropy, per Coinkite's estimates: ~40 bits for
+  Mk2/Mk3; ~72 bits for Mk4/Mk5/Q (their secure-element
+  contribution was hashed and truncated to a 32-bit reseed, which
+  limited its protection). Design target was 128 bits. The vendor
+  notes the 72-bit figure is not independently established.
+- Impact: Galaxy Research figures cited in the postmortem put
+  thefts at ~1,778.84 BTC across more than 8,600 addresses
+  (~107 million USD at the reported estimate). At least 15
+  security reviews between 2021 and 2026 missed the defect;
+  statistical output tests could not distinguish the faulty
+  generator's output from a secure one.
+- No firmware update can repair seeds already created on affected
+  firmware; holders must migrate funds to a newly generated seed.
+  Users who supplied their own entropy (sufficient dice rolls, or
+  a strong BIP39 passphrase) were not exposed in the same way.
+- This incident also resolves, in substance, a claim that
+  circulated in social-media discussions of weak-wallet hunting —
+  a hardware-wallet "leak" described in garbled terms (see
+  section 25). The real event is this one: a documented vendor
+  postmortem, not a rumor. The specific "leaps of one million"
+  phrasing in the circulating claim matches no detail in the
+  primary sources.
+
+### 8.6 The common thread
 
 - None of the four broke a curve or a hash.
 - All four are **entropy bottlenecks at creation time**: 256 bits
@@ -925,8 +966,10 @@ or a private key you own into any website.
 - **Sparrow Wallet, BlueWallet, Blockstream Green** — maintained
   modern wallets.
 - **Hardware wallets (Ledger, Trezor, Coldcard, and others)** —
-  keys generated and kept on-device. (See section 25 for an
-  unverified claim circulating about one hardware wallet.)
+  keys generated and kept on-device. Not automatically safe: the
+  2026 Coldcard incident (section 8.5) shows a hardware wallet is
+  only as strong as the firmware path that actually generates
+  its seeds.
 - **Ian Coleman's BIP39 tool** — a well-known derivation education
   tool; safe only offline and for learning. Never type a funded
   seed into its online form.
@@ -1236,15 +1279,24 @@ December 2026):
 - Tool documentation — the GitHub repositories of BTCRecover,
   Brainflayer, BitCrack, VanitySearch, Kangaroo, KeyHunt,
   CryptoDeepTools, and bitcrackrandomiser.
+- Coldcard incident — Coinkite's post-incident review
+  (24 November 2026) as republished in full by GCSA's Daily
+  Security Insights (25 November 2026), the independent Keylabs
+  review referenced therein, and coverage by ETHNews and other
+  outlets of the same postmortem (Galaxy Research loss figures
+  as cited by the vendor).
 
 ## 25. Open questions and unverified claims
 
 - A claim circulating in social-media discussions of this tool
-  class describes a hardware-wallet leak as involving "leaps of
-  one million". No matching primary disclosure (vendor advisory,
-  researcher publication, or CVE) was found in this research. It
-  may refer to a community rumor, a different device, or nothing
-  real. Do not cite it as fact.
+  class described a hardware-wallet leak as involving "leaps of
+  one million". Re-checking (December 2026) found that the claim
+  maps in substance to a real, primary-documented event: the
+  Coldcard seed-generation flaw, confirmed by the vendor's
+  postmortem of 24 November 2026 (section 8.5). The specific
+  "leaps of one million" detail matches nothing in the primary
+  sources and should be treated as a garbled retelling detail,
+  not as a mechanism.
 - The "500 BTC" claim: no primary evidence found (section 13.4).
 - Randstorm's "~48-bit effective entropy" figure comes from
   secondary analyses of specific paths; Unciphered itself stresses
