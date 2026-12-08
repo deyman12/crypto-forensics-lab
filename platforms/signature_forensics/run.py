@@ -108,6 +108,17 @@ def main():
           "three quarters of instances, vs roughly one third for "
           "plain LLL alone.")
 
+    from platforms.signature_forensics.bkz_progressive import (
+        recover_progressive,
+    )
+    priv6 = secrets.randbelow(N - 1) + 1
+    sigs6 = hnp.make_biased_signatures(priv6, 17, 2 ** 240,
+                                       label="progressive-demo")
+    (key6, how6), dt = timed(recover_progressive, sigs6, 2 ** 240)
+    print(f"progressive ladder (cheap rungs first, BKZ widening "
+          f"8 -> 10 -> 12) on a fresh (2^240, 17) instance: "
+          f"recovered {key6 == priv6} via {how6} in {dt:.1f}s")
+
 
 if __name__ == "__main__":
     main()

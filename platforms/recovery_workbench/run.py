@@ -88,6 +88,11 @@ def main():
           f"{tp['parallel_per_sec']}/s (speedup {tp['speedup']}x) - the "
           f"rate a full two-word Stage B estimate should use")
 
+    print("full Stage B: platforms/recovery_workbench/full_stageb.py "
+          "runs all ~262k survivors through the parallel pipeline as "
+          "a background job (~25 minutes at the measured rate) and "
+          "records the verified result in full_stageb_status.json")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

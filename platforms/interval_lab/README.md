@@ -11,6 +11,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `dp_server.py` — van Oorschot-Wiener architecture: tame and
+  wild herd processes feeding a shared DP server over a queue
 - `multiproc.py` — real multi-process partitioned search
   with measured wall-time on this machine
 - `adaptive.py` — jump-table shape comparison (uniform vs.

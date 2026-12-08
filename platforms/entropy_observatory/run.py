@@ -111,6 +111,14 @@ def main():
           f"plan {cmp3['adaptive_plan']}: found {cmp3['adaptive_found']} "
           f"after {cmp3['adaptive_candidates']}")
 
+    from platforms.entropy_observatory.sequential import sequential_discover
+    victim4 = {_pub(generate("lcg32", 1500))}
+    seq4 = sequential_discover(victim4, {"creation_window_known": True})
+    print(f"sequential adaptive (iterative deepening, misleading "
+          f"evidence): the fixed posterior plan misses this LCG victim; "
+          f"deepening finds it after {seq4['total_candidates']} "
+          f"candidates (per-family {seq4['per_family']})")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

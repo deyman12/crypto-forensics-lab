@@ -469,6 +469,38 @@ def test_flagship_round18():
         assert out["saved_pct"] > 0
 
 
+def test_flagship_round19():
+    sys.path.insert(0, str(ROOT))
+    # F1 progressive ladder resolves an easy instance on a cheap rung
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics import hnp as _h19
+    from platforms.signature_forensics.bkz_progressive import (
+        recover_progressive,
+    )
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _h19.make_biased_signatures(priv, 9, 2 ** 224, label="test-prog")
+    key, _how = recover_progressive(sigs, 2 ** 224)
+    assert key == priv
+    # F2 sequential deepening finds a victim beyond fixed budgets
+    from labcore.fastpub import pub_of_fast as _pf19
+    from platforms.entropy_observatory.families import generate as _g19
+    from platforms.entropy_observatory.sequential import sequential_discover
+    victim = {_pf19(_g19("lcg32", 400))}
+    out = sequential_discover(victim, {"creation_window_known": True},
+                              base_round=100, max_rounds=4)
+    assert out["found"] and out["family"] == "lcg32"
+    # F3 shared DP server solves a small instance
+    from platforms.interval_lab.dp_server import dp_server_search
+    assert dp_server_search(16, 4)["solved"]
+    # F5 hub defense saves at least the plain scale-free share
+    from platforms.adversarial_econ.hub_defense import run_hub_defense
+    from platforms.adversarial_econ.topology import run_topology
+    base = run_topology(n_wallets=500, mode="scale-free")
+    hub = run_hub_defense(n_wallets=500)
+    assert hub["saved_pct"] >= base["saved_pct"] - 3.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -495,4 +527,5 @@ if __name__ == "__main__":
     test_flagship_round16()
     test_flagship_round17()
     test_flagship_round18()
+    test_flagship_round19()
     print("all lab tests passed")

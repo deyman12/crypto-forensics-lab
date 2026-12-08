@@ -9,6 +9,8 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `hub_defense.py` — hub-first intervention: migrating the
+  top 1% of owners at patch day lifts the saved share
 - `topology.py` — scale-free vs. random owner networks at
   equal average degree; hubs help modestly
 - `network.py` — owner-network variant: word-of-mouth

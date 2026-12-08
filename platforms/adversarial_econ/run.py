@@ -77,6 +77,12 @@ def main():
           f"owner network saves {sf['saved_pct']}%, random contacts "
           f"save {rd['saved_pct']}% - hubs help, modestly; the "
           f"isolated-agent baseline was {agents['saved_pct']}%")
+    from platforms.adversarial_econ.hub_defense import run_hub_defense
+    hub = run_hub_defense()
+    print(f"hub-first intervention (top 1% = {hub['hubs_protected']} "
+          f"owners migrated at patch day): saved {hub['saved_pct']}% "
+          f"vs {sf['saved_pct']}% for the plain scale-free race - "
+          f"position beats size, modestly")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

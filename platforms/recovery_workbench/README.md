@@ -16,6 +16,8 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `full_stageb.py` — the complete two-word Stage B executed
+  as a monitored background job over all ~262k survivors
 - `stageb_parallel.py` — multi-process Stage B derivations
   with measured throughput vs. the sequential loop
 - `three_word.py` — three-missing-word framework: measured

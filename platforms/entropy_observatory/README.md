@@ -11,6 +11,8 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `sequential.py` — iterative-deepening discovery: persistent
+  iterators, posterior re-ranking after failed rounds
 - `adaptive.py` — posterior-sized discovery plans; finds
   victims the fixed plan's budgets cannot reach
 - `distributed.py` — simulated distributed discovery across

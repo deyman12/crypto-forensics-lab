@@ -56,6 +56,11 @@ def main():
           f"partition): sequential {mp_res['sequential_seconds']}s vs "
           f"parallel {mp_res['parallel_seconds']}s - speedup "
           f"{mp_res['speedup']}x on this machine")
+    from platforms.interval_lab.dp_server import dp_server_search
+    srv = dp_server_search(20, 4)
+    print(f"shared DP server (tame + wild herd processes, queue-fed "
+          f"server): solved {srv['solved']} with "
+          f"{srv['tame_points_stored']} tame DPs stored at collision")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")
