@@ -17,8 +17,8 @@ def main():
     corpus = build_corpus(per_kind=4)
     report, dt = timed(evaluate, corpus)
     print(f"corpus: {len(corpus)} synthetic cases "
-          f"(reuse / high-s / small-nonce / clean)")
-    print(f"detector v2 (reuse + HNP screening): precision "
+          f"(reuse / high-s / small-nonce / leaked-msb / clean)")
+    print(f"detector v3 (reuse + HNP + leaked-MSB screening): precision "
           f"{report['precision']:.2f}, recall {report['recall']:.2f} "
           f"for CRITICAL findings against recoverable ground truth "
           f"(TP {report['tp']}, FP {report['fp']}, "

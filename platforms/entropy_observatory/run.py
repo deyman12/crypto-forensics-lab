@@ -119,6 +119,19 @@ def main():
           f"deepening finds it after {seq4['total_candidates']} "
           f"candidates (per-family {seq4['per_family']})")
 
+    from platforms.entropy_observatory.dsl import compile_family as _cf20
+    from platforms.entropy_observatory.hybrid import (
+        TEMPLATES as _TPL20,
+        discover_with_fallback,
+    )
+    victim5 = {_pub(_cf20(_TPL20[0])(2222))}
+    fb = discover_with_fallback(victim5, [("brainwallet", 200),
+                                          ("counter-hash", 200),
+                                          ("lcg32", 500)])
+    print(f"phase-2 fallback: an affine-hash victim (a DSL-only family) "
+          f"defeats the registered plan; the DSL phase finds it in "
+          f"{fb['total_candidates']} total candidates")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

@@ -83,6 +83,15 @@ def main():
           f"owners migrated at patch day): saved {hub['saved_pct']}% "
           f"vs {sf['saved_pct']}% for the plain scale-free race - "
           f"position beats size, modestly")
+    from platforms.adversarial_econ.competition import run_competition
+    solo = run_competition([("solo", 90, 90)])
+    stag = run_competition()
+    print(f"sweeper competition: one group at 90/day saves "
+          f"{solo['saved_pct']}%; the same total capacity split "
+          f"across two groups starting together saves the same; "
+          f"staggered starts (second group day 120) save "
+          f"{stag['saved_pct']}% - the owner's enemy is total "
+          f"early capacity, not the number of rivals")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

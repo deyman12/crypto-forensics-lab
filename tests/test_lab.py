@@ -501,6 +501,40 @@ def test_flagship_round19():
     assert hub["saved_pct"] >= base["saved_pct"] - 3.0
 
 
+def test_flagship_round20():
+    sys.path.insert(0, str(ROOT))
+    # F1 detector v3: leaked-MSB cases are flagged, corpus is clean
+    from platforms.signature_forensics.corpus import build_corpus
+    from platforms.signature_forensics.evaluator import evaluate
+    rep = evaluate(build_corpus(per_kind=1))
+    assert rep["precision"] == 1.0 and rep["recall"] == 1.0
+    assert rep["per_kind"]["leaked-msb"]["critical"] == 1
+    # F2 phase-2 fallback finds a DSL-only victim
+    from labcore.fastpub import pub_of_fast as _pf20
+    from platforms.entropy_observatory.dsl import compile_family as _cf
+    from platforms.entropy_observatory.hybrid import (
+        TEMPLATES,
+        discover_with_fallback,
+    )
+    victim = {_pf20(_cf(TEMPLATES[0])(2222))}
+    out = discover_with_fallback(victim, [("brainwallet", 50),
+                                          ("lcg32", 100)])
+    assert out["phase"] == 2 and out["family"] == "affine-hash-a"
+    # F3 negation diagnostic: the cycle problem is measurable
+    from platforms.interval_lab.negation import cycle_diagnostic
+    diag = cycle_diagnostic(16)
+    assert diag["distinct_points"] < diag["tame_steps"] * 0.5
+    # F4 multi-path recovery finds the planted non-canonical path
+    from platforms.recovery_workbench.multipath import multipath_demo
+    demo = multipath_demo()
+    assert demo["correct"] and demo["found_at_path"] == demo["target_path"]
+    # F5 competition: staggered starts save at least as much
+    from platforms.adversarial_econ.competition import run_competition
+    solo = run_competition([("solo", 90, 90)])
+    stag = run_competition()
+    assert stag["saved_pct"] >= solo["saved_pct"] - 1.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -528,4 +562,5 @@ if __name__ == "__main__":
     test_flagship_round17()
     test_flagship_round18()
     test_flagship_round19()
+    test_flagship_round20()
     print("all lab tests passed")

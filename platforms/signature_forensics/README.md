@@ -5,6 +5,10 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- Detector v3 (Round 20): the corpus gains a `leaked-msb`
+  kind and the detector screens known-MSB cases through the
+  shifted HNP lattice with the fast LLL; precision/recall
+  remain 1.00 on the enlarged corpus
 - `corpus.py` — synthetic ECDSA signature corpus with ground
   truth: nonce reuse, high-S only, small-nonce (HNP class), clean
 - `detector.py` — evidence-based analysis (v2): reuse algebra

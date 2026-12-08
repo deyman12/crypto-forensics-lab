@@ -15,7 +15,8 @@ when it produces a verified key.
 """
 from labcore.crypto import N, address_of, recover_from_nonce_reuse
 
-from .fastlattice import recover_fast
+from .fastlattice import lll_fast, recover_fast
+from .leak import build_shifted_lattice, extract_from_pairs, shift_signatures
 
 HNP_BOUND = 2 ** 160
 
@@ -51,6 +52,22 @@ def analyze_case(case: dict) -> dict:
             recovered = candidate
             findings.append(("CRITICAL",
                              "small/biased nonce (HNP); key recovered and verified"))
+    if recovered is None and "known" in case:
+        # Detector v3 (Round 20): known-MSB leakage screening.
+        # Side-channel cases carry the leaked nonce tops; the
+        # shifted HNP instance is solved with the fast LLL.
+        try:
+            pairs = shift_signatures(sigs, case["known"])
+            bound = 2 ** 160
+            reduced = lll_fast(build_shifted_lattice(pairs, bound))
+            candidate = extract_from_pairs(reduced, pairs, bound)
+        except Exception:
+            candidate = None
+        if candidate is not None and \
+                address_of(candidate) == address_of(case["priv"]):
+            recovered = candidate
+            findings.append(("CRITICAL",
+                             "known-MSB nonce leakage (HNP); key recovered and verified"))
     high_s = sum(1 for _, s, _ in sigs if s > N // 2)
     if high_s and recovered is None:
         findings.append(("INFO", f"{high_s} high-S signature(s); malleability only"))

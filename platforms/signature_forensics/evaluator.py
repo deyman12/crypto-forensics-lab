@@ -2,7 +2,7 @@
 from .detector import analyze_case
 
 
-CRITICAL_KINDS = ("reuse", "small-nonce")
+CRITICAL_KINDS = ("reuse", "small-nonce", "leaked-msb")
 
 
 def evaluate(corpus) -> dict:

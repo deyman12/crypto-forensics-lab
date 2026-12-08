@@ -29,6 +29,12 @@ def make_case(kind: str, index: int) -> dict:
             z = _z(f"small-{index}-{j}")
             r, s = ecdsa_sign(priv, z, secrets.randbelow(2 ** 160 - 1) + 1)
             sigs.append((r, s, z))
+    elif kind == "leaked-msb":
+        from .leak import make_leaked_signatures
+        sigs, known = make_leaked_signatures(priv, 5, 160,
+                                             label=f"leaked-{index}")
+        return {"kind": kind, "priv": priv, "sigs": sigs,
+                "known": known}
     elif kind == "clean":
         for j in range(3):
             z = _z(f"clean-{index}-{j}")
@@ -43,7 +49,7 @@ def make_case(kind: str, index: int) -> dict:
 
 def build_corpus(per_kind: int = 4) -> list:
     corpus = []
-    for kind in ("reuse", "high-s", "small-nonce", "clean"):
+    for kind in ("reuse", "high-s", "small-nonce", "leaked-msb", "clean"):
         for i in range(per_kind):
             corpus.append(make_case(kind, i))
     return corpus

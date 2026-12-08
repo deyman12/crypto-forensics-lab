@@ -61,6 +61,13 @@ def main():
     print(f"shared DP server (tame + wild herd processes, queue-fed "
           f"server): solved {srv['solved']} with "
           f"{srv['tame_points_stored']} tame DPs stored at collision")
+    from platforms.interval_lab.negation import cycle_diagnostic
+    diag = cycle_diagnostic(18)
+    print(f"negation map attempt: the quotient walk cycles - the tame "
+          f"herd visits {diag['distinct_points']} distinct points in "
+          f"{diag['tame_steps']} steps at 2^18 (ratio "
+          f"{diag['cycle_ratio']}); a documented negative result, "
+          f"kept with its diagnostic")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

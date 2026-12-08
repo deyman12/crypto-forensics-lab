@@ -9,6 +9,8 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `competition.py` — competing sweeper groups: saved share
+  tracks total early capacity, not the number of rivals
 - `hub_defense.py` — hub-first intervention: migrating the
   top 1% of owners at patch day lifts the saved share
 - `topology.py` — scale-free vs. random owner networks at

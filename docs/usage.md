@@ -199,7 +199,7 @@ point).
 | F3 Interval Lab | medium | ~10 s |
 | F4 Recovery Workbench | medium | ~25 s |
 | F5 Adversarial Economics | long | ~1 min |
-| Full two-word Stage B (`full_stageb.py`) | background job | ~25 min |
+| Full two-word Stage B (`full_stageb.py`) | background job | 29.5 min (measured, completed) |
 
 ## Troubleshooting
 

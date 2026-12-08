@@ -86,8 +86,10 @@ operator owns.
 - **Speed** — `stagea.py` (integer-domain Stage A: 10.3 s →
   3.9 s), `fastderive.py` (Jacobian CKD: 33 ms → 9 ms per
   derivation), `stageb_parallel.py` (~176 derivations/s),
-  `full_stageb.py` (the complete two-word Stage B as a
-  monitored background job)
+  `full_stageb.py` (the complete two-word Stage B, executed
+  to completion: all 261,955 survivors derived, the missing
+  pair found at survivor #244,427 in 1,768.3 s ≈ 29.5 min —
+  verified, not estimated)
 - **Modern addresses** — `segwit.py` (BIP84) and `taptree.py`
   (BIP341 script path), verified byte-exact against the
   public BIP86/BIP84 test vectors

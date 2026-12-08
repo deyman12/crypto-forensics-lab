@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `negation.py` — the negation map, measured: the quotient
+  walk cycles (~110 distinct points in 3,113 tame steps);
+  a documented negative result with its diagnostic
 - `dp_server.py` — van Oorschot-Wiener architecture: tame and
   wild herd processes feeding a shared DP server over a queue
 - `multiproc.py` — real multi-process partitioned search
