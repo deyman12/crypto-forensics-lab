@@ -65,6 +65,10 @@ All experiments are offline, synthetic, and dependency-free
 - Experiment 13 — Hidden Number Problem: a signer with biased
   (small) nonces loses its key to a pure-Python LLL lattice
   attack from just 6 signatures
+- Experiment 14 — The dormant-wallet reality check: a hunter
+  tournament over a synthetic dormant population — every
+  strategy recovers exactly its own weak slice, 0 of 1,500
+  strong wallets fall
 
 ## Ethics
 

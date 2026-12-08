@@ -80,6 +80,13 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   lattice attack — an exact pure-Python LLL reduces the basis
   (dimension 8, ~30 s) and the key is recovered from 6 signatures
   and verified against all of them
+- `experiments/14-dormant-reality-check/` — the dormant-wallet
+  hunting reality check: random hunting scores zero, a synthetic
+  dormant population (1,500 strong / 30 weak-by-construction) is
+  hunted by four strategies, and each strategy recovers exactly
+  its own collapsed-entropy slice — 0 of 1,500 strong wallets —
+  plus the expected-value arithmetic (~5×10^21 years per random
+  hit at pool speed)
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors

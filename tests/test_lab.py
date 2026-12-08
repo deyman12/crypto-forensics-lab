@@ -152,6 +152,17 @@ def test_hnp_lattice_recovery():
     assert d == priv
 
 
+def test_hunter_tournament_mini():
+    sys.path.insert(0, str(ROOT / "experiments" / "14-dormant-reality-check"))
+    from hunter_tournament import build_population, hunt_phrases, hunt_seed_replay
+    pop = build_population(n_strong=30, n_brain=5, n_seed=3, n_interval=0)
+    hits = hunt_phrases(pop)
+    assert sum(1 for c in hits.values() if c == "brainwallet") == 5
+    hits = hunt_seed_replay(pop, seed_hi=200)
+    assert sum(1 for c in hits.values() if c == "toy-seed") == 3
+    assert all(c != "strong" for c in hits.values())
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -166,4 +177,5 @@ if __name__ == "__main__":
     test_burn_address_roundtrip()
     test_brain_drain_tier2()
     test_hnp_lattice_recovery()
+    test_hunter_tournament_mini()
     print("all lab tests passed")
