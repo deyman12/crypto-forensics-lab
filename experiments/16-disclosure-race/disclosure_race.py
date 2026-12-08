@@ -81,6 +81,20 @@ SCENARIOS = {
 }
 
 
+def binom(rng, n, p):
+    """Binomial draw; random.binomialvariate needs Python 3.12,
+    so fall back to a clamped normal approximation below that."""
+    if hasattr(rng, "binomialvariate"):
+        return rng.binomialvariate(n, p)
+    if n == 0 or p <= 0:
+        return 0
+    if p >= 1:
+        return n
+    mean = n * p
+    sd = (n * p * (1 - p)) ** 0.5
+    return max(0, min(n, round(rng.gauss(mean, sd))))
+
+
 def run_scenario(cfg, rng):
     vulnerable = N_WALLETS
     dormant_pool = int(N_WALLETS * DORMANT_FRACTION)
@@ -92,7 +106,7 @@ def run_scenario(cfg, rng):
             break
         ps = sweep_rate(day, cfg["sweep_from"], cfg["quiet_until"])
         if ps > 0 and vulnerable > 0:
-            take = rng.binomialvariate(vulnerable, ps)
+            take = binom(rng, vulnerable, ps)
             swept += take
             vulnerable -= take
             # sweeps hit dormant and active owners in proportion
@@ -102,7 +116,7 @@ def run_scenario(cfg, rng):
         if pm > 0:
             active = vulnerable - min(dormant_pool, vulnerable)
             if active > 0:
-                move = rng.binomialvariate(active, pm)
+                move = binom(rng, active, pm)
                 saved += move
                 vulnerable -= move
         if half_swept_day is None and swept >= N_WALLETS * 0.25:
