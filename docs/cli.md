@@ -6,7 +6,7 @@ title: Unified CLI
 # Unified CLI
 
 The lab's experiments began as independent scripts. `main.py`
-now wires all 20 registered entries into one terminal tool.
+now wires all 25 registered entries into one terminal tool.
 
 ## Why a CLI
 

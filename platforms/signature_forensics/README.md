@@ -1,0 +1,18 @@
+# Flagship 1 — Lattice & Signature Forensics
+
+Run: `python3 -m platforms.signature_forensics.run` or
+`python3 main.py run F1`.
+
+Modules:
+
+- `corpus.py` — synthetic ECDSA signature corpus with ground
+  truth: nonce reuse, high-S only, small-nonce (HNP class), clean
+- `detector.py` — evidence-based analysis; CRITICAL is issued
+  only with a recovered, verified key
+- `evaluator.py` — precision/recall of CRITICAL findings against
+  the corpus labels
+- `hnp.py` — the Experiment 13 LLL attack as a callable stage
+  with a caller-chosen nonce bound
+- `run.py` — corpus evaluation plus a small HNP recovery
+
+Unifies Experiments 02, 09, and 13.

@@ -24,6 +24,22 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   falls back to plain text if Rich is not installed.
 - `requirements.txt` — the one optional interface dependency
   (Rich). The experiments themselves remain dependency-free.
+- `labcore/` — the shared foundation for the flagship platforms:
+  crypto and BIP re-exports, the weak-generator family registry,
+  statistics, benchmarking, synthetic populations, and evidence
+  manifests
+- `platforms/` — five flagship research platforms that unify the
+  experiments into deeper systems:
+  - `signature_forensics/` (F1) — signature corpus, evidence-based
+    detector, detector evaluation, HNP stage (02+09+13)
+  - `entropy_observatory/` (F2) — generator families, populations,
+    budgeted discovery engine (01+03+06+10+15)
+  - `interval_lab/` (F3) — repeatable solver benchmarks and
+    keyspace pricing (00+04+07)
+  - `recovery_workbench/` (F4) — feasibility estimator and
+    own-wallet mnemonic recovery (05+02+09)
+  - `adversarial_econ/` (F5) — strategy tournaments and
+    disclosure-race scenarios (08+14+16)
 - `docs/` — the documentation site source (GitHub Pages):
   - `docs/research-report.md` — a technical reference on weak-wallet
     hunting: keyspace math, Randstorm, the Bitcoin Puzzle,
@@ -141,6 +157,8 @@ python3 main.py list
 python3 main.py info 13
 python3 main.py search nonce
 python3 main.py run 02
+python3 main.py run F1
+python3 main.py run F3
 python3 main.py run 00 -- --bits 71 --speed 150000000000
 python3 main.py run 14 --dry-run
 python3 main.py suite quick --yes

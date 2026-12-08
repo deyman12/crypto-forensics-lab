@@ -193,8 +193,8 @@ def test_disclosure_race_invariants():
 def test_unified_cli_registry():
     sys.path.insert(0, str(ROOT))
     import main as cli
-    assert len(cli.REGISTRY) == 20
-    assert len({exp.id for exp in cli.REGISTRY}) == 20
+    assert len(cli.REGISTRY) == 25
+    assert len({exp.id for exp in cli.REGISTRY}) == 25
     assert all(exp.path.exists() for exp in cli.REGISTRY)
     assert cli.get_experiment("3").id == "03"
     assert cli.get_experiment("14-b").id == "14b"
@@ -204,6 +204,46 @@ def test_unified_cli_registry():
     result = cli.execute_experiment(cli.get_experiment("00"), dry_run=True)
     assert result.skipped and result.returncode == 0
     assert cli.doctor() == 0
+
+
+def test_flagship_platforms():
+    sys.path.insert(0, str(ROOT))
+    # F1: detector precision/recall on a small corpus
+    from platforms.signature_forensics.corpus import build_corpus
+    from platforms.signature_forensics.evaluator import evaluate
+    report = evaluate(build_corpus(per_kind=1))
+    assert report["precision"] == 1.0 and report["recall"] == 1.0
+    # F2: discovery finds an LCG victim within budget
+    from labcore.crypto import pub_of
+    from labcore.rng import FAMILIES
+    from platforms.entropy_observatory.discovery import discover
+    victim = {pub_of(FAMILIES["lcg32"]["generate"](42))}
+    log = discover(victim, [("counter-hash", 20), ("lcg32", 100)])
+    assert log[-1]["matched"] and log[-1]["family"] == "lcg32"
+    # F3: tiny benchmark solves both ways
+    from platforms.interval_lab.benchmark import bench_width
+    row = bench_width(16, repeats=1)
+    assert row["bsgs"]["solved"] == 1 and row["kangaroo"]["solved"] == 1
+    # F4: estimator combinatorics + one-word recovery
+    from platforms.recovery_workbench.estimator import estimate
+    assert estimate(1)["candidates"] == 2048
+    assert estimate(2)["candidates"] == 2048 * 2048
+    import hashlib as _hl
+    from labcore.bip import first_bip44_address, mnemonic_from_entropy
+    from platforms.recovery_workbench.mnemonic import recover_missing_word
+    words = mnemonic_from_entropy(_hl.sha256(b"f4 test").digest()[:16])
+    target = first_bip44_address(words)
+    damaged = list(words)
+    original = damaged[3]
+    damaged[3] = "abandon" if original != "abandon" else "ability"
+    found, _ = recover_missing_word(damaged, 3, target)
+    assert found == original
+    # F5: mini tournament (interval walk excluded for speed)
+    from platforms.adversarial_econ.tournament import run_tournament
+    out = run_tournament(n_strong=20, n_brain=3, n_seed=2, n_interval=0,
+                         random_budget=50, seed_hi=150, include_interval=False)
+    assert out["results"]["phrases"].get("brainwallet") == 3
+    assert out["results"]["seed-replay"].get("toy-seed") == 2
 
 
 if __name__ == "__main__":
@@ -224,4 +264,5 @@ if __name__ == "__main__":
     test_discovery_sim_primitives()
     test_disclosure_race_invariants()
     test_unified_cli_registry()
+    test_flagship_platforms()
     print("all lab tests passed")

@@ -1,0 +1,26 @@
+#!/usr/bin/env python3
+"""Flagship 3 runner: solver scaling + keyspace pricing."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platforms.interval_lab.benchmark import bench_widths  # noqa: E402
+from platforms.interval_lab.model import fmt_years, years_to_exhaust  # noqa: E402
+
+
+def main():
+    print("=== Flagship 3: Interval Solver Laboratory ===")
+    for row in bench_widths():
+        print(f"  width 2^{row['bits']:<3} BSGS {row['bsgs']['mean_s']:.2f}s "
+              f"({row['bsgs']['solved']}/{row['bsgs']['repeats']} solved), "
+              f"Kangaroo {row['kangaroo']['mean_s']:.2f}s "
+              f"({row['kangaroo']['solved']}/{row['kangaroo']['repeats']} solved)")
+    print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
+    for bits in (32, 48, 66, 70, 256):
+        print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")
+    print("Solvers cost ~sqrt(width) with a known pubkey; brute "
+          "force pays the full width without one.")
+
+
+if __name__ == "__main__":
+    main()

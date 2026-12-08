@@ -1,0 +1,19 @@
+# Flagship 4 — Own-Wallet Recovery Workbench
+
+Run: `python3 -m platforms.recovery_workbench.run` or
+`python3 main.py run F4`.
+
+Modules:
+
+- `estimator.py` — exact candidate and checksum-survivor counts
+  for 1–3 missing BIP39 words, with an honest feasibility verdict
+  before any search starts
+- `mnemonic.py` — checksum filtering and address-verified
+  recovery of one missing word
+- `audit.py` — the operator's own signatures checked with the
+  Flagship 1 evidence-based detector
+- `run.py` — feasibility table plus a one-word recovery demo on
+  a lab wallet
+
+Scope: the operator's own wallets only (see ETHICS.md).
+Unifies Experiments 05, 02, and 09.

@@ -225,6 +225,36 @@ REGISTRY: tuple[Experiment, ...] = (
         "experiments/16-disclosure-race/disclosure_race.py", "quick", "under 1 second",
         ("disclosure", "migration", "sweeper", "race", "monte carlo"),
     ),
+    Experiment(
+        "F1", "Flagship 1 - Signature Forensics Platform", "Flagship Platforms",
+        "Corpus, evidence-based detector, detector evaluation, and an HNP stage (Experiments 02+09+13).",
+        "platforms/signature_forensics/run.py", "medium", "about 20 seconds",
+        ("platform", "hnp", "lattice", "detector", "corpus"),
+    ),
+    Experiment(
+        "F2", "Flagship 2 - Weak Entropy Observatory", "Flagship Platforms",
+        "Generator-family registry, synthetic populations, and a budgeted discovery engine (Experiments 01+03+06+10+15).",
+        "platforms/entropy_observatory/run.py", "medium", "about 20 seconds",
+        ("platform", "entropy", "generator families", "discovery"),
+    ),
+    Experiment(
+        "F3", "Flagship 3 - Interval Solver Laboratory", "Flagship Platforms",
+        "Repeatable BSGS/Kangaroo benchmarks plus keyspace pricing (Experiments 00+04+07).",
+        "platforms/interval_lab/run.py", "medium", "about 10 seconds",
+        ("platform", "bsgs", "kangaroo", "benchmark"),
+    ),
+    Experiment(
+        "F4", "Flagship 4 - Recovery Workbench", "Flagship Platforms",
+        "Feasibility estimation and one-word recovery for the operator's own lab wallet (Experiments 05+02+09).",
+        "platforms/recovery_workbench/run.py", "quick", "about 6 seconds",
+        ("platform", "bip39", "recovery", "estimator"),
+    ),
+    Experiment(
+        "F5", "Flagship 5 - Adversarial Economics Simulator", "Flagship Platforms",
+        "Strategy tournament and disclosure-race scenarios on shared synthetic populations (Experiments 08+14+16).",
+        "platforms/adversarial_econ/run.py", "long", "about 1 minute",
+        ("platform", "tournament", "disclosure", "simulation"),
+    ),
 )
 
 EXPERIMENTS_BY_ID = {exp.id.lower(): exp for exp in REGISTRY}

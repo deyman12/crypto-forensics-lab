@@ -1,0 +1,15 @@
+# Flagship 3 — Interval Solver Laboratory
+
+Run: `python3 -m platforms.interval_lab.run` or
+`python3 main.py run F3`.
+
+Modules:
+
+- `solvers.py` — BSGS and Pollard Kangaroo from Experiment 04
+- `benchmark.py` — repeated per-width benchmarks with 95%
+  intervals and solved counts
+- `model.py` — the Experiment 00 keyspace pricing model
+- `run.py` — scaling rows at 2^18/2^22/2^26 plus brute-force
+  pricing for 2^32 … 2^256
+
+Unifies Experiments 00, 04, and 07.

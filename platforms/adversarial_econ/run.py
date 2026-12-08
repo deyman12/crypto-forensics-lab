@@ -1,0 +1,27 @@
+#!/usr/bin/env python3
+"""Flagship 5 runner: mini tournament + disclosure scenarios."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from platforms.adversarial_econ.scenarios import summarize_scenarios  # noqa: E402
+from platforms.adversarial_econ.tournament import run_tournament  # noqa: E402
+
+
+def main():
+    print("=== Flagship 5: Adversarial Economics Simulator ===")
+    tour = run_tournament()
+    print(f"tournament over {tour['population']} synthetic dormant wallets:")
+    for name, by_class in tour["results"].items():
+        detail = ", ".join(f"{k} {v}" for k, v in sorted(by_class.items())) or "nothing"
+        print(f"  {name:<12} found: {detail}")
+    print("disclosure race (share of 10,000 vulnerable wallets):")
+    for name, row in summarize_scenarios().items():
+        print(f"  {name:<46} swept {row['swept_pct']:.1f}%, "
+              f"saved {row['saved_pct']:.1f}%, at risk {row['at_risk_pct']:.1f}%")
+    print("One population, one lesson: strategies harvest collapsed "
+          "entropy; after a disclosure, time helps only who can act.")
+
+
+if __name__ == "__main__":
+    main()

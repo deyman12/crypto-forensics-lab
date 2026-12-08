@@ -36,7 +36,7 @@ python3 -m pip install -r requirements.txt
 python3 main.py
 ```
 
-`main.py` opens an interactive Rich menu covering all 20
+`main.py` opens an interactive Rich menu covering all 25
 registered experiment entries, with search, detailed info,
 runtime confirmations, suite profiles (`quick`, `core`, `all`),
 and a `doctor` check. If Rich is not installed, the launcher
@@ -94,6 +94,29 @@ Source code lives in the repository:
   owners, vendor and sweepers race — coordination saves 39.7%
   of the population in the model, a late patch only 16.0%,
   silence 0%
+
+## Flagship platforms
+
+The experiments are also unified into five deeper platforms,
+registered in the CLI as F1–F5 and built on the shared `labcore`
+foundation:
+
+- F1 — Lattice & Signature Forensics (Experiments 02+09+13):
+  a synthetic signature corpus with ground truth, an
+  evidence-based detector scored for precision and recall, and
+  an HNP recovery stage
+- F2 — Weak Entropy Observatory (01+03+06+10+15): a registry of
+  weak generator families, configurable synthetic populations,
+  and a budgeted hypothesis-discovery engine
+- F3 — Interval Solver Laboratory (00+04+07): repeatable
+  BSGS/Kangaroo benchmarks with confidence intervals, priced by
+  the keyspace model
+- F4 — Own-Wallet Recovery Workbench (05+02+09): a feasibility
+  estimator for 1–3 missing BIP39 words and address-verified
+  one-word recovery
+- F5 — Adversarial Economics Simulator (08+14+16): strategy
+  tournaments and disclosure-race scenarios over shared
+  synthetic populations
 
 ## Ethics
 

@@ -1,0 +1,40 @@
+#!/usr/bin/env python3
+"""Flagship 4 runner: estimator + a one-word recovery demo."""
+import hashlib
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from labcore.bench import timed  # noqa: E402
+from labcore.bip import first_bip44_address, mnemonic_from_entropy  # noqa: E402
+from platforms.recovery_workbench.estimator import estimate  # noqa: E402
+from platforms.recovery_workbench.mnemonic import (  # noqa: E402
+    checksum_survivors,
+    recover_missing_word,
+)
+
+
+def main():
+    print("=== Flagship 4: Own-Wallet Recovery Workbench ===")
+    for missing in (1, 2, 3):
+        row = estimate(missing)
+        print(f"  {missing} missing word(s): {row['candidates']:,} candidates, "
+              f"~{row['checksum_survivors']:,} checksum survivors, "
+              f"~{row['estimated_hours']} h of derivations - {row['verdict']}")
+
+    entropy = hashlib.sha256(b"flagship-4 lab wallet").digest()[:16]
+    words = mnemonic_from_entropy(entropy)
+    target = first_bip44_address(words)
+    damaged = list(words)
+    missing_index = 5
+    original = damaged[missing_index]
+    damaged[missing_index] = "abandon" if original != "abandon" else "ability"
+    survivors = checksum_survivors(damaged, missing_index)
+    (found, tried), dt = timed(recover_missing_word, damaged, missing_index, target)
+    print(f"demo: word #{missing_index + 1} blanked; {len(survivors)} "
+          f"checksum survivors; recovered '{found}' after {tried} "
+          f"derivations in {dt:.1f}s (correct: {found == original})")
+
+
+if __name__ == "__main__":
+    main()

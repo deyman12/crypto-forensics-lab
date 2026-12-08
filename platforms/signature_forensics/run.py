@@ -1,0 +1,39 @@
+#!/usr/bin/env python3
+"""Flagship 1 runner: corpus -> detector evaluation -> HNP stage."""
+import secrets
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from labcore.bench import timed  # noqa: E402
+from labcore.crypto import N  # noqa: E402
+from platforms.signature_forensics import hnp  # noqa: E402
+from platforms.signature_forensics.corpus import build_corpus  # noqa: E402
+from platforms.signature_forensics.evaluator import evaluate  # noqa: E402
+
+
+def main():
+    print("=== Flagship 1: Lattice & Signature Forensics ===")
+    corpus = build_corpus(per_kind=4)
+    report, dt = timed(evaluate, corpus)
+    print(f"corpus: {len(corpus)} synthetic cases "
+          f"(reuse / high-s / small-nonce / clean)")
+    print(f"detector: precision {report['precision']:.2f}, "
+          f"recall {report['recall']:.2f} for CRITICAL nonce-reuse "
+          f"findings (TP {report['tp']}, FP {report['fp']}, "
+          f"FN {report['fn']}, TN {report['tn']}) in {dt:.1f}s")
+    for kind, row in sorted(report["per_kind"].items()):
+        print(f"  {kind:<12} cases {row['n']}, flagged CRITICAL {row['critical']}")
+
+    bound = 2 ** 160
+    priv = secrets.randbelow(N - 1) + 1
+    sigs = hnp.make_biased_signatures(priv, 5, bound)
+    recovered, dt = timed(hnp.recover, sigs, bound)
+    print(f"HNP stage: 5 signatures with nonces < 2^160 -> "
+          f"key recovered: {recovered == priv} in {dt:.1f}s")
+    print("Calibration rule holds end to end: CRITICAL requires a "
+          "recovered key; everything else is a note.")
+
+
+if __name__ == "__main__":
+    main()

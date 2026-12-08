@@ -1,0 +1,17 @@
+# Flagship 2 — Weak Entropy Observatory
+
+Run: `python3 -m platforms.entropy_observatory.run` or
+`python3 main.py run F2`.
+
+Modules:
+
+- `families.py` — budgeted candidate spaces per generator family
+- `population.py` — configurable synthetic populations with
+  planted weak slices and ground-truth labels
+- `discovery.py` — hypothesis testing against victim pubkeys
+  with candidate accounting (Experiment 15's loop, generalized)
+- `run.py` — family registry, population census, and a discovery
+  run that finds an LCG32 victim after the earlier families fail
+
+Unifies Experiments 01, 03, 06, 10, and 15. Generator families
+live in `labcore/rng.py`.
