@@ -1,4 +1,4 @@
 # Optional interface dependency for main.py.
 # The experiments themselves remain dependency-free; main.py falls
 # back to plain text when Rich is not installed.
-rich>=13.7
+rich>=15.0.0
