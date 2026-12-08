@@ -14,6 +14,9 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
+- `bkz.py` — BKZ with projected-block enumeration (beta <= 8,
+  substitution lemma, exact verification); composed with the
+  combo rescue it recovers most sampled (2^240, 17) instances
 - `multistart.py` — multi-start LLL with randomized unimodular
   preconditioning; rescues some frontier failures at full
   price per draw

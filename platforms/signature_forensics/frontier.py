@@ -14,8 +14,9 @@ factor:
   reliably.
 
 Beyond the LLL frontier sits BKZ with projected-block
-enumeration - scoped as future work, not claimed here. This
-module measures the frontier instead of asserting it.
+enumeration - implemented in Round 18 (bkz.py, beta <= 8) and
+composed with this module's rescue in the recovery ladder.
+This module measures the frontier instead of asserting it.
 """
 import itertools
 import secrets

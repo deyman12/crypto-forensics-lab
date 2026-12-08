@@ -9,6 +9,8 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `topology.py` — scale-free vs. random owner networks at
+  equal average degree; hubs help modestly
 - `network.py` — owner-network variant: word-of-mouth
   notifications pull migration days forward; saved share
   roughly triples at the reference parameters

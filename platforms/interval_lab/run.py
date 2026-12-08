@@ -50,6 +50,12 @@ def main():
               f"{row['shaped_steps']:,} steps")
     print("  verdict at lab scale: the shaped (powers-of-two) table "
           "wins some instances and loses others - no reliable edge")
+    from platforms.interval_lab.multiproc import parallel_search_mp
+    mp_res = parallel_search_mp(23, 2)
+    print(f"real multi-process search (2 workers, secret in the last "
+          f"partition): sequential {mp_res['sequential_seconds']}s vs "
+          f"parallel {mp_res['parallel_seconds']}s - speedup "
+          f"{mp_res['speedup']}x on this machine")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

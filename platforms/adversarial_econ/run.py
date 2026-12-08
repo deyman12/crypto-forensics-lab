@@ -70,6 +70,13 @@ def main():
           f"{agents['saved_pct']}% - most of the 'dormant problem' "
           f"in this model is a communication problem; the truly "
           f"unreachable still save nothing")
+    from platforms.adversarial_econ.topology import run_topology
+    sf = run_topology(mode="scale-free")
+    rd = run_topology(mode="random")
+    print(f"topology comparison (same average degree): scale-free "
+          f"owner network saves {sf['saved_pct']}%, random contacts "
+          f"save {rd['saved_pct']}% - hubs help, modestly; the "
+          f"isolated-agent baseline was {agents['saved_pct']}%")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

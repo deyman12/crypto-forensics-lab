@@ -100,6 +100,17 @@ def main():
           f"wrong families' budgets (850) expire before the winner "
           f"finishes, so wall time falls at no extra candidate cost")
 
+    from platforms.entropy_observatory.adaptive import compare as _adapt_compare
+    victim3 = {_pub(generate("mwc1616-timestamp", 1325376000 + 900))}
+    fixed3 = [("brainwallet", 250), ("counter-hash", 300),
+              ("mwc1616-timestamp", 300), ("lcg32", 1000)]
+    cmp3 = _adapt_compare({"creation_window_known": True}, victim3, fixed3)
+    print(f"adaptive allocation: the fixed plan on an MWC victim 900 s "
+          f"into the window: found {cmp3['fixed_found']} after "
+          f"{cmp3['fixed_candidates']} candidates; the posterior-sized "
+          f"plan {cmp3['adaptive_plan']}: found {cmp3['adaptive_found']} "
+          f"after {cmp3['adaptive_candidates']}")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

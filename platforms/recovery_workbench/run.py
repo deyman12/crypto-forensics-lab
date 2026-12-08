@@ -74,6 +74,20 @@ def main():
           f"{three['total_slices']} slices, ~{three['stage_b_survivors_total']:,} "
           f"Stage B survivors - {three['verdict']}")
 
+    from labcore.bip import WORDS as _WORDS
+    from platforms.recovery_workbench.stagea import stage_a_fast as _saf
+    from platforms.recovery_workbench.stageb_parallel import throughput_demo
+    _damaged2 = list(words)
+    _damaged2[2] = _damaged2[7] = "?????"
+    _known2 = list(words)
+    _known2[2] = _known2[7] = _WORDS[0]
+    _surv = _saf(_damaged2, 2, 7, _known2)[:300]
+    tp = throughput_demo(_surv, _damaged2, 2, 7, target, workers=2)
+    print(f"parallel Stage B throughput on 300 survivors: sequential "
+          f"{tp['sequential_per_sec']}/s vs parallel "
+          f"{tp['parallel_per_sec']}/s (speedup {tp['speedup']}x) - the "
+          f"rate a full two-word Stage B estimate should use")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

@@ -431,6 +431,44 @@ def test_flagship_round17():
     assert outcome == "lll" and key == priv
 
 
+def test_flagship_round18():
+    sys.path.insert(0, str(ROOT))
+    # F1 BKZ ladder: an easy instance resolves; the tour machinery
+    # runs and preserves the lattice (extraction still verifies)
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics import hnp as _h18
+    from platforms.signature_forensics.bkz import recover_bkz
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _h18.make_biased_signatures(priv, 9, 2 ** 224, label="test-bkz")
+    key, _how = recover_bkz(sigs, 2 ** 224)
+    assert key == priv
+    # F2 adaptive plan: posterior evidence puts MWC first, sized up
+    from platforms.entropy_observatory.adaptive import adaptive_plan
+    plan = adaptive_plan({"creation_window_known": True})
+    assert plan[0][0] == "mwc1616-timestamp" and plan[0][1] > 600
+    # F3 multi-process search solves a small instance
+    from platforms.interval_lab.multiproc import parallel_search_mp
+    assert parallel_search_mp(18, 2, secret_fraction=0.9)["solved"]
+    # F4 parallel Stage B finds a planted survivor match
+    import hashlib as _hl
+    from labcore.bip import WORDS as _W18, mnemonic_from_entropy as _mfe18
+    from labcore.bip import first_bip44_address as _fb18
+    from platforms.recovery_workbench.stageb_parallel import stage_b_parallel
+    words = _mfe18(_hl.sha256(b"crypto-forensics-lab mnemonic demo").digest()[:16])
+    target = _fb18(words)
+    damaged = list(words)
+    damaged[2] = damaged[7] = "?????"
+    survivors = [(words[2], words[7]), (_W18[0], _W18[1])]
+    found = stage_b_parallel(survivors, damaged, 2, 7, target, workers=2)
+    assert found is not None and found[0] == words[2] and found[1] == words[7]
+    # F5 topology: both topologies save a nonzero share
+    from platforms.adversarial_econ.topology import run_topology
+    for mode in ("scale-free", "random"):
+        out = run_topology(n_wallets=300, mode=mode)
+        assert out["saved_pct"] > 0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -456,4 +494,5 @@ if __name__ == "__main__":
     test_flagship_round15()
     test_flagship_round16()
     test_flagship_round17()
+    test_flagship_round18()
     print("all lab tests passed")
