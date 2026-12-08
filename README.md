@@ -75,6 +75,11 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   address from a chosen ASCII hash160 payload, with the decode
   round trip verified and the 2^160 preimage argument made
   concrete
+- `experiments/13-hnp-lattice/` — the Hidden Number Problem:
+  a signer whose nonces are all below 2^128 loses its key to a
+  lattice attack — an exact pure-Python LLL reduces the basis
+  (dimension 8, ~30 s) and the key is recovered from 6 signatures
+  and verified against all of them
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors

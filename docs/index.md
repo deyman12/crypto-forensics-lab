@@ -62,6 +62,9 @@ All experiments are offline, synthetic, and dependency-free
 - Experiment 12 — Burn addresses: constructing a valid burn
   address from a chosen ASCII payload, and why it can never
   be spent from
+- Experiment 13 — Hidden Number Problem: a signer with biased
+  (small) nonces loses its key to a pure-Python LLL lattice
+  attack from just 6 signatures
 
 ## Ethics
 

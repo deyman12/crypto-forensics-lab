@@ -132,6 +132,26 @@ def test_brain_drain_tier2():
     assert found is not None
 
 
+def test_hnp_lattice_recovery():
+    # Smaller/faster configuration than the experiment default:
+    # B = 2^160, m = 5 signatures, dimension 7.
+    import hashlib as _hl
+    import secrets as _sec
+    sys.path.insert(0, str(ROOT / "experiments" / "13-hnp-lattice"))
+    import hnp_lattice as H
+    H.B = 2 ** 160
+    from secp256k1_lab import N as _N, ecdsa_sign as _sign
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = []
+    for i in range(5):
+        z = int.from_bytes(_hl.sha256(f"test hnp {i}".encode()).digest(), "big") % _N
+        k = _sec.randbelow(H.B - 1) + 1
+        r, s = _sign(priv, z, k)
+        sigs.append((r, s, z))
+    d = H.extract_key(H.lll_reduce(H.build_lattice(sigs)), sigs)
+    assert d == priv
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -145,4 +165,5 @@ if __name__ == "__main__":
     test_scanner_audit_cases()
     test_burn_address_roundtrip()
     test_brain_drain_tier2()
+    test_hnp_lattice_recovery()
     print("all lab tests passed")
