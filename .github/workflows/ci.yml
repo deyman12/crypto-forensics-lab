@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  tests:
+    name: Lab tests (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run verification tests
+        run: python tests/test_lab.py
+      - name: Smoke-run the fast experiments
+        run: |
+          python tools/keyspace_calculator.py > /dev/null
+          python experiments/02-nonce-reuse-auditor/auditor.py > /dev/null
+          python experiments/04-interval-ecdlp/interval_solver.py > /dev/null

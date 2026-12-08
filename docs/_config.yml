@@ -1,0 +1,3 @@
+title: Crypto Forensics Lab
+description: How Bitcoin wallets actually get compromised — weak entropy, brainwallets, ECDSA nonce reuse, and interval key search. Synthetic, educational experiments only.
+theme: jekyll-theme-cayman

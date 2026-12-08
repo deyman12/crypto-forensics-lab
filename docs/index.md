@@ -1,0 +1,51 @@
+---
+layout: default
+title: Crypto Forensics Lab
+---
+
+# Crypto Forensics Lab
+
+How Bitcoin wallets actually get compromised — and why normal
+wallets do not.
+
+Nobody breaks Bitcoin's cryptography. Every real-world "found
+wallet" came from a **collapsed search space**: a deliberately tiny
+puzzle key, a human-chosen brainwallet passphrase, a broken random
+number generator, or a leaked signing nonce. Never from guessing a
+normal 256-bit key.
+
+## Read
+
+- [Weak-Wallet Hunting: A Technical Reference](research-report.md) —
+  keyspace math, Randstorm, the Bitcoin Puzzle, brainwallets,
+  Milk Sad and the other 32-bit entropy failures, ECDSA nonce reuse
+  and lattice attacks, WIF and mnemonic recovery, and a directory
+  of the public sites, tools, pools, and research groups working
+  in this area.
+
+## Run the experiments
+
+All experiments are offline, synthetic, and dependency-free
+(Python 3.10+). Source code lives in the repository:
+
+- Experiment 00 — Keyspace math: how long 2^256 really takes
+- Experiment 01 — Weak wallet simulator: brainwallet and 32-bit
+  seed wallets created by the lab, then re-derived from their
+  addresses alone (5 of 5 recovered)
+- Experiment 02 — ECDSA nonce reuse: the lab recovers its own key
+  from two of its own signatures with algebra, no search
+- Experiment 03 — Randstorm, miniaturized: an MWC1616 generator
+  seeded by timestamp, replayed second by second
+- Experiment 04 — Interval ECDLP: a mini Bitcoin Puzzle solved with
+  BSGS and Pollard's Kangaroo
+- Experiment 05 — Own-wallet recovery: a BIP39 phrase with one word
+  missing, recovered by checksum filtering and BIP32 derivation
+
+## Ethics
+
+This is a defensive research lab. Experiments use synthetic keys,
+test vectors, and the lab's own wallets only. Recovering your own
+wallet, auditing your own addresses, testnet work, and the
+intentionally public Bitcoin Puzzle are the legitimate arenas for
+this knowledge. Taking funds from someone else's wallet — dormant
+or not — is theft.
