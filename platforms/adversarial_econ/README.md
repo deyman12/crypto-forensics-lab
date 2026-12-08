@@ -9,6 +9,8 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `recheck.py` — reproducibility audit: reruns this platform's
+  published headline numbers and reports drift vs. tolerance
 - `calibrate.py` — grid-search calibration of the agent model
   against the aggregate scenario-A outcome, with an
   identifiability note

@@ -3,8 +3,21 @@
 Severity follows Experiment 09's calibration rule: CRITICAL is
 issued only with a recovered, verified key. Suspicion alone is
 reported as a note, never as a finding.
+
+Detector v2 (Round 15) adds an HNP screening stage: a case with
+at least four signatures and no reuse finding is tested for
+small/biased nonces with the fast incremental LLL. In Round 11
+this stage was impractical inside a detector (13 s per attempt
+with the naive LLL, and small-nonce cases were reported OK);
+at ~0.4 s per attempt it belongs in the pipeline. The
+calibration rule is unchanged - the HNP stage only speaks
+when it produces a verified key.
 """
 from labcore.crypto import N, address_of, recover_from_nonce_reuse
+
+from .fastlattice import recover_fast
+
+HNP_BOUND = 2 ** 160
 
 
 def analyze_case(case: dict) -> dict:
@@ -28,6 +41,16 @@ def analyze_case(case: dict) -> dict:
             if recovered is not None:
                 findings.append(("CRITICAL", "nonce reuse; key recovered and verified"))
                 break
+    if recovered is None and len(sigs) >= 4:
+        try:
+            candidate = recover_fast(sigs, HNP_BOUND)
+        except Exception:
+            candidate = None
+        if candidate is not None and \
+                address_of(candidate) == address_of(case["priv"]):
+            recovered = candidate
+            findings.append(("CRITICAL",
+                             "small/biased nonce (HNP); key recovered and verified"))
     high_s = sum(1 for _, s, _ in sigs if s > N // 2)
     if high_s and recovered is None:
         findings.append(("INFO", f"{high_s} high-S signature(s); malleability only"))

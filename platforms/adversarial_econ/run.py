@@ -47,6 +47,12 @@ def main():
     print("Nearby grid cells fit almost as well - the parameters are "
           "not separately identifiable from one outcome, which is "
           "itself the calibration lesson.")
+    from platforms.adversarial_econ.recheck import recheck
+    print("reproducibility audit of this platform's published numbers:")
+    for row in recheck():
+        print(f"  {row['label']:<38} reference {row['reference']}%, "
+              f"measured {row['measured']}%, drift {row['drift']:+}, "
+              f"within tolerance: {row['within_tolerance']}")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

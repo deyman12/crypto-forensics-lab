@@ -2,13 +2,19 @@
 from .detector import analyze_case
 
 
+CRITICAL_KINDS = ("reuse", "small-nonce")
+
+
 def evaluate(corpus) -> dict:
+    """Ground truth: a case is positive when its key is
+    recoverable in principle (nonce reuse, or small/biased
+    nonces with enough signatures for the HNP stage)."""
     tp = fp = fn = tn = 0
     per_kind = {}
     for case in corpus:
         result = analyze_case(case)
         critical = any(sev == "CRITICAL" for sev, _ in result["findings"])
-        actual = case["kind"] == "reuse"
+        actual = case["kind"] in CRITICAL_KINDS
         per_kind.setdefault(case["kind"], {"n": 0, "critical": 0})
         per_kind[case["kind"]]["n"] += 1
         per_kind[case["kind"]]["critical"] += int(critical)

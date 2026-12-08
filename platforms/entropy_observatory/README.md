@@ -8,7 +8,8 @@ Modules:
 - `families.py` — budgeted candidate spaces per generator family
 - `population.py` — configurable synthetic populations with
   planted weak slices and ground-truth labels
-- `discovery.py` — hypothesis testing against victim pubkeys
+- `discovery.py` — hypothesis testing against victim pubkeys;
+  candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
 - `bayes.py` — naive-Bayes hypothesis ranking with stated
   priors and likelihoods, comparable across cases

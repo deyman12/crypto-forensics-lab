@@ -34,13 +34,17 @@ def two_word_report(pos_a: int = 2, pos_b: int = 7, sample: int = 120) -> dict:
     damaged[pos_a] = damaged[pos_b] = "?????"
     survivors, dt_a = timed(stage_a, damaged, pos_a, pos_b)
 
+    from platforms.recovery_workbench.fastderive import (
+        first_bip44_address_fast,
+    )
+
     def _sample():
         tried = 0
         for a, b in survivors[:sample]:
             tried += 1
             trial = list(damaged)
             trial[pos_a], trial[pos_b] = a, b
-            if first_bip44_address(trial) == target:
+            if first_bip44_address_fast(trial) == target:
                 return (a, b, tried)
         return (None, None, tried)
 

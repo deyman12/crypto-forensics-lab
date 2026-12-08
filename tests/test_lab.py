@@ -332,6 +332,36 @@ def test_flagship_round14():
     assert calibrate(n_wallets=500)["best"]["error_points"] < 10
 
 
+def test_flagship_round15():
+    sys.path.insert(0, str(ROOT))
+    # labcore fastpub: identical outputs to the reference arithmetic
+    import secrets as _sec
+    from labcore.crypto import N as _N, address_of, point_mul
+    from labcore.fastpub import address_of_fast, point_mul_fast
+    for k in (1, 2, _N - 1, _sec.randbelow(_N - 1) + 1):
+        assert point_mul_fast(k) == point_mul(k)
+        assert address_of_fast(k) == address_of(k)
+    # F1 detector v2: small-nonce case is now CRITICAL via HNP screening
+    from platforms.signature_forensics.corpus import make_case
+    from platforms.signature_forensics.detector import analyze_case
+    result = analyze_case(make_case("small-nonce", 0))
+    assert any(sev == "CRITICAL" for sev, _ in result["findings"])
+    assert result["recovered"]
+    # F4 fast derivation: identical address to the reference
+    from labcore.bip import first_bip44_address, mnemonic_from_entropy
+    _words = mnemonic_from_entropy(b"\x01" * 16)
+    from platforms.recovery_workbench.fastderive import (
+        first_bip44_address_fast)
+    assert first_bip44_address_fast(_words) == first_bip44_address(_words)
+    # F3 scaling fit: empirical slopes near the theoretical 0.5
+    from platforms.interval_lab.scaling_fit import scaling_fit
+    fit = scaling_fit(bits=(14, 18, 22), reps=1)
+    assert 0.2 < fit["bsgs"] < 0.8 and 0.1 < fit["kangaroo"] < 0.9
+    # F5 reproducibility audit: all published numbers within tolerance
+    from platforms.adversarial_econ.recheck import recheck
+    assert all(row["within_tolerance"] for row in recheck())
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -354,4 +384,5 @@ if __name__ == "__main__":
     test_flagship_deepening()
     test_flagship_round13()
     test_flagship_round14()
+    test_flagship_round15()
     print("all lab tests passed")

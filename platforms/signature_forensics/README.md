@@ -7,7 +7,8 @@ Modules:
 
 - `corpus.py` — synthetic ECDSA signature corpus with ground
   truth: nonce reuse, high-S only, small-nonce (HNP class), clean
-- `detector.py` — evidence-based analysis; CRITICAL is issued
+- `detector.py` — evidence-based analysis (v2): reuse algebra
+  plus an HNP screening stage on the fast LLL; CRITICAL is issued
   only with a recovered, verified key
 - `evaluator.py` — precision/recall of CRITICAL findings against
   the corpus labels

@@ -54,6 +54,18 @@ def main():
           f"{verify_control_block(tree, 0)}, leaf 1: "
           f"{verify_control_block(tree, 1)}")
 
+    from labcore.bip import first_bip44_address as _ref_derive
+    from labcore.bench import timed as _timed
+    from platforms.recovery_workbench.fastderive import (
+        first_bip44_address_fast as _fast_derive,
+    )
+    _, dt_ref = _timed(lambda: [_ref_derive(words) for _ in range(3)])
+    _, dt_fast = _timed(lambda: [_fast_derive(words) for _ in range(3)])
+    print(f"re-benchmark (Round 15): one BIP44 derivation, reference "
+          f"{dt_ref / 3 * 1000:.0f} ms vs fast {dt_fast / 3 * 1000:.0f} ms "
+          f"(same address: {_ref_derive(words) == _fast_derive(words)}); "
+          f"the two-word pipeline's Stage B uses the fast path")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

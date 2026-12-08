@@ -11,6 +11,9 @@ Shared foundation for the lab's flagship platforms:
 - `stats.py` — means, deviations, 95% intervals, success rates
 - `bench.py` — timing and environment capture
 - `populations.py` — deterministic synthetic populations
+- `fastpub.py` — Jacobian-coordinate public keys (~4x faster
+  than the affine reference on full-size scalars; outputs
+  asserted identical in the test suite)
 - `evidence.py` — run manifests with input hashes
 
 Rule: platforms import from labcore; labcore never imports from

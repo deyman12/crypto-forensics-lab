@@ -69,6 +69,16 @@ def main():
           f"code): victim at seed {found_at[0]} found after "
           f"{found_at[1]} candidates")
 
+    from labcore.bench import timed as _timed
+    from labcore.crypto import pub_of as _affine_pub
+    from labcore.fastpub import pub_of_fast as _fast_pub
+    from platforms.entropy_observatory.families import generate as _gen
+    _, dt_a = _timed(lambda: [_affine_pub(_gen("lcg32", s)) for s in range(60)])
+    _, dt_f = _timed(lambda: [_fast_pub(_gen("lcg32", s)) for s in range(60)])
+    print(f"re-benchmark (Round 15): candidate conversion affine "
+          f"{dt_a / 60 * 1000:.1f} ms vs Jacobian {dt_f / 60 * 1000:.1f} ms "
+          f"per candidate - the discovery loop now uses the fast path")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

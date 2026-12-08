@@ -6,6 +6,8 @@ Run: `python3 -m platforms.interval_lab.run` or
 Modules:
 
 - `solvers.py` — BSGS and Pollard Kangaroo from Experiment 04
+- `scaling_fit.py` — empirical scaling exponents fitted from
+  the benchmark (BSGS/Kangaroo slopes vs. the theoretical 0.5)
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model

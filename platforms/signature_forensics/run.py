@@ -18,10 +18,14 @@ def main():
     report, dt = timed(evaluate, corpus)
     print(f"corpus: {len(corpus)} synthetic cases "
           f"(reuse / high-s / small-nonce / clean)")
-    print(f"detector: precision {report['precision']:.2f}, "
-          f"recall {report['recall']:.2f} for CRITICAL nonce-reuse "
-          f"findings (TP {report['tp']}, FP {report['fp']}, "
+    print(f"detector v2 (reuse + HNP screening): precision "
+          f"{report['precision']:.2f}, recall {report['recall']:.2f} "
+          f"for CRITICAL findings against recoverable ground truth "
+          f"(TP {report['tp']}, FP {report['fp']}, "
           f"FN {report['fn']}, TN {report['tn']}) in {dt:.1f}s")
+    print("  note: in Round 11 this detector reported small-nonce "
+          "cases OK - the HNP stage was too slow to screen with. "
+          "With the fast LLL it screens every case.")
     for kind, row in sorted(report["per_kind"].items()):
         print(f"  {kind:<12} cases {row['n']}, flagged CRITICAL {row['critical']}")
 

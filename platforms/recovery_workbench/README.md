@@ -16,6 +16,9 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `fastderive.py` — fast BIP44 derivation (seed cache +
+  Jacobian CKD) for search loops; addresses identical to the
+  reference implementation
 - `two_word.py` — the two-word pipeline as a module: exact
   Stage A enumeration plus a measured Stage B sample
 - `paths.py` — derivation-path map (account/change/index) for a
