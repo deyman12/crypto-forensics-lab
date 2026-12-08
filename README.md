@@ -18,6 +18,12 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
 
 ## What is in here
 
+- `main.py` — the unified command-line launcher for every
+  experiment: an interactive Rich menu, searchable registry,
+  runtime warnings, suite runner, and installation doctor. It
+  falls back to plain text if Rich is not installed.
+- `requirements.txt` — the one optional interface dependency
+  (Rich). The experiments themselves remain dependency-free.
 - `docs/` — the documentation site source (GitHub Pages):
   - `docs/research-report.md` — a technical reference on weak-wallet
     hunting: keyspace math, Randstorm, the Bitcoin Puzzle,
@@ -119,19 +125,43 @@ See [ETHICS.md](ETHICS.md). In short:
 
 ## Quick start
 
+Install the optional Rich interface, then launch the unified
+tool:
+
 ```bash
-python3 tools/keyspace_calculator.py
-python3 experiments/01-weak-wallet-simulator/simulator.py
+python3 -m pip install -r requirements.txt
+python3 main.py
+```
+
+The launcher opens an interactive menu. The same registry is
+also scriptable:
+
+```bash
+python3 main.py list
+python3 main.py info 13
+python3 main.py search nonce
+python3 main.py run 02
+python3 main.py run 00 -- --bits 71 --speed 150000000000
+python3 main.py run 14 --dry-run
+python3 main.py suite quick --yes
+python3 main.py suite all --yes --keep-going
+python3 main.py doctor
+```
+
+Long experiments ask for confirmation in a terminal and require
+`--yes` in non-interactive use. Without Rich installed, the same
+commands use a clean plain-text interface.
+
+Every individual experiment can still be run directly, for
+example:
+
+```bash
 python3 experiments/02-nonce-reuse-auditor/auditor.py
-python3 experiments/03-randstorm-mini/randstorm_mini.py
-python3 experiments/04-interval-ecdlp/interval_solver.py
-python3 experiments/05-own-mnemonic-recovery/recover_mnemonic.py
-python3 experiments/06-deterministic-seed-fallback/yasmarang_model.py
-python3 experiments/07-kangaroo-benchmark/benchmark.py
+python3 experiments/13-hnp-lattice/hnp_lattice.py
 python3 tests/test_lab.py
 ```
 
-No dependencies beyond Python 3.10+.
+The experiments themselves need nothing beyond Python 3.10+.
 
 ## License
 

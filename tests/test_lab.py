@@ -190,6 +190,22 @@ def test_disclosure_race_invariants():
     assert out["D no disclosure, quiet rediscovery day 180"][1] == 0
 
 
+def test_unified_cli_registry():
+    sys.path.insert(0, str(ROOT))
+    import main as cli
+    assert len(cli.REGISTRY) == 20
+    assert len({exp.id for exp in cli.REGISTRY}) == 20
+    assert all(exp.path.exists() for exp in cli.REGISTRY)
+    assert cli.get_experiment("3").id == "03"
+    assert cli.get_experiment("14-b").id == "14b"
+    assert cli.get_experiment("05B").id == "05b"
+    assert any(exp.id == "02" for exp in cli.search_experiments("nonce reuse"))
+    assert set(cli.SUITES["quick"]).issubset({exp.id for exp in cli.REGISTRY})
+    result = cli.execute_experiment(cli.get_experiment("00"), dry_run=True)
+    assert result.skipped and result.returncode == 0
+    assert cli.doctor() == 0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -207,4 +223,5 @@ if __name__ == "__main__":
     test_hunter_tournament_mini()
     test_discovery_sim_primitives()
     test_disclosure_race_invariants()
+    test_unified_cli_registry()
     print("all lab tests passed")

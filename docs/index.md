@@ -22,11 +22,28 @@ normal 256-bit key.
   and lattice attacks, WIF and mnemonic recovery, and a directory
   of the public sites, tools, pools, and research groups working
   in this area.
+- [Unified CLI](cli.md) — how the `main.py` launcher wires every
+  experiment into one Rich terminal interface, with suites,
+  search, JSON output, and runtime confirmations.
 
 ## Run the experiments
 
-All experiments are offline, synthetic, and dependency-free
-(Python 3.10+). Source code lives in the repository:
+All experiments are offline and synthetic (Python 3.10+). The
+repository now includes one unified launcher:
+
+```bash
+python3 -m pip install -r requirements.txt
+python3 main.py
+```
+
+`main.py` opens an interactive Rich menu covering all 20
+registered experiment entries, with search, detailed info,
+runtime confirmations, suite profiles (`quick`, `core`, `all`),
+and a `doctor` check. If Rich is not installed, the launcher
+falls back to plain text; the individual experiments themselves
+remain dependency-free.
+
+Source code lives in the repository:
 
 - Experiment 00 — Keyspace math: how long 2^256 really takes
 - Experiment 01 — Weak wallet simulator: brainwallet and 32-bit

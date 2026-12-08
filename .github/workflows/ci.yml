@@ -19,8 +19,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Install the unified CLI interface dependency
+        run: python -m pip install -r requirements.txt
       - name: Run verification tests
         run: python tests/test_lab.py
+      - name: Smoke-test the unified CLI
+        run: |
+          python main.py --plain list > /dev/null
+          python main.py doctor --json > /dev/null
+          python main.py run 00 --dry-run > /dev/null
+          python main.py run 02 > /dev/null
       - name: Smoke-run the fast experiments
         run: |
           python tools/keyspace_calculator.py > /dev/null
