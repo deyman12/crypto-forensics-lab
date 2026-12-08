@@ -93,6 +93,11 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   match), expands the hypothesis space with a device-PRNG family
   (match after 641 more candidates), then sweeps the population
   — 12 of 12 flawed wallets recovered, 0 of 800 strong
+- `experiments/16-disclosure-race/` — the three-way race after
+  a disclosure: coordinated disclosure saves 39.7% of a
+  vulnerable population in the model, announcing 30 days before
+  the patch saves only 16.0%, a pre-disclosure leak 35.1%, and
+  silence 0% — the dormant share is swept in every scenario
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors

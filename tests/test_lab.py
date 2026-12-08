@@ -174,6 +174,22 @@ def test_discovery_sim_primitives():
     assert all(pub_of(k) != victim for k in fam_counter(None))
 
 
+def test_disclosure_race_invariants():
+    sys.path.insert(0, str(ROOT / "experiments" / "16-disclosure-race"))
+    import random as _r
+    from disclosure_race import SCENARIOS, run_scenario
+    out = {}
+    for name, cfg in SCENARIOS.items():
+        swept, saved, risk, _ = run_scenario(cfg, _r.Random(7))
+        assert swept + saved + risk == 10_000
+        out[name] = (swept, saved)
+    # a late patch must not save more than coordinated disclosure
+    assert out["B disclosure, patch 30 days late"][1] <= \
+        out["A coordinated disclosure (patch day 90)"][1]
+    # silence saves nobody
+    assert out["D no disclosure, quiet rediscovery day 180"][1] == 0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -190,4 +206,5 @@ if __name__ == "__main__":
     test_hnp_lattice_recovery()
     test_hunter_tournament_mini()
     test_discovery_sim_primitives()
+    test_disclosure_race_invariants()
     print("all lab tests passed")

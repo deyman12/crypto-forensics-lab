@@ -73,6 +73,10 @@ All experiments are offline, synthetic, and dependency-free
   research loop from victim pubkeys — the known playbook fails
   (6,864 candidates), a new hypothesis matches (641 more), and
   the named class is then swept completely (12 of 12)
+- Experiment 16 — The disclosure race: after a class is named,
+  owners, vendor and sweepers race — coordination saves 39.7%
+  of the population in the model, a late patch only 16.0%,
+  silence 0%
 
 ## Ethics
 
