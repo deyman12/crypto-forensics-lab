@@ -87,6 +87,12 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   its own collapsed-entropy slice — 0 of 1,500 strong wallets —
   plus the expected-value arithmetic (~5×10^21 years per random
   hit at pool speed)
+- `experiments/15-unknown-weakness-discovery/` — how new
+  weakness classes are actually discovered: a researcher with 3
+  victim pubkeys tests the known playbook (6,864 candidates, no
+  match), expands the hypothesis space with a device-PRNG family
+  (match after 641 more candidates), then sweeps the population
+  — 12 of 12 flawed wallets recovered, 0 of 800 strong
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors

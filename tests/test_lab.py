@@ -163,6 +163,17 @@ def test_hunter_tournament_mini():
     assert all(c != "strong" for c in hits.values())
 
 
+def test_discovery_sim_primitives():
+    sys.path.insert(0, str(ROOT / "experiments" / "15-unknown-weakness-discovery"))
+    import discovery_sim as _ds
+    from discovery_sim import fam_counter, flawed_key, pub_of
+    _ds.WINDOW = 60  # keep the wrong-family check fast
+    victim = pub_of(flawed_key(42))
+    assert pub_of(flawed_key(42)) == victim  # deterministic flaw
+    # a wrong family does not reproduce the victim pubkey
+    assert all(pub_of(k) != victim for k in fam_counter(None))
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -178,4 +189,5 @@ if __name__ == "__main__":
     test_brain_drain_tier2()
     test_hnp_lattice_recovery()
     test_hunter_tournament_mini()
+    test_discovery_sim_primitives()
     print("all lab tests passed")

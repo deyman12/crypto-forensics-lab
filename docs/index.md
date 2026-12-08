@@ -69,6 +69,10 @@ All experiments are offline, synthetic, and dependency-free
   tournament over a synthetic dormant population — every
   strategy recovers exactly its own weak slice, 0 of 1,500
   strong wallets fall
+- Experiment 15 — Discovering an unknown weakness: a simulated
+  research loop from victim pubkeys — the known playbook fails
+  (6,864 candidates), a new hypothesis matches (641 more), and
+  the named class is then swept completely (12 of 12)
 
 ## Ethics
 
