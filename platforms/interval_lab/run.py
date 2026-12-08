@@ -21,6 +21,12 @@ def main():
         print(f"  m = {row['m']:>5}: solved {row['solved']}, "
               f"ops {row['ops']:,}, memory {row['memory']:,} entries, "
               f"{row['seconds']}s")
+    from platforms.interval_lab.parallel import parallel_search
+    par = parallel_search(bits=20, workers=4)
+    print(f"simulated parallel Kangaroo: width 2^20 over 4 workers - "
+          f"solved {par['solved']} by worker {par.get('winner')}, "
+          f"wall-clock {par.get('wall_steps'):,} steps, "
+          f"~{par.get('total_ops_estimate'):,} total operations")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

@@ -13,6 +13,8 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
+- `leak.py` — partial-nonce-leakage variant: full-size nonces
+  with leaked top bits are shifted into the same HNP form
 - `curve.py` — HNP success curve across (nonce bound, signature
   count) configurations; dimension dominates exact-LLL cost
 - `run.py` — corpus evaluation, an HNP recovery, and the curve

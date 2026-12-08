@@ -40,6 +40,12 @@ def main():
     for path, addr in list(lab_path_map().items())[:4]:
         print(f"  {path:<24} {addr}")
 
+    from platforms.recovery_workbench.segwit import bip84_address, bip86_address
+    print(f"same lab phrase, other templates: BIP84 {bip84_address(words)}")
+    print(f"                                 BIP86 {bip86_address(words)}")
+    print("(Bech32/Bech32m implementations verified against the "
+          "public BIP173/BIP84/BIP86 test vectors in the test suite.)")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

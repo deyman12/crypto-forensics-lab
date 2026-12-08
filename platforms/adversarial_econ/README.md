@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `agents.py` — agent-based disclosure race (individual owner
+  delays, finite sweeper capacity) cross-checking the aggregate
+  model of Experiment 16
 - `sweep.py` — sensitivity sweep: saved share across dormant
   owner fraction x patch delay
 - `run.py` — a mini tournament plus the four disclosure

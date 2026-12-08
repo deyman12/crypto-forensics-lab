@@ -43,6 +43,19 @@ def main():
     print("Dimension dominates cost in exact arithmetic; wider "
           "bounds at fixed dimension are comparatively cheap.")
 
+    from platforms.signature_forensics.leak import (
+        make_leaked_signatures,
+        recover_leaked,
+    )
+    priv2 = secrets.randbelow(N - 1) + 1
+    sigs2, known = make_leaked_signatures(priv2, 5, 160)
+    recovered2, dt = timed(recover_leaked, sigs2, known, 160)
+    print(f"leaked-MSB variant: full-size nonces, top 96 bits leaked, "
+          f"unknown part 160 bits, 5 signatures -> key recovered: "
+          f"{recovered2 == priv2} in {dt:.1f}s")
+    print("The lattice does not care where the bias came from; "
+          "only the size of the unknown part matters.")
+
 
 if __name__ == "__main__":
     main()

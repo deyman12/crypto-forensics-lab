@@ -12,6 +12,8 @@ Modules:
   recovery of one missing word
 - `audit.py` — the operator's own signatures checked with the
   Flagship 1 evidence-based detector
+- `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
+  address templates, verified against public BIP test vectors
 - `two_word.py` — the two-word pipeline as a module: exact
   Stage A enumeration plus a measured Stage B sample
 - `paths.py` — derivation-path map (account/change/index) for a

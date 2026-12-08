@@ -267,6 +267,44 @@ def test_flagship_deepening():
     assert saved_share(0.4, 60, runs=2) <= saved_share(0.4, 0, runs=2)
 
 
+def test_flagship_round13():
+    sys.path.insert(0, str(ROOT))
+    # F4: SegWit/Taproot implementations against public BIP vectors
+    from platforms.recovery_workbench.segwit import (
+        bip84_address, bip86_address, segwit_address)
+    from secp256k1_lab import hash160 as _h160, pubkey_bytes as _pub
+    assert segwit_address(_h160(_pub(1, compressed=True)), 0) == \
+        "bc1qw508d6qejxtdg4y5r3zarvary0c5xw7kv8f3t4"
+    _words = ["abandon"] * 11 + ["about"]
+    assert bip84_address(_words) == "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu"
+    assert bip86_address(_words) == \
+        "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"
+    # F2: DSL family compiles deterministically; evidence ranks device first
+    from platforms.entropy_observatory.dsl import compile_family
+    from platforms.entropy_observatory.prioritize import prioritize
+    spec = {"name": "t", "kind": "lcg", "a": 1664525, "c": 1013904223,
+            "seed_bits": 32, "window": [0, 10]}
+    assert compile_family(spec)(7) == compile_family(spec)(7)
+    ranked = prioritize({"device_model_known": True})
+    assert ranked[0][0] == "device-prng" and ranked[0][1] > 0
+    # F3: simulated parallel Kangaroo solves a small interval
+    from platforms.interval_lab.parallel import parallel_search
+    assert parallel_search(bits=16, workers=2)["solved"]
+    # F5: agent model accounting closes
+    from platforms.adversarial_econ.agents import run_agents
+    out = run_agents(n_wallets=200, days=200)
+    total = out["saved_pct"] + out["swept_pct"] + out["at_risk_pct"]
+    assert abs(total - 100.0) <= 0.3 and out["saved_pct"] > 0
+    # F1: leaked-MSB HNP variant (small configuration)
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics.leak import (
+        make_leaked_signatures, recover_leaked)
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs, known = make_leaked_signatures(priv, 4, 160, label="test-leak")
+    assert recover_leaked(sigs, known, 160) == priv
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -287,4 +325,5 @@ if __name__ == "__main__":
     test_unified_cli_registry()
     test_flagship_platforms()
     test_flagship_deepening()
+    test_flagship_round13()
     print("all lab tests passed")

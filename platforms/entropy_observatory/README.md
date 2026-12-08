@@ -10,6 +10,10 @@ Modules:
   planted weak slices and ground-truth labels
 - `discovery.py` — hypothesis testing against victim pubkeys
   with candidate accounting (Experiment 15's loop, generalized)
+- `dsl.py` — generator families defined as data and compiled;
+  new classes need no new code
+- `prioritize.py` — evidence-based hypothesis ranking with
+  transparent, named scoring rules
 - `trials.py` — randomized-flaw trials: the planted family is
   chosen by a seeded RNG, plus a false-discovery control on a
   strong victim (never matched)

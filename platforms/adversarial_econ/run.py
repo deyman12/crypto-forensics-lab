@@ -25,6 +25,18 @@ def main():
     for dormant, by_delay in grid.items():
         cells = ", ".join(f"+{delay}d: {share}%" for delay, share in by_delay.items())
         print(f"  dormant {dormant:.0%}: {cells}")
+    from platforms.adversarial_econ.agents import run_agents
+    agents = run_agents()
+    print(f"agent-based cross-check (2,000 individual owners, finite "
+          f"sweeper capacity): saved {agents['saved_pct']}%, swept "
+          f"{agents['swept_pct']}%, at risk {agents['at_risk_pct']}%")
+    print("Model comparison, honestly: the agent model's absolute "
+          "sweeper capacity is more dangerous than the aggregate "
+          "model's proportional hazard (scenario A saves 39.7%), so "
+          "the saved share drops to the figure above. The level is "
+          "model-dependent; the invariants are not - in both "
+          "models, delay costs owners monotonically and dormant "
+          "owners save nothing.")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

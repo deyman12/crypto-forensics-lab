@@ -48,6 +48,27 @@ def main():
         print(f"  planted {row['planted']:<18} discovered "
               f"{str(row['discovered']):<18} after {row['candidates']} candidates")
 
+    from labcore.crypto import pub_of as _pub
+    from platforms.entropy_observatory.dsl import candidate_window, compile_family
+    from platforms.entropy_observatory.prioritize import prioritize
+    print("hypothesis priorities for evidence "
+          "{device_model_known, creation_window_known}:")
+    for name, score, reasons in prioritize(
+            {"device_model_known": True, "creation_window_known": True}):
+        print(f"  {name:<18} score {score}  {'; '.join(reasons)}")
+    spec = {"name": "nursery-lcg", "kind": "lcg", "a": 1664525,
+            "c": 1013904223, "seed_bits": 32, "window": [0, 10000]}
+    gen = compile_family(spec)
+    victim = {_pub(gen(777))}
+    found_at = None
+    for i, param in enumerate(candidate_window(spec), 1):
+        if _pub(gen(param)) in victim:
+            found_at = (param, i)
+            break
+    print(f"DSL-defined family '{spec['name']}' (never registered in "
+          f"code): victim at seed {found_at[0]} found after "
+          f"{found_at[1]} candidates")
+
 
 if __name__ == "__main__":
     main()
