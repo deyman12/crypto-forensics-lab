@@ -46,6 +46,16 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   of BTCRecover: the lab's own BIP39 wallet with one word blanked
   is recovered by checksum filtering (2048 → ~128 candidates) plus
   BIP32 derivation against its known first address
+- `experiments/06-deterministic-seed-fallback/` — the Coldcard
+  pattern modeled faithfully: an exact port of MicroPython's
+  Yasmarang PRNG seeded by non-secret inputs (chip ID, clock, a
+  millisecond timer) and XORed with a hard-coded second stream
+  that is identical on every device; a replay over the timer
+  window re-derives the lab device's BIP39 wallet
+- `experiments/07-kangaroo-benchmark/` — BSGS vs. Pollard
+  Kangaroo vs. brute force, measured at 20/24/28-bit intervals:
+  solver operations grow ~4× per +4 bits while brute force
+  grows 16× (the square-root law, measured)
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors
@@ -74,6 +84,8 @@ python3 experiments/02-nonce-reuse-auditor/auditor.py
 python3 experiments/03-randstorm-mini/randstorm_mini.py
 python3 experiments/04-interval-ecdlp/interval_solver.py
 python3 experiments/05-own-mnemonic-recovery/recover_mnemonic.py
+python3 experiments/06-deterministic-seed-fallback/yasmarang_model.py
+python3 experiments/07-kangaroo-benchmark/benchmark.py
 python3 tests/test_lab.py
 ```
 

@@ -39,7 +39,16 @@ All experiments are offline, synthetic, and dependency-free
 - Experiment 04 — Interval ECDLP: a mini Bitcoin Puzzle solved with
   BSGS and Pollard's Kangaroo
 - Experiment 05 — Own-wallet recovery: a BIP39 phrase with one word
-  missing, recovered by checksum filtering and BIP32 derivation
+  missing, recovered by checksum filtering and BIP32 derivation;
+  plus the measured two-word timing curve (Stage A 10.6 s, Stage B
+  ~2.9 hours in pure Python — the GPU boundary)
+- Experiment 06 — The deterministic seed fallback: an exact port
+  of MicroPython's Yasmarang PRNG, seeded by non-secret inputs and
+  masked by a hard-coded stream, modeling the Coldcard incident;
+  a timer-window replay re-derives the lab device's wallet
+- Experiment 07 — Benchmark: BSGS vs. Pollard's Kangaroo vs.
+  brute force at 20/24/28-bit intervals, measuring the
+  square-root scaling law
 
 ## Ethics
 

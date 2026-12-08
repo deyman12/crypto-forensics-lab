@@ -83,6 +83,25 @@ def test_mnemonic_recovery_helpers():
     assert 32 <= survivors <= 512  # checksum keeps ~1/16 of 2048
 
 
+def test_yasmarang_model():
+    sys.path.insert(0, str(ROOT / "experiments" / "06-deterministic-seed-fallback"))
+    from yasmarang_model import Yasmarang, device_entropy, libngu_stream
+    g1, g2 = Yasmarang(12345, 0x123456, 0x100), Yasmarang(12345, 0x123456, 0x100)
+    assert [g1.next_u32() for _ in range(4)] == [g2.next_u32() for _ in range(4)]
+    assert libngu_stream(4) == libngu_stream(4)  # hard-coded mask: identical everywhere
+    e1 = device_entropy(0x1A2B3C4D, 1234, 0x123456, 0x0100)
+    e2 = device_entropy(0x1A2B3C4D, 1234, 0x123456, 0x0100)
+    e3 = device_entropy(0x1A2B3C4D, 1235, 0x123456, 0x0100)
+    assert e1 == e2 and e1 != e3 and len(e1) == 16
+
+
+def test_benchmark_row():
+    sys.path.insert(0, str(ROOT / "experiments" / "07-kangaroo-benchmark"))
+    from benchmark import bench
+    row = bench(18)
+    assert row["bsgs_ok"] and row["kang_ok"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -91,4 +110,6 @@ if __name__ == "__main__":
     test_mwc1616_deterministic_and_replayable()
     test_interval_solvers()
     test_mnemonic_recovery_helpers()
+    test_yasmarang_model()
+    test_benchmark_row()
     print("all lab tests passed")
