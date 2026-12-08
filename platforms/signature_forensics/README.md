@@ -14,6 +14,9 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
+- `multistart.py` — multi-start LLL with randomized unimodular
+  preconditioning; rescues some frontier failures at full
+  price per draw
 - `frontier.py` — the HNP feasibility frontier: success rates
   by (bound, signatures) with a small-combination rescue;
   BKZ-with-enumeration scoped as future work

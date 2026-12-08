@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `network.py` — owner-network variant: word-of-mouth
+  notifications pull migration days forward; saved share
+  roughly triples at the reference parameters
 - `bootstrap.py` — Monte Carlo 95% intervals for the headline
   saved shares (scenario A and the agent model)
 - `recheck.py` — reproducibility audit: reruns this platform's

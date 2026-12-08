@@ -42,6 +42,14 @@ def main():
     for row in dp_sweep():
         print(f"  dp_bits {row['dp_bits']}: solved {row['solved']}, "
               f"{row['steps']:,} steps, {row['points_stored']:,} points stored")
+    from platforms.interval_lab.adaptive import compare_tables
+    print("jump-table comparison at width 2^20 (mean-matched tables):")
+    for row in compare_tables(20, 3):
+        print(f"  instance {row['instance']}: uniform "
+              f"{row['uniform_steps']:,} steps vs shaped "
+              f"{row['shaped_steps']:,} steps")
+    print("  verdict at lab scale: the shaped (powers-of-two) table "
+          "wins some instances and loses others - no reliable edge")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

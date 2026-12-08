@@ -16,6 +16,8 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `three_word.py` — three-missing-word framework: measured
+  slices, honest extrapolation, and the no-pruning fact
 - `stagea.py` — fast Stage A checksum filter over the entropy
   integer (survivor set identical to the reference filter)
 - `fastderive.py` — fast BIP44 derivation (seed cache +

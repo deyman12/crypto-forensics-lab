@@ -66,6 +66,14 @@ def main():
           f"(same address: {_ref_derive(words) == _fast_derive(words)}); "
           f"the two-word pipeline's Stage B uses the fast path")
 
+    from platforms.recovery_workbench.three_word import measure_slices
+    three = measure_slices(2)
+    print(f"three-word framework: measured slices "
+          f"{[(m['survivors'], m['seconds']) for m in three['measured_slices']]}; "
+          f"Stage A extrapolated ~{three['stage_a_total_hours']} h over "
+          f"{three['total_slices']} slices, ~{three['stage_b_survivors_total']:,} "
+          f"Stage B survivors - {three['verdict']}")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

@@ -398,6 +398,39 @@ def test_flagship_round16():
     assert 25 < iv["mean"] < 55 and iv["ci95_low"] <= iv["mean"] <= iv["ci95_high"]
 
 
+def test_flagship_round17():
+    sys.path.insert(0, str(ROOT))
+    # F2 distributed discovery finds the planted victim
+    from labcore.fastpub import pub_of_fast as _pf
+    from platforms.entropy_observatory.distributed import distributed_discover
+    from platforms.entropy_observatory.families import generate as _gen17
+    victim = {_pf(_gen17("lcg32", 300))}
+    plan = [("brainwallet", 100), ("lcg32", 500)]
+    out = distributed_discover(victim, plan, chunk=25)
+    assert out["found"] and out["family"] == "lcg32"
+    # F3 shaped kangaroo still solves (table construction is sound)
+    from platforms.interval_lab.adaptive import shaped_kangaroo
+    from platforms.interval_lab.solvers import make_lab_puzzle as _mk
+    secret, pub, lo, hi = _mk(16)
+    found, _ = shaped_kangaroo(pub, lo, hi)
+    assert found == secret
+    # F5 network effect: word of mouth saves strictly more owners
+    from platforms.adversarial_econ.agents import run_agents
+    from platforms.adversarial_econ.network import run_agents_network
+    base = run_agents(n_wallets=500, seed=3)
+    net = run_agents_network(n_wallets=500, seed=3)
+    assert net["saved_pct"] > base["saved_pct"]
+    # F1 multi-start: a feasible instance resolves on the first pass
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics import hnp as _h17
+    from platforms.signature_forensics.multistart import attempt_multistart
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _h17.make_biased_signatures(priv, 9, 2 ** 224, label="test-ms")
+    outcome, key = attempt_multistart(sigs, 2 ** 224, restarts=0)
+    assert outcome == "lll" and key == priv
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -422,4 +455,5 @@ if __name__ == "__main__":
     test_flagship_round14()
     test_flagship_round15()
     test_flagship_round16()
+    test_flagship_round17()
     print("all lab tests passed")

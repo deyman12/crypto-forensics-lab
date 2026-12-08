@@ -63,6 +63,13 @@ def main():
           f"wallets, same absolute sweeper capacity) mean "
           f"{ag['mean']}% [{ag['ci95_low']}, {ag['ci95_high']}] over "
           f"{ag['replicates']}")
+    from platforms.adversarial_econ.network import run_agents_network
+    net = run_agents_network()
+    print(f"owner-network variant (each migration notifies 3 peers): "
+          f"saved {net['saved_pct']}% vs the isolated-agent "
+          f"{agents['saved_pct']}% - most of the 'dormant problem' "
+          f"in this model is a communication problem; the truly "
+          f"unreachable still save nothing")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

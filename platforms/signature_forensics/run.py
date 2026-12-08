@@ -87,6 +87,15 @@ def main():
           "lottery that the rescue sometimes wins. BKZ with "
           "projected-block enumeration is the scoped next step.")
 
+    from platforms.signature_forensics.multistart import attempt_multistart
+    priv4 = secrets.randbelow(N - 1) + 1
+    sigs4 = hnp.make_biased_signatures(priv4, 17, 2 ** 240,
+                                       label="multistart-demo")
+    (outcome, key4), dt = timed(attempt_multistart, sigs4, 2 ** 240, 1)
+    print(f"multi-start LLL on a fresh (2^240, 17) instance: outcome "
+          f"{outcome} in {dt:.1f}s (correct: {key4 == priv4}) - each "
+          f"randomized re-basing is a new lottery ticket at full price")
+
 
 if __name__ == "__main__":
     main()

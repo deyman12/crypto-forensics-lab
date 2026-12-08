@@ -87,6 +87,19 @@ def main():
           f"Jacobian arithmetic, the multiplication, not the inversion, "
           f"is the bottleneck in pure Python")
 
+    from platforms.entropy_observatory.distributed import distributed_discover
+    from platforms.entropy_observatory.families import generate
+    victim2 = {_pub(generate("lcg32", 1500))}
+    plan2 = [("brainwallet", 250), ("counter-hash", 300),
+             ("mwc1616-timestamp", 300), ("lcg32", 2000)]
+    dist = distributed_discover(victim2, plan2)
+    print(f"distributed discovery (one worker per family): found by "
+          f"{dist['family']} at wall-step {dist['wall_steps']} with "
+          f"{dist['total_candidates']} total candidates - the "
+          f"sequential plan needs 2,351 sequential steps; here the "
+          f"wrong families' budgets (850) expire before the winner "
+          f"finishes, so wall time falls at no extra candidate cost")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

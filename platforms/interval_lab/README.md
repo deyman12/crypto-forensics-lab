@@ -11,6 +11,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `adaptive.py` — jump-table shape comparison (uniform vs.
+  mean-matched powers-of-two); no reliable edge at lab scale
 - `dp_sweep.py` — distinguished-point density sweep: steps
   vs. stored points across the dp_bits dial
 - `dp_kangaroo.py` — distinguished-points Kangaroo with both
