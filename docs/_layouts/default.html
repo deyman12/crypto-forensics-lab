@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+<header class="topbar">
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">☰</button>
+  <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <a class="topbar-link" href="https://github.com/deyman12/crypto-forensics-lab">GitHub</a>
+</header>
+<div class="shell">
+  <nav class="sidebar" id="sidebar">
+    <div class="nav-group">
+      <div class="nav-heading">Start here</div>
+      <a href="{{ '/' | relative_url }}">Overview</a>
+      <a href="{{ '/usage.html' | relative_url }}">Usage guide</a>
+      <a href="{{ '/architecture.html' | relative_url }}">Architecture</a>
+      <a href="{{ '/limitations.html' | relative_url }}">Limitations &amp; scope</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-heading">Reference</div>
+      <a href="{{ '/research-report.html' | relative_url }}">Technical reference</a>
+      <a href="{{ '/cli.html' | relative_url }}">Unified CLI</a>
+      <a href="{{ '/platforms.html' | relative_url }}">Flagship platforms</a>
+    </div>
+    <div class="nav-group">
+      <div class="nav-heading">Experiments</div>
+      <a href="{{ '/experiments/' | relative_url }}">Index of experiments</a>
+      <a href="{{ '/experiments/00-keyspace-math.html' | relative_url }}">00 · Keyspace math</a>
+      <a href="{{ '/experiments/01-weak-wallet-simulator.html' | relative_url }}">01 · Weak-wallet simulator</a>
+      <a href="{{ '/experiments/02-nonce-reuse.html' | relative_url }}">02 · Nonce-reuse auditor</a>
+      <a href="{{ '/experiments/03-randstorm-mini.html' | relative_url }}">03 · Randstorm mini</a>
+      <a href="{{ '/experiments/04-interval-ecdlp.html' | relative_url }}">04 · Interval ECDLP</a>
+      <a href="{{ '/experiments/05-mnemonic-recovery.html' | relative_url }}">05 · Mnemonic recovery</a>
+      <a href="{{ '/experiments/06-deterministic-seed-fallback.html' | relative_url }}">06 · Seed fallback model</a>
+      <a href="{{ '/experiments/07-kangaroo-benchmark.html' | relative_url }}">07 · Kangaroo benchmark</a>
+      <a href="{{ '/experiments/08-mempool-sweeper.html' | relative_url }}">08 · Mempool sweeper sim</a>
+      <a href="{{ '/experiments/09-scanner-audit.html' | relative_url }}">09 · Scanner audit</a>
+      <a href="{{ '/experiments/10-brain-drain.html' | relative_url }}">10 · Brain drain</a>
+      <a href="{{ '/experiments/11-vanity-cost.html' | relative_url }}">11 · Vanity cost</a>
+      <a href="{{ '/experiments/12-burn-address.html' | relative_url }}">12 · Burn address</a>
+      <a href="{{ '/experiments/13-hnp-lattice.html' | relative_url }}">13 · HNP lattice</a>
+      <a href="{{ '/experiments/14-dormant-reality-check.html' | relative_url }}">14 · Dormant reality check</a>
+      <a href="{{ '/experiments/15-unknown-weakness.html' | relative_url }}">15 · Unknown-weakness discovery</a>
+      <a href="{{ '/experiments/16-disclosure-race.html' | relative_url }}">16 · Disclosure race</a>
+    </div>
+  </nav>
+  <main class="content">
+    <article class="page">
+      {{ content }}
+    </article>
+    <aside class="toc" id="toc">
+      <div class="toc-heading">On this page</div>
+      <ul id="tocList"></ul>
+    </aside>
+  </main>
+</div>
+<footer class="footer">
+  <span>Crypto Forensics Lab — synthetic experiments only. No real funds, no real wallets.</span>
+  <span><a href="https://github.com/deyman12/crypto-forensics-lab">Repository</a> · MIT License</span>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+<script>
+  // Render ```mermaid fenced blocks (kramdown emits them as code blocks)
+  document.querySelectorAll('pre code.language-mermaid').forEach(function (el) {
+    var div = document.createElement('div');
+    div.className = 'mermaid';
+    div.textContent = el.textContent;
+    el.closest('pre').replaceWith(div);
+  });
+  if (window.mermaid) {
+    mermaid.initialize({ startOnLoad: false, theme: 'default' });
+    mermaid.run();
+  }
+  // Build the "On this page" TOC from h2/h3 headings
+  var tocList = document.getElementById('tocList');
+  var headings = document.querySelectorAll('.page h2, .page h3');
+  if (headings.length < 2) {
+    document.getElementById('toc').style.display = 'none';
+  } else {
+    headings.forEach(function (h, i) {
+      if (!h.id) h.id = 'section-' + i;
+      var li = document.createElement('li');
+      if (h.tagName === 'H3') li.className = 'toc-sub';
+      var a = document.createElement('a');
+      a.href = '#' + h.id;
+      a.textContent = h.textContent;
+      li.appendChild(a);
+      tocList.appendChild(li);
+    });
+  }
+  // Highlight the current page in the sidebar
+  var here = window.location.pathname.replace(/\/$/, '');
+  document.querySelectorAll('.sidebar a').forEach(function (a) {
+    var href = a.getAttribute('href').replace(/\/$/, '');
+    if (href && here.endsWith(href)) a.classList.add('active');
+  });
+  // Mobile navigation toggle
+  document.getElementById('navToggle').addEventListener('click', function () {
+    document.getElementById('sidebar').classList.toggle('open');
+  });
+</script>
+</body>
+</html>
