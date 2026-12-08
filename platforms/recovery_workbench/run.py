@@ -46,6 +46,14 @@ def main():
     print("(Bech32/Bech32m implementations verified against the "
           "public BIP173/BIP84/BIP86 test vectors in the test suite.)")
 
+    from platforms.recovery_workbench.taptree import (
+        build_taptree, verify_control_block)
+    tree = build_taptree(111, [222, 333])
+    print(f"Taproot script path: two-leaf taptree address {tree['address']}")
+    print(f"  control blocks verify for leaf 0: "
+          f"{verify_control_block(tree, 0)}, leaf 1: "
+          f"{verify_control_block(tree, 1)}")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

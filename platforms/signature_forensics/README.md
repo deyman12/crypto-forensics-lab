@@ -13,6 +13,9 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
+- `fastlattice.py` — incremental exact LLL (Cohen 2.6.3);
+  ~33x faster than the naive version at (2^160, 5) and unlocks
+  bounds up to 2^240 with enough signatures
 - `leak.py` — partial-nonce-leakage variant: full-size nonces
   with leaked top bits are shifted into the same HNP form
 - `curve.py` — HNP success curve across (nonce bound, signature

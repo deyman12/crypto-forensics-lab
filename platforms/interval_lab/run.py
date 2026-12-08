@@ -27,6 +27,11 @@ def main():
           f"solved {par['solved']} by worker {par.get('winner')}, "
           f"wall-clock {par.get('wall_steps'):,} steps, "
           f"~{par.get('total_ops_estimate'):,} total operations")
+    from platforms.interval_lab.dp_kangaroo import dp_demo
+    demo = dp_demo(bits=22, dp_bits=4)
+    print(f"distinguished-points Kangaroo (both herds): width 2^22 "
+          f"solved {demo['solved']} in {demo['steps']:,} steps with "
+          f"only {demo['distinguished_points']} points stored")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

@@ -17,7 +17,8 @@ import random
 
 def run_agents(n_wallets=2000, days=365, disclosure_day=90,
                patch_day=90, dormant_fraction=0.40,
-               sweeper_capacity_per_day=90, seed=11) -> dict:
+               sweeper_capacity_per_day=90, seed=11,
+               owner_delay_mean=21, owner_delay_std=14) -> dict:
     rng = random.Random(seed)
     # Each wallet: (owner_migration_day or None)
     owners = []
@@ -26,7 +27,7 @@ def run_agents(n_wallets=2000, days=365, disclosure_day=90,
             owners.append(None)  # never migrates within the horizon
         else:
             # lognormal-ish reaction delay after disclosure
-            delay = max(0, int(rng.gauss(21, 14)))
+            delay = max(0, int(rng.gauss(owner_delay_mean, owner_delay_std)))
             owners.append(disclosure_day + delay)
     remaining = set(range(n_wallets))
     saved = swept = 0

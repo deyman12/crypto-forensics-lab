@@ -1,14 +1,20 @@
 """HNP success curve: recovery outcomes across (nonce bound,
 signature count) configurations.
 
-Measured on this machine, the exact-Fraction LLL is dominated
-by lattice dimension (= signatures + 2): moving from 5 to 4
-signatures cuts a recovery from ~13 s to ~5 s, while widening
-the nonce bound from 2^144 to 2^160 at fixed dimension changes
-the time far less. Configurations above 2^176 or with 6+
-signatures push the exact arithmetic into minutes, which is
-itself a finding: pure-Python exact LLL is a teaching tool, and
-production HNP work uses floating-point LLL/BKZ (fpylll).
+Measured on this machine, the naive exact-Fraction LLL (full
+Gram-Schmidt recomputation per swap) is dominated by lattice
+dimension (= signatures + 2): moving from 5 to 4 signatures
+cuts a recovery from ~13 s to ~5 s, while widening the nonce
+bound from 2^144 to 2^160 at fixed dimension changes the time
+far less. Configurations above 2^176 or with 6+ signatures
+push that implementation into minutes.
+
+Correction (Round 14): the dimension wall was an artifact of
+this implementation, not of the mathematics. The incremental
+LLL in fastlattice.py recovers (2^160, 5) in ~0.4 s and
+reaches (2^240, 17). This curve is kept as the record of the
+naive implementation's scaling - and as a standing warning
+that performance conclusions are implementation conclusions.
 """
 import secrets
 

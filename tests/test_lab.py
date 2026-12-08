@@ -305,6 +305,33 @@ def test_flagship_round13():
     assert recover_leaked(sigs, known, 160) == priv
 
 
+def test_flagship_round14():
+    sys.path.insert(0, str(ROOT))
+    # F1: incremental LLL recovers at the classic configuration, fast
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics import hnp as _f1hnp
+    from platforms.signature_forensics.fastlattice import recover_fast
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _f1hnp.make_biased_signatures(priv, 5, 2 ** 160, label="test-fast")
+    assert recover_fast(sigs, 2 ** 160) == priv
+    # F2: naive Bayes ranks brainwallet first for a human-chosen secret
+    from platforms.entropy_observatory.bayes import posterior
+    ranked = posterior({"human_chosen_secret": True})
+    assert ranked[0][0] == "brainwallet" and ranked[0][1] > 0.8
+    # F3: distinguished-points Kangaroo solves a small interval
+    from platforms.interval_lab.dp_kangaroo import dp_demo
+    assert dp_demo(bits=18, dp_bits=4)["solved"]
+    # F4: taptree builds and both control blocks verify
+    from platforms.recovery_workbench.taptree import (
+        build_taptree, verify_control_block)
+    tree = build_taptree(111, [222, 333])
+    assert verify_control_block(tree, 0) and verify_control_block(tree, 1)
+    # F5: calibration lands within 10 points of the aggregate target
+    from platforms.adversarial_econ.calibrate import calibrate
+    assert calibrate(n_wallets=500)["best"]["error_points"] < 10
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -326,4 +353,5 @@ if __name__ == "__main__":
     test_flagship_platforms()
     test_flagship_deepening()
     test_flagship_round13()
+    test_flagship_round14()
     print("all lab tests passed")

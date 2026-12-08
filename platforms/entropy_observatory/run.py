@@ -69,6 +69,15 @@ def main():
           f"code): victim at seed {found_at[0]} found after "
           f"{found_at[1]} candidates")
 
+    from platforms.entropy_observatory.bayes import posterior
+    print("probabilistic ranking (naive Bayes, stated priors):")
+    for evidence in ({"device_model_known": True,
+                      "creation_window_known": True},
+                     {"human_chosen_secret": True}):
+        ranked = posterior(evidence)
+        pretty = ", ".join(f"{name} {prob:.0%}" for name, prob in ranked[:3])
+        print(f"  {sorted(evidence)} -> {pretty}")
+
 
 if __name__ == "__main__":
     main()

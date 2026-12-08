@@ -9,6 +9,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `dp_kangaroo.py` — distinguished-points Kangaroo with both
+  herds storing only DPs (bounded memory, production form)
 - `parallel.py` — simulated parallel Kangaroo over partitioned
   intervals, reporting wall-clock steps vs. total operations
 - `tradeoff.py` — tuned BSGS with an explicit baby-step size,

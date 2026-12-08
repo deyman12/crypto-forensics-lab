@@ -37,6 +37,16 @@ def main():
           "model-dependent; the invariants are not - in both "
           "models, delay costs owners monotonically and dormant "
           "owners save nothing.")
+    from platforms.adversarial_econ.calibrate import calibrate
+    cal = calibrate()
+    print(f"agent-model calibration against the aggregate scenario A "
+          f"(target saved {cal['target_saved']}%): best fit at sweeper "
+          f"capacity {cal['best']['capacity']}/day and mean owner delay "
+          f"{cal['best']['delay_mean']}d -> saved {cal['best']['saved_pct']}% "
+          f"(error {cal['best']['error_points']} points)")
+    print("Nearby grid cells fit almost as well - the parameters are "
+          "not separately identifiable from one outcome, which is "
+          "itself the calibration lesson.")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

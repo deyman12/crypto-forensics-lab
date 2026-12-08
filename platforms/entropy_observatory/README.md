@@ -10,6 +10,8 @@ Modules:
   planted weak slices and ground-truth labels
 - `discovery.py` — hypothesis testing against victim pubkeys
   with candidate accounting (Experiment 15's loop, generalized)
+- `bayes.py` — naive-Bayes hypothesis ranking with stated
+  priors and likelihoods, comparable across cases
 - `dsl.py` — generator families defined as data and compiled;
   new classes need no new code
 - `prioritize.py` — evidence-based hypothesis ranking with

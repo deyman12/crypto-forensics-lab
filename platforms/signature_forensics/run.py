@@ -56,6 +56,21 @@ def main():
     print("The lattice does not care where the bias came from; "
           "only the size of the unknown part matters.")
 
+    from platforms.signature_forensics.fastlattice import recover_fast
+    print("incremental LLL (Cohen) vs the naive curve above:")
+    print("  correction to the earlier reading: 'dimension dominates "
+          "cost' was an artifact of the naive full-recompute LLL. "
+          "With incremental Gram-Schmidt bookkeeping:")
+    for bits, m in ((160, 5), (208, 7), (224, 9), (232, 12), (240, 12)):
+        priv3 = secrets.randbelow(N - 1) + 1
+        sigs3 = hnp.make_biased_signatures(priv3, m, 2 ** bits,
+                                           label=f"fast-{bits}-{m}")
+        recovered3, dt = timed(recover_fast, sigs3, 2 ** bits)
+        note = "" if recovered3 == priv3 else \
+            f"  (expected: {m} x {256 - bits} leaked bits < 256)"
+        print(f"  nonces < 2^{bits}, {m} signatures: recovered "
+              f"{recovered3 == priv3} in {dt:.1f}s{note}")
+
 
 if __name__ == "__main__":
     main()
