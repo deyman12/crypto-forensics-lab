@@ -760,11 +760,12 @@ Struktur awal yang dibangun bersamaan dengan dokumen ini:
 - `tools/keyspace_calculator.py` — utilitas baris perintah untuk perhitungan Bagian 6.
 - `tests/` — pengujian otomatis yang membuktikan angka dan derivasi di eksperimen sesuai vektor uji yang diketahui publik (misalnya private key 1 → address yang terdokumentasi).
 
-Ronde riset berikutnya yang direncanakan (belum dikerjakan, dicatat agar tidak hilang):
+Ronde riset berikutnya — status per 9 Des 2026, ronde ini SELESAI dikerjakan dan terverifikasi di repo yang sama:
 
-- Reproduksi mini Randstorm di ruang sintetis: implementasi generator ala JSBN/MWC1616 versi lab untuk *mengukur* distribusi entropinya, tanpa menargetkan address mainnet mana pun.
-- Studi Pollard Kangaroo pada rentang kecil buatan lab (puzzle mini milik sendiri) untuk memahami kurva waktu √rentang secara empiris.
-- Kajian BTCRecover untuk skenario recovery milik sendiri (wallet uji yang sengaja dibuat dan “dirusak” oleh lab).
+- Reproduksi mini Randstorm di ruang sintetis: SELESAI sebagai `experiments/03-randstorm-mini/` — generator MWC1616 yang di-seed timestamp, dan serangan replay yang menemukan kembali key wallet lab dari jendela ±1000 detik (ditemukan setelah 1.778 kandidat, key cocok persis). Tanpa address mainnet mana pun sebagai target.
+- Studi interval ECDLP pada rentang kecil buatan lab: SELESAI sebagai `experiments/04-interval-ecdlp/` — puzzle mini milik lab dipecahkan dengan BSGS (24 dan 30 bit) dan Pollard Kangaroo (22 bit), mengukur hukum skala √rentang secara empiris (30 bit: ±31.743 langkah vs rata-rata brute force 268 juta key).
+- Kajian recovery untuk skenario milik sendiri: SELESAI sebagai `experiments/05-own-mnemonic-recovery/` — wallet BIP39 lab dengan 1 kata diblankan berhasil dipulihkan: filter checksum menyaring 2048 kata menjadi 114 kandidat, dan kata yang hilang ditemukan lewat derivasi BIP32/BIP44 terhadap address pertama wallet itu sendiri.
+- Infrastruktur repo juga dilengkapi pada ronde yang sama: GitHub Actions CI (Python 3.10–3.12), template issue/PR, Dependabot untuk Actions, CONTRIBUTING, SECURITY, label dan milestone, serta release bertag.
 
 ## Bagian 28 — Glosarium lengkap
 

@@ -46,9 +46,49 @@ def test_nonce_reuse_recovery():
     assert kk == k and dd == priv
 
 
+def test_mwc1616_deterministic_and_replayable():
+    sys.path.insert(0, str(ROOT / "experiments" / "03-randstorm-mini"))
+    from randstorm_mini import MWC1616, wallet_key_at
+    a, b = MWC1616(1325376000), MWC1616(1325376000)
+    assert [a.next_u32() for _ in range(4)] == [b.next_u32() for _ in range(4)]
+    assert wallet_key_at(1325376777) == wallet_key_at(1325376777)
+    assert p2pkh_address(wallet_key_at(1325376777))
+
+
+def test_interval_solvers():
+    sys.path.insert(0, str(ROOT / "experiments" / "04-interval-ecdlp"))
+    from interval_solver import bsgs_interval, kangaroo_interval, make_lab_puzzle
+    secret, pub, lo, hi = make_lab_puzzle(20)
+    found, _ = bsgs_interval(pub, lo, hi)
+    assert found == secret
+    secret, pub, lo, hi = make_lab_puzzle(18)
+    found, _ = kangaroo_interval(pub, lo, hi)
+    assert found == secret
+
+
+def test_mnemonic_recovery_helpers():
+    sys.path.insert(0, str(ROOT / "experiments" / "05-own-mnemonic-recovery"))
+    from recover_mnemonic import mnemonic_from_entropy, mnemonic_valid
+    words = mnemonic_from_entropy(hashlib.sha256(b"test entropy").digest()[:16])
+    assert len(words) == 12 and mnemonic_valid(words)
+    damaged = words.copy()
+    damaged[3] = "abandon" if words[3] != "abandon" else "ability"
+    survivors = 0
+    from recover_mnemonic import WORDS
+    for cand in WORDS:
+        trial = damaged.copy()
+        trial[3] = cand
+        if mnemonic_valid(trial):
+            survivors += 1
+    assert 32 <= survivors <= 512  # checksum keeps ~1/16 of 2048
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
     test_brainwallet_roundtrip()
     test_nonce_reuse_recovery()
+    test_mwc1616_deterministic_and_replayable()
+    test_interval_solvers()
+    test_mnemonic_recovery_helpers()
     print("all lab tests passed")

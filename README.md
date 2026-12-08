@@ -1,5 +1,7 @@
 # crypto-forensics-lab
 
+[![CI](https://github.com/deyman12/crypto-forensics-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/deyman12/crypto-forensics-lab/actions/workflows/ci.yml)
+
 A legal, educational laboratory for understanding how Bitcoin wallets
 actually get compromised — and why normal wallets do not.
 
@@ -35,6 +37,18 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
 - `experiments/02-nonce-reuse-auditor/` — the lab signs with its OWN
   key, deliberately reuses a nonce, and recovers its own key from the
   two signatures with textbook algebra
+- `experiments/03-randstorm-mini/` — a miniature Randstorm: an
+  MWC1616 generator (the V8 `Math.random()` of the era) seeded by
+  timestamp, and a replay attack that re-derives the lab wallet's
+  key from its creation window alone
+- `experiments/04-interval-ecdlp/` — the lab's own mini Bitcoin
+  Puzzle, solved with BSGS and with Pollard's Kangaroo, measuring
+  the square-root scaling law that governs the real puzzle
+- `experiments/05-own-mnemonic-recovery/` — BTCRecover in spirit:
+  the lab's own BIP39 wallet with one word blanked is recovered by
+  checksum filtering (2048 → ~128 candidates) plus BIP32 derivation
+  against its known first address
+- `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors
 - `tests/` — verification tests (`python3 tests/test_lab.py`)
@@ -59,6 +73,9 @@ See [ETHICS.md](ETHICS.md). In short:
 python3 tools/keyspace_calculator.py
 python3 experiments/01-weak-wallet-simulator/simulator.py
 python3 experiments/02-nonce-reuse-auditor/auditor.py
+python3 experiments/03-randstorm-mini/randstorm_mini.py
+python3 experiments/04-interval-ecdlp/interval_solver.py
+python3 experiments/05-own-mnemonic-recovery/recover_mnemonic.py
 python3 tests/test_lab.py
 ```
 
