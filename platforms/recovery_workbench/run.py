@@ -35,6 +35,20 @@ def main():
           f"checksum survivors; recovered '{found}' after {tried} "
           f"derivations in {dt:.1f}s (correct: {found == original})")
 
+    from platforms.recovery_workbench.paths import lab_path_map
+    print("derivation-path map for a second lab phrase (first 4 paths):")
+    for path, addr in list(lab_path_map().items())[:4]:
+        print(f"  {path:<24} {addr}")
+
+    from platforms.recovery_workbench.two_word import two_word_report
+    report, dt = timed(two_word_report)
+    print(f"two-word pipeline: {report['pairs']:,} pairs -> "
+          f"{report['survivors']:,} checksum survivors in "
+          f"{report['stage_a_seconds']}s; Stage B at "
+          f"{report['stage_b_per_derivation_ms']} ms/derivation -> "
+          f"~{report['stage_b_full_hours']} h in full "
+          f"(sample found: {report['found_in_sample']})")
+
 
 if __name__ == "__main__":
     main()

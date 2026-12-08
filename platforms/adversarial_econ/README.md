@@ -9,6 +9,8 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `sweep.py` — sensitivity sweep: saved share across dormant
+  owner fraction x patch delay
 - `run.py` — a mini tournament plus the four disclosure
   scenarios on one page
 

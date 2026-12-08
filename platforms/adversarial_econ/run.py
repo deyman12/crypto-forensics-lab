@@ -19,6 +19,12 @@ def main():
     for name, row in summarize_scenarios().items():
         print(f"  {name:<46} swept {row['swept_pct']:.1f}%, "
               f"saved {row['saved_pct']:.1f}%, at risk {row['at_risk_pct']:.1f}%")
+    from platforms.adversarial_econ.sweep import sweep
+    print("sensitivity sweep - saved share by dormant fraction x patch delay:")
+    grid = sweep()
+    for dormant, by_delay in grid.items():
+        cells = ", ".join(f"+{delay}d: {share}%" for delay, share in by_delay.items())
+        print(f"  dormant {dormant:.0%}: {cells}")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

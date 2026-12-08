@@ -246,6 +246,27 @@ def test_flagship_platforms():
     assert out["results"]["seed-replay"].get("toy-seed") == 2
 
 
+def test_flagship_deepening():
+    sys.path.insert(0, str(ROOT))
+    # F3: tuned BSGS solves with a non-sqrt baby-step size
+    from platforms.interval_lab.solvers import make_lab_puzzle
+    from platforms.interval_lab.tradeoff import bsgs_tuned
+    secret, pub, lo, hi = make_lab_puzzle(16)
+    found, _, mem = bsgs_tuned(pub, lo, hi, 64)
+    assert found == secret and mem == 64
+    # F4: path map yields distinct addresses per path
+    from platforms.recovery_workbench.paths import lab_path_map
+    paths = lab_path_map()
+    assert len(paths) == 12 and len(set(paths.values())) == 12
+    # F2: one randomized trial is identified; strong victim never is
+    from platforms.entropy_observatory.trials import run_trials
+    trials = run_trials(1)
+    assert trials["correct"] == 1 and trials["false_discovery_on_strong"] is False
+    # F5: a patch delay cannot improve the saved share
+    from platforms.adversarial_econ.sweep import saved_share
+    assert saved_share(0.4, 60, runs=2) <= saved_share(0.4, 0, runs=2)
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -265,4 +286,5 @@ if __name__ == "__main__":
     test_disclosure_race_invariants()
     test_unified_cli_registry()
     test_flagship_platforms()
+    test_flagship_deepening()
     print("all lab tests passed")

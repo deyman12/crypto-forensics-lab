@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parent
-LAB_VERSION = "1.8.0"
+LAB_VERSION = "1.10.0"
 
 try:  # Rich is an interface enhancement, not a lab dependency.
     from rich import box
@@ -228,13 +228,13 @@ REGISTRY: tuple[Experiment, ...] = (
     Experiment(
         "F1", "Flagship 1 - Signature Forensics Platform", "Flagship Platforms",
         "Corpus, evidence-based detector, detector evaluation, and an HNP stage (Experiments 02+09+13).",
-        "platforms/signature_forensics/run.py", "medium", "about 20 seconds",
+        "platforms/signature_forensics/run.py", "long", "about 1 minute",
         ("platform", "hnp", "lattice", "detector", "corpus"),
     ),
     Experiment(
         "F2", "Flagship 2 - Weak Entropy Observatory", "Flagship Platforms",
         "Generator-family registry, synthetic populations, and a budgeted discovery engine (Experiments 01+03+06+10+15).",
-        "platforms/entropy_observatory/run.py", "medium", "about 20 seconds",
+        "platforms/entropy_observatory/run.py", "long", "about 50 seconds",
         ("platform", "entropy", "generator families", "discovery"),
     ),
     Experiment(
@@ -246,7 +246,7 @@ REGISTRY: tuple[Experiment, ...] = (
     Experiment(
         "F4", "Flagship 4 - Recovery Workbench", "Flagship Platforms",
         "Feasibility estimation and one-word recovery for the operator's own lab wallet (Experiments 05+02+09).",
-        "platforms/recovery_workbench/run.py", "quick", "about 6 seconds",
+        "platforms/recovery_workbench/run.py", "medium", "about 25 seconds",
         ("platform", "bip39", "recovery", "estimator"),
     ),
     Experiment(

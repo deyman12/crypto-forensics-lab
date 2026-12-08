@@ -12,6 +12,10 @@ Modules:
   recovery of one missing word
 - `audit.py` — the operator's own signatures checked with the
   Flagship 1 evidence-based detector
+- `two_word.py` — the two-word pipeline as a module: exact
+  Stage A enumeration plus a measured Stage B sample
+- `paths.py` — derivation-path map (account/change/index) for a
+  lab phrase, so recovery searches can be aimed at the right path
 - `run.py` — feasibility table plus a one-word recovery demo on
   a lab wallet
 

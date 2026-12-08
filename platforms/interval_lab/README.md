@@ -9,6 +9,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `tradeoff.py` — tuned BSGS with an explicit baby-step size,
+  measuring the memory/operations trade-off around sqrt(width)
 - `run.py` — scaling rows at 2^18/2^22/2^26 plus brute-force
   pricing for 2^32 … 2^256
 

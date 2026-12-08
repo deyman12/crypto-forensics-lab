@@ -38,6 +38,16 @@ def main():
     print(f"total candidates to discovery: {log[-1]['cumulative']} "
           f"in {dt:.1f}s")
 
+    from platforms.entropy_observatory.trials import run_trials
+    trials, dt = timed(run_trials, 4)
+    print(f"randomized-flaw trials: {trials['correct']}/{trials['total']} "
+          f"planted families correctly identified; false discovery on a "
+          f"strong victim: {trials['false_discovery_on_strong']} "
+          f"({dt:.1f}s)")
+    for row in trials["trials"]:
+        print(f"  planted {row['planted']:<18} discovered "
+              f"{str(row['discovered']):<18} after {row['candidates']} candidates")
+
 
 if __name__ == "__main__":
     main()

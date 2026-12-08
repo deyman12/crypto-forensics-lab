@@ -10,6 +10,9 @@ Modules:
   planted weak slices and ground-truth labels
 - `discovery.py` — hypothesis testing against victim pubkeys
   with candidate accounting (Experiment 15's loop, generalized)
+- `trials.py` — randomized-flaw trials: the planted family is
+  chosen by a seeded RNG, plus a false-discovery control on a
+  strong victim (never matched)
 - `run.py` — family registry, population census, and a discovery
   run that finds an LCG32 victim after the earlier families fail
 

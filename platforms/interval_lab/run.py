@@ -15,6 +15,12 @@ def main():
               f"({row['bsgs']['solved']}/{row['bsgs']['repeats']} solved), "
               f"Kangaroo {row['kangaroo']['mean_s']:.2f}s "
               f"({row['kangaroo']['solved']}/{row['kangaroo']['repeats']} solved)")
+    from platforms.interval_lab.tradeoff import tradeoff_rows
+    print("tuned BSGS at width 2^22 (baby-step size m):")
+    for row in tradeoff_rows():
+        print(f"  m = {row['m']:>5}: solved {row['solved']}, "
+              f"ops {row['ops']:,}, memory {row['memory']:,} entries, "
+              f"{row['seconds']}s")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

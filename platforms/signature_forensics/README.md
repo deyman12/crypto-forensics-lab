@@ -13,6 +13,8 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
-- `run.py` — corpus evaluation plus a small HNP recovery
+- `curve.py` — HNP success curve across (nonce bound, signature
+  count) configurations; dimension dominates exact-LLL cost
+- `run.py` — corpus evaluation, an HNP recovery, and the curve
 
 Unifies Experiments 02, 09, and 13.

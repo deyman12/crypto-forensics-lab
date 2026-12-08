@@ -34,6 +34,15 @@ def main():
     print("Calibration rule holds end to end: CRITICAL requires a "
           "recovered key; everything else is a note.")
 
+    from platforms.signature_forensics.curve import run_curve
+    print("HNP success curve (1 trial per configuration):")
+    for row in run_curve():
+        print(f"  nonces < 2^{row['bound_bits']}, {row['signatures']} signatures "
+              f"(dimension {row['dimension']}): {row['successes']}/{row['trials']} "
+              f"recovered, {row['mean_seconds']}s per attempt")
+    print("Dimension dominates cost in exact arithmetic; wider "
+          "bounds at fixed dimension are comparatively cheap.")
+
 
 if __name__ == "__main__":
     main()

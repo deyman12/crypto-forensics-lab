@@ -1,0 +1,43 @@
+"""HNP success curve: recovery outcomes across (nonce bound,
+signature count) configurations.
+
+Measured on this machine, the exact-Fraction LLL is dominated
+by lattice dimension (= signatures + 2): moving from 5 to 4
+signatures cuts a recovery from ~13 s to ~5 s, while widening
+the nonce bound from 2^144 to 2^160 at fixed dimension changes
+the time far less. Configurations above 2^176 or with 6+
+signatures push the exact arithmetic into minutes, which is
+itself a finding: pure-Python exact LLL is a teaching tool, and
+production HNP work uses floating-point LLL/BKZ (fpylll).
+"""
+import secrets
+
+from labcore.bench import timed
+from labcore.crypto import N
+
+from . import hnp
+
+DEFAULT_CONFIGS = ((160, 4), (144, 5), (160, 5), (128, 6))
+
+
+def run_curve(configs=DEFAULT_CONFIGS, trials: int = 1) -> list:
+    rows = []
+    for bound_bits, m in configs:
+        successes = 0
+        times = []
+        for t in range(trials):
+            priv = secrets.randbelow(N - 1) + 1
+            sigs = hnp.make_biased_signatures(
+                priv, m, 2 ** bound_bits, label=f"curve-{bound_bits}-{m}-{t}")
+            recovered, dt = timed(hnp.recover, sigs, 2 ** bound_bits)
+            successes += int(recovered == priv)
+            times.append(dt)
+        rows.append({
+            "bound_bits": bound_bits,
+            "signatures": m,
+            "dimension": m + 2,
+            "successes": successes,
+            "trials": trials,
+            "mean_seconds": round(sum(times) / len(times), 1),
+        })
+    return rows
