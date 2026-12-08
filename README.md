@@ -56,6 +56,25 @@ Milk Sad), or a leaked ECDSA nonce — never from guessing a normal
   Kangaroo vs. brute force, measured at 20/24/28-bit intervals:
   solver operations grow ~4× per +4 bits while brute force
   grows 16× (the square-root law, measured)
+- `experiments/08-mempool-sweeper-sim/` — a discrete-event model
+  of the two races that decide weak-wallet outcomes: the deposit
+  race (sweeper bots in seconds vs. the owner in human time) and
+  the puzzle-claim front-running race (solver time vs. block
+  interval, modeled on Puzzle #66)
+- `experiments/09-scanner-audit/` — an honest vulnerability
+  scanner grading three lab keys: nonce reuse (CRITICAL, with
+  the key actually recovered as proof), high-S only (INFO), and
+  clean (OK) — a calibration standard for scanner output
+- `experiments/10-brain-drain/` — brainwallet cracking measured
+  by phrase tier: single dictionary word (seconds), famous
+  quotation (instant), two common words (minutes at lab speed)
+- `experiments/11-vanity-cost/` — vanity pattern search measured
+  at 1–2 characters (~100 keys/s in pure Python) with the
+  ×58-per-character law extrapolated to length 8
+- `experiments/12-burn-address/` — constructing a valid burn
+  address from a chosen ASCII hash160 payload, with the decode
+  round trip verified and the 2^160 preimage argument made
+  concrete
 - `data/bip39-english.txt` — the official BIP39 English wordlist
 - `tools/secp256k1_lab.py` — minimal pure-Python secp256k1 helpers,
   verified against publicly documented test vectors

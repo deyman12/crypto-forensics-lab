@@ -102,6 +102,36 @@ def test_benchmark_row():
     assert row["bsgs_ok"] and row["kang_ok"]
 
 
+def test_scanner_audit_cases():
+    sys.path.insert(0, str(ROOT / "experiments" / "09-scanner-audit"))
+    from scanner_audit import honest_scan, z_of
+    from secp256k1_lab import N, ecdsa_sign as _sign
+    priv = 0xA11CE
+    z1, z2 = z_of("t1"), z_of("t2")
+    r1, s1 = _sign(priv, z1, 777)
+    r2, s2 = _sign(priv, z2, 777)
+    if s1 > N // 2:
+        s1, s2 = N - s1, N - s2
+    findings = honest_scan("test", priv, [(r1, s1, z1), (r2, s2, z2)])
+    assert any(sev == "CRITICAL" for sev, _ in findings)
+
+
+def test_burn_address_roundtrip():
+    sys.path.insert(0, str(ROOT / "experiments" / "12-burn-address"))
+    from burn_maker import b58check_decode
+    from secp256k1_lab import b58check as _b58
+    payload = b"\x00" + b"EaterAddressDontSend"
+    assert b58check_decode(_b58(payload)) == payload
+
+
+def test_brain_drain_tier2():
+    sys.path.insert(0, str(ROOT / "experiments" / "10-brain-drain"))
+    from brain_drain import FAMOUS, brain_key, crack
+    target = p2pkh_address(brain_key("i have a dream"))
+    found, _ = crack(target, FAMOUS, "test tier 2")
+    assert found is not None
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -112,4 +142,7 @@ if __name__ == "__main__":
     test_mnemonic_recovery_helpers()
     test_yasmarang_model()
     test_benchmark_row()
+    test_scanner_audit_cases()
+    test_burn_address_roundtrip()
+    test_brain_drain_tier2()
     print("all lab tests passed")

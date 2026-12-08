@@ -49,6 +49,19 @@ All experiments are offline, synthetic, and dependency-free
 - Experiment 07 — Benchmark: BSGS vs. Pollard's Kangaroo vs.
   brute force at 20/24/28-bit intervals, measuring the
   square-root scaling law
+- Experiment 08 — Sweeper bots and mempool front-running: a
+  discrete-event model of the deposit race and the puzzle-claim
+  race (Puzzle #66 pattern)
+- Experiment 09 — Scanner audit: nonce reuse graded CRITICAL
+  with the key recovered as proof, high-S graded INFO, clean
+  graded OK — a calibration standard for scanner output
+- Experiment 10 — The brain drain: brainwallet cracking times
+  measured across phrase tiers (word, quotation, word pair)
+- Experiment 11 — Vanity cost: pattern search measured, the
+  ×58-per-character law extrapolated from a measured rate
+- Experiment 12 — Burn addresses: constructing a valid burn
+  address from a chosen ASCII payload, and why it can never
+  be spent from
 
 ## Ethics
 
