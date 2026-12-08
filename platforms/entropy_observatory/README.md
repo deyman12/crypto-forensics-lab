@@ -11,6 +11,8 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `batch.py` — batch-inversion census, with its measured
+  negative result documented
 - `bayes.py` — naive-Bayes hypothesis ranking with stated
   priors and likelihoods, comparable across cases
 - `dsl.py` — generator families defined as data and compiled;

@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parent
-LAB_VERSION = "1.13.0"
+LAB_VERSION = "1.14.0"
 
 try:  # Rich is an interface enhancement, not a lab dependency.
     from rich import box
@@ -228,7 +228,7 @@ REGISTRY: tuple[Experiment, ...] = (
     Experiment(
         "F1", "Flagship 1 - Signature Forensics Platform", "Flagship Platforms",
         "Corpus, evidence-based detector, detector evaluation, and an HNP stage (Experiments 02+09+13).",
-        "platforms/signature_forensics/run.py", "long", "about 90 seconds",
+        "platforms/signature_forensics/run.py", "long", "about 2 minutes",
         ("platform", "hnp", "lattice", "detector", "corpus"),
     ),
     Experiment(

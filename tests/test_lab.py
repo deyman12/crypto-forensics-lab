@@ -362,6 +362,42 @@ def test_flagship_round15():
     assert all(row["within_tolerance"] for row in recheck())
 
 
+def test_flagship_round16():
+    sys.path.insert(0, str(ROOT))
+    # labcore batch conversion: identical to sequential conversion
+    from labcore.fastpub import pub_of_fast, pubs_of_fast
+    keys = list(range(1, 25))
+    assert pubs_of_fast(keys) == [pub_of_fast(k) for k in keys]
+    # F1 frontier: a comfortably-feasible configuration recovers
+    import secrets as _sec
+    from labcore.crypto import N as _N
+    from platforms.signature_forensics import hnp as _hnp16
+    from platforms.signature_forensics.frontier import attempt
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _hnp16.make_biased_signatures(priv, 9, 2 ** 224, label="test-frontier")
+    assert attempt(priv, sigs, 2 ** 224) in ("lll", "rescue")
+    # F3 DP sweep: both dial settings solve a small interval
+    from platforms.interval_lab.dp_sweep import dp_sweep
+    rows = dp_sweep(bits=18, dp_values=(2, 4))
+    assert all(r["solved"] for r in rows)
+    assert rows[0]["points_stored"] > rows[1]["points_stored"]
+    # F4 fast Stage A: survivor set identical to the reference filter
+    import hashlib as _hl
+    from labcore.bip import WORDS as _W, mnemonic_from_entropy as _mfe
+    from platforms.recovery_workbench.stagea import stage_a_fast
+    from platforms.recovery_workbench.two_word import stage_a as _stage_a_ref
+    words = _mfe(_hl.sha256(b"crypto-forensics-lab mnemonic demo").digest()[:16])
+    damaged = list(words)
+    damaged[2] = damaged[7] = "?????"
+    known = list(words)
+    known[2] = known[7] = _W[0]
+    assert set(stage_a_fast(damaged, 2, 7, known)) == set(_stage_a_ref(damaged, 2, 7))
+    # F5 Monte Carlo interval: plausible band for scenario A
+    from platforms.adversarial_econ.bootstrap import scenario_a_interval
+    iv = scenario_a_interval(replicates=6)
+    assert 25 < iv["mean"] < 55 and iv["ci95_low"] <= iv["mean"] <= iv["ci95_high"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -385,4 +421,5 @@ if __name__ == "__main__":
     test_flagship_round13()
     test_flagship_round14()
     test_flagship_round15()
+    test_flagship_round16()
     print("all lab tests passed")

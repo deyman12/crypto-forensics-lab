@@ -90,6 +90,36 @@ def pub_of_fast(priv: int):
     return point_mul_fast(priv)
 
 
+def batch_to_affine(jac_points) -> list:
+    """Convert many Jacobian points to affine with ONE modular
+    inversion (Montgomery's batch-inversion trick): prefix
+    products of the Z coordinates, invert the total once, then
+    unwind. Census-style workloads that need every public key
+    (rather than an early-exit search) save roughly one
+    inversion per point."""
+    zs = [pt[2] for pt in jac_points]
+    prefix = []
+    acc = 1
+    for z in zs:
+        acc = acc * z % P
+        prefix.append(acc)
+    inv = pow(acc, -1, P)
+    out = [None] * len(jac_points)
+    for i in range(len(jac_points) - 1, -1, -1):
+        prev = prefix[i - 1] if i else 1
+        zi = inv * prev % P
+        inv = inv * zs[i] % P
+        x, y, _ = jac_points[i]
+        zi2 = zi * zi % P
+        out[i] = (x * zi2 % P, y * zi2 % P * zi % P)
+    return out
+
+
+def pubs_of_fast(privs) -> list:
+    """Public keys for a list of private keys, batch-converted."""
+    return batch_to_affine([_mul(k) for k in privs])
+
+
 def address_of_fast(priv: int) -> str:
     import hashlib
 

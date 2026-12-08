@@ -37,6 +37,11 @@ def main():
     print(f"empirical scaling fit (log2 time vs bits): BSGS slope "
           f"{fit['bsgs']}, Kangaroo slope {fit['kangaroo']} - theory "
           f"{fit['theory']} for both (cost ~ 2^(bits/2))")
+    from platforms.interval_lab.dp_sweep import dp_sweep
+    print("distinguished-point dial at width 2^22:")
+    for row in dp_sweep():
+        print(f"  dp_bits {row['dp_bits']}: solved {row['solved']}, "
+              f"{row['steps']:,} steps, {row['points_stored']:,} points stored")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

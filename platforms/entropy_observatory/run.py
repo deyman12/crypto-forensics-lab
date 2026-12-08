@@ -79,6 +79,14 @@ def main():
           f"{dt_a / 60 * 1000:.1f} ms vs Jacobian {dt_f / 60 * 1000:.1f} ms "
           f"per candidate - the discovery loop now uses the fast path")
 
+    from platforms.entropy_observatory.batch import batch_census
+    census = batch_census("lcg32", 300)
+    print(f"batch census check: {census['count']} public keys, batch "
+          f"inversion speedup {census['speedup']}x (identical results: "
+          f"{census['identical']}) - a measured negative result: after "
+          f"Jacobian arithmetic, the multiplication, not the inversion, "
+          f"is the bottleneck in pure Python")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

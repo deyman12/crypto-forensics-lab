@@ -11,6 +11,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `dp_sweep.py` — distinguished-point density sweep: steps
+  vs. stored points across the dp_bits dial
 - `dp_kangaroo.py` — distinguished-points Kangaroo with both
   herds storing only DPs (bounded memory, production form)
 - `parallel.py` — simulated parallel Kangaroo over partitioned

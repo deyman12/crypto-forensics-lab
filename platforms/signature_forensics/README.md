@@ -14,6 +14,9 @@ Modules:
   the corpus labels
 - `hnp.py` — the Experiment 13 LLL attack as a callable stage
   with a caller-chosen nonce bound
+- `frontier.py` — the HNP feasibility frontier: success rates
+  by (bound, signatures) with a small-combination rescue;
+  BKZ-with-enumeration scoped as future work
 - `fastlattice.py` — incremental exact LLL (Cohen 2.6.3);
   ~33x faster than the naive version at (2^160, 5) and unlocks
   bounds up to 2^240 with enough signatures

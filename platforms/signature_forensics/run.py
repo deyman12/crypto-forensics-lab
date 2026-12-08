@@ -75,6 +75,18 @@ def main():
         print(f"  nonces < 2^{bits}, {m} signatures: recovered "
               f"{recovered3 == priv3} in {dt:.1f}s{note}")
 
+    from platforms.signature_forensics.frontier import frontier
+    print("feasibility frontier (2 trials per configuration):")
+    for row in frontier(configs=((232, 12), (240, 17)), trials=2):
+        print(f"  nonces < 2^{row['bound_bits']}, {row['signatures']} sigs "
+              f"({row['leaked_bits_total']} leaked bits): LLL "
+              f"{row['lll']}/{row['trials']}, combo rescue "
+              f"{row['rescue']}, failed {row['failed']}")
+    print("At 2^240 with 12 signatures (192 leaked bits) recovery "
+          "is impossible in principle; at 17 it is an LLL-quality "
+          "lottery that the rescue sometimes wins. BKZ with "
+          "projected-block enumeration is the scoped next step.")
+
 
 if __name__ == "__main__":
     main()

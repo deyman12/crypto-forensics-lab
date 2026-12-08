@@ -53,6 +53,16 @@ def main():
         print(f"  {row['label']:<38} reference {row['reference']}%, "
               f"measured {row['measured']}%, drift {row['drift']:+}, "
               f"within tolerance: {row['within_tolerance']}")
+    from platforms.adversarial_econ.bootstrap import (
+        agent_interval, scenario_a_interval)
+    sa = scenario_a_interval()
+    ag = agent_interval()
+    print(f"Monte Carlo intervals (95%): scenario A saved mean "
+          f"{sa['mean']}% [{sa['ci95_low']}, {sa['ci95_high']}] over "
+          f"{sa['replicates']} replicates; agent model (1,000 "
+          f"wallets, same absolute sweeper capacity) mean "
+          f"{ag['mean']}% [{ag['ci95_low']}, {ag['ci95_high']}] over "
+          f"{ag['replicates']}")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 
