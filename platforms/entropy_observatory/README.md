@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `mutate3.py` — mutation for salted counter-hash: salt
+  dictionary in both concatenation orders finds victims
+  invisible to unsalted plans
 - `mutate2.py` — mutation for the affine-hash family:
   small human-chosen coefficient pairs (31,17), (33,7), ...
 - `mutate.py` — learned templates: LCG constant mutation

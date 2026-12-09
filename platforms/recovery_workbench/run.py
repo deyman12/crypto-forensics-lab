@@ -111,6 +111,20 @@ def main():
           f"~45 s -> ~39 s - per-leaf point multiplication is the "
           f"floor in pure Python")
 
+    from labcore.bench import timed as _timed23
+    from platforms.recovery_workbench.fastsegwit import (
+        derive_all_leaves,
+        derive_all_leaves_batched,
+    )
+    _w23 = mnemonic_from_entropy(
+        hashlib.sha256(b"crypto-forensics-lab mnemonic demo").digest()[:16])
+    _a23, _ta = _timed23(derive_all_leaves, _w23)
+    _b23, _tb = _timed23(derive_all_leaves_batched, _w23)
+    print(f"batched leaf derivation: identical outputs "
+          f"({_a23 == _b23}); per-phrase {_ta:.2f}s plain vs "
+          f"{_tb:.2f}s batched - one inversion for 24 leaf pubs "
+          f"buys ~15%, the multiplications themselves dominate")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

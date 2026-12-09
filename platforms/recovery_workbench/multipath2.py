@@ -17,7 +17,7 @@ import hashlib
 
 from labcore.bip import WORDS, mnemonic_from_entropy, mnemonic_valid
 
-from .fastsegwit import derive_all_leaves
+from .fastsegwit import derive_all_leaves_batched as derive_all_leaves
 
 SEARCH_ORDER = ([("BIP84", a, 0, i) for a in (0, 1) for i in (0, 1, 2)]
                 + [("BIP86", a, 0, i) for a in (0, 1) for i in (0, 1, 2)]

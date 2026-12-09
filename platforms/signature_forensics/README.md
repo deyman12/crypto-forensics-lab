@@ -5,6 +5,12 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- Flake hunt (Round 23): 36 executions across the 11 most
+  probabilistic suite tests, zero failures locally — the
+  two CI 3.12 first-run failures remain unreproduced;
+  `tools/flake_hunt.py` keeps the hunt reproducible, and
+  the single-draw ladder tests now assert the modules'
+  stated high-probability claim with bounded retries
 - Detector v4 (Round 22): the unknown-bound ladder is a
   detector stage; cases at unannounced bounds (2^200 demo)
   are flagged CRITICAL with a verified key

@@ -16,6 +16,11 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- Batched leaf derivation in `fastsegwit.py`
+  (`derive_all_leaves_batched`): one inversion for all 24
+  leaf pubs, outputs identical, ~15% per phrase — the
+  multiplications dominate, as batch inversion taught in
+  Round 16
 - `fastsegwit.py` — Jacobian CKD for BIP84/BIP86, byte-exact
   vs the reference and the BIP vectors; prefix-shared leaf
   derivation buys only ~15% in bulk (per-leaf floor)

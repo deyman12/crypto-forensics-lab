@@ -153,6 +153,17 @@ def main():
           f"registry or template - is found by coefficient mutation "
           f"after {ma['total_candidates']} candidates")
 
+    from platforms.entropy_observatory.mutate3 import (
+        _salted_key,
+        discover_mutated_counter,
+    )
+    victim8 = {_pub(_salted_key("x1", 999, 0))}
+    mc = discover_mutated_counter(victim8, window=(0, 1200))
+    print(f"salted-counter mutation: a counter-hash victim salted "
+          f"with 'x1' - invisible to every unsalted plan - is found "
+          f"by salt mutation after {mc['total_candidates']} "
+          f"candidates")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

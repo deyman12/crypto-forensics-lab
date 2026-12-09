@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `cliff.py` — the intervention timing curve at 50%
+  coverage: passive saved 40.4% (day 90) -> 28.4% (100) ->
+  8.4% (110) -> 2.7% (120+); the cliff edge is days 100-120
 - `passive.py` — custodian-escalation intervention for the
   passive segment: coverage helps on day 90 (2.7% -> 40.4%
   passive saved at 50%), nothing on day 150 - timing

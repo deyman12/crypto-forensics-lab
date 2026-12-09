@@ -88,6 +88,14 @@ def main():
               f"{row['three_herd_wall_steps']:,}, solved "
               f"{row['solved']} - parallelism trades total work for "
               f"wall-clock time, as priced")
+    from platforms.interval_lab.mirror_dp import compare_mirror_dp
+    print("mirror storage in the DP Kangaroo (canonical tame DPs):")
+    for row in compare_mirror_dp(22, 4, 2):
+        print(f"  instance {row['instance']}: total steps "
+              f"{row['classic_total_steps']:,} classic vs "
+              f"{row['mirror_total_steps']:,} mirror; stored "
+              f"{row['classic_stored']} vs {row['mirror_stored']} "
+              f"points; solved {row['solved']}")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

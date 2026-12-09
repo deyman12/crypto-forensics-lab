@@ -118,6 +118,12 @@ def main():
           f"{p50late['passive_saved_pct']}%: the pool is drained "
           f"before a late intervention lands. Timing dominates "
           f"coverage.")
+    from platforms.adversarial_econ.cliff import timing_curve
+    curve = timing_curve()
+    print("intervention cliff (50% coverage, passive saved by day): "
+          + ", ".join(f"day {r['day']}: {r['passive_saved_pct']}%"
+                      for r in curve)
+          + " - the value collapses between day 100 and day 120")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

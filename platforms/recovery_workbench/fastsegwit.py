@@ -73,6 +73,60 @@ def _bip86_from_leaf(k) -> str:
     return segwit_address(q[0].to_bytes(32, "big"), 1)
 
 
+def derive_leaf_privs(words):
+    """All 24 search leaf private keys via shared prefixes
+    (no point multiplication except the change-node pubs the
+    CKD chain itself needs)."""
+    out = {}
+    mk, mc = _master(words)
+    for purpose, fmt in ((44, "BIP44"), (84, "BIP84"), (86, "BIP86")):
+        for account in (0, 1):
+            k, c = mk, mc
+            for idx in (purpose + HARDENED, HARDENED, account + HARDENED):
+                k, c = _ckd_fast(k, c, idx)
+            changes = (0, 1) if fmt == "BIP44" else (0,)
+            for change in changes:
+                kc, cc = _ckd_fast(k, c, change)
+                for index in (0, 1, 2):
+                    kl, _ = _ckd_fast(kc, cc, index)
+                    out[(fmt, account, change, index)] = kl
+    return out
+
+
+def derive_all_leaves_batched(words):
+    """Same 24 leaves as derive_all_leaves, but every leaf
+    public key is computed in one batched Jacobian pass
+    (pubs_of_fast: one modular inversion for the whole
+    batch). BIP86 leaves still pay a per-leaf tweak
+    multiplication."""
+    from labcore.fastpub import address_of_fast, pubs_of_fast
+    privs = derive_leaf_privs(words)
+    keys = list(privs.keys())
+    pubs = pubs_of_fast([privs[k] for k in keys])
+    pubmap = dict(zip(keys, pubs))
+    out = {}
+    for key in keys:
+        fmt = key[0]
+        if fmt == "BIP44":
+            out[key] = address_of_fast(privs[key])
+        elif fmt == "BIP84":
+            x, y = pubmap[key]
+            pub = (b"\x03" if y & 1 else b"\x02") + x.to_bytes(32, "big")
+            out[key] = segwit_address(hash160(pub), 0)
+        else:
+            x, y = pubmap[key]
+            kk = privs[key]
+            if y % 2 == 1:
+                kk = N - kk
+                x, y = pubs_of_fast([kk])[0]
+            tweak = int.from_bytes(
+                _tagged_hash("TapTweak", x.to_bytes(32, "big")),
+                "big") % N
+            q = point_add((x, y), point_mul_fast(tweak))
+            out[key] = segwit_address(q[0].to_bytes(32, "big"), 1)
+    return out
+
+
 def derive_all_leaves(words):
     """All 24 search leaves for one phrase, sharing derivation
     prefixes: per (purpose, account) the hardened chain is

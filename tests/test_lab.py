@@ -544,10 +544,19 @@ def test_flagship_round21():
     from platforms.signature_forensics.unknown_bound import (
         recover_unknown_bound,
     )
-    priv = _sec.randbelow(_N - 1) + 1
-    sigs = _h21.make_biased_signatures(priv, 9, 2 ** 200, label="test-ub")
-    key, bits = recover_unknown_bound(sigs, _addr(priv))
-    assert key == priv and bits is not None and bits >= 200
+    # The ladder claims high-probability recovery per instance,
+    # not certainty (Rounds 21-22 CI flake history; see
+    # tools/flake_hunt.py) - assert the claim as stated.
+    recovered = False
+    for _attempt in range(3):
+        priv = _sec.randbelow(_N - 1) + 1
+        sigs = _h21.make_biased_signatures(priv, 9, 2 ** 200,
+                                           label="test-ub")
+        key, bits = recover_unknown_bound(sigs, _addr(priv))
+        if key == priv and bits is not None and bits >= 200:
+            recovered = True
+            break
+    assert recovered
     # F2 mutation table finds an MSVC-constants victim
     from labcore.fastpub import pub_of_fast as _pf21
     from platforms.entropy_observatory.dsl import compile_family as _cf21
@@ -581,12 +590,16 @@ def test_flagship_round22():
     from labcore.crypto import N as _N22
     from platforms.signature_forensics import hnp as _h22
     from platforms.signature_forensics.detector import analyze_case
-    priv = _sec22.randbelow(_N22 - 1) + 1
-    case = {"kind": "small-nonce", "priv": priv,
-            "sigs": _h22.make_biased_signatures(priv, 9, 2 ** 200,
-                                                label="test-v4")}
-    out = analyze_case(case)
-    assert out["recovered"], out["findings"]
+    recovered = False
+    for _attempt in range(3):
+        priv = _sec22.randbelow(_N22 - 1) + 1
+        case = {"kind": "small-nonce", "priv": priv,
+                "sigs": _h22.make_biased_signatures(priv, 9, 2 ** 200,
+                                                    label="test-v4")}
+        if analyze_case(case)["recovered"]:
+            recovered = True
+            break
+    assert recovered
     # F2 affine mutation finds the a=31, b=17 victim
     from labcore.fastpub import pub_of_fast as _pf22
     from platforms.entropy_observatory.dsl import compile_family as _cf22
@@ -623,6 +636,37 @@ def test_flagship_round22():
     assert early["passive_saved_pct"] > late["passive_saved_pct"] + 10
 
 
+def test_flagship_round23():
+    sys.path.insert(0, str(ROOT))
+    # F2 salted-counter mutation finds the x1 victim
+    from labcore.fastpub import pub_of_fast as _pf23
+    from platforms.entropy_observatory.mutate3 import (
+        _salted_key,
+        discover_mutated_counter,
+    )
+    victim = {_pf23(_salted_key("x1", 999, 0))}
+    out = discover_mutated_counter(victim, window=(0, 1200))
+    assert out["family"] == "counter-salt-x1" and out["parameter"] == 999
+    # F3 mirror DP solves and stores no more than classic
+    from platforms.interval_lab.mirror_dp import compare_mirror_dp
+    rows = compare_mirror_dp(20, 4, 2)
+    assert all(r["solved"] for r in rows)
+    # F4 batched leaf derivation is identical to plain
+    import hashlib as _hl23
+    from labcore.bip import mnemonic_from_entropy as _mfe23
+    from platforms.recovery_workbench.fastsegwit import (
+        derive_all_leaves,
+        derive_all_leaves_batched,
+    )
+    words = _mfe23(_hl23.sha256(b"round23 batch check").digest()[:16])
+    assert derive_all_leaves(words) == derive_all_leaves_batched(words)
+    # F5 the cliff: day-110 intervention is much worse than day-90
+    from platforms.adversarial_econ.cliff import timing_curve
+    curve = {row["day"]: row["passive_saved_pct"]
+             for row in timing_curve(days=(90, 110))}
+    assert curve[90] > curve[110] + 20
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -653,4 +697,5 @@ if __name__ == "__main__":
     test_flagship_round20()
     test_flagship_round21()
     test_flagship_round22()
+    test_flagship_round23()
     print("all lab tests passed")

@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `mirror_dp.py` — canonical storage in the DP Kangaroo:
+  total steps ~20% below classic, wild phase several times
+  shorter, fewer points stored (530 vs 587)
 - `herds.py` — three herds (second offset wild herd): wall
   steps fall ~35-75% at 2^22; parallelism trades total work
   for wall-clock time
