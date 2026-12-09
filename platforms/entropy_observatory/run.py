@@ -142,6 +142,17 @@ def main():
           f"the constants table after {mut['total_candidates']} "
           f"candidates")
 
+    from platforms.entropy_observatory.mutate2 import (
+        discover_mutated_affine,
+    )
+    victim7 = {_pub(_cf20({"name": "v", "kind": "affine-hash", "a": 31,
+                           "b": 17, "seed_bits": 20,
+                           "window": [0, 5000]})(444))}
+    ma = discover_mutated_affine(victim7)
+    print(f"affine mutation: an a=31, b=17 affine-hash victim - in no "
+          f"registry or template - is found by coefficient mutation "
+          f"after {ma['total_candidates']} candidates")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

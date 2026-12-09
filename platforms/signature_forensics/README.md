@@ -5,6 +5,9 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- Detector v4 (Round 22): the unknown-bound ladder is a
+  detector stage; cases at unannounced bounds (2^200 demo)
+  are flagged CRITICAL with a verified key
 - `unknown_bound.py` — recovery when the bias bound is not
   given: a 16-bit ladder settles on the first rung above the
   truth (2^208 for a true 2^200, ~15 s at 9 signatures)

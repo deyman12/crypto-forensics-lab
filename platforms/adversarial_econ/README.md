@@ -9,6 +9,10 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `passive.py` — custodian-escalation intervention for the
+  passive segment: coverage helps on day 90 (2.7% -> 40.4%
+  passive saved at 50%), nothing on day 150 - timing
+  dominates coverage
 - `segments.py` — segmented disclosure: targeted outreach
   lifts saved share (32.6% -> 55.6%) in reachable segments;
   passive holders barely move either way

@@ -102,6 +102,22 @@ def main():
           f"{uni['by_segment']['exchange-custodied']} -> "
           f"{tar['by_segment']['exchange-custodied']} saved), while "
           f"passive holders barely move in both worlds")
+    from platforms.adversarial_econ.passive import (
+        run_passive_intervention,
+    )
+    p0 = run_passive_intervention(coverage=0.0, intervention_day=90)
+    p25 = run_passive_intervention(coverage=0.25, intervention_day=90)
+    p50 = run_passive_intervention(coverage=0.5, intervention_day=90)
+    p50late = run_passive_intervention(coverage=0.5,
+                                       intervention_day=150)
+    print(f"passive-segment intervention (custodian escalation): "
+          f"passive saved {p0['passive_saved_pct']}% with no "
+          f"intervention, {p25['passive_saved_pct']}% at 25% "
+          f"coverage on day 90, {p50['passive_saved_pct']}% at 50% - "
+          f"but the same 50% coverage on day 150 saves "
+          f"{p50late['passive_saved_pct']}%: the pool is drained "
+          f"before a late intervention lands. Timing dominates "
+          f"coverage.")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

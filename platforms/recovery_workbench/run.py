@@ -106,7 +106,10 @@ def main():
     print(f"multi-format recovery (BIP44 + BIP84 + BIP86): funds "
           f"planted at {mf['found_at']} - word '{mf['recovered_word']}' "
           f"recovered after {mf['derivations']} derivations in "
-          f"{dt:.0f}s; format breadth is bought with derivation time")
+          f"{dt:.0f}s; fast Jacobian CKD (byte-exact vs the reference "
+          f"and the BIP vectors) plus prefix sharing bought only "
+          f"~45 s -> ~39 s - per-leaf point multiplication is the "
+          f"floor in pure Python")
 
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)

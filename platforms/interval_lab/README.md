@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `herds.py` — three herds (second offset wild herd): wall
+  steps fall ~35-75% at 2^22; parallelism trades total work
+  for wall-clock time
 - `negation2.py` — the negation map rescued by construction:
   walk full, store canonical (mirror trail); solves reliably,
   sqrt(2) advantage not measurable at lab scale

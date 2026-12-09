@@ -79,6 +79,15 @@ def main():
           "cycle failure was in the walk quotient, not the storage "
           "quotient - but the sqrt(2) step advantage does not "
           "materialize at lab scale")
+    from platforms.interval_lab.herds import compare_herds
+    print("three herds (second wild herd, offset start): wall steps "
+          "vs the classic single wild herd:")
+    for row in compare_herds(22, 3):
+        print(f"  instance {row['instance']}: classic "
+              f"{row['classic_wild_steps']:,} vs three-herd wall "
+              f"{row['three_herd_wall_steps']:,}, solved "
+              f"{row['solved']} - parallelism trades total work for "
+              f"wall-clock time, as priced")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

@@ -574,6 +574,55 @@ def test_flagship_round21():
     assert tar["saved_pct"] > uni["saved_pct"]
 
 
+def test_flagship_round22():
+    sys.path.insert(0, str(ROOT))
+    # F1 detector v4 flags a case whose bound is not 2^160
+    import secrets as _sec22
+    from labcore.crypto import N as _N22
+    from platforms.signature_forensics import hnp as _h22
+    from platforms.signature_forensics.detector import analyze_case
+    priv = _sec22.randbelow(_N22 - 1) + 1
+    case = {"kind": "small-nonce", "priv": priv,
+            "sigs": _h22.make_biased_signatures(priv, 9, 2 ** 200,
+                                                label="test-v4")}
+    out = analyze_case(case)
+    assert out["recovered"], out["findings"]
+    # F2 affine mutation finds the a=31, b=17 victim
+    from labcore.fastpub import pub_of_fast as _pf22
+    from platforms.entropy_observatory.dsl import compile_family as _cf22
+    from platforms.entropy_observatory.mutate2 import (
+        discover_mutated_affine,
+    )
+    victim = {_pf22(_cf22({"name": "v", "kind": "affine-hash", "a": 31,
+                           "b": 17, "seed_bits": 20,
+                           "window": [0, 5000]})(444))}
+    m = discover_mutated_affine(victim)
+    assert m["family"] == "affine-31-17" and m["parameter"] == 444
+    # F3 three herds solve a small instance
+    from platforms.interval_lab.herds import three_herd
+    from platforms.interval_lab.solvers import make_lab_puzzle as _mk22
+    secret, pub, lo, hi = _mk22(18)
+    found, _, _ = three_herd(pub, lo, hi)
+    assert found == secret
+    # F4 fast segwit matches reference and BIP vectors
+    from platforms.recovery_workbench.fastsegwit import (
+        bip84_address_fast,
+        bip86_address_fast,
+    )
+    vec = ["abandon"] * 11 + ["about"]
+    assert bip84_address_fast(vec) == \
+        "bc1qcr8te4kr609gcawutmrza0j4xv80jy8z306fyu"
+    assert bip86_address_fast(vec) == \
+        "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"
+    # F5 timing dominates coverage for the passive segment
+    from platforms.adversarial_econ.passive import (
+        run_passive_intervention,
+    )
+    early = run_passive_intervention(coverage=0.5, intervention_day=90)
+    late = run_passive_intervention(coverage=0.5, intervention_day=150)
+    assert early["passive_saved_pct"] > late["passive_saved_pct"] + 10
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -603,4 +652,5 @@ if __name__ == "__main__":
     test_flagship_round19()
     test_flagship_round20()
     test_flagship_round21()
+    test_flagship_round22()
     print("all lab tests passed")

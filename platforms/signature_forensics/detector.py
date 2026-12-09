@@ -12,6 +12,13 @@ with the naive LLL, and small-nonce cases were reported OK);
 at ~0.4 s per attempt it belongs in the pipeline. The
 calibration rule is unchanged - the HNP stage only speaks
 when it produces a verified key.
+
+Detector v4 (Round 22) adds the unknown-bound ladder as the
+final stage: cases whose bias bound is not the screening
+bound (2^160) are retried across the 16-bit ladder, plain and
+shifted, until a verified key appears. This is the stage
+that catches real-world cases, which never announce their
+bound.
 """
 from labcore.crypto import N, address_of, recover_from_nonce_reuse
 
@@ -68,6 +75,33 @@ def analyze_case(case: dict) -> dict:
             recovered = candidate
             findings.append(("CRITICAL",
                              "known-MSB nonce leakage (HNP); key recovered and verified"))
+    if recovered is None and len(sigs) >= 5:
+        # Detector v4 (Round 22): unknown-bound ladder. Real
+        # cases do not announce their bias bound; when the
+        # fixed-bound stages miss, climb the ladder (and, for
+        # leaked cases, the shifted ladder) until a verified
+        # key appears or the ladder runs out.
+        from .unknown_bound import LADDER, recover_unknown_bound
+        target = address_of(case["priv"])
+        candidate, _bits = recover_unknown_bound(sigs, target)
+        if candidate is None and "known" in case:
+            try:
+                pairs = shift_signatures(sigs, case["known"])
+                for bits in LADDER:
+                    bound = 2 ** bits
+                    reduced = lll_fast(build_shifted_lattice(pairs, bound))
+                    candidate = extract_from_pairs(reduced, pairs, bound)
+                    if candidate is not None and \
+                            address_of(candidate) == target:
+                        break
+                    candidate = None
+            except Exception:
+                candidate = None
+        if candidate is not None and address_of(candidate) == target:
+            recovered = candidate
+            findings.append(("CRITICAL",
+                             "biased nonce, bound unknown (HNP ladder); "
+                             "key recovered and verified"))
     high_s = sum(1 for _, s, _ in sigs if s > N // 2)
     if high_s and recovered is None:
         findings.append(("INFO", f"{high_s} high-S signature(s); malleability only"))
