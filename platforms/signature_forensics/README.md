@@ -5,6 +5,10 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- `bkz_wide.py` — the progressive ladder widened to beta
+  16, measured at the (2^240, 17) frontier: rescued 1/4
+  plain-LLL failures at ~57 s per attempt; past beta 12
+  block size is not the binding constraint here
 - `schnorr.py` — the detector's second scheme: Schnorr
   sign/verify and nonce-reuse recovery (one modular
   inverse; the failure is scheme-independent)

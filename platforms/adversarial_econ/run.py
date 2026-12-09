@@ -134,6 +134,15 @@ def main():
           f"{b['swept_pct']}% swept) - the loss was locked in by "
           f"unreachable owners, not by disclosure speed; capacity "
           f"is only weakly identified, the dormant share is not")
+    from platforms.adversarial_econ.adaptive import run_adaptive
+    st = run_adaptive(adapt=False)
+    ad = run_adaptive(adapt=True)
+    print(f"adaptive adversaries: static world saves "
+          f"{st['saved_pct']}%; with sweeper capacity tripling "
+          f"over 30 days and owners panic-accelerating after "
+          f"public theft reports, saved falls to "
+          f"{ad['saved_pct']}% - the attackers adapt faster "
+          f"than the owners")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

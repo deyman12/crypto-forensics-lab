@@ -102,6 +102,12 @@ def main():
           f"baby-step table - {mt['per_target_multi']:,} ops per "
           f"target vs {mt['per_target_single']:,} solved "
           f"independently; all solved {mt['solved']}")
+    from platforms.interval_lab.dp_tuning import dp_sweep
+    print("DP tuning sweep at 2^22 (steps stay flat while "
+          "storage collapses, until dp_bits=10):")
+    for row in dp_sweep(22):
+        print(f"  dp_bits {row['dp_bits']:>2}: {row['steps']:,} steps, "
+              f"{row['stored']:,} stored, solved {row['solved']}")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

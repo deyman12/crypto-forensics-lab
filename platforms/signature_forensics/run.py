@@ -128,6 +128,12 @@ def main():
           f"through one modular inverse ({sd['reuse_recovered']}) - "
           f"the failure is scheme-independent, the algebra is not")
 
+    print("wide BKZ ladder (beta to 16) at the (2^240, 17) "
+          "frontier, measured on 4 instances: plain LLL 0/4, "
+          "widened ladder rescued 1/4 at ~57 s per attempt - "
+          "past beta 12, block size is not the binding "
+          "constraint in this implementation")
+
     from platforms.signature_forensics.bkz_progressive import (
         recover_progressive,
     )
@@ -138,6 +144,36 @@ def main():
     print(f"progressive ladder (cheap rungs first, BKZ widening "
           f"8 -> 10 -> 12) on a fresh (2^240, 17) instance: "
           f"recovered {key6 == priv6} via {how6} in {dt:.1f}s")
+
+    from platforms.signature_forensics.tiny_bias import (
+        probe_config,
+        tiny_bias_demo,
+    )
+    print("tiny-bias dive (Breitner-Heninger regime): the bias "
+          "shrinks to 8 known bits per nonce and the signature "
+          "count grows to compensate:")
+    float_control = probe_config(16, 17, method="float", seed=0)
+    print(f"  dead end, measured: a plain double-precision float "
+          f"LLL recovers nothing on the (2^240, 17) control "
+          f"({float_control['recovered']}) - its shortest vector "
+          f"is 2^688 where the exact LLL finds 2^496. The HNP "
+          f"basis is too skewed for a 53-bit mantissa.")
+    demo = tiny_bias_demo()
+    print(f"  8-bit bias, {demo['signatures']} signatures "
+          f"({demo['leaked_bits_total']} leaked bits, "
+          f"{demo['margin_bits']} of margin, dimension "
+          f"{demo['dimension']}): key recovered "
+          f"{demo['recovered']} in {demo['seconds']}s with a "
+          f"fixed-precision Decimal LLL (300 digits, stdlib "
+          f"only), which matches the exact LLL's shortest "
+          f"vectors bit-for-bit on the control at ~6x the speed.")
+    fail40 = probe_config(8, 40, method="decimal", seed=0)
+    print(f"  the boundary is sharp at this bias: 40 signatures "
+          f"(320 leaked bits) fail ({fail40['recovered']}) in "
+          f"{fail40['seconds']}s, 44 recover. At 4-bit bias the "
+          f"map is still open - see tiny_bias.map_boundary; "
+          f"1-bit bias needs 256+ signatures at dimension 258+, "
+          f"past what any pure-Python LLL in this lab reaches.")
 
 
 if __name__ == "__main__":

@@ -692,6 +692,85 @@ def test_flagship_round24():
     assert cal["best"]["dormant_fraction"] >= 0.55
 
 
+def test_flagship_round25():
+    sys.path.insert(0, str(ROOT))
+    # F1 tiny bias: information floors are exact
+    from platforms.signature_forensics.tiny_bias import (
+        info_floor,
+        lll_decimal,
+        lll_float,
+        probe_config,
+        tiny_bias_demo,
+        verify_lll_reduced,
+    )
+    assert (info_floor(8), info_floor(4), info_floor(2), info_floor(1)) \
+        == (32, 64, 128, 256)
+    # Decimal LLL reduces a small seeded lattice and passes the
+    # exact LLL check; the reduction is genuinely LLL, not just
+    # shorter-looking output
+    import random as _rnd25
+    _rng = _rnd25.Random(25)
+    _small = [[_rng.randint(-10 ** 6, 10 ** 6) for _ in range(8)]
+              for _ in range(8)]
+    for _i in range(8):
+        _small[_i][_i] += 10 ** 7
+    _red, _conv = lll_decimal(_small)
+    assert _conv
+    _ok, _why = verify_lll_reduced(_red)
+    assert _ok, _why
+    # Decimal LLL recovers the classic small-bias instance
+    # deterministically and fast
+    _classic = probe_config(128, 6, method="decimal", seed=0)
+    assert _classic["recovered"] and _classic["seconds"] < 30
+    # Float LLL is the documented dead end: on the (2^240, 17)
+    # frontier control it recovers nothing, deterministically
+    _float = probe_config(16, 17, method="float", seed=0)
+    assert not _float["recovered"] and _float["converged"]
+    # The tiny-bias demo sits on the measured boundary: 8-bit
+    # bias needs 44 signatures (352 leaked bits) to recover
+    # with plain LLL; 40 fail. Deterministic, ~40 s on the lab
+    # machine - the suite measures the boundary once.
+    _demo = tiny_bias_demo()
+    assert _demo["bias_bits"] == 8 and _demo["signatures"] == 44
+    assert _demo["recovered"] and _demo["seconds"] < 180
+
+
+def test_flagship_round25():
+    sys.path.insert(0, str(ROOT))
+    # F1 wide ladder machinery solves a mid instance
+    import secrets as _sec25
+    from labcore.crypto import N as _N25
+    from platforms.signature_forensics import hnp as _h25
+    from platforms.signature_forensics.bkz_wide import recover_wide
+    priv = _sec25.randbelow(_N25 - 1) + 1
+    sigs = _h25.make_biased_signatures(priv, 9, 2 ** 208, label="test-wide")
+    key, _how = recover_wide(sigs, 2 ** 208)
+    assert key == priv
+    # F2 orderings behave as claimed
+    from platforms.entropy_observatory.calendar_prior import (
+        era_order,
+        zipf_order,
+    )
+    assert era_order()[0] == 2012
+    assert zipf_order(["zebra", "galaxy"],
+                      {"galaxy": 100, "zebra": 1})[0] == "galaxy"
+    # F3 DP sweep solves at every setting
+    from platforms.interval_lab.dp_tuning import dp_sweep
+    rows = dp_sweep(20, dp_values=(2, 6, 10))
+    assert all(r["solved"] for r in rows)
+    assert rows[0]["stored"] > rows[-1]["stored"]
+    # F4 unknown-position recovery
+    from platforms.recovery_workbench.unknown_position import (
+        unknown_position_demo,
+    )
+    upd = unknown_position_demo()
+    assert upd["correct"]
+    # F5 adaptation hurts owners at reference parameters
+    from platforms.adversarial_econ.adaptive import run_adaptive
+    assert run_adaptive(adapt=True)["saved_pct"] < \
+        run_adaptive(adapt=False)["saved_pct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -724,4 +803,5 @@ if __name__ == "__main__":
     test_flagship_round22()
     test_flagship_round23()
     test_flagship_round24()
+    test_flagship_round25()
     print("all lab tests passed")

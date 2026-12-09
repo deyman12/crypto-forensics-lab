@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `calendar_prior.py` — search orderings: calendar eras
+  by deployment plausibility, human secrets by Zipf
+  frequency; ordering is free budget
 - `mtclone.py` — MT19937 state cloning by untempering:
   624 outputs determine the state, the continuation is
   predicted exactly (the Milk Sad family, demonstrated)

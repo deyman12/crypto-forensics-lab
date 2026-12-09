@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `adaptive.py` — adaptive adversaries: sweeper capacity
+  tripling plus owner panic still nets fewer saved
+  (27.9% vs 32.6%) - attackers adapt faster
 - `incident.py` — stylized calibration to the documented
   hardware-wallet incident: ~86% swept despite a day-2
   fix requires a ~70% dormant share; capacity weakly

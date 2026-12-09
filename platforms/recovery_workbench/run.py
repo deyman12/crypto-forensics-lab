@@ -132,6 +132,16 @@ def main():
           f"{pd['candidates']} candidates - the 25th word is a "
           f"dictionary problem, not a keyspace problem")
 
+    from platforms.recovery_workbench.unknown_position import (
+        unknown_position_demo,
+    )
+    upd, dt = timed(unknown_position_demo)
+    print(f"unknown-position recovery: one mis-transcribed word "
+          f"at an unknown slot - '{upd['recovered_word']}' found "
+          f"at position {upd['position']} after "
+          f"{upd['derivations']} derivations in {dt:.0f}s "
+          f"(~12x the known-position cost, as priced)")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

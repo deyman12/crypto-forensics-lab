@@ -172,6 +172,12 @@ def main():
           f"({md['all_match']}) - the Milk Sad family is insecure "
           f"even before its 32-bit seed is considered")
 
+    from platforms.entropy_observatory.calendar_prior import era_order
+    print(f"calendar prior: timestamp-era search order "
+          f"{era_order()} - the replay budget visits plausible "
+          f"creation eras first; frequency (Zipf) ordering does "
+          f"the same for human-chosen secrets")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

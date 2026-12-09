@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `dp_tuning.py` — dp_bits swept at 2^22: steps flat
+  while storage collapses 2,354 -> 45 (dp 2 -> 8); the
+  turn comes at dp_bits=10
 - `multitarget.py` — multi-target BSGS: one baby-step
   table amortized across targets (~2x per-target saving
   at 4 targets)

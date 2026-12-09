@@ -16,6 +16,9 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `unknown_position.py` — one mis-transcribed word at an
+  unknown position: recovered after 1,046 derivations
+  (~12x the known-position cost)
 - `passphrase.py` — BIP39 passphrase (25th word) recovery
   against a candidate list and a known owner address
 - Batched leaf derivation in `fastsegwit.py`
