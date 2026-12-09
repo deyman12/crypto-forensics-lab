@@ -1,0 +1,773 @@
+---
+layout: default
+title: Module Index
+---
+
+# Module Index
+
+Every code module in the lab, in one place: what it does, its
+headline measured numbers, and the page that documents it in
+detail. Use this page to find where a number comes from, or
+where a behaviour lives, without grepping the tree.
+
+## Totals
+
+- **Unified CLI** — `main.py`, 7 subcommands, 25 registered
+  entries (17 experiments + 3 companions + 5 flagship
+  platforms)
+- **`labcore/`** — 8 modules + `__init__.py` and `README.md`
+- **`tools/`** — 3 scripts
+- **`experiments/`** — 17 experiments + 3 companions =
+  20 runnable scripts
+- **`platforms/`** — 5 packages, 97 modules + 5 `__init__.py`
+  files (102 Python files in total)
+- **Grand total — 128 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 31 test functions)
+
+Timings below are measured on the lab's development machine
+unless stated otherwise; the audit log at the bottom of this
+page records what Round 28 re-measured on a second machine
+and where the two disagree. Counts (candidates, survivors,
+steps, signatures) are deterministic and machine-independent.
+
+## The unified CLI — `main.py`
+
+The single entry point. It never reimplements an experiment:
+it launches the same scripts listed below, streams their
+output live, and reports status and elapsed time.
+
+- **7 subcommands** — `menu`, `list`, `info`, `run`,
+  `search`, `suite`, `doctor`
+- **25 registered entries** — verified by
+  `python3 main.py doctor` (25/25 present and parsing)
+- **3 suites** — `quick` (00, 01, 02, 04, 09, 12, 16;
+  ~5 seconds), `core` (quick + 03, 05, 07, 08, 10, 11;
+  ~1 minute), `all` (every entry; ~10 minutes)
+- **Documented in** — [Usage Guide](usage.md),
+  [Unified CLI](cli.md)
+
+## `labcore/` — the shared foundation
+
+Dependencies point down: platforms import from `labcore`,
+experiments import from `tools/`, and `labcore` imports from
+nobody in this repository except the verified primitives it
+re-exports.
+
+- **`bench.py`** — Timing helpers that record what a run
+  actually cost. Used by every platform `run.py` for its
+  printed timings.
+- **`bip.py`** — BIP39/BIP32 helpers, re-exported from
+  Experiment 05. The wordlist, checksum filtering, and seed
+  derivation every recovery module builds on.
+- **`crypto.py`** — secp256k1 primitives re-exported from
+  the verified lab tools, plus `address_of` and `pub_of`.
+  Verified against the canonical test vectors (private key
+  `1` → `1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH`).
+- **`evidence.py`** — Run manifests: parameters, results,
+  environment, input hashes. A run that cannot show its
+  inputs is not evidence.
+- **`fastpub.py`** — Jacobian-coordinate public-key
+  derivation, ~4x faster than the affine reference on
+  full-size scalars (re-benchmarked in the Flagship 2 run:
+  2.7 ms vs 9.9 ms per candidate conversion). Powers the
+  fast paths in Flagships 2 and 4.
+- **`populations.py`** — Deterministic labelled synthetic
+  populations (strong / weak slices) for the hunting and
+  disclosure experiments.
+- **`rng.py`** — Registry of weak-generator families
+  (brainwallet, MWC1616, LCG32, counter-hash) with their
+  historical cases. Flagship 2's `families.py` builds its
+  candidate spaces from this registry.
+- **`stats.py`** — Mean, standard deviation, approximate
+  95% intervals for repeated runs and Monte Carlo output.
+
+## `tools/` — verified primitives
+
+- **`secp256k1_lab.py`** — The cryptographic ground truth:
+  point arithmetic, keys, hash160, Base58Check, P2PKH
+  addresses, WIF, ECDSA signing with caller-chosen nonce,
+  algebraic key recovery from nonce reuse. Verified against
+  canonical test vectors; deliberately does not normalize
+  `s` to low-S (the policy lives in callers).
+- **`keyspace_calculator.py`** — Experiment 00's calculator:
+  2^256 ≈ 1.16 × 10^77 keys; ~1.8 × 10^66 years at
+  2,000 keys/s, ~2.4 × 10^58 years at 150 billion keys/s;
+  2^32 in 28.6 ms, 2^48 in ~31 minutes, 2^66 in ~15.6 years
+  at the industrial rate.
+- **`flake_hunt.py`** — CI flake hunt: 36 executions across
+  11 probabilistic test functions, zero local failures; the
+  ladder tests it hardened use bounded retries.
+
+## Experiments 00–16
+
+Each experiment is a self-contained, runnable answer to one
+question, with its own README and its own page under
+[Experiments](experiments/index.md).
+
+### Foundations
+
+- **00 — Keyspace Math** (`tools/keyspace_calculator.py`)
+  — The arithmetic of exhausting 2^256. 2^32 in ~24 days at
+  browser rate; 2^256 in ~1.8 × 10^66 years. Page:
+  [00](experiments/00-keyspace-math.md).
+- **01 — Weak-Wallet Simulator**
+  (`experiments/01-weak-wallet-simulator/simulator.py`) —
+  5 of 5 synthetic weak wallets recovered in ~2.7 s
+  (4 brainwallets by dictionary, 1 toy-PRNG wallet by seed
+  sweep 1000–1999). Page:
+  [01](experiments/01-weak-wallet-simulator.md).
+- **02 — Nonce-Reuse Auditor**
+  (`experiments/02-nonce-reuse-auditor/auditor.py`) — Two
+  signatures with nonce 987654321 surrender the key exactly;
+  recovered key verifies against
+  `1HPKDBChKN4p66ppDoaFurWnwqWssqgKjv`. Page:
+  [02](experiments/02-nonce-reuse.md).
+- **03 — Randstorm Mini**
+  (`experiments/03-randstorm-mini/randstorm_mini.py`) — A
+  timestamp-seeded MWC1616 wallet replayed: secret timestamp
+  1325376777 found after 1,778 candidates (~18 s). Page:
+  [03](experiments/03-randstorm-mini.md).
+- **03b — MWC1616 Entropy Audit**
+  (`experiments/03-randstorm-mini/entropy_audit.py`) —
+  Top-byte chi-square over 65,536 seeds ≈ 0.0 (counts
+  255–257, expected 256); 15 of 1,000,000 seeds match the
+  top 16 bits of one output (theory ≈ 16); the full first
+  output identifies the seed uniquely. Page: inside
+  [03](experiments/03-randstorm-mini.md).
+- **04 — Interval ECDLP**
+  (`experiments/04-interval-ecdlp/interval_solver.py`) —
+  BSGS solves 2^24 in 3,968 ops (0.11 s) and 2^30 in
+  31,743 ops (0.86 s, vs ~268M brute-force average);
+  Kangaroo solves 2^22 in 4,332 steps (0.28 s). Page:
+  [04](experiments/04-interval-ecdlp.md).
+
+### Recovery and generation failures
+
+- **05 — Own-Mnemonic Recovery**
+  (`experiments/05-own-mnemonic-recovery/recover_mnemonic.py`)
+  — One missing word: 2,048 candidates, 114 checksum
+  survivors, found after 110 derivations in ~3.5 s. Page:
+  [05](experiments/05-mnemonic-recovery.md).
+- **05b — Two-Word Mnemonic Timing**
+  (`experiments/05-own-mnemonic-recovery/two_word_timing.py`)
+  — Stage A: 4,194,304 pairs → 261,955 survivors, 10.6 s
+  reference / 3.9 s fast; Stage B executed in full:
+  pair found at survivor #244,427 in 1,768.3 s (~29.5 min)
+  parallel; 3 missing words → ~5.4 × 10^8 survivors,
+  impractical. Page: inside
+  [05](experiments/05-mnemonic-recovery.md).
+- **06 — Deterministic Seed Fallback**
+  (`experiments/06-deterministic-seed-fallback/yasmarang_model.py`)
+  — Yasmarang ported exactly: hard-coded stream
+  byte-identical on every simulated device; SysTick-seeded
+  regime replayed over 0–2999, secret value 1234 found
+  exactly (~45 s); lab device address
+  `1KSe3i2ZpejjTRBwasRH6WFeRuTxFvrC9u`. Page:
+  [06](experiments/06-deterministic-seed-fallback.md).
+- **10 — Brain Drain**
+  (`experiments/10-brain-drain/brain_drain.py`) — Single
+  word `galaxy` at candidate 760 (7.7 s); famous quote
+  `to be or not to be` at candidate 1; word pair
+  `arrive comic` at candidate 2,038 of 40,000 (20.2 s).
+  Page: [10](experiments/10-brain-drain.md).
+- **11 — Vanity Cost**
+  (`experiments/11-vanity-cost/vanity_lab.py`) — Prefix
+  `B` in 26 tries, `Bi` in 1,059 tries at ~100 keys/s;
+  ×58 cost per additional character. Page:
+  [11](experiments/11-vanity-cost.md).
+- **12 — Burn Address**
+  (`experiments/12-burn-address/burn_maker.py`) —
+  `17KrNWL7xYasQpwoiA6VgMwYxrPy6nSn5Y` built from the ASCII
+  payload `EaterAddressDontSend`; Base58Check round trip
+  verified; no private key exists. Page:
+  [12](experiments/12-burn-address.md).
+
+### Search and seizure dynamics
+
+- **07 — Kangaroo Benchmark**
+  (`experiments/07-kangaroo-benchmark/benchmark.py`) — Per
+  +4 bits: brute force ×16, BSGS operations ×4 exactly.
+  BSGS 992 / 3,968 / 15,872 ops at 2^20 / 2^24 / 2^28;
+  Kangaroo 3,120 / 5,016 / 20,911 ops. Page:
+  [07](experiments/07-kangaroo-benchmark.md).
+- **08 — Mempool Sweeper Simulation**
+  (`experiments/08-mempool-sweeper-sim/mempool_sim.py`) —
+  Bots at t+2 s and t+9 s beat the owner (t+1800 s) to a
+  known weak address; claim race: bot solves the 2^22 model
+  interval in 0.32 s inside one block window and outbids.
+  Page: [08](experiments/08-mempool-sweeper.md).
+- **09 — Scanner Audit**
+  (`experiments/09-scanner-audit/scanner_audit.py`) — Case
+  A (nonce reuse) CRITICAL with verified key; case B
+  (3 forced high-S signatures) INFO only; case C (clean)
+  OK. Page: [09](experiments/09-scanner-audit.md).
+- **13 — HNP Lattice**
+  (`experiments/13-hnp-lattice/hnp_lattice.py`) — Exact
+  pure-Python LLL recovers the key from 6 signatures with
+  nonces < 2^128 in 29.0 s (CI config: < 2^160, 5
+  signatures, 13.5 s). The naive LLL is kept deliberately
+  as the historical record; Flagship 1's fast LLL solves
+  the 2^160 case in 0.4 s. Page:
+  [13](experiments/13-hnp-lattice.md).
+- **14 — Dormant Reality Check**
+  (`experiments/14-dormant-reality-check/dormant_reality.py`)
+  — 0 hits in 4,000 random keys against 2,000 funded
+  addresses (42 s); phrase hunt finds 10 of 10 planted
+  weak wallets in 0.2 s and 0 strong ones; real-world
+  expectation at 150B keys/s: ~5.3 × 10^21 years for one
+  random hit. Page:
+  [14](experiments/14-dormant-reality-check.md).
+- **14b — Hunter Tournament**
+  (`experiments/14-dormant-reality-check/hunter_tournament.py`)
+  — Four strategies against a labelled population of 1,530:
+  random 0, phrases 15, seeds 10, interval 5 found; 0 of
+  1,500 strong wallets taken by any strategy. Page: inside
+  [14](experiments/14-dormant-reality-check.md).
+- **15 — Unknown-Weakness Discovery**
+  (`experiments/15-unknown-weakness-discovery/discovery_sim.py`)
+  — 812 wallets hide 12 from a secret flawed-device class.
+  Phase 1 (known playbook): 6,864 candidates, no match
+  (56 s). Phase 2 (new hypothesis, UID ⊕ timer): match at
+  candidate 641. Phase 3: 12 of 12 flawed recovered, 0 of
+  800 strong (38 s). Page:
+  [15](experiments/15-unknown-weakness.md).
+- **16 — Disclosure Race**
+  (`experiments/16-disclosure-race/disclosure_race.py`) —
+  10,000 vulnerable wallets, 365 days, 12 runs per
+  scenario. Saved share: A (coordinated, patch day 90)
+  39.7%; B (patch 30 days late) 16.0%; C (leak day 60)
+  35.1%; D (silence) 0.0% saved, 47.5% still at risk.
+  Page: [16](experiments/16-disclosure-race.md).
+
+## F1 — Signature Forensics (`platforms/signature_forensics/`)
+
+Evidence-based ECDSA auditing: a case is CRITICAL only when
+a key is recovered and verified against its address.
+Headline: detector v4 precision/recall **1.00** on a
+20-case corpus (TP 12, FP 0, FN 0, TN 8). Full write-up:
+[Flagship Platforms](platforms.md).
+
+- **`corpus.py`** — Synthetic ECDSA signature corpus with
+  ground-truth labels: reuse, high-S, small-nonce,
+  leaked-MSB, clean; 4 cases per kind, 20 total.
+- **`detector.py`** — Evidence-based signature analysis
+  (v4: v3 stages + unknown-bound ladder). Flags a case
+  CRITICAL only on a recovered, address-verified key.
+- **`evaluator.py`** — Precision/recall of CRITICAL
+  findings against recoverable-in-principle ground truth.
+  Measured: 1.00 / 1.00 on the 20-case corpus.
+- **`hnp.py`** — HNP recovery stage (Experiment 13 as a
+  platform module). 5 signatures with nonces < 2^160
+  recover the key.
+- **`fastlattice.py`** — Incremental exact LLL (Cohen GTM
+  138, Algorithm 2.6.3). ~33x the naive version: the
+  2^160 case in **0.4 s** (naive: ~13–18 s); reaches
+  (2^208, 7) in 0.9 s, (2^224, 9) in 1.7 s, (2^232, 12)
+  in 3.4 s.
+- **`leak.py`** — Partial-nonce-leakage (known-MSB)
+  variant: full-size nonces, top 96 bits leaked, unknown
+  part 160 bits, 5 signatures → key recovered.
+- **`curve.py`** — HNP success curve across (bound,
+  signature count). Naive LLL: (2^160, 4) 6.2 s,
+  (2^144, 5) 19.0 s, (2^160, 5) 18.4 s, (2^128, 6) 34.9 s
+  per attempt — the record of the naive implementation's
+  scaling, kept as a warning.
+- **`frontier.py`** — The feasibility frontier, measured.
+  (2^232, 12): LLL 2/2. (2^240, 17) with 272 leaked bits:
+  plain LLL 1/2 in the sampled run; across sampled
+  instances the full ladder recovers roughly three
+  quarters vs roughly one third for plain LLL alone.
+  (2^240, 12) with 192 leaked bits is impossible in
+  principle.
+- **`multistart.py`** — Multi-start LLL with randomized
+  unimodular preconditioning. A fresh (2^240, 17)
+  instance recovered via re-basing in 13.6 s — each
+  re-basing is a new lottery ticket at full price.
+- **`bkz.py`** — BKZ with projected-block enumeration
+  (teaching-scale, beta ≤ 8), composed with the rescue
+  in the recovery ladder.
+- **`bkz_progressive.py`** — Progressive BKZ: widening
+  block sizes, shrinking radius; cheap rungs first.
+  A fresh (2^240, 17) instance recovered via combo rescue
+  in 8.7 s.
+- **`bkz_wide.py`** — Wider BKZ ladder to beta 16:
+  measured on 4 frontier instances, plain LLL 0/4,
+  widened ladder rescued 1/4 at ~57 s per attempt —
+  past beta 12, block size is not the binding constraint
+  in this implementation.
+- **`hnp_many.py`** — Many signatures, tiny bias: the
+  scaling wall. Dimension 12 (32-bit bias, 10 sigs)
+  recovers in ~16 s; dimension 22 exceeds a 110 s window;
+  dimension 36 (8-bit bias, 34 sigs) runs 341 s on the
+  development machine and does NOT recover — the
+  exact-arithmetic wall sits between dimension ~20 and 36.
+- **`phase_map.py`** — The HNP phase map: smallest
+  recovering signature count vs the information floor
+  ceil(256 / bias bits). Measured: 64-bit bias 5 vs floor
+  4; 32-bit bias 9 vs floor 8; 16-bit bias 18 vs floor 16
+  (the platform's demo grid steps 17/20/24, so its
+  printed row reports 20). The boundary sits one
+  signature above the floor at 64- and 32-bit bias, two
+  above at 16-bit bias.
+- **`tiny_bias.py`** — Tiny-bias HNP, the
+  Breitner–Heninger regime. 8-bit bias recovers at 44
+  signatures (352 leaked bits, dimension 46, ~40 s) and
+  fails at 40; 4-bit bias fails at 68, 76, and 84
+  signatures (up to 80 bits of margin, 111–210 s each);
+  2-bit bias fails at 136 signatures (653 s); 1-bit bias
+  needs 272+ signatures at dimension 274+, probe timed
+  out at the 25-minute time box. Full map:
+  `tiny_bias_boundary.json`. The fixed-precision Decimal
+  LLL (300 digits) matches the exact LLL's shortest
+  vectors bit-for-bit on the control at ~6x the speed;
+  the double-precision float LLL is a measured dead end
+  (shortest vector 2^688 vs 2^496 on the control).
+- **`unknown_bound.py`** — HNP recovery when the nonce
+  bound is not known. The 16-bit ladder settles above the
+  true bound (2^208 vs true 2^200) with a verified key.
+- **`schnorr.py`** — Schnorr signature forensics, the
+  detector's second scheme. Signatures verify; nonce
+  reuse surrenders the key through one modular inverse —
+  the failure is scheme-independent.
+- **`run.py`** — Flagship 1 runner: corpus → detector
+  evaluation → HNP stage → frontier → BKZ ladders →
+  phase map → tiny-bias dive. Long run (~2–3 min on the
+  development machine).
+
+## F2 — Weak Entropy Observatory (`platforms/entropy_observatory/`)
+
+Hypothesis-driven weak-generator discovery over synthetic
+populations. Headline: discovery loop finds an unknown-family
+victim in **4.4 s** over 1,628 candidates; randomized blind
+trials find 4/4 planted families with zero false discoveries.
+Full write-up: [Flagship Platforms](platforms.md).
+
+- **`families.py`** — Candidate spaces for each registered
+  generator family, built from `labcore.rng`.
+- **`population.py`** — Configurable synthetic populations:
+  200 strong + planted weak slices per run.
+- **`discovery.py`** — Hypothesis testing against victim
+  public keys. Reference conversion ~12 ms per candidate;
+  fast Jacobian path ~3 ms (re-benchmarked in the F2 run:
+  affine 9.9 ms vs Jacobian 2.7 ms). The 1,628-candidate
+  loop runs in 4.4 s on the fast path.
+- **`prioritize.py`** — Evidence-based hypothesis
+  prioritization with transparent point scores.
+- **`bayes.py`** — Naive-Bayes posterior ranking with
+  stated priors (e.g. device-model + creation-window
+  evidence → device-prng 50%, mwc1616-timestamp 25%,
+  lcg32 21%).
+- **`dsl.py`** — Generator families defined as data (a
+  small DSL), compiled at runtime; families that never
+  existed in code can still be tested.
+- **`adaptive.py`** — Adaptive budget allocation from the
+  Bayes posterior. On an MWC victim 900 s into the window
+  the fixed plan misses; the posterior-sized plan finds
+  it after 901 candidates.
+- **`sequential.py`** — Sequential adaptive discovery
+  (iterative deepening with posterior re-ranking): finds
+  an LCG victim the fixed plan misses, after 4,201
+  candidates.
+- **`distributed.py`** — Simulated distributed discovery,
+  one worker per family: found by lcg32 at wall-step
+  1,550 with 2,351 total candidates.
+- **`trials.py`** — Randomized-flaw discovery trials with
+  false-discovery control: 4/4 planted families correctly
+  identified; false discovery on a strong victim: none.
+- **`batch.py`** — Batch census with Montgomery batch
+  inversion: a documented negative result — 0.99x on the
+  development machine (1.01x on re-run), i.e. no speedup;
+  after Jacobian arithmetic, inversion is no longer the
+  bottleneck.
+- **`hybrid.py`** — Phase-2 discovery: when the registered
+  families all fail, the DSL phase finds an affine-hash
+  victim in 3,123 total candidates.
+- **`mutate.py`** — Learned templates: mutating the
+  families that failed. An MSVC-constants LCG victim is
+  found by the constants table after 13,334 candidates.
+- **`mutate2.py`** — Mutation, second family: affine-hash
+  coefficients. The a=31, b=17 victim is found after 445
+  candidates.
+- **`mutate3.py`** — Mutation, third family: counter-hash
+  salts. A victim salted with `'x1'` is found by salt
+  mutation after 7,000 candidates.
+- **`mutate4.py`** — Mutation for MWC generators: the
+  multiplier table. The variant pair (18273, 31727) is
+  identified after 1,501 candidates; seeds below 2^16
+  leave the second limb dead (a documented modelling
+  trap).
+- **`mtclone.py`** — Mersenne Twister state cloning by
+  untempering: 624 observed outputs rebuild the full
+  MT19937 state; the next 8 outputs are predicted
+  exactly.
+- **`calendar_prior.py`** — Calendar priors and
+  frequency-ordered candidates: timestamp-era order
+  [2012, 2013, 2014, 2011, 2015]; Zipf ordering for
+  human-chosen secrets.
+- **`decoys.py`** — Decoy sets: single-hit discovery stops
+  at `'decoy-lcg'` and misattributes the set; confirmed
+  discovery attributes per family (`decoy-lcg` 777,
+  `decoy-counter` 2222) with 0 unexplained.
+- **`run.py`** — Flagship 2 runner: population census +
+  discovery loop + trials + mutation demos. ~50 s on the
+  development machine.
+
+## F3 — Interval Solver Laboratory (`platforms/interval_lab/`)
+
+BSGS and Pollard's Kangaroo, measured rather than asserted.
+Headline: empirical scaling exponents BSGS **0.475**,
+Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
+0.473 / 0.458). Full write-up:
+[Flagship Platforms](platforms.md).
+
+- **`solvers.py`** — Interval solvers, re-exported from
+  Experiment 04 (BSGS + teaching Kangaroo).
+- **`benchmark.py`** — Repeatable solver benchmark with
+  per-width summaries; the data `scaling_fit.py` fits.
+- **`tradeoff.py`** — Tuned BSGS: the baby-step size m
+  trades memory against time. At width 2^22: m=512 →
+  2,027 ops; m=2048 → 2,426 ops; m=8192 → 8,286 ops.
+- **`scaling_fit.py`** — Empirical scaling fit of
+  log2(time) vs bits: BSGS slope 0.475, Kangaroo 0.46
+  (re-fit 0.473 / 0.458) vs theory 0.5.
+- **`model.py`** — Keyspace pricing model, re-exported
+  from Experiment 00 (28.6 ms at 2^32, 15.6 years at
+  2^66, 2.446 × 10^58 years at 2^256, at 150B keys/s).
+- **`dp_kangaroo.py`** — Distinguished-points Kangaroo
+  (both herds): width 2^22 solved in 13,871 steps with
+  only 587 points stored.
+- **`dp_sweep.py`** — Distinguished-point parameter sweep:
+  dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
+  steps flat at ~13,871 throughout.
+- **`dp_tuning.py`** — Distinguished-point tuning:
+  storage collapses at flat step cost until dp_bits=10,
+  where steps jump to 17,549 and only 9 points are
+  stored.
+- **`adaptive.py`** — Kangaroo jump-table comparison: the
+  shaped (powers-of-two) table wins some instances and
+  loses others at lab scale — no reliable edge.
+- **`parallel.py`** — Simulated parallel Kangaroo over
+  partitioned intervals: width 2^20 over 4 workers,
+  wall-clock 590 steps.
+- **`multiproc.py`** — Real multi-process Kangaroo over
+  interval partitions: 2 workers, sequential 0.97 s vs
+  parallel 0.43 s — speedup 2.24x on the development
+  machine, 2.47x on re-run.
+- **`dp_server.py`** — Distinguished-point Kangaroo with a
+  shared DP server (van Oorschot–Wiener): herd processes
+  feed one server; solved with 100 tame DPs stored at
+  collision.
+- **`dp_server_mirror.py`** — The van Oorschot–Wiener
+  server with canonical tame storage: solved in 236 wild
+  steps against 400 stored points.
+- **`mirror_dp.py`** — Mirror storage for the
+  distinguished-points Kangaroo: total steps 14,220 →
+  11,190 and 13,663 → 10,643 across two instances, stored
+  points 587 → 530 (~20% fewer total steps).
+- **`herds.py`** — Three herds: a second wild herd buys
+  wall-clock time. Wall steps vs the classic single wild
+  herd: 2,361 → 1,539, 1,759 → 977, 3,501 → 769 — down
+  ~35–78% at higher total work.
+- **`negation.py`** — Kangaroo with the negation map: a
+  measured failure, kept. The quotient walk cycles — the
+  tame herd visits 110 distinct points in 3,113 steps at
+  2^18 (ratio 0.035).
+- **`negation2.py`** — Negation map, second construction
+  (walk full, store canonical — the mirror trail): solves
+  reliably (classic 2,361/1,759/3,501 wild steps vs mirror
+  2,930/2,383/1,827) but the sqrt(2) step advantage does
+  not materialize at lab scale.
+- **`multitarget.py`** — Multi-target BSGS: 4 targets
+  share one baby-step table — 1,013 ops per target vs
+  2,100 solved independently, ~2x per-target amortization.
+- **`modular.py`** — Kangaroo with partial key
+  information: with the key known modulo 7, the
+  residue-class Kangaroo solves in 3,344 total ops vs
+  4,332 classic — the sqrt(m) gain, minus tame-herd
+  overhead, nets ~23%.
+- **`run.py`** — Flagship 3 runner: solver scaling +
+  keyspace pricing. ~10 s on the development machine.
+
+## F4 — Own-Wallet Recovery Workbench (`platforms/recovery_workbench/`)
+
+Owner-side BIP39 recovery, scoped strictly to wallets the
+operator owns. Headline: the two-word pipeline is fully
+measured end to end — Stage A 10.6 s → 3.9 s, full Stage B
+executed to completion (261,955 survivors, pair at
+#244,427 in 1,768.3 s). Full write-up:
+[Flagship Platforms](platforms.md).
+
+- **`estimator.py`** — Feasibility estimation before any
+  recovery search: 1 missing word → 2,048 candidates,
+  ~128 survivors, practical; 2 words → 4,194,304
+  candidates, ~262,144 survivors, ~2.91 h of derivations;
+  3 words → 8,589,934,592 candidates, ~536,870,912
+  survivors, ~5,965 h — impractical.
+- **`mnemonic.py`** — Missing-word recovery for the
+  operator's own lab mnemonic (checksum filtering +
+  one-word recovery). Demo: word #6 blanked, 123 checksum
+  survivors, recovered `'pill'` after 77 derivations in
+  3.7 s.
+- **`paths.py`** — Derivation-path exploration: 12 BIP44
+  paths mapped for a lab phrase.
+- **`stagea.py`** — Fast Stage A: integer-domain checksum
+  filtering. 10.6 s reference → 3.9 s fast on the
+  development machine (14.8 s / 5.5 s on re-run hardware);
+  survivor set asserted identical to the reference
+  filter's: 261,955.
+- **`fastderive.py`** — Fast BIP44 derivation: Jacobian
+  CKD, 33 ms → 9 ms per derivation (three affine scalar
+  multiplications at ~11 ms each → ~3 ms each; re-benchmark
+  on re-run hardware: 48 ms vs 9 ms). Addresses asserted
+  identical to the reference.
+- **`stageb_parallel.py`** — Parallel Stage B across
+  worker processes. Throughput demo: ~175 derivations/s
+  parallel on the development machine (114.2/s on re-run
+  hardware); the full executed sweep averaged ~138/s
+  (244,427 survivors in 1,768.3 s).
+- **`full_stageb.py`** — The complete two-word Stage B,
+  executed to completion as a background job: all 261,955
+  survivors derived, missing words `uphold` + `wasp`
+  found at survivor #244,427 in 1,768.3 s (~29.5 min).
+  Status recorded in `full_stageb_status.json`.
+- **`two_word.py`** — Two-missing-word pipeline: exact
+  Stage A enumeration plus a measured Stage B sample.
+- **`three_word.py`** — Three missing words: an honest
+  framework, not a fake run. Measured slices extrapolate
+  to ~537,878,528 Stage B survivors and ~3.0 h of Stage A
+  over 2,048 slices; the module returns a verdict instead
+  of a fantasy.
+- **`segwit.py`** — SegWit (BIP84) and Taproot (BIP86)
+  address templates, verified byte-exact against the
+  public test vectors.
+- **`fastsegwit.py`** — Fast BIP84/BIP86 derivation:
+  Jacobian CKD for SegWit and Taproot (BIP84 93 ms →
+  49 ms, BIP86 156 ms → 29 ms on first call; seed cache
+  dominates in bulk search).
+- **`taptree.py`** — Taproot script path (BIP341
+  taptree): two-leaf address with verifying control
+  blocks for both leaves.
+- **`multipath.py`** — Multi-path recovery: the owner does
+  not know where the funds sit; searches across
+  derivation paths.
+- **`multipath2.py`** — Multi-format recovery: BIP44 +
+  BIP84 + BIP86 in one search; demo finds the planted
+  BIP84 address.
+- **`passphrase.py`** — BIP39 passphrase (the "25th
+  word") recovery for the owner: a dictionary problem,
+  found at try 6 of 20.
+- **`unknown_position.py`** — One missing word at an
+  unknown position (mis-transcribed word): 1,046
+  derivations to find it.
+- **`words24.py`** — 24-word mnemonics: Stage A measured
+  at 16,232 two-word survivors (vs 261,955 at 12 words);
+  one missing word recovered (`'increase'`) after 6
+  derivations.
+- **`stageb24.py`** — Two-word multi-format Stage B over
+  the 24-word survivor set: full quick-mode run completed,
+  pair `erase` + `age` recovered at survivor 4,891 of
+  16,232 in 413.7 s against a BIP84 target. Status in
+  `stageb24_status.json`.
+- **`audit.py`** — Own-signature audit: exact nonce-reuse
+  detection only, same evidence rule as Flagship 1.
+- **`run.py`** — Flagship 4 runner: estimator + one-word
+  recovery demo + re-benchmarks. ~25 s on the development
+  machine.
+
+## F5 — Adversarial Economics (`platforms/adversarial_econ/`)
+
+What happens *after* a weakness exists: sweepers, owners,
+disclosure timing, and communication. Headline: a late patch
+is the costliest failure; owner word-of-mouth moves the
+saved share from 13.9% to 50.4%. Full write-up:
+[Flagship Platforms](platforms.md).
+
+- **`tournament.py`** — Strategy tournament on synthetic
+  dormant populations (Experiment 14b at platform scale):
+  133 wallets; phrases find 6 brainwallets, seed-replay 4,
+  interval 3, random nothing.
+- **`scenarios.py`** — Disclosure-race scenarios
+  (Experiment 16) with run summaries. Saved share:
+  A 39.7%, B 16.0%, C 35.1%, D 0.0% (47.5% still at
+  risk). Monte Carlo intervals: A 39.7% [39.1, 40.4].
+- **`agents.py`** — Agent-based disclosure race: 2,000
+  individual owners, finite sweeper capacity — saved
+  13.9%, swept 86.0%. The level disagrees with the
+  aggregate model by design; the invariants agree.
+- **`network.py`** — Owner-network effects: each migration
+  notifies 3 peers — saved 50.4% vs the isolated-agent
+  13.9%.
+- **`topology.py`** — Owner-network topology: scale-free
+  saves 50.3%, random contacts 47.1% at the same average
+  degree — hubs help, modestly.
+- **`hub_defense.py`** — Hub-first intervention: top 1%
+  (15 owners) migrated at patch day — saved 52.1% vs
+  50.3% for the plain scale-free race.
+- **`sweep.py`** — Sensitivity over dormant fraction ×
+  patch delay: dormant 20% / delay 0 → 53.1% saved;
+  dormant 40% / delay 30 → 16.0%; dormant 60% /
+  delay 60 → 4.0%.
+- **`calibrate.py`** — Agent model fitted to the aggregate
+  target (scenario A, 39.7%): best fit at sweeper capacity
+  35/day and mean owner delay 7 d → saved 36.8% (error
+  2.9 points); nearby grid cells fit almost as well —
+  parameters are not separately identifiable from one
+  outcome.
+- **`recheck.py`** — Reproducibility audit of every
+  headline number (tolerances ±3–4 points): scenario A
+  39.7%, B 15.8–16.0%, sweep corners 53.1% / 4.0%, agent
+  model 13.9% — all re-derive within tolerance.
+- **`bootstrap.py`** — Monte Carlo intervals for the
+  headline numbers (e.g. agent model at 1,000 wallets:
+  mean 8.5% [7.3, 10.4]).
+- **`competition.py`** — Sweeper competition: one group at
+  90/day saves 46.1%; the same total capacity split across
+  two groups starting together saves the same; staggered
+  starts (second group day 120) save 51.0%.
+- **`segments.py`** — Segmented disclosure: uniform
+  outreach saves 32.6%; segment-targeted outreach saves
+  55.6% (exchange-custodied 719 → 945 saved; passive
+  holders barely move in both worlds).
+- **`passive.py`** — The passive segment: 50% coverage
+  saves 40.4% on day 90, 8.4% on day 110, 2.7% on day
+  120 and later — timing dominates coverage.
+- **`cliff.py`** — The intervention cliff: passive saved
+  share by day at 50% coverage — day 90: 40.4%,
+  day 100: 28.4%, day 110: 8.4%, day 120: 2.7% — the
+  value collapses between day 100 and day 120.
+- **`incident.py`** — Calibration to a documented
+  hardware-wallet incident (stylized): matching ~86%
+  swept despite a day-2 fix requires a dormant share near
+  70% at capacity 240/day (simulated 87.6% swept).
+- **`adaptive.py`** — Adaptive adversaries and panicking
+  owners: static world saves 32.6%; with sweeper capacity
+  tripling over 30 days, saved falls to 27.9%.
+- **`triage.py`** — Value-based triage: a sweeper draining
+  in random order leaves owners 19.9% of the value; the
+  same sweeper triaging by wallet value leaves 8.7% —
+  while the saved count barely moves (20.0% vs 19.3%).
+- **`overlap.py`** — Overlapping disclosures: one
+  disclosure saves 43.9% at capacity 30/day; a second
+  disclosure 30 days later with owner fatigue saves
+  42.7% — fatigue costs ~1.2 points when the pool
+  survives long enough to feel it.
+- **`run.py`** — Flagship 5 runner: mini tournament +
+  disclosure scenarios + all of the above, narrated. ~1
+  min on the development machine.
+
+## Round 28 audit log — number-consistency check
+
+Round 28 re-ran the test suite and the five platform runners
+and re-derived the headline numbers in this page and across
+`docs/`. Counts (candidates, survivors, steps, signatures)
+are deterministic and reproduced exactly wherever re-run.
+Timings are machine-dependent; the development-machine
+figures stand, and re-run figures on slower hardware are
+noted where they differ. Corrections made in this round:
+
+- **`docs/experiments/00-keyspace-math.md`** — Files
+  section listed
+  `experiments/00-keyspace-math/tools/keyspace_calculator.py`,
+  which does not exist. Corrected to
+  `tools/keyspace_calculator.py` (the script the CLI
+  registry actually points to). All other experiment
+  pages' file lists verified against the tree.
+- **`docs/platforms.md` (F4)** — Stage A was cited as
+  "10.3 s → 3.9 s" here but "10.6 s" on the Experiment 05
+  page. Harmonized to **10.6 s → 3.9 s** (the experiment
+  page's figure; both are development-machine measurements
+  of the same reference filter). Re-measured on second
+  hardware: 14.8 s reference / 5.5 s fast, survivors
+  exactly 261,955.
+- **`docs/platforms.md` (F4)** — Stage B parallel rate
+  cited as "~176 derivations/s"; harmonized to **~175/s**,
+  matching `full_stageb.py`'s own docstring. The harder
+  number is the full executed sweep: 244,427 survivors in
+  1,768.3 s ≈ 138/s effective (114.2/s in the demo on
+  re-run hardware).
+- **`docs/platforms.md` (F1)** — The phase map was
+  described as sitting "one signature above the
+  information floor at 64/32/16-bit bias". Verified by
+  direct probe: 64-bit 5 vs floor 4 (+1), 32-bit 9 vs
+  floor 8 (+1), **16-bit 18 vs floor 16 (+2)**. Corrected
+  to one above at 64- and 32-bit bias, two above at
+  16-bit bias. (The platform's demo grid steps 17/20/24,
+  so its printed row reports 20; the `run.py` print text
+  still says "one signature of margin" for the 16-bit row
+  and is flagged for a follow-up fix.)
+- **`docs/platforms.md` (F2)** — Discovery was cited as
+  "19.8 s → 4.4 s". The 4.4 s reproduced exactly on
+  re-run (1,628 candidates, fast path). The 19.8 s was a
+  Round 15 reference measurement (affine ~12 ms per
+  candidate); the F2 run's own re-benchmark now measures
+  affine 9.9 ms vs Jacobian 2.7 ms, i.e. **16.1 s → 4.4 s**
+  for the same loop. Corrected to 16.1 s → 4.4 s.
+- **Three-herd wall steps (Flagship 3)** — The round-22
+  summary cited "~35–75%"; re-measured on two separate
+  runs: 2,361 → 1,539 (34.8%), 1,759 → 977 (44.5%),
+  3,501 → 769 (78.0%). Recorded as **~35–78%** in the
+  `herds.py` entry of this index.
+- **`docs/platforms.md` (F3) and `docs/limitations.md`**
+  — Multi-process Kangaroo speedup cited as "2.24x best
+  case" / range "1.75–2.24x". Re-runs measured 2.24x and
+  **2.47x** on the same hardware. Corrected to 2.47x best
+  case measured, range 1.75–2.47x.
+- **`docs/index.md`, `docs/platforms.md`,
+  `docs/architecture.md`, `docs/_layouts/default.html`** —
+  linked from the new module index (sidebar Reference
+  group, index card, platforms and architecture pages).
+
+Verified without change (re-run reproduced the cited
+figure or fell within stated tolerance):
+
+- Test suite: `python3 tests/test_lab.py` — all 31 test
+  functions pass.
+- CLI registry: `python3 main.py doctor` — 25/25 present
+  and parsing; 17 experiments, 3 companions, 5 platforms.
+- Experiment 00 table: re-derived from
+  `tools/keyspace_calculator.py` row by row.
+- Experiments 01, 03, 03b, 06, 10, 11: deterministic
+  counts reproduced exactly (5/5; 1,778 candidates;
+  chi-square 0.0 and 15 of 1,000,000; SysTick 1234;
+  candidates 760 / 1 / 2,038; tries 26 / 1,059).
+- Experiment 05 / Flagship 4: `full_stageb_status.json`
+  (261,955 survivors, #244,427, 1,768.3 s) and
+  `stageb24_status.json` (4,891 of 16,232, 413.7 s) match
+  the docs exactly; three-word extrapolation
+  ~537,878,528 survivors matches.
+- Experiment 16 / Flagship 5: re-runs give A 39.6–39.9%,
+  B 15.8–16.0%, C 35.1–35.2%, D 0.0% — within the ±3
+  point tolerance in `recheck.py`. All Flagship 5 module
+  figures (segments 32.6% / 55.6%, hub 50.3% → 52.1%,
+  passive cliff 40.4% → 8.4% → 2.7%, triage 19.9% →
+  8.7%, overlap −1.2 points, incident ~70% dormant,
+  adaptive 27.9%) re-derived exactly from the module
+  functions.
+- Flagship 1: detector v4 precision/recall 1.00 on 20
+  cases (TP 12, FP 0, FN 0, TN 8); fast LLL (2^160, 5)
+  0.4 s; frontier (2^232, 12) 2/2; tiny-bias boundary
+  figures match `tiny_bias_boundary.json` row by row;
+  float-LLL dead end 2^688 vs 2^496 reproduced.
+- Flagship 2: affine-mutation victim found in 445
+  candidates; MSVC mutation 13,334; salted counter 7,000;
+  MWC pair (18273, 31727) in 1,501; trials 4/4, zero
+  false discoveries.
+- Flagship 3: DP Kangaroo 13,871 steps / 587 points at
+  2^22; mirror DP 587 → 530 stored; modular 3,344 vs
+  4,332; multi-target 1,013 vs 2,100 ops per target;
+  scaling re-fit 0.473 / 0.458 vs documented 0.475 /
+  0.46 (fit noise over random instances, no change).
+- Batch inversion: documented 0.99x, re-run 1.01x —
+  measurement noise around 1.0x; the conclusion (no
+  speedup) is unchanged, so the recorded figure stands.
+- HNP many-signature grid: dimension-36 cell re-ran in
+  73.1 s (not recovered) vs 341 s documented from the
+  development machine; LLL time is instance-dependent
+  (random key/signatures each run), so the qualitative
+  result (not recovered) is confirmed and the recorded
+  figure stands.
+- Research report: no lab-measured numbers required
+  correction; its figures are external-source citations
+  (Puzzle tracker snapshot re-verified 9 December 2026:
+  83 of 160 solved, 903.02 BTC unsolved, #71 at 1.0714%
+  scanned).

@@ -53,7 +53,7 @@ varies; no plausible variation moves the 2^256 row.
 ## Files
 
 - `experiments/00-keyspace-math/README.md`
-- `experiments/00-keyspace-math/tools/keyspace_calculator.py`
+- `tools/keyspace_calculator.py`
 
 ---
 [← Experiments index](index.md) · [Usage guide](../usage.md)

@@ -9,16 +9,18 @@ Five platforms deepen the experiments into layered research
 systems on the shared [`labcore`](architecture.md) foundation.
 Each is a package of single-responsibility modules with a
 `run.py` that narrates the platform end to end. Run any of
-them with `python3 main.py run F1` … `F5`.
+them with `python3 main.py run F1` … `F5`. Every module in
+all five platforms is indexed, with its measured numbers, in
+the [Module Index](modules.md).
 
 ## At a glance
 
 | Platform | Question it answers | Headline result |
 |---|---|---|
 | F1 Signature Forensics | Given signatures, when is the key actually recoverable? | Detector precision/recall 1.00; HNP ladder recovers most (2^240, 17) instances |
-| F2 Weak Entropy Observatory | Given a victim pubkey, which weak family made it — and how fast can you prove it? | Discovery 19.8 s → 4.4 s; adaptive plans find victims fixed plans miss |
+| F2 Weak Entropy Observatory | Given a victim pubkey, which weak family made it — and how fast can you prove it? | Discovery 16.1 s → 4.4 s; adaptive plans find victims fixed plans miss |
 | F3 Interval Solver Laboratory | What does interval ECDLP really cost, and how do solvers scale? | Empirical exponents 0.46–0.48 vs theory 0.5; real multi-process and DP-server solvers |
-| F4 Recovery Workbench | What can an owner actually recover, and how long will it take? | Two-word pipeline fully measured; Stage A 10.3 s → 3.9 s; Stage B ~176 derivations/s parallel |
+| F4 Recovery Workbench | What can an owner actually recover, and how long will it take? | Two-word pipeline fully measured; Stage A 10.6 s → 3.9 s; Stage B ~175 derivations/s parallel |
 | F5 Adversarial Economics | After a weakness is found, who ends up with the funds? | Late patch is the costliest failure; owner word-of-mouth triples the saved share |
 
 ## F1 — Signature Forensics Platform
@@ -81,9 +83,10 @@ BSGS and Pollard's Kangaroo, measured rather than asserted.
   `dp_sweep.py` (DP density vs memory), `adaptive.py`
   (jump-table shapes — no reliable edge at lab scale)
 - **Parallel forms** — `parallel.py` (simulated partitions),
-  `multiproc.py` (real worker processes, 2.24x best case on
-  the lab machine), `dp_server.py` (van Oorschot–Wiener:
-  herd processes feeding a shared DP server)
+  `multiproc.py` (real worker processes, 2.47x best case
+  measured on re-run; 2.24x on the development machine),
+  `dp_server.py` (van Oorschot–Wiener: herd processes
+  feeding a shared DP server)
 - **Scaling law** — `scaling_fit.py` fits the lab's own data:
   BSGS exponent 0.475, Kangaroo 0.46, theory 0.5. The
   square-root law survives contact with measurement.
@@ -97,9 +100,9 @@ operator owns.
   survivor counts for 1–3 missing words, with verdicts),
   `mnemonic.py` (checksum filtering, one-word recovery),
   `paths.py` (12 BIP44 paths mapped)
-- **Speed** — `stagea.py` (integer-domain Stage A: 10.3 s →
+- **Speed** — `stagea.py` (integer-domain Stage A: 10.6 s →
   3.9 s), `fastderive.py` (Jacobian CKD: 33 ms → 9 ms per
-  derivation), `stageb_parallel.py` (~176 derivations/s),
+  derivation), `stageb_parallel.py` (~175 derivations/s),
   `full_stageb.py` (the complete two-word Stage B, executed
   to completion: all 261,955 survivors derived, the missing
   pair found at survivor #244,427 in 1,768.3 s ≈ 29.5 min —
@@ -141,7 +144,8 @@ disclosure timing, and communication.
   (many-signature grid: dimension 36 runs 341 s and does
   not recover with exact arithmetic), `phase_map.py`
   (the measured boundary sits one signature above the
-  information floor at 64/32/16-bit bias)
+  information floor at 64- and 32-bit bias, two above at
+  16-bit bias)
 - **F2** — `mtclone.py` (MT19937 untempering clones the
   full state from 624 outputs), `mutate4.py` (MWC
   multiplier-pair mutation), `calendar_prior.py` (era and

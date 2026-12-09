@@ -83,7 +83,8 @@ its limit is treated as a bug in the write-up.
 Each flagship is a package of single-responsibility modules
 plus a `run.py` that narrates the whole platform end to end.
 See the [platforms page](platforms.md) for the full module
-maps.
+maps, and the [module index](modules.md) for every module
+with its measured numbers.
 
 ```mermaid
 flowchart TD

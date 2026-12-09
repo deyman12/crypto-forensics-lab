@@ -39,6 +39,10 @@ synthetically, offline, and with measured numbers.
     <span class="card-title">Flagship Platforms</span>
     <span class="card-desc">Five deep research platforms: forensics, entropy, intervals, recovery, economics.</span>
   </a>
+  <a class="card" href="modules.html">
+    <span class="card-title">Module Index</span>
+    <span class="card-desc">Every module in the lab: what it does, its measured numbers, and where it is documented.</span>
+  </a>
   <a class="card" href="research-report.html">
     <span class="card-title">Technical Reference</span>
     <span class="card-desc">Weak-wallet hunting as a field: cases, tools, pools, and the primary sources.</span>

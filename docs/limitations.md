@@ -39,7 +39,7 @@ of its own early conclusions it has already had to correct.
   The lab's numbers support *comparisons and scaling laws*,
   not production benchmarks.
 - The measured ~1.5-core development VM further bounds the
-  multi-process speedups (1.75–2.24x). On real hardware the
+  multi-process speedups (1.75–2.47x). On real hardware the
   parallel modules scale further; the sequential bottlenecks
   identified here (scalar multiplication, PBKDF2) do not
   disappear.
