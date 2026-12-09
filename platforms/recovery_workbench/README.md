@@ -62,3 +62,5 @@ Modules:
 
 Scope: the operator's own wallets only (see ETHICS.md).
 Unifies Experiments 05, 02, and 09.
+
+Round 29 (outside the premise): `fastc.py` wraps the compiled `labcore/fastc.c` pipeline (PBKDF2 + CKD + pubkey in one C call) - ~2.2x the pure-Python derivation rate, byte-identical addresses; PBKDF2 is the floor in both.

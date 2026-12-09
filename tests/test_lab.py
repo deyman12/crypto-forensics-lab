@@ -841,6 +841,42 @@ def test_flagship_round27():
                                     capacity=30)["saved_pct"]
 
 
+def test_flagship_round29():
+    sys.path.insert(0, str(ROOT))
+    # labcore OpenSSL bridge: correct wherever libcrypto exists
+    from labcore import openssl_ec as _oe
+    if _oe.available():
+        from labcore.crypto import point_mul as _pm
+        assert _oe.pubkey_point(123456789) == _pm(123456789)
+        assert _oe.point_add(_pm(3), _pm(4)) == _pm(7)
+    # F4 compiled pipeline: agrees with the pure-Python path
+    from platforms.recovery_workbench import fastc as _fc
+    if _fc.available():
+        import hashlib as _hl
+        from labcore.bip import mnemonic_from_entropy as _mfe
+        _w = _mfe(_hl.sha256(b"round29 test wallet").digest()[:16])
+        _b = _fc.benchmark(_w, 5)
+        assert _b["agree"] is True
+    # F3 C walk: solves the demo instance when the .so exists
+    from platforms.interval_lab import cwalk as _cw
+    if _fc.available():
+        _ok = False
+        for _ in range(2):
+            _d = _cw.cwalk_demo()
+            if _d["solved_c"] and _d["solved_py"]:
+                _ok = True
+                break
+        assert _ok
+    # F1 fpylll: degrades cleanly without the dependency;
+    # with it, the control instance recovers
+    from platforms.signature_forensics import bkz_fpylll as _bf
+    _demo = _bf.fpylll_demo()
+    if _bf.available():
+        assert _demo["control_8bit_44"]["recovered"] is True
+    else:
+        assert _demo == {"available": False}
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -877,4 +913,5 @@ if __name__ == "__main__":
     test_flagship_round25_tiny_bias()
     test_flagship_round26()
     test_flagship_round27()
+    test_flagship_round29()
     print("all lab tests passed")

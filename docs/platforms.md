@@ -175,3 +175,37 @@ disclosure timing, and communication.
   `overlap.py` (overlapping disclosures: fatigue costs
   1.2 points when the pool survives long enough to feel
   it, nothing when it does not)
+
+## Round 29 — outside the premise: native code and the production reducer
+
+The lab's founding premise was pure Python, standard library
+only. Round 29 deliberately steps outside it, three ways, and
+measures what the outside is actually worth:
+
+- **F1 + fpylll** (`bkz_fpylll.py`) — the production lattice
+  reducer. On the reproducible control (8-bit bias, 44
+  signatures) plain LLL recovers in **0.3 s** against the lab
+  Decimal LLL's 14.9 s. At 4-bit bias (dimensions 86–98),
+  LLL and BKZ-30 both fail despite 80–128 bits of margin:
+  the lab's embedding carries a B·N coordinate, leaving the
+  target only ~2^4 below the Gaussian heuristic at that
+  dimension. The binding constraint is the construction,
+  not the reducer; a balanced embedding is the recorded
+  next step.
+- **F4 + compiled pipeline** (`fastc.py`, `labcore/fastc.c`)
+  — PBKDF2, CKD and pubkey in one C call: **~275 vs ~126
+  derivations/s (2.2x)**, addresses byte-identical. The
+  naive ctypes-per-operation bridge is *slower* than pure
+  Python (0.7x); PBKDF2 is the floor in both paths.
+- **F3 + C walk segments** (`cwalk.py`) — the Kangaroo hot
+  loop in C: 45,707 vs 40,501 steps/s raw (1.13x), a margin
+  end-to-end noise eats, because OpenSSL's generic EC
+  arithmetic is affine and inversion-bound like the lab's
+  own. Real Kangaroo speed needs a from-scratch Jacobian
+  engine; the bridge route is measured and closed.
+
+The acceleration ledger, all measured on the same machine:
+ctypes per-op 0.7x, OpenSSL walk segments ~1.1x, compiled
+full-pipeline derivation 2.2x, multi-process parallelism
+1.75–2.24x (composes with the rest), fpylll ~50x on lattice
+reduction where the construction lets it work.

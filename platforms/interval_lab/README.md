@@ -52,3 +52,5 @@ Modules:
   pricing for 2^32 … 2^256
 
 Unifies Experiments 00, 04, and 07.
+
+Round 29 (outside the premise): `cwalk.py` runs Kangaroo walk segments in compiled C - measured ~1.13x raw over the lab's Python walk, eaten by end-to-end noise; OpenSSL's generic EC arithmetic is affine and inversion-bound. The bridge route is measured and closed.

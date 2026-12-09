@@ -170,6 +170,17 @@ def main():
           f"~{report['stage_b_full_hours']} h in full "
           f"(sample found: {report['found_in_sample']})")
 
+    from .fastc import available as _fastc_ok, benchmark as _fc_bench
+    if _fastc_ok():
+        _fb = _fc_bench(words, 30)
+        print(f"F4 round 29 (compiled pipeline): C derivation "
+              f"{_fb['c_per_s']}/s vs python {_fb['python_per_s']}/s "
+              f"({_fb['speedup']}x), addresses agree={_fb['agree']} - "
+              f"PBKDF2 is the floor in both; see fastc.py.")
+    else:
+        print("F4 round 29 (compiled pipeline): fastc.so unavailable "
+              "(needs gcc + libcrypto); pure-python paths unaffected.")
+
 
 if __name__ == "__main__":
     main()

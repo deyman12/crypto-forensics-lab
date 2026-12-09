@@ -128,6 +128,14 @@ def main():
     print("Solvers cost ~sqrt(width) with a known pubkey; brute "
           "force pays the full width without one.")
 
+    from .cwalk import cwalk_demo
+    cw = cwalk_demo()
+    print(f"F3 round 29 (C walk): solved={cw['solved_c']} in "
+          f"{cw['seconds_c']} s vs pure python {cw['seconds_py']} s "
+          f"on the same instance - the OpenSSL bridge is within "
+          f"noise of the lab's own walk (affine-inversion floor; "
+          f"see cwalk.py for the acceleration ledger).")
+
 
 if __name__ == "__main__":
     main()

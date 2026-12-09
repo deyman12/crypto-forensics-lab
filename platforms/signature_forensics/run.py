@@ -194,6 +194,22 @@ def main():
           f"25-minute time box - see tiny_bias.map_boundary "
           f"and tiny_bias_boundary.json for the recorded map.")
 
+    from .bkz_fpylll import fpylll_demo
+    fp = fpylll_demo()
+    if fp.get("available"):
+        c = fp["control_8bit_44"]
+        f = fp["frontier_4bit_96"]
+        print(f"F1 round 29 (fpylll): control 8-bit/44 recovered="
+              f"{c['recovered']} by plain LLL in {c['lll_seconds']} s "
+              f"(lab Decimal LLL: 14.9 s on this instance); frontier "
+              f"4-bit/96 recovered={f['recovered']} - the embedding, "
+              f"not the reducer, is the binding constraint there "
+              f"(see bkz_fpylll.py).")
+    else:
+        print("F1 round 29 (fpylll): not installed - the platform "
+              "stays stdlib-only; pip install fpylll enables the "
+              "production-reducer comparison.")
+
 
 if __name__ == "__main__":
     main()

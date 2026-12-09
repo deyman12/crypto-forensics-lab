@@ -2,3 +2,4 @@ __pycache__/
 *.pyc
 full_stageb_status.json
 stageb24_status.json
+*.so

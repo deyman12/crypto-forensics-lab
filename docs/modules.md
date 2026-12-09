@@ -15,14 +15,14 @@ where a behaviour lives, without grepping the tree.
 - **Unified CLI** — `main.py`, 7 subcommands, 25 registered
   entries (17 experiments + 3 companions + 5 flagship
   platforms)
-- **`labcore/`** — 8 modules + `__init__.py` and `README.md`
+- **`labcore/`** — 9 modules + `__init__.py` and `README.md`, plus one C source (`fastc.c`, Round 29)
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 97 modules + 5 `__init__.py`
+- **`platforms/`** — 5 packages, 100 modules + 5 `__init__.py`
   files (102 Python files in total)
-- **Grand total — 128 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 31 test functions)
+- **Grand total — 132 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 32 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -74,6 +74,15 @@ re-exports.
 - **`populations.py`** — Deterministic labelled synthetic
   populations (strong / weak slices) for the hunting and
   disclosure experiments.
+- **`openssl_ec.py`** — OpenSSL EC bridge via ctypes
+  (Round 29): correct against the pure-Python path, but
+  measured *slower* per operation (1,376 vs 2,011
+  pubkeys/s) - the boundary crossing costs more than the
+  C arithmetic saves.
+- **`fastc.c`** — The compiled counterpart (Round 29): the
+  whole Stage B pipeline (PBKDF2 + CKD + pubkey) and a
+  Kangaroo walk segment as single C calls over OpenSSL;
+  built on demand by the platform wrappers, never required.
 - **`rng.py`** — Registry of weak-generator families
   (brainwallet, MWC1616, LCG32, counter-hash) with their
   historical cases. Flagship 2's `families.py` builds its
@@ -322,6 +331,12 @@ Headline: detector v4 precision/recall **1.00** on a
   vectors bit-for-bit on the control at ~6x the speed;
   the double-precision float LLL is a measured dead end
   (shortest vector 2^688 vs 2^496 on the control).
+- **`bkz_fpylll.py`** — The production reducer (Round 29):
+  fpylll LLL recovers the 8-bit/44 control in 0.3 s (lab
+  Decimal LLL: 14.9 s), but 4-bit bias at dimensions
+  86-98 resists LLL and BKZ-30 - the lab's B*N embedding
+  leaves the target only ~2^4 below the Gaussian
+  heuristic there. Optional dependency; degrades cleanly.
 - **`unknown_bound.py`** — HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.
@@ -436,6 +451,12 @@ Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
 - **`dp_kangaroo.py`** — Distinguished-points Kangaroo
   (both herds): width 2^22 solved in 13,871 steps with
   only 587 points stored.
+- **`cwalk.py`** — Kangaroo walk segments in compiled C
+  (Round 29): raw throughput 45,707 vs 40,501 steps/s -
+  a 1.13x margin that end-to-end noise eats; OpenSSL's
+  generic EC arithmetic is affine and inversion-bound,
+  like the lab's own path. The bridge route is measured
+  and closed.
 - **`dp_sweep.py`** — Distinguished-point parameter sweep:
   dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
   steps flat at ~13,871 throughout.
@@ -520,6 +541,10 @@ executed to completion (261,955 survivors, pair at
   multiplications at ~11 ms each → ~3 ms each; re-benchmark
   on re-run hardware: 48 ms vs 9 ms). Addresses asserted
   identical to the reference.
+- **`fastc.py`** — Stage B through the compiled pipeline
+  (Round 29): ~275 vs ~126 derivations/s (2.2x), addresses
+  byte-identical; PBKDF2-HMAC-SHA512 is the floor in both
+  implementations. Wraps `labcore/fastc.c`.
 - **`stageb_parallel.py`** — Parallel Stage B across
   worker processes. Throughput demo: ~175 derivations/s
   parallel on the development machine (114.2/s on re-run
