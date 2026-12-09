@@ -37,6 +37,12 @@ def _load():
             ["gcc", "-O3", "-shared", "-fPIC", "-o", str(_SO),
              str(_SRC), "-lcrypto"], check=True)
     _lib = ctypes.CDLL(str(_SO))
+    _lib.cfl_bip44_pubkey.restype = ctypes.c_int
+    _lib.cfl_bip44_pubkey.argtypes = [ctypes.c_char_p,
+                                      ctypes.c_int,
+                                      ctypes.c_char_p]
+    _lib.cfl_pubkey.restype = ctypes.c_int
+    _lib.cfl_pubkey.argtypes = [ctypes.c_char_p, ctypes.c_char_p]
     return _lib
 
 

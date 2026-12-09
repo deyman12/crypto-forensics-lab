@@ -35,10 +35,34 @@ def _load():
             lib = ctypes.CDLL("libcrypto.so")
         except OSError:
             return False
-    lib.EC_GROUP_new_by_curve_name.restype = ctypes.c_void_p
-    lib.EC_POINT_new.restype = ctypes.c_void_p
-    lib.BN_CTX_new.restype = ctypes.c_void_p
-    lib.BN_new.restype = ctypes.c_void_p
+    vp = ctypes.c_void_p
+    lib.EC_GROUP_new_by_curve_name.restype = vp
+    lib.EC_GROUP_new_by_curve_name.argtypes = [ctypes.c_int]
+    lib.EC_POINT_new.restype = vp
+    lib.EC_POINT_new.argtypes = [vp]
+    lib.BN_CTX_new.restype = vp
+    lib.BN_new.restype = vp
+    # every pointer crosses as c_void_p: without argtypes,
+    # ctypes truncates Python ints to 32-bit C ints, which
+    # segfaulted CI on all three Python versions (the local
+    # heap happened to sit in low addresses - luck, not
+    # correctness)
+    lib.BN_bin2bn.restype = vp
+    lib.BN_bin2bn.argtypes = [ctypes.c_char_p, ctypes.c_int, vp]
+    lib.BN_num_bits.restype = ctypes.c_int
+    lib.BN_num_bits.argtypes = [vp]
+    lib.BN_bn2bin.restype = ctypes.c_int
+    lib.BN_bn2bin.argtypes = [vp, ctypes.c_char_p]
+    lib.EC_POINT_mul.restype = ctypes.c_int
+    lib.EC_POINT_mul.argtypes = [vp, vp, vp, vp, vp, vp]
+    lib.EC_POINT_add.restype = ctypes.c_int
+    lib.EC_POINT_add.argtypes = [vp, vp, vp, vp, vp]
+    lib.EC_POINT_get_affine_coordinates.restype = ctypes.c_int
+    lib.EC_POINT_get_affine_coordinates.argtypes = [vp, vp, vp, vp, vp]
+    lib.EC_POINT_set_affine_coordinates.restype = ctypes.c_int
+    lib.EC_POINT_set_affine_coordinates.argtypes = [vp, vp, vp, vp, vp]
+    lib.EC_POINT_free.argtypes = [vp]
+    lib.BN_free.argtypes = [vp]
     group = lib.EC_GROUP_new_by_curve_name(_NID_SECP256K1)
     if not group:
         return False
