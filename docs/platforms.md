@@ -231,3 +231,27 @@ recovery, conclusive on cost). The wall is now triangulated
 from three sides; the remaining levers are block size
 β ≥ 40 and sieving-class reduction (G6K), recorded as the
 next step.
+
+## Round 31 — sieving: 15x faster, and a numerical wall
+
+`sieving.py` pulls the second lever: G6K's pump-and-jump
+BKZ tours, with a sieve as the SVP oracle, on the same
+centered instances. At dimension 72 (70 signatures, 4-bit
+bias) the full tour ladder to block 50 finishes in 13.6 s
+— about 15x faster than fpylll BKZ-40's 209.1 s on the
+same instance — and still does not recover: at this
+dimension the constraint is basis quality against the
+target's gap, not reducer speed. At dimension 86, G6K
+does not finish at all: LLL-only, BKZ-20 and BKZ-30
+pre-reduction all end in fpylll's ReductionError
+("infinite number in GSO") inside G6K's internal LLL,
+each stronger pre-reduction buying exactly one more tour
+stage before the crash. A conditioning wall in G6K
+0.1.2's double-precision GSO on this embedding — not a
+time budget problem. The block-size lever is the one
+that lands: fpylll BKZ-40 on the centered dimension-86
+instance **recovers the key** — LLL 4.3 s + BKZ-40
+4,930.2 s (wall time on a shared machine, concurrent
+probes during part of the run; an upper bound). The
+4-bit wall that resisted the lab's LLLs, BKZ-30 on both
+embeddings, and G6K falls to centering plus β=40.

@@ -219,6 +219,21 @@ def main():
           f"4-bit frontier measurements are recorded in "
           f"centered.py and bkz_fpylll.py.")
 
+    from .sieving import g6k_demo
+    gd = g6k_demo()
+    if gd.get("available"):
+        g = gd["dim72_4bit_70"]
+        print(f"F1 round 31 (G6K sieving): dimension-72 4-bit/70 "
+              f"tours to block 50 in {g['total_seconds']} s, "
+              f"recovered={g['recovered']} (fpylll BKZ-40: "
+              f"209.1 s, also not recovered); at dimension 86 "
+              f"G6K crashes numerically in all three "
+              f"pre-reduction configurations - see sieving.py.")
+    else:
+        print("F1 round 31 (G6K sieving): not installed - the "
+              "sieving comparison needs the g6k build described "
+              "in sieving.py; the platform is unaffected.")
+
 
 if __name__ == "__main__":
     main()

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 101 modules + 5 `__init__.py`
-  files (102 Python files in total)
-- **Grand total — 133 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 33 test functions)
+- **`platforms/`** — 5 packages, 102 modules + 5 `__init__.py`
+  files (103 Python files in total)
+- **Grand total — 134 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 34 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -344,6 +344,13 @@ Headline: detector v4 precision/recall **1.00** on a
   recovers under the lab's Decimal LLL; the 4-bit
   frontier measurements are in the module and in
   docs/platforms.md.
+- **`sieving.py`** — Sieving-class reduction (Round 31):
+  G6K pump-and-jump tours on the centered instances.
+  Dimension 72 finishes in 13.6 s (~15x faster than
+  BKZ-40), still no recovery; dimension 86 crashes
+  numerically ("infinite number in GSO") under all three
+  pre-reduction configurations. Heavy optional build;
+  degrades cleanly.
 - **`unknown_bound.py`** — HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.

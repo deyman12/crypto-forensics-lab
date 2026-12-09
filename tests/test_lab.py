@@ -900,6 +900,31 @@ def test_flagship_round30():
     assert extract_centered(_bad, _sigs30, 2 ** 248) is None
 
 
+def test_flagship_round31():
+    sys.path.insert(0, str(ROOT))
+    # F1 G6K sieving: degrades cleanly without the g6k
+    # build; with it, the dimension-72 tours run to
+    # completion without a numerical crash and - the
+    # measured round-31 result - do not recover the
+    # 4-bit instance that also resisted BKZ-40
+    from platforms.signature_forensics import sieving as _sv
+    if not _sv.available():
+        assert _sv.g6k_demo() == {"available": False}
+        assert _sv.attempt_g6k([], 2 ** 252)["key"] is None
+        return
+    import hashlib as _hl31
+    from labcore.crypto import N as _N31
+    from platforms.signature_forensics.tiny_bias import (
+        make_tiny_bias_signatures as _mk31)
+    _priv31 = int.from_bytes(
+        _hl31.sha256(b"tiny-bias-0").digest(), "big") % (_N31 - 1) + 1
+    _sigs31 = _mk31(_priv31, 70, 4, seed=0)
+    _res31 = _sv.attempt_g6k(_sigs31, 2 ** 252, max_block=30)
+    assert _res31["crashed_at"] is None
+    assert [s["block"] for s in _res31["stages"]] == [20, 30]
+    assert _res31["key"] is None
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -938,4 +963,5 @@ if __name__ == "__main__":
     test_flagship_round27()
     test_flagship_round29()
     test_flagship_round30()
+    test_flagship_round31()
     print("all lab tests passed")
