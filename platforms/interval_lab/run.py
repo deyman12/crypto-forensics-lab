@@ -96,6 +96,12 @@ def main():
               f"{row['mirror_total_steps']:,} mirror; stored "
               f"{row['classic_stored']} vs {row['mirror_stored']} "
               f"points; solved {row['solved']}")
+    from platforms.interval_lab.multitarget import compare_multitarget
+    mt = compare_multitarget(22, 4)
+    print(f"multi-target BSGS: {mt['targets']} targets share one "
+          f"baby-step table - {mt['per_target_multi']:,} ops per "
+          f"target vs {mt['per_target_single']:,} solved "
+          f"independently; all solved {mt['solved']}")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

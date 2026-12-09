@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `multitarget.py` — multi-target BSGS: one baby-step
+  table amortized across targets (~2x per-target saving
+  at 4 targets)
 - `mirror_dp.py` — canonical storage in the DP Kangaroo:
   total steps ~20% below classic, wild phase several times
   shorter, fewer points stored (530 vs 587)

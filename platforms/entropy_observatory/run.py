@@ -164,6 +164,14 @@ def main():
           f"by salt mutation after {mc['total_candidates']} "
           f"candidates")
 
+    from platforms.entropy_observatory.mtclone import clone_demo
+    md = clone_demo()
+    print(f"Mersenne Twister cloning: {md['observed']} observed "
+          f"outputs untemper into the full MT19937 state; the next "
+          f"{md['predicted']} outputs are predicted exactly "
+          f"({md['all_match']}) - the Milk Sad family is insecure "
+          f"even before its 32-bit seed is considered")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

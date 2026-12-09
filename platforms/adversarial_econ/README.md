@@ -9,6 +9,10 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `incident.py` — stylized calibration to the documented
+  hardware-wallet incident: ~86% swept despite a day-2
+  fix requires a ~70% dormant share; capacity weakly
+  identified, dormant share is not
 - `cliff.py` — the intervention timing curve at 50%
   coverage: passive saved 40.4% (day 90) -> 28.4% (100) ->
   8.4% (110) -> 2.7% (120+); the cliff edge is days 100-120

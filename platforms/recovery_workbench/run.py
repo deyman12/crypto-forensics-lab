@@ -125,6 +125,13 @@ def main():
           f"{_tb:.2f}s batched - one inversion for 24 leaf pubs "
           f"buys ~15%, the multiplications themselves dominate")
 
+    from platforms.recovery_workbench.passphrase import passphrase_demo
+    pd = passphrase_demo()
+    print(f"BIP39 passphrase recovery: the demo wallet's passphrase "
+          f"('{pd['recovered']}') is found at try {pd['tries']} of "
+          f"{pd['candidates']} candidates - the 25th word is a "
+          f"dictionary problem, not a keyspace problem")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

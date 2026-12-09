@@ -5,6 +5,9 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- `schnorr.py` — the detector's second scheme: Schnorr
+  sign/verify and nonce-reuse recovery (one modular
+  inverse; the failure is scheme-independent)
 - Flake hunt (Round 23): 36 executions across the 11 most
   probabilistic suite tests, zero failures locally — the
   two CI 3.12 first-run failures remain unreproduced;

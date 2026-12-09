@@ -16,6 +16,8 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `passphrase.py` — BIP39 passphrase (25th word) recovery
+  against a candidate list and a known owner address
 - Batched leaf derivation in `fastsegwit.py`
   (`derive_all_leaves_batched`): one inversion for all 24
   leaf pubs, outputs identical, ~15% per phrase — the

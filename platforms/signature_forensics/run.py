@@ -121,6 +121,13 @@ def main():
           f"the 16-bit ladder settles at 2^{bits7} (true bound 2^200) "
           f"with a verified key: {key7 == priv7}, in {dt:.1f}s")
 
+    from platforms.signature_forensics.schnorr import schnorr_demo
+    sd = schnorr_demo()
+    print(f"second scheme (Schnorr): signatures verify "
+          f"({sd['verify_ok']}); nonce reuse surrenders the key "
+          f"through one modular inverse ({sd['reuse_recovered']}) - "
+          f"the failure is scheme-independent, the algebra is not")
+
     from platforms.signature_forensics.bkz_progressive import (
         recover_progressive,
     )

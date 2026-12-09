@@ -667,6 +667,31 @@ def test_flagship_round23():
     assert curve[90] > curve[110] + 20
 
 
+def test_flagship_round24():
+    sys.path.insert(0, str(ROOT))
+    # F1 Schnorr: verify + reuse recovery
+    from platforms.signature_forensics.schnorr import schnorr_demo
+    sd = schnorr_demo()
+    assert sd["verify_ok"] and sd["reuse_recovered"]
+    # F2 MT19937 cloning predicts the continuation
+    from platforms.entropy_observatory.mtclone import clone_demo
+    md = clone_demo()
+    assert md["all_match"] and md["observed"] == 624
+    # F3 multi-target BSGS amortizes
+    from platforms.interval_lab.multitarget import compare_multitarget
+    mt = compare_multitarget(20, 3)
+    assert mt["solved"] and mt["per_target_multi"] < mt["per_target_single"]
+    # F4 passphrase recovery
+    from platforms.recovery_workbench.passphrase import passphrase_demo
+    pd = passphrase_demo()
+    assert pd["correct"] and pd["recovered"] == "orange"
+    # F5 incident calibration brackets the documented aggregate
+    from platforms.adversarial_econ.incident import calibrate_incident
+    cal = calibrate_incident()
+    assert cal["best"]["error"] < 5
+    assert cal["best"]["dormant_fraction"] >= 0.55
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -698,4 +723,5 @@ if __name__ == "__main__":
     test_flagship_round21()
     test_flagship_round22()
     test_flagship_round23()
+    test_flagship_round24()
     print("all lab tests passed")

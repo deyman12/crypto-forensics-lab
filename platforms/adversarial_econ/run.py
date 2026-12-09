@@ -124,6 +124,16 @@ def main():
           + ", ".join(f"day {r['day']}: {r['passive_saved_pct']}%"
                       for r in curve)
           + " - the value collapses between day 100 and day 120")
+    from platforms.adversarial_econ.incident import calibrate_incident
+    cal = calibrate_incident()
+    b = cal["best"]
+    print(f"incident calibration (stylized, documented aggregate): "
+          f"matching ~86% swept despite a day-2 fix requires a "
+          f"dormant share near {b['dormant_fraction']:.0%} at "
+          f"capacity {b['capacity']}/day (simulated "
+          f"{b['swept_pct']}% swept) - the loss was locked in by "
+          f"unreachable owners, not by disclosure speed; capacity "
+          f"is only weakly identified, the dormant share is not")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `mtclone.py` — MT19937 state cloning by untempering:
+  624 outputs determine the state, the continuation is
+  predicted exactly (the Milk Sad family, demonstrated)
 - `mutate3.py` — mutation for salted counter-hash: salt
   dictionary in both concatenation orders finds victims
   invisible to unsalted plans
