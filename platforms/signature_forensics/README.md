@@ -77,3 +77,5 @@ Modules:
 Unifies Experiments 02, 09, and 13.
 
 Round 29 (outside the premise): `bkz_fpylll.py` binds the production fpylll reducer - ~50x faster than the lab's Decimal LLL on the 8-bit control, while 4-bit bias at dimension 86+ exposes the lab's embedding, not the reducer, as the binding constraint.
+
+Round 30: `centered.py` adds the centered HNP embedding (nonces shifted by B/2; one free bit of target-vs-heuristic gap). The 8-bit control recovers under the lab's own Decimal LLL; at 4-bit bias the frontier holds against BKZ-30 even centered - see docs/platforms.md for the measurements.

@@ -877,6 +877,29 @@ def test_flagship_round29():
         assert _demo == {"available": False}
 
 
+def test_flagship_round30():
+    sys.path.insert(0, str(ROOT))
+    # F1 centered embedding: the centered construction
+    # recovers the reproducible control with the lab's own
+    # Decimal LLL, and its extractor rejects the uncentered
+    # answer's shape (bounds are checked, not assumed)
+    import hashlib as _hl30
+    from labcore.crypto import N as _N30
+    from platforms.signature_forensics.centered import (
+        attempt_centered, build_centered_lattice,
+        extract_centered)
+    from platforms.signature_forensics.tiny_bias import (
+        make_tiny_bias_signatures as _mk30)
+    _priv30 = int.from_bytes(
+        _hl30.sha256(b"tiny-bias-0").digest(), "big") % (_N30 - 1) + 1
+    _sigs30 = _mk30(_priv30, 36, 8, seed=0)
+    _key30, _conv30 = attempt_centered(_sigs30, 2 ** 248, "decimal")
+    assert _conv30 and _key30 == _priv30
+    # a lattice built for the wrong bound extracts nothing
+    _bad = build_centered_lattice(_sigs30, 2 ** 240)
+    assert extract_centered(_bad, _sigs30, 2 ** 248) is None
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -914,4 +937,5 @@ if __name__ == "__main__":
     test_flagship_round26()
     test_flagship_round27()
     test_flagship_round29()
+    test_flagship_round30()
     print("all lab tests passed")

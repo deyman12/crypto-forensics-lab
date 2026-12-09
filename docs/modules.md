@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 100 modules + 5 `__init__.py`
+- **`platforms/`** — 5 packages, 101 modules + 5 `__init__.py`
   files (102 Python files in total)
-- **Grand total — 132 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 32 test functions)
+- **Grand total — 133 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 33 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -337,6 +337,13 @@ Headline: detector v4 precision/recall **1.00** on a
   86-98 resists LLL and BKZ-30 - the lab's B*N embedding
   leaves the target only ~2^4 below the Gaussian
   heuristic there. Optional dependency; degrades cleanly.
+- **`centered.py`** — The centered embedding (Round 30):
+  building the HNP lattice for k'_i = k_i - B/2 cuts the
+  target coordinates' RMS from B/sqrt(3) to B/sqrt(12) -
+  one free bit of gap at every dimension. Control
+  recovers under the lab's Decimal LLL; the 4-bit
+  frontier measurements are in the module and in
+  docs/platforms.md.
 - **`unknown_bound.py`** — HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.

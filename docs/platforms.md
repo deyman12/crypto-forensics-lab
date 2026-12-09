@@ -209,3 +209,25 @@ ctypes per-op 0.7x, OpenSSL walk segments ~1.1x, compiled
 full-pipeline derivation 2.2x, multi-process parallelism
 1.75–2.24x (composes with the rest), fpylll ~50x on lattice
 reduction where the construction lets it work.
+
+## Round 30 — the centered embedding: one free bit, honestly measured
+
+`centered.py` rebuilds the HNP lattice for the centered
+nonces k'_i = k_i − B/2. The nonces are uniform on [0, B),
+so the uncentered target's coordinates carry RMS B/√3
+around a B/2 mean; centering cuts that to B/√12 — exactly
+one bit of extra target-vs-heuristic gap, free at every
+dimension (rescaling the embedding, by contrast, provably
+changes nothing: the scaled lattices are the same lattice).
+
+Measured on the reproducible instances: the 8-bit/44
+control recovers under the lab's own Decimal LLL through
+the centered construction. At 4-bit bias, centered +
+fpylll BKZ-30 still fails at 84 signatures (83.6 s) — the
+gap improves from ~2^1.6 to ~2^2.6, inside BKZ-30's slack
+at dimension 86 — and the 110-signature probe exceeded a
+~14-minute CPU time box unfinished (inconclusive on
+recovery, conclusive on cost). The wall is now triangulated
+from three sides; the remaining levers are block size
+β ≥ 40 and sieving-class reduction (G6K), recorded as the
+next step.

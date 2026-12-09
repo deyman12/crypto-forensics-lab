@@ -210,6 +210,15 @@ def main():
               "stays stdlib-only; pip install fpylll enables the "
               "production-reducer comparison.")
 
+    from .centered import centered_demo
+    cd = centered_demo()["control_8bit_44_centered_decimal"]
+    print(f"F1 round 30 (centered embedding): control 8-bit/44 "
+          f"recovered={cd['recovered']} via the centered lattice "
+          f"and the lab's Decimal LLL - centering buys one bit "
+          f"of target-vs-heuristic gap at every dimension; the "
+          f"4-bit frontier measurements are recorded in "
+          f"centered.py and bkz_fpylll.py.")
+
 
 if __name__ == "__main__":
     main()
