@@ -5,6 +5,9 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- `unknown_bound.py` — recovery when the bias bound is not
+  given: a 16-bit ladder settles on the first rung above the
+  truth (2^208 for a true 2^200, ~15 s at 9 signatures)
 - Detector v3 (Round 20): the corpus gains a `leaked-msb`
   kind and the detector screens known-MSB cases through the
   shifted HNP lattice with the fast LLL; precision/recall

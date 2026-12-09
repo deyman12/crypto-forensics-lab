@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `mutate.py` — learned templates: LCG constant mutation
+  through the historically deployed table (glibc, MSVC,
+  Borland, ...) finds victims no fixed template lists
 - `hybrid.py` — phase-2 discovery: when every registered
   family fails, DSL template specs are compiled and tested
 - `sequential.py` — iterative-deepening discovery: persistent

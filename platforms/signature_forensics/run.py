@@ -108,6 +108,19 @@ def main():
           "three quarters of instances, vs roughly one third for "
           "plain LLL alone.")
 
+    from labcore.crypto import address_of as _addr21
+    from platforms.signature_forensics.unknown_bound import (
+        recover_unknown_bound,
+    )
+    priv7 = secrets.randbelow(N - 1) + 1
+    sigs7 = hnp.make_biased_signatures(priv7, 9, 2 ** 200,
+                                       label="unknown-bound-demo")
+    (key7, bits7), dt = timed(recover_unknown_bound, sigs7,
+                              _addr21(priv7))
+    print(f"unknown-bound recovery: the auditor is not told the bias; "
+          f"the 16-bit ladder settles at 2^{bits7} (true bound 2^200) "
+          f"with a verified key: {key7 == priv7}, in {dt:.1f}s")
+
     from platforms.signature_forensics.bkz_progressive import (
         recover_progressive,
     )

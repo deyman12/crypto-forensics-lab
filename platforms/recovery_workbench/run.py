@@ -101,6 +101,13 @@ def main():
           f"{mp['derivations']} derivations across 12 paths - a "
           f"single-path search would have missed the wallet entirely")
 
+    from platforms.recovery_workbench.multipath2 import multiformat_demo
+    mf, dt = timed(multiformat_demo)
+    print(f"multi-format recovery (BIP44 + BIP84 + BIP86): funds "
+          f"planted at {mf['found_at']} - word '{mf['recovered_word']}' "
+          f"recovered after {mf['derivations']} derivations in "
+          f"{dt:.0f}s; format breadth is bought with derivation time")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

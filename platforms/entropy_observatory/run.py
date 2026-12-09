@@ -132,6 +132,16 @@ def main():
           f"defeats the registered plan; the DSL phase finds it in "
           f"{fb['total_candidates']} total candidates")
 
+    from platforms.entropy_observatory.mutate import discover_mutated
+    victim6 = {_pub(_cf20({"name": "v", "kind": "lcg", "a": 214013,
+                           "c": 2531011, "seed_bits": 32,
+                           "window": [0, 5000]})(3333))}
+    mut = discover_mutated(victim6)
+    print(f"mutated templates: an MSVC-constants LCG victim - absent "
+          f"from the registry and the phase-2 templates - is found by "
+          f"the constants table after {mut['total_candidates']} "
+          f"candidates")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,

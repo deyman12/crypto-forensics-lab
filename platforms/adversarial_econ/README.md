@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `segments.py` — segmented disclosure: targeted outreach
+  lifts saved share (32.6% -> 55.6%) in reachable segments;
+  passive holders barely move either way
 - `competition.py` — competing sweeper groups: saved share
   tracks total early capacity, not the number of rivals
 - `hub_defense.py` — hub-first intervention: migrating the

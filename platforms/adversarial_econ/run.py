@@ -92,6 +92,16 @@ def main():
           f"staggered starts (second group day 120) save "
           f"{stag['saved_pct']}% - the owner's enemy is total "
           f"early capacity, not the number of rivals")
+    from platforms.adversarial_econ.segments import run_segmented
+    uni = run_segmented(targeted=False)
+    tar = run_segmented(targeted=True)
+    print(f"segmented disclosure: uniform outreach saves "
+          f"{uni['saved_pct']}%; segment-targeted outreach saves "
+          f"{tar['saved_pct']}% - the gains concentrate in the "
+          f"reachable segments (exchange-custodied "
+          f"{uni['by_segment']['exchange-custodied']} -> "
+          f"{tar['by_segment']['exchange-custodied']} saved), while "
+          f"passive holders barely move in both worlds")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

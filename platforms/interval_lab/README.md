@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `negation2.py` — the negation map rescued by construction:
+  walk full, store canonical (mirror trail); solves reliably,
+  sqrt(2) advantage not measurable at lab scale
 - `negation.py` — the negation map, measured: the quotient
   walk cycles (~110 distinct points in 3,113 tame steps);
   a documented negative result with its diagnostic

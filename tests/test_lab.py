@@ -535,6 +535,45 @@ def test_flagship_round20():
     assert stag["saved_pct"] >= solo["saved_pct"] - 1.0
 
 
+def test_flagship_round21():
+    sys.path.insert(0, str(ROOT))
+    # F1 unknown-bound ladder settles above the true bound
+    import secrets as _sec
+    from labcore.crypto import N as _N, address_of as _addr
+    from platforms.signature_forensics import hnp as _h21
+    from platforms.signature_forensics.unknown_bound import (
+        recover_unknown_bound,
+    )
+    priv = _sec.randbelow(_N - 1) + 1
+    sigs = _h21.make_biased_signatures(priv, 9, 2 ** 200, label="test-ub")
+    key, bits = recover_unknown_bound(sigs, _addr(priv))
+    assert key == priv and bits is not None and bits >= 200
+    # F2 mutation table finds an MSVC-constants victim
+    from labcore.fastpub import pub_of_fast as _pf21
+    from platforms.entropy_observatory.dsl import compile_family as _cf21
+    from platforms.entropy_observatory.mutate import discover_mutated
+    victim = {_pf21(_cf21({"name": "v", "kind": "lcg", "a": 214013,
+                           "c": 2531011, "seed_bits": 32,
+                           "window": [0, 5000]})(777))}
+    out = discover_mutated(victim)
+    assert out["family"] == "lcg-msvc" and out["parameter"] == 777
+    # F3 mirror kangaroo solves a small instance
+    from platforms.interval_lab.negation2 import mirror_kangaroo
+    from platforms.interval_lab.solvers import make_lab_puzzle as _mk21
+    secret, pub, lo, hi = _mk21(18)
+    found, _ = mirror_kangaroo(pub, lo, hi)
+    assert found == secret
+    # F4 multi-format recovery finds the planted BIP84 address
+    from platforms.recovery_workbench.multipath2 import multiformat_demo
+    demo = multiformat_demo()
+    assert demo["correct"] and demo["found_at"].startswith("BIP84")
+    # F5 targeted segmentation saves more than uniform
+    from platforms.adversarial_econ.segments import run_segmented
+    uni = run_segmented(n_wallets=900, targeted=False)
+    tar = run_segmented(n_wallets=900, targeted=True)
+    assert tar["saved_pct"] > uni["saved_pct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -563,4 +602,5 @@ if __name__ == "__main__":
     test_flagship_round18()
     test_flagship_round19()
     test_flagship_round20()
+    test_flagship_round21()
     print("all lab tests passed")

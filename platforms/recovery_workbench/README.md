@@ -16,6 +16,8 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `multipath2.py` — multi-format recovery: BIP44 + BIP84
+  (SegWit) + BIP86 (Taproot) paths per survivor
 - `multipath.py` — recovery across all 12 BIP44 paths;
   finds funds planted at non-canonical paths
 - `full_stageb.py` — the complete two-word Stage B executed

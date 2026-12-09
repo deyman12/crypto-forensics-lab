@@ -68,6 +68,17 @@ def main():
           f"{diag['tame_steps']} steps at 2^18 (ratio "
           f"{diag['cycle_ratio']}); a documented negative result, "
           f"kept with its diagnostic")
+    from platforms.interval_lab.negation2 import compare_mirror
+    print("negation map, second construction (walk full, store "
+          "canonical - the mirror trail):")
+    for row in compare_mirror(22, 3):
+        print(f"  instance {row['instance']}: classic "
+              f"{row['classic_steps']:,} wild steps vs mirror "
+              f"{row['mirror_steps']:,}, solved {row['solved']}")
+    print("  verdict: the mirror construction solves reliably - the "
+          "cycle failure was in the walk quotient, not the storage "
+          "quotient - but the sqrt(2) step advantage does not "
+          "materialize at lab scale")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")
