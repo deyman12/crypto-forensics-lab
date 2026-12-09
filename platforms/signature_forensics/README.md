@@ -5,10 +5,24 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- `hnp_many.py` — the many-signature scaling grid,
+  measured: dimension 12 recovers in ~16 s; dimension 36
+  runs 341 s and does not recover - the exact-arithmetic
+  wall, located
 - `bkz_wide.py` — the progressive ladder widened to beta
   16, measured at the (2^240, 17) frontier: rescued 1/4
   plain-LLL failures at ~57 s per attempt; past beta 12
   block size is not the binding constraint here
+- `tiny_bias.py` + `tiny_bias_boundary.json` — Round 25
+  tiny-bias HNP dive (Breitner-Heninger regime): 8-bit bias
+  recovers at 44 signatures (352 leaked bits, dimension 46,
+  ~40 s) and fails at 40; 4-bit bias fails at 68/76/84,
+  2-bit fails at 136 (653 s), 1-bit times out at 272
+  (dimension 274, 25-minute time box). The working reducer
+  is a fixed-precision Decimal LLL (300 digits, stdlib
+  only), ~6x the exact LLL on the control with identical
+  shortest vectors; the plain double-precision float LLL is
+  a measured dead end (shortest vector 2^688 vs 2^496)
 - `schnorr.py` — the detector's second scheme: Schnorr
   sign/verify and nonce-reuse recovery (one modular
   inverse; the failure is scheme-independent)

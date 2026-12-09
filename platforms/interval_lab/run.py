@@ -96,6 +96,13 @@ def main():
               f"{row['mirror_total_steps']:,} mirror; stored "
               f"{row['classic_stored']} vs {row['mirror_stored']} "
               f"points; solved {row['solved']}")
+    from platforms.interval_lab.dp_server_mirror import mirror_server_demo
+    msd = mirror_server_demo(20)
+    print(f"mirror DP server: the van Oorschot-Wiener server "
+          f"stores canonical tame points - solved "
+          f"({msd['solved']}) in {msd['wild_steps']} wild steps "
+          f"against {msd['stored']} stored points")
+
     from platforms.interval_lab.multitarget import compare_multitarget
     mt = compare_multitarget(22, 4)
     print(f"multi-target BSGS: {mt['targets']} targets share one "

@@ -16,6 +16,10 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `words24.py` — 24-word mnemonics: one-word recovery
+  plus a measured Stage A - 16,232 two-word survivors
+  (vs 261,955 at 12 words); the longer phrase is cheaper
+  to recover
 - `unknown_position.py` — one mis-transcribed word at an
   unknown position: recovered after 1,046 derivations
   (~12x the known-position cost)

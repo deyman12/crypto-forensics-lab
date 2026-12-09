@@ -692,7 +692,7 @@ def test_flagship_round24():
     assert cal["best"]["dormant_fraction"] >= 0.55
 
 
-def test_flagship_round25():
+def test_flagship_round25_tiny_bias():
     sys.path.insert(0, str(ROOT))
     # F1 tiny bias: information floors are exact
     from platforms.signature_forensics.tiny_bias import (
@@ -771,6 +771,34 @@ def test_flagship_round25():
         run_adaptive(adapt=False)["saved_pct"]
 
 
+def test_flagship_round26():
+    sys.path.insert(0, str(ROOT))
+    # F1 many-signature HNP: the cheap grid cell recovers
+    from platforms.signature_forensics.hnp_many import measure_cell
+    cell = measure_cell(32, 10)
+    assert cell["recovered"] and cell["dimension"] == 12
+    # F2 MWC multiplier mutation finds the variant pair
+    from platforms.entropy_observatory.mutate4 import mwc_mutation_demo
+    m4 = mwc_mutation_demo()
+    assert m4["pair"] == (18273, 31727)
+    # F3 mirror DP server solves
+    from platforms.interval_lab.dp_server_mirror import mirror_server_demo
+    assert mirror_server_demo(20)["solved"]
+    # F4 24-word recovery
+    from platforms.recovery_workbench.words24 import (
+        mnemonic_valid_24,
+        make_24,
+        words24_demo,
+    )
+    assert mnemonic_valid_24(make_24())
+    assert words24_demo()["correct"]
+    # F5 value triage collapses saved value, not saved count
+    from platforms.adversarial_econ.triage import run_triage
+    tr = run_triage(value_order=False)
+    tv = run_triage(value_order=True)
+    assert tv["saved_value_pct"] < tr["saved_value_pct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -804,4 +832,6 @@ if __name__ == "__main__":
     test_flagship_round23()
     test_flagship_round24()
     test_flagship_round25()
+    test_flagship_round25_tiny_bias()
+    test_flagship_round26()
     print("all lab tests passed")

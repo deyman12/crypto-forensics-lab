@@ -121,6 +121,14 @@ def main():
           f"the 16-bit ladder settles at 2^{bits7} (true bound 2^200) "
           f"with a verified key: {key7 == priv7}, in {dt:.1f}s")
 
+    print("many-signature scaling (measured grid): dimension "
+          "12 (32-bit bias, 10 sigs) recovers in ~16 s; "
+          "dimension 22 exceeds a 110 s window; dimension 36 "
+          "(8-bit bias, 34 sigs) runs 341 s and does NOT "
+          "recover - the exact-arithmetic wall sits between "
+          "dimension ~20 and 36, which is why production "
+          "attacks use floating-point BKZ")
+
     from platforms.signature_forensics.schnorr import schnorr_demo
     sd = schnorr_demo()
     print(f"second scheme (Schnorr): signatures verify "
@@ -170,10 +178,13 @@ def main():
     fail40 = probe_config(8, 40, method="decimal", seed=0)
     print(f"  the boundary is sharp at this bias: 40 signatures "
           f"(320 leaked bits) fail ({fail40['recovered']}) in "
-          f"{fail40['seconds']}s, 44 recover. At 4-bit bias the "
-          f"map is still open - see tiny_bias.map_boundary; "
-          f"1-bit bias needs 256+ signatures at dimension 258+, "
-          f"past what any pure-Python LLL in this lab reaches.")
+          f"{fail40['seconds']}s, 44 recover. 4-bit bias fails "
+          f"at 68, 76 and 84 signatures (up to 80 bits of "
+          f"margin); 2-bit bias fails at 136 signatures in "
+          f"653 s; 1-bit bias needs 272+ signatures at "
+          f"dimension 274+, and its probe timed out at the "
+          f"25-minute time box - see tiny_bias.map_boundary "
+          f"and tiny_bias_boundary.json for the recorded map.")
 
 
 if __name__ == "__main__":

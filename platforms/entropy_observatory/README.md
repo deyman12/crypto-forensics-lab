@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `mutate4.py` — mutation for MWC multiplier pairs: a
+  variant-pair victim identified after 1,501 candidates;
+  documents the dead-second-limb trap for small seeds
 - `calendar_prior.py` — search orderings: calendar eras
   by deployment plausibility, human secrets by Zipf
   frequency; ordering is free budget

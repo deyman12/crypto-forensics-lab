@@ -164,6 +164,16 @@ def main():
           f"by salt mutation after {mc['total_candidates']} "
           f"candidates")
 
+    from platforms.entropy_observatory.mutate4 import mwc_mutation_demo
+    m4, dt = timed(mwc_mutation_demo)
+    print(f"MWC multiplier mutation: a victim built on the "
+          f"variant pair {m4['pair']} is identified after "
+          f"{m4['total_candidates']} candidates in {dt:.0f}s - "
+          f"the last registry family falls to mutation too "
+          f"(with a modelling trap documented: seeds below "
+          f"2^16 leave the second limb dead and pairs sharing "
+          f"a0 indistinguishable)")
+
     from platforms.entropy_observatory.mtclone import clone_demo
     md = clone_demo()
     print(f"Mersenne Twister cloning: {md['observed']} observed "

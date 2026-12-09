@@ -124,6 +124,17 @@ def main():
           + ", ".join(f"day {r['day']}: {r['passive_saved_pct']}%"
                       for r in curve)
           + " - the value collapses between day 100 and day 120")
+    from platforms.adversarial_econ.triage import run_triage
+    tr = run_triage(value_order=False)
+    tv = run_triage(value_order=True)
+    print(f"value triage: a sweeper draining in random order "
+          f"leaves owners {tr['saved_value_pct']}% of the "
+          f"value; the same sweeper triaging by wallet value "
+          f"leaves {tv['saved_value_pct']}% - while the saved "
+          f"*count* barely moves ({tr['saved_count_pct']}% vs "
+          f"{tv['saved_count_pct']}%). Count-based reporting "
+          f"hides the loss")
+
     from platforms.adversarial_econ.incident import calibrate_incident
     cal = calibrate_incident()
     b = cal["best"]

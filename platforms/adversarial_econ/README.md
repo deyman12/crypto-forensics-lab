@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `triage.py` — value-based sweeper triage: saved count
+  barely moves (20.0% vs 19.3%) while saved value
+  collapses (19.9% -> 8.7%)
 - `adaptive.py` — adaptive adversaries: sweeper capacity
   tripling plus owner panic still nets fewer saved
   (27.9% vs 32.6%) - attackers adapt faster

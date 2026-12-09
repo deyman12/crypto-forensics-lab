@@ -11,6 +11,8 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `dp_server_mirror.py` — the van Oorschot-Wiener DP
+  server with canonical (mirror) tame storage
 - `dp_tuning.py` — dp_bits swept at 2^22: steps flat
   while storage collapses 2,354 -> 45 (dp 2 -> 8); the
   turn comes at dp_bits=10

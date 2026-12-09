@@ -125,6 +125,15 @@ def main():
           f"{_tb:.2f}s batched - one inversion for 24 leaf pubs "
           f"buys ~15%, the multiplications themselves dominate")
 
+    from platforms.recovery_workbench.words24 import words24_demo
+    w24 = words24_demo()
+    print(f"24-word phrases: one missing word recovered "
+          f"('{w24['recovered']}') after {w24['derivations']} "
+          f"derivations; the 8-bit checksum cuts two-word "
+          f"Stage A survivors to a measured 16,232 (vs "
+          f"261,955 at 12 words) - the longer phrase is the "
+          f"cheaper two-word recovery")
+
     from platforms.recovery_workbench.passphrase import passphrase_demo
     pd = passphrase_demo()
     print(f"BIP39 passphrase recovery: the demo wallet's passphrase "
