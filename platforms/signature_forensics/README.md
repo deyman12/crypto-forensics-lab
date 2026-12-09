@@ -5,6 +5,9 @@ Run: `python3 -m platforms.signature_forensics.run` or
 
 Modules:
 
+- `phase_map.py` — the HNP phase map: the measured
+  recovery boundary sits one signature above the
+  information floor at 64/32/16-bit bias
 - `hnp_many.py` — the many-signature scaling grid,
   measured: dimension 12 recovers in ~16 s; dimension 36
   runs 341 s and does not recover - the exact-arithmetic

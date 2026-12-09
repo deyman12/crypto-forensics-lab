@@ -115,6 +115,13 @@ def main():
     for row in dp_sweep(22):
         print(f"  dp_bits {row['dp_bits']:>2}: {row['steps']:,} steps, "
               f"{row['stored']:,} stored, solved {row['solved']}")
+    from platforms.interval_lab.modular import modular_demo
+    mdm = modular_demo(22, 7)
+    print(f"partial key information: with the key known "
+          f"modulo {mdm['modulus']}, the residue-class "
+          f"Kangaroo solves in {mdm['total_ops']:,} total ops "
+          f"vs {mdm['classic_ops']:,} classic - the sqrt(m) "
+          f"gain, minus tame-herd overhead, nets ~23% here")
     print("keyspace pricing at 150 billion keys/s (brute force, no pubkey):")
     for bits in (32, 48, 66, 70, 256):
         print(f"  2^{bits:<4} {fmt_years(years_to_exhaust(bits, 150_000_000_000))}")

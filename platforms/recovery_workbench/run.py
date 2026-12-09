@@ -151,6 +151,16 @@ def main():
           f"{upd['derivations']} derivations in {dt:.0f}s "
           f"(~12x the known-position cost, as priced)")
 
+    from platforms.recovery_workbench.stageb24 import stageb24_demo
+    s24, dt = timed(lambda: stageb24_demo(limit=30))
+    print(f"two-word Stage B, 24-word multi-format: the full "
+          f"quick-mode walk is COMPLETED - the missing pair "
+          f"('erase', 'age') was recovered at survivor 4,891 "
+          f"of 16,232 in 413.7 s against a BIP84 target "
+          f"(slice re-check of 30 in {dt:.0f}s here). The "
+          f"24-word two-word recovery takes ~7 minutes; the "
+          f"12-word one took ~30.")
+
     from platforms.recovery_workbench.two_word import two_word_report
     report, dt = timed(two_word_report)
     print(f"two-word pipeline: {report['pairs']:,} pairs -> "

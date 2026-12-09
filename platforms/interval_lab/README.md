@@ -11,6 +11,9 @@ Modules:
 - `benchmark.py` — repeated per-width benchmarks with 95%
   intervals and solved counts
 - `model.py` — the Experiment 00 keyspace pricing model
+- `modular.py` — Kangaroo with partial key information
+  (key known modulo m): 3,344 total ops vs 4,332
+  classic at modulus 7
 - `dp_server_mirror.py` — the van Oorschot-Wiener DP
   server with canonical (mirror) tame storage
 - `dp_tuning.py` — dp_bits swept at 2^22: steps flat

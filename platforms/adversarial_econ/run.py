@@ -154,6 +154,16 @@ def main():
           f"public theft reports, saved falls to "
           f"{ad['saved_pct']}% - the attackers adapt faster "
           f"than the owners")
+    from platforms.adversarial_econ.overlap import run_overlap
+    ov1 = run_overlap(disclosures=(90,), capacity=30)
+    ov2 = run_overlap(disclosures=(90, 120), capacity=30)
+    print(f"overlapping disclosures: one disclosure saves "
+          f"{ov1['saved_pct']}% at capacity 30/day; a second "
+          f"disclosure 30 days later with owner fatigue saves "
+          f"{ov2['saved_pct']}% - fatigue costs ~1.2 points "
+          f"when the pool survives long enough to feel it, "
+          f"and nothing at high capacity, where the pool is "
+          f"gone before the second disclosure lands")
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 

@@ -799,6 +799,48 @@ def test_flagship_round26():
     assert tv["saved_value_pct"] < tr["saved_value_pct"]
 
 
+def test_flagship_round27():
+    sys.path.insert(0, str(ROOT))
+    # F1 phase map: boundary one above the floor (exact cells)
+    from platforms.signature_forensics.phase_map import min_signatures
+    row = min_signatures(64, (5, 6, 8), method="exact")
+    assert row["min_signatures"] is not None
+    assert row["min_signatures"] <= row["floor"] + 2
+    # F2 decoy attribution
+    from platforms.entropy_observatory.decoys import decoy_demo
+    dd = decoy_demo()
+    assert dd["single_first_hit"] == "decoy-lcg"
+    assert set(dd["confirmed"]) == {"decoy-lcg", "decoy-counter"}
+    assert dd["unexplained"] == 0
+    # F3 modular kangaroo solves and beats classic ops
+    from platforms.interval_lab.modular import modular_demo
+    md = modular_demo(22, 7)
+    assert md["solved"] and md["total_ops"] < md["classic_ops"]
+    # F4 stage B24 slice finds a planted pair (full-leaf mode)
+    from platforms.recovery_workbench.stageb24 import (
+        search_stageb24,
+        survivor_pairs,
+    )
+    from platforms.recovery_workbench.fastsegwit import (
+        bip84_address_fast,
+    )
+    from platforms.recovery_workbench.words24 import make_24
+    words = make_24()
+    it = survivor_pairs(words)
+    first = [next(it) for _ in range(12)]
+    trial = list(words)
+    trial[2], trial[7] = first[10]
+    targets = {bip84_address_fast(trial, 0, 0, 0)}
+    found, _idx, _secs = search_stageb24(words, targets, limit=50,
+                                         mode="full")
+    assert found == first[10]
+    # F5 overlap costs saved share at low capacity
+    from platforms.adversarial_econ.overlap import run_overlap
+    assert run_overlap(disclosures=(90, 120), capacity=30)[
+        "saved_pct"] <= run_overlap(disclosures=(90,),
+                                    capacity=30)["saved_pct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -834,4 +876,5 @@ if __name__ == "__main__":
     test_flagship_round25()
     test_flagship_round25_tiny_bias()
     test_flagship_round26()
+    test_flagship_round27()
     print("all lab tests passed")

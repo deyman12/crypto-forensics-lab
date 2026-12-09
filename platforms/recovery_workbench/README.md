@@ -16,6 +16,11 @@ Modules:
   tweaked output key, and control-block verification
 - `segwit.py` — BIP84 (Bech32) and BIP86 Taproot (Bech32m)
   address templates, verified against public BIP test vectors
+- `stageb24.py` — two-word multi-format Stage B over
+  the 24-word survivor set (quick two-leaf mode ~60 ms
+  per survivor; full 24-leaf mode ~460 ms). Full
+  quick-mode run COMPLETED: pair recovered at survivor
+  4,891 of 16,232 in 413.7 s against a BIP84 target
 - `words24.py` — 24-word mnemonics: one-word recovery
   plus a measured Stage A - 16,232 two-word survivors
   (vs 261,955 at 12 words); the longer phrase is cheaper

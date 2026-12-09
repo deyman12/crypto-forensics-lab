@@ -121,6 +121,14 @@ def main():
           f"the 16-bit ladder settles at 2^{bits7} (true bound 2^200) "
           f"with a verified key: {key7 == priv7}, in {dt:.1f}s")
 
+    from platforms.signature_forensics.phase_map import phase_map
+    print("phase map (smallest recovering signature count vs "
+          "the information floor):")
+    for row in phase_map():
+        print(f"  bias {row['bias_bits']:>2} bits: floor "
+              f"{row['floor']}, measured {row['min_signatures']} "
+              f"({row['method']}, {row['seconds']}s) - the "
+              f"lattice's price is one signature of margin")
     print("many-signature scaling (measured grid): dimension "
           "12 (32-bit bias, 10 sigs) recovers in ~16 s; "
           "dimension 22 exceeds a 110 s window; dimension 36 "

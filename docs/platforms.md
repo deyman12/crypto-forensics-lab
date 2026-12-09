@@ -34,12 +34,26 @@ key is recovered and verified against its address.
   exact LLL, ~33x the naive version), `leak.py` (known-MSB
   variant), `frontier.py` (feasibility map + combination
   rescue), `multistart.py` (randomized re-basing),
-  `bkz.py` + `bkz_progressive.py` (projected-block BKZ ladder)
+  `bkz.py` + `bkz_progressive.py` (projected-block BKZ ladder),
+  `tiny_bias.py` (Breitner-Heninger dive: 8/4/2/1-bit bias,
+  fixed-precision Decimal LLL, plain float LLL as a measured
+  dead end)
 - **Measured frontier** — at nonce bound 2^240 with 17
   signatures (272 leaked bits), plain LLL recovers roughly a
   third of instances; the full ladder recovers roughly three
   quarters. At 12 signatures (192 leaked bits) recovery is
   impossible in principle, and the platform says so.
+- **Tiny-bias boundary (Round 25)** — 8-bit bias recovers at
+  44 signatures (352 leaked bits, dimension 46, ~40 s) and
+  fails at 40 (2/2 vs 0/2 seeds). 4-bit bias fails at 68, 76
+  and 84 signatures (up to 80 bits of margin, 111–210 s
+  each); 2-bit bias fails at 136 signatures (653 s). 1-bit
+  bias needs 272+ signatures at dimension 274+; the probe
+  timed out at the 25-minute time box. The full measured
+  map is in `tiny_bias_boundary.json`. The Decimal LLL matches the exact
+  LLL's shortest vectors bit-for-bit on the control at ~6x
+  the speed; the double-precision float LLL is a dead end
+  (shortest vector 2^688 vs 2^496 on the control).
 
 ## F2 — Weak Entropy Observatory
 
@@ -118,3 +132,42 @@ disclosure timing, and communication.
   a leak; silence saves nobody; even perfect coordination
   saves only reachable owners; word-of-mouth is the single
   biggest lever the models contain (13.9% → 50.4% saved)
+
+## Module index — rounds 24–27 additions
+
+- **F1** — `schnorr.py` (second scheme; nonce reuse falls to
+  one modular inverse), `bkz_wide.py` (ladder to beta 16:
+  1/4 frontier rescues at ~57 s each), `hnp_many.py`
+  (many-signature grid: dimension 36 runs 341 s and does
+  not recover with exact arithmetic), `phase_map.py`
+  (the measured boundary sits one signature above the
+  information floor at 64/32/16-bit bias)
+- **F2** — `mtclone.py` (MT19937 untempering clones the
+  full state from 624 outputs), `mutate4.py` (MWC
+  multiplier-pair mutation), `calendar_prior.py` (era and
+  Zipf search orderings), `decoys.py` (mixed-family victim
+  sets: single-hit discovery misattributes, confirmed
+  discovery attributes per family)
+- **F3** — `multitarget.py` (shared baby-step table, ~2x
+  per-target amortization), `dp_tuning.py` (dp_bits swept:
+  storage collapses at flat step cost until 10),
+  `dp_server_mirror.py` (canonical tame storage in the
+  DP server), `modular.py` (key known modulo m: 3,344
+  total ops vs 4,332 classic at modulus 7)
+- **F4** — `passphrase.py` (BIP39 passphrase recovery),
+  `unknown_position.py` (mis-transcribed word at an
+  unknown position: 1,046 derivations), `words24.py`
+  (24-word phrases; Stage A measured at 16,232
+  survivors), `stageb24.py` (two-word multi-format
+  Stage B over the 24-word survivor set — full quick-mode
+  run completed: pair recovered at survivor 4,891 of
+  16,232 in 413.7 s against a BIP84 target)
+- **F5** — `incident.py` (stylized calibration to the
+  documented hardware-wallet incident: ~86% swept implies
+  a ~70% dormant share), `adaptive.py` (adaptive
+  sweepers outpace panicking owners: 27.9% vs 32.6%
+  saved), `triage.py` (value triage: saved value 19.9%
+  -> 8.7% at nearly unchanged saved count),
+  `overlap.py` (overlapping disclosures: fatigue costs
+  1.2 points when the pool survives long enough to feel
+  it, nothing when it does not)

@@ -11,6 +11,9 @@ Modules:
 - `discovery.py` — hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
+- `decoys.py` — mixed-family victim sets: single-hit
+  discovery misattributes, confirmed discovery
+  attributes per family with an unexplained count
 - `mutate4.py` — mutation for MWC multiplier pairs: a
   variant-pair victim identified after 1,501 candidates;
   documents the dead-second-limb trap for small seeds

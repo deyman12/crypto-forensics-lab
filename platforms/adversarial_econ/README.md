@@ -9,6 +9,9 @@ Modules:
   configurable population size and budgets
 - `scenarios.py` — Experiment 16's disclosure-race scenarios
   with averaged run summaries
+- `overlap.py` — overlapping disclosures with owner
+  fatigue: costs ~1.2 saved points at low sweeper
+  capacity, nothing at high capacity
 - `triage.py` — value-based sweeper triage: saved count
   barely moves (20.0% vs 19.3%) while saved value
   collapses (19.9% -> 8.7%)

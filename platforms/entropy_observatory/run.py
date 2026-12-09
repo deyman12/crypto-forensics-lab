@@ -188,6 +188,15 @@ def main():
           f"creation eras first; frequency (Zipf) ordering does "
           f"the same for human-chosen secrets")
 
+    from platforms.entropy_observatory.decoys import decoy_demo
+    dd, dt = timed(decoy_demo)
+    print(f"decoy sets: a victim set mixing two families - "
+          f"single-hit discovery stops at "
+          f"'{dd['single_first_hit']}' and misattributes the "
+          f"set; confirmed discovery attributes "
+          f"{dd['confirmed']} with {dd['unexplained']} "
+          f"unexplained ({dt:.0f}s)")
+
     from platforms.entropy_observatory.bayes import posterior
     print("probabilistic ranking (naive Bayes, stated priors):")
     for evidence in ({"device_model_known": True,
