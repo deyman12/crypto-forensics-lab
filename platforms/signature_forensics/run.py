@@ -359,5 +359,19 @@ def main():
           f"low-R grinding found a {de['low_r_der_length']}"
           f"-byte encoding in {de['low_r_tries']} tries")
 
+    from platforms.signature_forensics.pedersen import (
+        pedersen_demo)
+    pd = pedersen_demo()
+    print(f"F1 round 51 (Pedersen commitments): "
+          f"C(30000)+C(70000) equals C(100000) with "
+          f"blindings summed ({pd['homomorphic_addition']});"
+          f" opening proof verifies, wrong value claim "
+          f"rejected")
+    from platforms.signature_forensics.vrf import vrf_demo
+    vr = vrf_demo()
+    print(f"F1 round 51 (VRF): proof verifies, output "
+          f"deterministic per key+input, forged output "
+          f"and wrong key rejected")
+
 if __name__ == "__main__":
     main()

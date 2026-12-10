@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 148 modules + 6 `__init__.py`
-  files (154 Python files in total)
-- **Grand total — 180 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 56 test functions)
+- **`platforms/`** — 5 packages, 150 modules + 6 `__init__.py`
+  files (156 Python files in total)
+- **Grand total — 182 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 57 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -391,6 +391,10 @@ Headline: detector v4 precision/recall **1.00** on a
   atomic swap without hash locks.
 - **`der_encoding.py`** — ECDSA encodings (Round 45):
   strict BIP66 DER, high-S malleation, low-R grinding.
+- **`pedersen.py`** — Pedersen commitments (Round 51):
+  homomorphic addition, Schnorr opening proofs.
+- **`vrf.py`** — verifiable random functions (Round 51):
+  ECVRF-shape prove/verify, Chaum-Pedersen equality proof.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;

@@ -737,3 +737,24 @@ or(pk(hot), and(older(12960), pk(cold))) has exactly
 two paths, hot now or cold after 90 days, and 2-of-3
 has three. Fragment wrappers simplified, policy
 semantics real.
+
+
+## Round 51 — Pedersen commitments with homomorphic addition and opening proofs, verifiable random functions
+
+**Pedersen commitments** (F1, `pedersen.py`):
+C = vG + rH hides the value behind blinding, yet
+commitments add - C(30000) + C(70000) equals C(100000)
+with blindings summed - which is how confidential
+transactions prove balance without revealing amounts.
+Schnorr opening proofs show a commitment holds a
+claimed value without revealing the blinding; a wrong
+claim is rejected, and re-blinding unlinks equal
+values. **VRF** (F1, `vrf.py`): unpredictable before,
+undeniable after - the key holder evaluates on an
+input and publishes output plus a Chaum-Pedersen
+equality-of-discrete-log proof that the same secret
+maps G to the public key and the hashed input point to
+Gamma. Output is deterministic per key and input,
+changes with the input, and forged outputs or wrong
+keys are rejected: the sortition primitive behind
+leader election without a trusted beacon.

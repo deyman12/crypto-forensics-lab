@@ -1478,6 +1478,23 @@ def test_flagship_round50():
     assert mn["multisig_path_count"] == 3
 
 
+def test_flagship_round51():
+    from platforms.signature_forensics.pedersen import (
+        pedersen_demo)
+    pd = pedersen_demo()
+    assert pd["homomorphic_addition"]
+    assert pd["opening_proof_verifies"]
+    assert pd["wrong_value_claim_rejected"]
+    assert pd["blinding_unlinks"]
+    from platforms.signature_forensics.vrf import vrf_demo
+    vr = vrf_demo()
+    assert vr["proof_verifies"]
+    assert vr["deterministic_output"]
+    assert vr["input_changes_output"]
+    assert vr["forged_output_rejected"]
+    assert vr["wrong_key_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1535,4 +1552,5 @@ if __name__ == "__main__":
     test_flagship_round48()
     test_flagship_round49()
     test_flagship_round50()
+    test_flagship_round51()
     print("all lab tests passed")
