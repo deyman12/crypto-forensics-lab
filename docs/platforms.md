@@ -675,3 +675,25 @@ and both paths evaluated - claim only with the preimage
 before the deadline, refund only after it. The on-chain
 ancestor of Round 44's adaptor swap: same atomicity,
 but the revealed preimage links the legs publicly.
+
+
+## Round 48 — Cardano base addresses with payment and stake credentials, PSBT combiner and finalizer roles
+
+**Cardano** (F4, `cardano.py`): a base address carries
+two Blake2b-224 credentials - payment controls
+spending, stake controls delegation and rewards - in a
+103-character bech32 string whose header byte encodes
+type and network; enterprise addresses (58 characters)
+drop the stake credential, reward addresses carry only
+it under the stake1 prefix. Changing the stake key
+changes the base address while the payment key stays:
+neither key alone recovers everything. **PSBT roles**
+(F4, `psbt_roles.py`): BIP174 splits construction into
+creator, updater, signer, combiner, finalizer, and
+extractor so parties who share no keys can collaborate.
+The model runs a 2-of-3 input through parallel signers
+who leave the original untouched, a combiner merging
+partial signatures (and refusing mismatched
+transactions), and a finalizer assembling the
+four-item witness - dummy element, two signatures,
+redeem script - while rejecting under-signed inputs.

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 142 modules + 6 `__init__.py`
-  files (148 Python files in total)
-- **Grand total — 174 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 53 test functions)
+- **`platforms/`** — 5 packages, 144 modules + 6 `__init__.py`
+  files (150 Python files in total)
+- **Grand total — 176 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 54 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -740,6 +740,12 @@ executed to completion (261,955 survivors, pair at
 - **`htlc.py`** — hash time-locked contracts
   (Round 47): redeem script construction, claim/refund
   path evaluation.
+- **`cardano.py`** — Cardano addresses (Round 48):
+  payment + stake credentials, base/enterprise/reward
+  bech32 forms.
+- **`psbt_roles.py`** — PSBT roles (Round 48):
+  creator/updater/signer/combiner/finalizer workflow
+  model.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

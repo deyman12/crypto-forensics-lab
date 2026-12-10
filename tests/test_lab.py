@@ -1419,6 +1419,26 @@ def test_flagship_round47():
     assert ht["refund_after_timeout"]
 
 
+def test_flagship_round48():
+    from platforms.recovery_workbench.cardano import (
+        cardano_demo)
+    ca = cardano_demo()
+    assert ca["base_address"].startswith("addr1q")
+    assert ca["base_len"] == 103
+    assert ca["enterprise_len"] == 58
+    assert ca["reward_starts_stake1"]
+    assert ca["stake_key_changes_base"]
+    assert ca["credential_len"] == 28
+    from platforms.recovery_workbench.psbt_roles import (
+        psbt_roles_demo)
+    pr = psbt_roles_demo()
+    assert pr["original_untouched"]
+    assert pr["combined_signatures"] == 2
+    assert pr["witness_items"] == 4
+    assert pr["under_signed_rejected"]
+    assert pr["mismatch_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1473,4 +1493,5 @@ if __name__ == "__main__":
     test_flagship_round45()
     test_flagship_round46()
     test_flagship_round47()
+    test_flagship_round48()
     print("all lab tests passed")

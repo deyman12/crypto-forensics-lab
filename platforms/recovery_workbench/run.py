@@ -357,6 +357,22 @@ def main():
           f"redeem script; claim works only with the "
           f"preimage before the timeout, refund only "
           f"after it")
+    from .cardano import cardano_demo
+    _ca = cardano_demo()
+    print(f"F4 round 48 (Cardano): base address "
+          f"{_ca['base_len']} chars carrying payment + "
+          f"stake credentials; enterprise "
+          f"{_ca['enterprise_len']} chars without stake; "
+          f"changing the stake key changes the base "
+          f"address")
+    from .psbt_roles import psbt_roles_demo
+    _pr = psbt_roles_demo()
+    print(f"F4 round 48 (PSBT roles): parallel signers "
+          f"leave the original untouched, combiner merges "
+          f"{_pr['combined_signatures']} signatures, "
+          f"finalizer builds a {_pr['witness_items']}-item "
+          f"witness; under-signed and mismatched PSBTs "
+          f"rejected")
 
 if __name__ == "__main__":
     main()
