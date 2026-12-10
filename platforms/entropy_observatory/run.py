@@ -232,5 +232,18 @@ def main():
           f"~{g2['profanity_full_2_32_hours_one_core']:.0f} "
           f"core-hours, hours on a GPU")
 
+    from platforms.entropy_observatory.android_securerandom \
+        import android_demo
+    ad = android_demo()
+    print(f"Android SecureRandom (round 37): two process "
+          f"lifetimes with unseeded PRNG state drew the same "
+          f"signing nonce ({ad['same_nonce_across_processes']}), "
+          f"identical r ({ad['same_r']}), key recovered by "
+          f"reuse algebra ({ad['key_recovered']}); properly "
+          f"seeded control diverges "
+          f"({ad['control_nonces_differ']}); the low-entropy "
+          f"seed itself replayed in {ad['seed_replay_tries']} "
+          f"tries - the 2013 failure, modeled")
+
 if __name__ == "__main__":
     main()

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 117 modules + 6 `__init__.py`
-  files (123 Python files in total)
-- **Grand total — 149 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 42 test functions)
+- **`platforms/`** — 5 packages, 120 modules + 6 `__init__.py`
+  files (126 Python files in total)
+- **Grand total — 152 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 43 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -467,6 +467,10 @@ Full write-up: [Flagship Platforms](platforms.md).
   PCG32 seed replay; Profanity 32-bit-seed model
   (~356 seeds/s measured, full space ~3,300 Python
   core-hours, hours on a GPU).
+- **`android_securerandom.py`** — Android SecureRandom
+  model (Round 37): unseeded PRNG state repeats signing
+  nonces across process lifetimes; key recovered by reuse
+  algebra; low-entropy seed replayed in 1,235 tries.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for
@@ -674,6 +678,10 @@ executed to completion (261,955 survivors, pair at
   2-of-3 P2WSH spends with one key lost;
   CHECKMULTISIG ordering/duplication semantics;
   descriptor loss is unrecoverable from the address.
+- **`lost_wallet.py`** — Lost-wallet search (Round 37):
+  correct seed, empty wallet - searches seed system
+  (BIP39/Electrum) x passphrase x purpose x account x
+  index, then BIP85 children, against a known address.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -765,6 +773,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   December 2026 snapshot; Puzzle 71 expected scan cost
   ~$12.4M vs ~$360k reward, EV ~-$0.73 per range,
   break-even BTC ~$3.5M.
+- **`recoverability.py`** — Dormant recoverability matrix
+  (Round 37): thirteen weakness classes at a 1 core-hour
+  budget with measured per-candidate rates; algebraic
+  classes fall 100%, correctly generated keys 0%.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

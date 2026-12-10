@@ -179,5 +179,22 @@ def main():
           f"full coverage ~{pe['pool_years_full_coverage']} "
           f"years at the 24h-average speed")
 
+    from platforms.adversarial_econ.recoverability import (
+        recoverability_demo)
+    rc = recoverability_demo()
+    sim = rc["simulated_recovered_fraction"]
+    print(f"F5 round 37 (dormant recoverability matrix, "
+          f"{rc['budget']} budget, synthetic population): "
+          f"nonce-reuse and polynonce wallets fall "
+          f"{sim['nonce reuse (2 sigs)']:.0%} (algebra, age "
+          f"irrelevant); common brainwallets "
+          f"{sim['brainwallet, common phrase']:.0%}; "
+          f"timestamp seeds in a 1-year window "
+          f"{sim['timestamp seed, 1-year window']:.0%}; "
+          f"correctly generated keys "
+          f"{sim['correctly generated key']:.0%} - dormancy "
+          f"itself contributes nothing, only the weakness "
+          f"class decides")
+
 if __name__ == "__main__":
     main()

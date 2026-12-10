@@ -238,5 +238,20 @@ def main():
           f"the descriptor the script cannot be rebuilt "
           f"from the address")
 
+    from .electrum import electrum_seed
+    from .lost_wallet import address_at, search_lost_wallet
+    _mn = ("abandon abandon abandon abandon abandon abandon "
+           "abandon abandon abandon abandon abandon about")
+    _target = address_at(electrum_seed(_mn), 84, 1, 0, 7)
+    _lw = search_lost_wallet(_mn, _target,
+                             passphrases=("orange",))
+    print(f"F4 round 37 (lost-wallet search): coins planted "
+          f"under the Electrum salt at BIP84 account 1 index "
+          f"7 - a naive BIP39 restore shows empty; the "
+          f"combination search found them at "
+          f"{_lw['found_at']} after {_lw['derivations']} "
+          f"derivations (seed system x passphrase x purpose "
+          f"x account x index, then BIP85 children)")
+
 if __name__ == "__main__":
     main()

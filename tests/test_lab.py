@@ -1139,6 +1139,43 @@ def test_flagship_round36():
     assert pe["breakeven_btc_price_usd"] > 3_000_000
 
 
+def test_flagship_round37():
+    # F4 lost-wallet search: coins under the Electrum salt
+    # and in a BIP85 child, invisible to a naive restore.
+    from platforms.recovery_workbench.electrum import (
+        electrum_seed)
+    from platforms.recovery_workbench.lost_wallet import (
+        address_at, search_lost_wallet)
+    mn = ("abandon abandon abandon abandon abandon abandon "
+          "abandon abandon abandon abandon abandon about")
+    target = address_at(electrum_seed(mn), 84, 1, 0, 7)
+    found = search_lost_wallet(mn, target,
+                               passphrases=("orange",))
+    assert found["found_at"] == \
+        "Electrum BIP84 m/84'/0'/1'/0/7"
+    # F5 recoverability matrix: algebra always falls,
+    # correct keys never do, at a 1 core-hour budget.
+    from platforms.adversarial_econ.recoverability import (
+        recoverability_matrix, simulate_population)
+    rows = {r["class"]: r for r in recoverability_matrix()}
+    assert rows["nonce reuse (2 sigs)"][
+        "recovery_prob_at_budget"] == 1.0
+    assert rows["correctly generated key"][
+        "recovery_prob_at_budget"] < 1e-28
+    sim = simulate_population()
+    assert sim["polynonce (3-4 sigs)"] == 1.0
+    assert sim["correctly generated key"] == 0.0
+    # F2 Android SecureRandom model: nonce collision
+    # across process lifetimes, key recovered.
+    from platforms.entropy_observatory.android_securerandom \
+        import android_demo
+    ad = android_demo()
+    assert ad["same_nonce_across_processes"]
+    assert ad["same_r"] and ad["key_recovered"]
+    assert ad["control_nonces_differ"]
+    assert ad["seed_replay_tries"] == 1235
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1182,4 +1219,5 @@ if __name__ == "__main__":
     test_flagship_round34()
     test_flagship_round35()
     test_flagship_round36()
+    test_flagship_round37()
     print("all lab tests passed")

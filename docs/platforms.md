@@ -377,3 +377,36 @@ a break-even BTC price near $3.5M; the pool's full
 coverage extrapolates to ~202 years at its 24-hour
 average speed (the pool's own figure, ~292 years, uses a
 lower effective rate).
+
+## Round 37 — lost-wallet search, dormant recoverability matrix, Android SecureRandom model
+
+Three angles on one question: when is a dormant wallet
+recoverable at all? **Lost-wallet search** (F4,
+`lost_wallet.py`) covers the owner's side: the seed is
+correct but the restored wallet shows empty, because the
+coins sit under a different seed system (Electrum salt vs
+BIP39), a forgotten passphrase, another purpose/account,
+or in a BIP85 child. The search walks that combination
+space in likelihood order against a known address; in the
+demo, coins planted under the Electrum salt at BIP84
+account 1 index 7 — invisible to a naive restore — are
+found after 188 derivations, and passphrase and BIP85-child
+placements are found the same way. **Dormant
+recoverability matrix** (F5, `recoverability.py`) puts
+thirteen weakness classes on one scale at a 1 core-hour
+budget with the lab's measured per-candidate rates:
+nonce-reuse and polynonce wallets fall 100% (algebra, age
+irrelevant), common brainwallets 100%, timestamp seeds in
+a one-year window ~4%, correctly generated keys 0% —
+dormancy itself contributes nothing; only the weakness
+class decides, across roughly forty orders of magnitude.
+**Android SecureRandom model** (F2,
+`android_securerandom.py`) reproduces the 2013 failure
+mechanism: unseeded PRNG state repeats the signing nonce
+across process lifetimes, identical r values surrender
+the key by reuse algebra, and the low-entropy seed itself
+replays in 1,235 tries; a properly seeded control
+diverges. With Randstorm, Milk Sad, Profanity, and
+Coldcard, that completes the archaeology set: one failure
+— an entropy source that silently was not one — in five
+costumes.
