@@ -265,5 +265,18 @@ def main():
           f"{_mc['sha3_is_not_keccak']}); a known TRX "
           f"address is attributed to its chain by search")
 
+    from .solana_wallet import solana_wallet_demo
+    _sw = solana_wallet_demo()
+    print(f"F4 round 39 (Solana wallet mechanics): one "
+          f"mnemonic restores to {_sw['distinct_addresses']} "
+          f"distinct addresses across derivation-path "
+          f"conventions; PDA example "
+          f"{_sw['pda_example']['address']} at bump "
+          f"{_sw['pda_example']['bump']} (off-curve by "
+          f"construction, no private key exists); vanity "
+          f"prefix 'S' ground in {_sw['vanity']['tries']} "
+          f"tries at ~{_sw['vanity']['rate_per_second']}/s "
+          f"in Python")
+
 if __name__ == "__main__":
     main()

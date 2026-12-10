@@ -1212,6 +1212,35 @@ def test_flagship_round38():
             row["electricity_usd_year"]
 
 
+def test_flagship_round39():
+    # F1 ed25519: RFC 8032 vector 1 byte-exact,
+    # deterministic, reuse algebra fails.
+    from platforms.signature_forensics.ed25519 import (
+        ed25519_demo)
+    ed = ed25519_demo()
+    assert ed["rfc8032_vector1_pubkey"]
+    assert ed["rfc8032_vector1_signature"]
+    assert ed["deterministic"] and ed["verify_ok"]
+    assert not ed["ecdsa_reuse_algebra_recovers_key"]
+    assert ed["malleated_s_rejected_strict"]
+    assert ed["identity_is_small_order"]
+    # F4 Solana wallet mechanics.
+    from platforms.recovery_workbench.solana_wallet import (
+        find_program_address, keypair_from_seed32,
+        solana_wallet_demo, _is_on_curve)
+    sw = solana_wallet_demo()
+    assert sw["distinct_addresses"] == 4
+    assert sw["find_path"] == "m/44'/501'/0'"
+    assert sw["pda_example"]["bump"] == 254
+    kp = keypair_from_seed32(bytes(range(32)))
+    assert len(kp["secret_json_array"].strip("[]").split(",")) == 64
+    # PDA hash is off-curve; a real pubkey is on-curve
+    import hashlib as _hl
+    digest = _hl.sha256(b"vault" + bytes([254]) + bytes(32)
+                        + b"ProgramDerivedAddress").digest()
+    assert not _is_on_curve(digest)
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1257,4 +1286,5 @@ if __name__ == "__main__":
     test_flagship_round36()
     test_flagship_round37()
     test_flagship_round38()
+    test_flagship_round39()
     print("all lab tests passed")

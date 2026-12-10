@@ -296,5 +296,18 @@ def main():
           f"are vulnerable - hash-protected addresses face "
           f"Grover {qd['grover_ops_against_hash160']}")
 
+    from platforms.signature_forensics.ed25519 import (
+        ed25519_demo)
+    ed = ed25519_demo()
+    print(f"F1 round 39 (ed25519): RFC 8032 vector 1 exact "
+          f"(pubkey={ed['rfc8032_vector1_pubkey']}, "
+          f"signature={ed['rfc8032_vector1_signature']}); "
+          f"signing is deterministic "
+          f"({ed['deterministic']}), so the ECDSA nonce-reuse "
+          f"algebra recovers nothing "
+          f"({not ed['ecdsa_reuse_algebra_recovers_key']}); "
+          f"S+L malleation rejected by strict verification "
+          f"({ed['malleated_s_rejected_strict']})")
+
 if __name__ == "__main__":
     main()

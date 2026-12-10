@@ -434,3 +434,34 @@ electricity); a 400 TH/s industrial ASIC still expects
 ~34 years per block solo. The browser solo-mining pitch
 is off by nine orders of magnitude, under stated
 assumptions that survive any plausible parameter change.
+
+
+## Round 39 — Solana ecosystem: ed25519 signatures, keypair formats and derivation paths, program-derived addresses, vanity grinding
+
+**Ed25519** (F1, `ed25519.py`): RFC 8032 implemented from
+the specification, byte-exact against test vector 1.
+The nonce is deterministic - r = H(prefix || message) -
+so signing twice gives identical bytes and the ECDSA
+nonce-reuse algebra, applied to two ed25519 signatures,
+recovers a scalar that does not reproduce the public
+key: the flaw class that dominates F1 is absent by
+construction. The sharp edges that remain are checked:
+S + L malleation (accepted by the bare equation,
+rejected by strict verification) and small-order public
+keys. **Solana wallet mechanics** (F4,
+`solana_wallet.py`): the 64-byte secret key in base58
+and JSON-array encodings; one mnemonic restoring to
+four distinct addresses across derivation-path
+conventions (m/44'/501'/0'/0', m/44'/501'/0',
+m/44'/501', raw seed) with search attribution;
+program-derived addresses ground off the ed25519 curve
+by bump seed (example at bump 254, no private key
+exists); vanity grinding measured at ~280 keypairs/s in
+pure Python with extended-coordinate arithmetic, against
+58^k expected tries. The ecosystem's cautionary tale
+fits the lab's archaeology set: the 2022 Slope wallet
+incident drained ~$4M not through weak cryptography but
+because seed phrases were transmitted to a logging
+service - the entropy was fine, the supply chain was
+not. Solana's "durable nonce" accounts, despite the
+name, are unrelated to signing nonces.

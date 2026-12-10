@@ -165,15 +165,38 @@ def _ed_add(p1, p2):
     return x, y
 
 
-def _ed_mul(scalar: int):
-    result = (0, 1)
-    addend = _ED_B
+def _ed_mul(scalar: int, point=None):
+    """Scalar multiplication in extended coordinates
+    (Hisil et al.): one field inversion at the end
+    instead of two per addition - roughly 50x the affine
+    version, which matters for vanity grinding."""
+    if point is None:
+        point = _ED_B
+    # extended (X, Y, Z, T) with x = X/Z, y = Y/Z, T = XY/Z
+    def to_ext(pt):
+        return (pt[0], pt[1], 1, pt[0] * pt[1] % _ED_P)
+
+    def add(p1, p2):
+        x1, y1, z1, t1 = p1
+        x2, y2, z2, t2 = p2
+        a = (y1 - x1) * (y2 - x2) % _ED_P
+        b = (y1 + x1) * (y2 + x2) % _ED_P
+        c = 2 * _ED_D * t1 * t2 % _ED_P
+        d = 2 * z1 * z2 % _ED_P
+        e, f, g, h = b - a, d - c, d + c, b + a
+        return (e * f % _ED_P, g * h % _ED_P,
+                f * g % _ED_P, e * h % _ED_P)
+
+    result = (0, 1, 1, 0)
+    addend = to_ext(point)
     while scalar:
         if scalar & 1:
-            result = _ed_add(result, addend)
-        addend = _ed_add(addend, addend)
+            result = add(result, addend)
+        addend = add(addend, addend)
         scalar >>= 1
-    return result
+    x, y, z, _t = result
+    z_inv = pow(z, -1, _ED_P)
+    return x * z_inv % _ED_P, y * z_inv % _ED_P
 
 
 def _ed_pubkey(priv32: bytes) -> bytes:

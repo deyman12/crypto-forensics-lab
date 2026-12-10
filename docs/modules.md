@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 122 modules + 6 `__init__.py`
-  files (128 Python files in total)
-- **Grand total — 154 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 44 test functions)
+- **`platforms/`** — 5 packages, 124 modules + 6 `__init__.py`
+  files (130 Python files in total)
+- **Grand total — 156 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 45 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -373,6 +373,10 @@ Headline: detector v4 precision/recall **1.00** on a
 - **`quantum.py`** — Quantum resource model (Round 36):
   Roetteler et al. logical-qubit/Toffoli estimates,
   physical-qubit and runtime floors, exposure table.
+- **`ed25519.py`** — Ed25519 (Round 39): RFC 8032
+  sign/verify byte-exact vs vector 1; deterministic
+  nonces make ECDSA reuse algebra recover nothing;
+  S-malleability and small-order checks.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -686,6 +690,10 @@ executed to completion (261,955 survivors, pair at
   one seed to ETH/EVM (Keccak-256 from the permutation,
   EIP-55), Litecoin (ltc1 + legacy), Tron, and Solana
   (ed25519 SLIP-0010); cross-chain address attribution.
+- **`solana_wallet.py`** — Solana wallet mechanics
+  (Round 39): keypair formats, derivation-path variants
+  (one mnemonic, four addresses), program-derived
+  addresses (off-curve by construction), vanity grinding.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
