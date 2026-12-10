@@ -556,3 +556,31 @@ detects 76% and makes the bet worth about -282,000 sat
 in expectation (simulation agrees); only near-zero
 monitoring leaves it positive. That asymmetry, not
 impossibility, is Lightning's security argument.
+
+
+## Round 43 — Threshold Schnorr signatures with Feldman verifiable secret sharing, passkey P-256 WebAuthn assertion verification
+
+Two ways keys stop being single points of failure.
+**Threshold Schnorr** (F1, `threshold.py`): MuSig2 needs
+every signer; a 3-of-5 threshold scheme needs any three.
+The secret is split by a polynomial over the scalar
+field, each share verifies against Feldman commitments
+to the coefficients (a forged share is rejected), and
+three partial signatures combine through Lagrange
+coefficients into one ordinary Schnorr signature under
+the group key, while two shares reconstruct a wrong key
+and learn nothing. Dealer-based teaching form - FROST
+replaces the dealer with distributed key generation and
+nonce commitments, stated in the module. **Passkeys**
+(F4, `passkey.py`): the key consumer devices already
+hold, secp256r1 in a secure enclave, implemented from
+the curve parameters (generator order verified) with
+ECDSA sign/verify and the WebAuthn assertion structure:
+authenticatorData plus SHA-256(clientDataJSON). Full
+verification checks type, challenge, origin, RP hash,
+user-presence/verification flags, and counter
+monotonicity before the signature - a phishing origin is
+rejected despite a genuine signature, and a cloned
+authenticator whose counter does not advance is
+rejected. This is the signer smart accounts validate
+when the wallet stops being a seed phrase.

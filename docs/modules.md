@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 132 modules + 6 `__init__.py`
-  files (138 Python files in total)
-- **Grand total — 164 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 48 test functions)
+- **`platforms/`** — 5 packages, 134 modules + 6 `__init__.py`
+  files (140 Python files in total)
+- **Grand total — 166 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 49 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -383,6 +383,9 @@ Headline: detector v4 precision/recall **1.00** on a
 - **`ring_signature.py`** — LSAG ring signatures (Round 41):
   sign as one of many, key-image linkability as
   double-spend evidence without identity.
+- **`threshold.py`** — threshold Schnorr (Round 43):
+  Shamir shares, Feldman VSS verification, Lagrange
+  partial-signature combination.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -715,6 +718,9 @@ executed to completion (261,955 survivors, pair at
 - **`bolt11.py`** — BOLT 11 invoices (Round 42):
   bech32 payment requests, multiplier amounts in
   millisatoshis, tagged fields.
+- **`passkey.py`** — passkeys (Round 43): P-256 ECDSA
+  from curve parameters, WebAuthn assertion structure
+  and full verification checks.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

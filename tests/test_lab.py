@@ -1320,6 +1320,25 @@ def test_flagship_round42():
                - lp["analytic_ev_casual_monitor"]) < 20000
 
 
+def test_flagship_round43():
+    from platforms.signature_forensics.threshold import (
+        threshold_demo)
+    th = threshold_demo()
+    assert th["all_shares_verify"]
+    assert th["forged_share_rejected"]
+    assert th["reconstruction_matches"]
+    assert th["below_threshold_wrong"]
+    assert th["signature_verifies"]
+    assert not th["tampered_message_verifies"]
+    from platforms.recovery_workbench.passkey import (
+        passkey_demo)
+    pk = passkey_demo()
+    assert pk["generator_order_ok"]
+    assert pk["assertion_all_ok"]
+    assert pk["phishing_origin_rejected"]
+    assert pk["cloned_counter_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1369,4 +1388,5 @@ if __name__ == "__main__":
     test_flagship_round40()
     test_flagship_round41()
     test_flagship_round42()
+    test_flagship_round43()
     print("all lab tests passed")

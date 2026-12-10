@@ -329,5 +329,15 @@ def main():
           f"({rg['same_signer_same_key_image']}) - "
           f"double-spend evidence without identity")
 
+    from platforms.signature_forensics.threshold import (
+        threshold_demo)
+    th = threshold_demo()
+    print(f"F1 round 43 (threshold Schnorr): "
+          f"{th['threshold']} shares all verify against "
+          f"Feldman commitments, forged share rejected; "
+          f"3 partial signatures combine into one that "
+          f"verifies ({th['signature_verifies']}), 2 "
+          f"shares reconstruct the wrong key")
+
 if __name__ == "__main__":
     main()

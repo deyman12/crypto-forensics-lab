@@ -319,6 +319,13 @@ def main():
           f"{_b11['invoice_prefix']}... decodes to "
           f"{_b11['amount_sat']:,} sat, round-trip exact, "
           f"corrupted checksum rejected")
+    from .passkey import passkey_demo
+    _pk = passkey_demo()
+    print(f"F4 round 43 (passkey WebAuthn): P-256 "
+          f"assertion verifies end to end "
+          f"({_pk['assertion_all_ok']}); phishing origin "
+          f"rejected despite a genuine signature, cloned "
+          f"authenticator counter rejected")
 
 if __name__ == "__main__":
     main()
