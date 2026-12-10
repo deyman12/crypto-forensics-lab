@@ -758,3 +758,24 @@ Gamma. Output is deterministic per key and input,
 changes with the input, and forged outputs or wrong
 keys are rejected: the sortition primitive behind
 leader election without a trusted beacon.
+
+
+## Round 52 — Range proofs by bit decomposition over Pedersen commitments, Utreexo accumulator forest
+
+**Range proofs** (F1, `range_proof.py`): homomorphic
+commitments prove balance, but a negative output near
+the group order would create money while balancing -
+range proofs close the hole. The value decomposes into
+bits, each bit commitment carries an OR-proof that it
+opens to 0 or 1 (true branch proven, false branch
+simulated, challenges summing to the Fiat-Shamir hash),
+and the weighted bit commitments must sum to the value
+commitment. A 16-bit proof verifies; a tampered bit and
+an out-of-range value are rejected. Bulletproofs
+compress this concept to logarithmic size. **Utreexo**
+(F3, `utreexo.py`): the UTXO set as a forest of perfect
+merkle trees, one root per power of two like binary
+counting - 13 UTXOs are three roots at heights 0, 2, 3.
+Proofs verify in tree-height hashes, deletion splits a
+tree and survivors stay provable, and validators keep
+only roots while spenders carry proofs.

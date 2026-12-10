@@ -373,5 +373,13 @@ def main():
           f"deterministic per key+input, forged output "
           f"and wrong key rejected")
 
+    from platforms.signature_forensics.range_proof import (
+        range_proof_demo)
+    rp = range_proof_demo()
+    print(f"F1 round 52 (range proof): 16-bit "
+          f"decomposition proof verifies "
+          f"({rp['range_proof_verifies']}); tampered bit "
+          f"commitment and out-of-range value rejected")
+
 if __name__ == "__main__":
     main()

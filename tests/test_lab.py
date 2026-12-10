@@ -1495,6 +1495,23 @@ def test_flagship_round51():
     assert vr["wrong_key_rejected"]
 
 
+def test_flagship_round52():
+    from platforms.signature_forensics.range_proof import (
+        range_proof_demo)
+    rp = range_proof_demo()
+    assert rp["range_proof_verifies"]
+    assert rp["tampered_bit_rejected"]
+    assert rp["out_of_range_rejected"]
+    from platforms.interval_lab.utreexo import utreexo_demo
+    ux = utreexo_demo()
+    assert ux["root_heights"] == [0, 2, 3]
+    assert ux["proof_verifies"]
+    assert ux["forged_rejected"]
+    assert ux["deleted_leaf_gone"]
+    assert ux["survivor_still_provable"]
+    assert ux["leaf_count_after_delete"] == 12
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1553,4 +1570,5 @@ if __name__ == "__main__":
     test_flagship_round49()
     test_flagship_round50()
     test_flagship_round51()
+    test_flagship_round52()
     print("all lab tests passed")

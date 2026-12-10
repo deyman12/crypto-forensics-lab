@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 150 modules + 6 `__init__.py`
-  files (156 Python files in total)
-- **Grand total — 182 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 57 test functions)
+- **`platforms/`** — 5 packages, 152 modules + 6 `__init__.py`
+  files (158 Python files in total)
+- **Grand total — 184 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 58 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -395,6 +395,8 @@ Headline: detector v4 precision/recall **1.00** on a
   homomorphic addition, Schnorr opening proofs.
 - **`vrf.py`** — verifiable random functions (Round 51):
   ECVRF-shape prove/verify, Chaum-Pedersen equality proof.
+- **`range_proof.py`** — range proofs (Round 52):
+  bit decomposition, OR-proof per bit, weighted sum check.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -535,6 +537,8 @@ Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
   generic EC arithmetic is affine and inversion-bound,
   like the lab's own path. The bridge route is measured
   and closed.
+- **`utreexo.py`** — Utreexo accumulator (Round 52):
+  merkle forest add/prove/delete model.
 - **`dp_sweep.py`** — Distinguished-point parameter sweep:
   dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
   steps flat at ~13,871 throughout.

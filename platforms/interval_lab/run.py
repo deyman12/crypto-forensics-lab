@@ -137,5 +137,13 @@ def main():
           f"see cwalk.py for the acceleration ledger).")
 
 
+    from .utreexo import utreexo_demo
+    ux = utreexo_demo()
+    print(f"F3 round 52 (Utreexo): {ux['leaves']} UTXOs "
+          f"in {ux['root_count']} roots at heights "
+          f"{ux['root_heights']}; proof verifies in "
+          f"{ux['proof_length']} hashes; deletion splits "
+          f"the tree and survivors stay provable")
+
 if __name__ == "__main__":
     main()
