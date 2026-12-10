@@ -167,6 +167,17 @@ def main():
     print("One population, one lesson: strategies harvest collapsed "
           "entropy; after a disclosure, time helps only who can act.")
 
+    from platforms.adversarial_econ.puzzle_econ import (
+        puzzle_econ_demo)
+    pe = puzzle_econ_demo()
+    print(f"F5 round 36 (puzzle economics, {pe['snapshot']} "
+          f"snapshot): Puzzle 71 reward "
+          f"${pe['puzzle71_reward_usd']:,}, expected scan "
+          f"cost ${pe['expected_scan_cost_usd']:,}, EV per "
+          f"range ${pe['ev_per_range_usd']}, break-even BTC "
+          f"price ${pe['breakeven_btc_price_usd']:,}; pool "
+          f"full coverage ~{pe['pool_years_full_coverage']} "
+          f"years at the 24h-average speed")
 
 if __name__ == "__main__":
     main()

@@ -216,6 +216,27 @@ def main():
           f"fiction - checksum pruning does not shrink the "
           f"58^k enumeration")
 
+    from .electrum import electrum_demo
+    _el = electrum_demo()
+    print(f"F4 round 36 (Electrum seeds): version-prefix "
+          f"grinding found a {_el['version']} seed in "
+          f"{_el['grind_tries']} tries; the canonical BIP39 "
+          f"phrase validates as Electrum="
+          f"{_el['canonical_bip39_phrase_electrum_version']}, "
+          f"and the same phrase stretches to a different "
+          f"seed under Electrum's salt="
+          f"{_el['same_phrase_different_seed']}")
+
+    from .multisig import multisig_demo
+    _ms = multisig_demo()
+    print(f"F4 round 36 (multisig recovery): 2-of-3 P2WSH "
+          f"spends with one private key lost="
+          f"{_ms['spend_with_two_of_three']}; out-of-order "
+          f"signatures accepted="
+          f"{_ms['out_of_order_accepted']}, duplicated="
+          f"{_ms['duplicate_signature_accepted']}; without "
+          f"the descriptor the script cannot be rebuilt "
+          f"from the address")
 
 if __name__ == "__main__":
     main()

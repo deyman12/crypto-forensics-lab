@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 111 modules + 6 `__init__.py`
-  files (117 Python files in total)
-- **Grand total — 143 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 41 test functions)
+- **`platforms/`** — 5 packages, 117 modules + 6 `__init__.py`
+  files (123 Python files in total)
+- **Grand total — 149 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 42 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -367,6 +367,12 @@ Headline: detector v4 precision/recall **1.00** on a
   measured: a secnonce reused in two sessions is
   underdetermined, reused in a third it surrenders the
   secret key to a 3x3 linear solve.
+- **`schnorr_bias.py`** — Biased-nonce BIP340 (Round 36):
+  128-bit effective nonces surrender the key to the
+  ECDSA HNP lattice from 4 signatures.
+- **`quantum.py`** — Quantum resource model (Round 36):
+  Roetteler et al. logical-qubit/Toffoli estimates,
+  physical-qubit and runtime floors, exposure table.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -456,6 +462,11 @@ Full write-up: [Flagship Platforms](platforms.md).
   bits); the demo predicts a victim's key exactly.
   Fingerprint check: seed 42's first output is the
   canonical -1170105035.
+- **`generators2.py`** — Generators II (Round 36):
+  SplitMix64 and xorshift64* cloned from one output;
+  PCG32 seed replay; Profanity 32-bit-seed model
+  (~356 seeds/s measured, full space ~3,300 Python
+  core-hours, hours on a GPU).
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for
@@ -656,6 +667,13 @@ executed to completion (261,955 survivors, pair at
   and RS1024 checksums; wordlist in
   `slip39_wordlist.txt`. Passes all 45 official test
   vectors.
+- **`electrum.py`** — Electrum seeds (Round 36):
+  version-prefix grinding, the "electrum" salt, and
+  the same-phrase-different-wallet trap.
+- **`multisig.py`** — Multisig recovery (Round 36):
+  2-of-3 P2WSH spends with one key lost;
+  CHECKMULTISIG ordering/duplication semantics;
+  descriptor loss is unrecoverable from the address.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -743,6 +761,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   disclosure 30 days later with owner fatigue saves
   42.7% — fatigue costs ~1.2 points when the pool
   survives long enough to feel it.
+- **`puzzle_econ.py`** — Puzzle economics (Round 36):
+  December 2026 snapshot; Puzzle 71 expected scan cost
+  ~$12.4M vs ~$360k reward, EV ~-$0.73 per range,
+  break-even BTC ~$3.5M.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

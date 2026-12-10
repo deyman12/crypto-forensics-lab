@@ -35,6 +35,12 @@ def make_case(kind: str, index: int) -> dict:
                                              label=f"leaked-{index}")
         return {"kind": kind, "priv": priv, "sigs": sigs,
                 "known": known}
+    elif kind == "polynonce":
+        a, b = 0xA11CE + index, 0xB0B + index
+        for j in range(5):
+            z = _z(f"poly-{index}-{j}")
+            r, s = ecdsa_sign(priv, z, a + j * b)
+            sigs.append((r, s, z))
     elif kind == "clean":
         for j in range(3):
             z = _z(f"clean-{index}-{j}")
@@ -49,7 +55,8 @@ def make_case(kind: str, index: int) -> dict:
 
 def build_corpus(per_kind: int = 4) -> list:
     corpus = []
-    for kind in ("reuse", "high-s", "small-nonce", "leaked-msb", "clean"):
+    for kind in ("reuse", "high-s", "small-nonce", "leaked-msb",
+                 "polynonce", "clean"):
         for i in range(per_kind):
             corpus.append(make_case(kind, i))
     return corpus

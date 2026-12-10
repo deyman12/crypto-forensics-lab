@@ -216,6 +216,21 @@ def main():
         pretty = ", ".join(f"{name} {prob:.0%}" for name, prob in ranked[:3])
         print(f"  {sorted(evidence)} -> {pretty}")
 
+    from platforms.entropy_observatory.generators2 import (
+        generators2_demo)
+    g2 = generators2_demo()
+    print(f"Generators II (round 36): SplitMix64 cloned "
+          f"from one output "
+          f"({g2['splitmix64_cloned_from_one_output']}), "
+          f"xorshift64* likewise "
+          f"({g2['xorshift64star_cloned_from_one_output']}), "
+          f"PCG32 32-bit seed replayed "
+          f"({g2['pcg32_seed_recovered']}); Profanity model "
+          f"seed recovered at "
+          f"{g2['profanity_replay_rate_per_second']} seeds/s "
+          f"in Python - full 2^32 in "
+          f"~{g2['profanity_full_2_32_hours_one_core']:.0f} "
+          f"core-hours, hours on a GPU")
 
 if __name__ == "__main__":
     main()

@@ -19,6 +19,11 @@ bound (2^160) are retried across the 16-bit ladder, plain and
 shifted, until a verified key appears. This is the stage
 that catches real-world cases, which never announce their
 bound.
+
+Detector v5 (Round 36) folds in the Round 35 findings: a
+polynonce screening stage (exact linear algebra, runs before
+the lattice stages) and a MuSig2 partial-signature reuse
+analysis for session cases. Same calibration rule.
 """
 from labcore.crypto import N, address_of, recover_from_nonce_reuse
 
@@ -49,6 +54,19 @@ def analyze_case(case: dict) -> dict:
             if recovered is not None:
                 findings.append(("CRITICAL", "nonce reuse; key recovered and verified"))
                 break
+    if recovered is None and len(sigs) >= 3:
+        # Detector v5 (Round 36): polynonce screening.
+        # Polynomial-progression nonces surrender the key to
+        # a linear solve; try it before any lattice work.
+        from labcore.crypto import pub_of
+
+        from .polynonce import screen
+        _kind, candidate = screen(sigs, pub_of(case["priv"]))
+        if candidate is not None:
+            recovered = candidate
+            findings.append(("CRITICAL",
+                             f"polynonce ({_kind} progression); "
+                             "key recovered and verified"))
     if recovered is None and len(sigs) >= 4:
         try:
             candidate = recover_fast(sigs, HNP_BOUND)
@@ -109,3 +127,20 @@ def analyze_case(case: dict) -> dict:
         findings.append(("OK", "no exact-evidence finding"))
     return {"kind": case["kind"], "findings": findings,
             "recovered": recovered is not None}
+
+
+def analyze_musig2_sessions(sessions, pubkeys, victim_pk) -> dict:
+    """Detector v5: MuSig2 partial-signature reuse.
+    sessions: [(psig, aggnonce, msg), ...] from one signer.
+    CRITICAL only when three or more sessions share one
+    secnonce and the extracted key verifies."""
+    from .musig2 import extract_from_reused_nonce, individual_pk
+    key = extract_from_reused_nonce(sessions, pubkeys, victim_pk)
+    if key is not None and individual_pk(key) == victim_pk:
+        return {"findings": [("CRITICAL",
+                              "MuSig2 secnonce reused across "
+                              "3+ sessions; key recovered and "
+                              "verified")],
+                "recovered": True}
+    return {"findings": [("OK", "no exact-evidence finding")],
+            "recovered": False}

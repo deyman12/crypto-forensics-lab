@@ -335,3 +335,45 @@ fall in under a minute, 6 take about a day on one core,
 mostly-missing WIF" tools (12–20+ characters) are
 arithmetic fiction — the 4-byte checksum prunes
 candidates, it does not shrink the 58^k enumeration.
+
+## Round 36 — everything without a long probe
+
+Six topics, all short-running. **Schnorr nonce bias**
+(F1, `schnorr_bias.py`): BIP340 signatures with 128-bit
+effective nonces surrender the key to the same HNP
+lattice built for ECDSA — k = (-e)·d' + s is the same
+linear form — from four signatures; the parity subtlety
+(effective nonce k or n-k) and the grinding variant are
+modeled explicitly. **Detector v5** folds in Round 35:
+polynonce screening runs before the lattice stages, a
+MuSig2 session analysis flags secnonce reuse across
+three or more sessions, and the corpus gains a polynonce
+kind with precision/recall still 1.0. **Generators II**
+(F2, `generators2.py`): SplitMix64 and xorshift64* clone
+from a single output (invertible output functions),
+PCG32 falls to seed replay at practical seed sizes (with
+the raw-state small-seed trap documented), and a
+Profanity model replays a 32-bit vanity seed at a
+measured ~356 seeds/s in Python — ~3,300 core-hours for
+the full space here, hours on the attacker's GPU.
+**Electrum seeds** (F4, `electrum.py`): the version-prefix
+system ground into the phrase, the "electrum" PBKDF2
+salt, and the same-phrase-different-wallet trap
+demonstrated. **Multisig recovery** (F4, `multisig.py`):
+2-of-3 P2WSH spends with one private key lost, with
+CHECKMULTISIG's ordering and duplication semantics
+verified by real signature checks; losing the descriptor
+is unrecoverable from the address alone. **Quantum
+model** (F1, `quantum.py`): Roetteler et al.'s ~2,330
+logical qubits / ~1.26×10^8 Toffoli for secp256k1,
+physical-qubit and runtime floors under stated
+assumptions, and the exposure table — only exposed
+public keys are Shor-vulnerable; hash-protected
+addresses face Grover at ~2^80. **Puzzle economics**
+(F5, `puzzle_econ.py`): December 2026 snapshot — Puzzle
+71's 7.10 BTC against an expected scan cost of ~$12.4M
+at cloud prices, EV of about -$0.73 per $0.74 range, and
+a break-even BTC price near $3.5M; the pool's full
+coverage extrapolates to ~202 years at its 24-hour
+average speed (the pool's own figure, ~292 years, uses a
+lower effective rate).

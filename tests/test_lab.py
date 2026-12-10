@@ -1071,6 +1071,74 @@ def test_flagship_round35():
     assert _wr["tried"] <= 58 ** 3
 
 
+def test_flagship_round36():
+    # F1 Schnorr nonce bias: HNP recovery from 4 BIP340
+    # signatures with 128-bit nonces.
+    from platforms.signature_forensics.schnorr_bias import (
+        schnorr_bias_demo)
+    assert schnorr_bias_demo()["recovered"]
+    # F1 detector v5: polynonce corpus kind is CRITICAL,
+    # precision/recall stay 1.0; MuSig2 session analysis.
+    from platforms.signature_forensics.corpus import build_corpus
+    from platforms.signature_forensics.evaluator import evaluate
+    rep = evaluate(build_corpus(per_kind=1))
+    assert rep["precision"] == 1.0 and rep["recall"] == 1.0
+    assert rep["per_kind"]["polynonce"]["critical"] == 1
+    from platforms.signature_forensics.detector import (
+        analyze_musig2_sessions)
+    from platforms.signature_forensics.musig2 import (
+        individual_pk, key_agg, nonce_agg, nonce_gen,
+        nonce_gen_internal, sign, xonly_pk)
+    v_sk, p_sk = 0xABCDEF12345, 0x12345ABCDEF
+    pks = [individual_pk(v_sk), individual_pk(p_sk)]
+    agg = xonly_pk(key_agg(pks))
+    v_sec, v_pub = nonce_gen_internal(
+        b"\x07" * 32, v_sk.to_bytes(32, "big"), pks[0], agg,
+        b"s0", None)
+    observed = []
+    for i in range(3):
+        m = f"s{i}".encode()
+        p_sec, p_pub = nonce_gen(p_sk.to_bytes(32, "big"),
+                                 pks[1], agg, m)
+        aggnonce = nonce_agg([v_pub, p_pub])
+        observed.append((sign(bytearray(v_sec), v_sk, aggnonce,
+                              pks, m), aggnonce, m))
+    assert analyze_musig2_sessions(observed[:2], pks,
+                                   pks[0])["recovered"] is False
+    assert analyze_musig2_sessions(observed, pks,
+                                   pks[0])["recovered"] is True
+    # F1 quantum model sanity.
+    from platforms.signature_forensics.quantum import quantum_demo
+    qd = quantum_demo()
+    assert qd["physical_qubits_at_1000_to_1"] == 2_330_000
+    # F2 generators II.
+    from platforms.entropy_observatory.generators2 import (
+        generators2_demo)
+    g2 = generators2_demo()
+    assert g2["splitmix64_cloned_from_one_output"]
+    assert g2["xorshift64star_cloned_from_one_output"]
+    assert g2["pcg32_seed_recovered"]
+    assert g2["profanity_seed_recovered"]
+    # F4 Electrum + multisig.
+    from platforms.recovery_workbench.electrum import (
+        electrum_demo, seed_version)
+    el = electrum_demo()
+    assert el["version"] == "segwit"
+    assert el["same_phrase_different_seed"]
+    assert seed_version(el["mnemonic"]) == "segwit"
+    from platforms.recovery_workbench.multisig import multisig_demo
+    ms = multisig_demo()
+    assert ms["spend_with_two_of_three"]
+    assert not ms["out_of_order_accepted"]
+    assert not ms["duplicate_signature_accepted"]
+    # F5 puzzle economics: EV is deeply negative.
+    from platforms.adversarial_econ.puzzle_econ import (
+        puzzle_econ_demo)
+    pe = puzzle_econ_demo()
+    assert pe["ev_per_range_usd"] < -0.7
+    assert pe["breakeven_btc_price_usd"] > 3_000_000
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1113,4 +1181,5 @@ if __name__ == "__main__":
     test_flagship_round33()
     test_flagship_round34()
     test_flagship_round35()
+    test_flagship_round36()
     print("all lab tests passed")

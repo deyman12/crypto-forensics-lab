@@ -275,6 +275,26 @@ def main():
           f"({pd['quadratic_recovered']}); hashed-nonce "
           f"control screens clean (kind={pd['control_kind']})")
 
+    from platforms.signature_forensics.schnorr_bias import (
+        schnorr_bias_demo)
+    sb = schnorr_bias_demo()
+    print(f"F1 round 36 (Schnorr nonce bias): "
+          f"{sb['signatures']} BIP340 signatures with "
+          f"{sb['nonce_bound_bits']}-bit nonces surrender "
+          f"the key to the same HNP lattice as ECDSA "
+          f"({sb['recovered']}); detector v5 adds polynonce "
+          f"screening and MuSig2 session analysis")
+
+    from platforms.signature_forensics.quantum import quantum_demo
+    qd = quantum_demo()
+    print(f"F1 round 36 (quantum model): secp256k1 Shor at "
+          f"~{qd['logical_qubits']} logical qubits / "
+          f"{qd['toffoli_gates'] / 1e6:.0f}M Toffoli "
+          f"(Roetteler et al.), "
+          f"~{qd['physical_qubits_at_1000_to_1'] / 1e6:.1f}M "
+          f"physical at 1000:1; only exposed public keys "
+          f"are vulnerable - hash-protected addresses face "
+          f"Grover {qd['grover_ops_against_hash160']}")
 
 if __name__ == "__main__":
     main()

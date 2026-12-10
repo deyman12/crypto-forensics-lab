@@ -57,3 +57,5 @@ Modules:
   scenarios on one page
 
 Unifies Experiments 08, 14, and 16.
+
+Round 36: `puzzle_econ.py` prices Puzzle 71 scanning from a December 2026 snapshot - expected cost, EV per range, and break-even BTC price.
