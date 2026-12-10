@@ -339,6 +339,12 @@ def main():
           f"P2WPKH ownership proof verifies "
           f"({_b3['proof_verifies']}); wrong message and "
           f"wrong key rejected")
+    from .zcash import zcash_demo
+    _zc = zcash_demo()
+    print(f"F4 round 46 (Zcash): key 1 transparent "
+          f"address {_zc['t1_address_key1']}; Sapling "
+          f"viewing-key hierarchy model - full viewing "
+          f"key carries no spend authority")
 
 if __name__ == "__main__":
     main()

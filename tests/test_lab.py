@@ -1382,6 +1382,25 @@ def test_flagship_round45():
     assert b3["wrong_key_rejected"]
 
 
+def test_flagship_round46():
+    from platforms.recovery_workbench.zcash import (
+        zcash_demo)
+    zc = zcash_demo()
+    assert zc["t1_address_key1"] == \
+        "t1UYsZVJkLPeMjxEtACvSxfWuNmddpWfxzs"
+    assert zc["t3_prefix_ok"]
+    assert zc["fvk_excludes_ask"]
+    assert zc["hierarchy_deterministic"]
+    from platforms.adversarial_econ.fee_market import (
+        fee_market_demo)
+    fm = fee_market_demo()
+    assert fm["rbf_acceptable"]
+    assert fm["cheap_replacement_rejected"]
+    assert fm["cpfp_child_fee"] == 3500
+    assert fm["cpfp_package_rate"] == 10.0
+    assert fm["bigger_parent_costs_child_more"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1434,4 +1453,5 @@ if __name__ == "__main__":
     test_flagship_round43()
     test_flagship_round44()
     test_flagship_round45()
+    test_flagship_round46()
     print("all lab tests passed")

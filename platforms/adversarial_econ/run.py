@@ -220,5 +220,16 @@ def main():
           f"delay) detects {_casual['p_detect']:.0%}, EV "
           f"{_casual['ev_sat']:,} sat - a bad bet")
 
+    from platforms.adversarial_econ.fee_market import (
+        fee_market_demo)
+    fm = fee_market_demo()
+    print(f"F5 round 46 (fee market): RBF replacement at "
+          f"10 sat/vB acceptable, a cheap replacement that "
+          f"does not pay its own bandwidth rejected; CPFP "
+          f"child pays {fm['cpfp_child_fee']:,} sat to pull "
+          f"the package to {fm['cpfp_package_rate']:.0f} "
+          f"sat/vB - total {fm['cpfp_total_fees']:,} sat "
+          f"vs RBF's {fm['rbf_total_fee']:,}")
+
 if __name__ == "__main__":
     main()

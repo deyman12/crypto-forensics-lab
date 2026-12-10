@@ -629,3 +629,30 @@ spends it to OP_RETURN - so any address type can prove
 ownership through normal signature checks. Implemented
 for P2WPKH with a BIP143 sighash: key 1's proof
 verifies, wrong message and wrong key are rejected.
+
+
+## Round 46 — Zcash transparent addresses and Sapling viewing-key hierarchy, replace-by-fee and child-pays-for-parent fee economics
+
+**Zcash** (F4, `zcash.py`): the transparent layer is
+Bitcoin's keys and hash160 with two-byte prefixes, so
+addresses start t1/t3 and cannot be confused across
+chains - key 1 is t1UYsZVJkLPeMjxEtACvSxfWuNmddpWfxzs.
+The shielded side is a disclosure hierarchy: spending
+key components separate into spend-authorizing,
+nullifier-deriving, and outgoing-viewing parts, from
+which incoming and full viewing keys reveal received
+(and sent) history without spend authority - sharing a
+viewing key with an auditor is the opposite trade from
+sharing a seed. Transparent encoding is exact; the
+Sapling hierarchy is a labeled structural model with
+hash domain separation standing in for Jubjub
+derivations. **Fee market** (F5, `fee_market.py`): a
+stuck 250 vB parent at 2 sat/vB can be replaced under
+BIP125 only by paying more absolute fee, a higher
+feerate, and its own incremental bandwidth - a cheap
+replacement failing the bandwidth rule is rejected -
+while CPFP lets the receiver drag it in with a child
+paying 3,500 sat to lift the package to 10 sat/vB.
+RBF reprices one transaction for 2,500 sat total; CPFP
+subsidizes someone else's for 4,000, and the child's
+bill grows with the parent's size.

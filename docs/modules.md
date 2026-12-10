@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 138 modules + 6 `__init__.py`
-  files (144 Python files in total)
-- **Grand total — 170 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 51 test functions)
+- **`platforms/`** — 5 packages, 140 modules + 6 `__init__.py`
+  files (146 Python files in total)
+- **Grand total — 172 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 52 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -732,6 +732,9 @@ executed to completion (261,955 survivors, pair at
 - **`bip322.py`** — BIP322 signed messages (Round 45):
   to_spend/to_sign construction, BIP143 sighash, P2WPKH
   ownership proofs.
+- **`zcash.py`** — Zcash (Round 46): transparent
+  t1/t3 addresses exact, Sapling viewing-key hierarchy
+  structural model.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -834,6 +837,9 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`lightning_penalty.py`** — Lightning penalty economics
   (Round 42): old-state broadcast EV vs detection
   probability, delay window, and stake.
+- **`fee_market.py`** — fee market (Round 46):
+  BIP125 RBF replacement rules, CPFP package
+  feerate economics.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
