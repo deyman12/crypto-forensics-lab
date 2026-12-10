@@ -1461,6 +1461,23 @@ def test_flagship_round49():
     assert cv["wrong_input_index_rejected"]
 
 
+def test_flagship_round50():
+    from platforms.recovery_workbench.taproot_tree import (
+        taproot_tree_demo)
+    tt = taproot_tree_demo()
+    assert tt["all_proofs_verify"]
+    assert tt["proof_length"] == 2
+    assert tt["forged_leaf_rejected"]
+    assert tt["branch_order_independent"]
+    from platforms.recovery_workbench.miniscript import (
+        miniscript_demo)
+    mn = miniscript_demo()
+    assert mn["vault_path_count"] == 2
+    assert ["sig(hot)"] in mn["vault_paths"]
+    assert ["age>=12960", "sig(cold)"] in mn["vault_paths"]
+    assert mn["multisig_path_count"] == 3
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1517,4 +1534,5 @@ if __name__ == "__main__":
     test_flagship_round47()
     test_flagship_round48()
     test_flagship_round49()
+    test_flagship_round50()
     print("all lab tests passed")

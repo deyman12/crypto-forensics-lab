@@ -717,3 +717,23 @@ along a fixed path, congestion trees, payment pools.
 The model hashes the BIP119 field set; the committed
 spend matches while a redirect, a skimmed extra output,
 and a wrong input index are all rejected.
+
+
+## Round 50 — Taproot script trees with tapleaf merkle proofs, Miniscript policy compilation
+
+**Taproot trees** (F4, `taproot_tree.py`): an output
+commits to an internal key tweaked by the merkle root
+of a script tree; key-path spends reveal nothing,
+script-path spends reveal one leaf plus its merkle
+proof. TapLeaf and TapBranch tagged hashes implemented,
+four-leaf tree with every proof verifying in two
+hashes, forged leaf rejected, branch hashing
+order-independent - unused branches stay hidden behind
+an ordinary-looking output. **Miniscript** (F4,
+`miniscript.py`): policies compile mechanically to
+analyzable script fragments, and every satisfaction
+path enumerates before funds move - the vault policy
+or(pk(hot), and(older(12960), pk(cold))) has exactly
+two paths, hot now or cold after 90 days, and 2-of-3
+has three. Fragment wrappers simplified, policy
+semantics real.

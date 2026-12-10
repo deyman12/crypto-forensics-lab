@@ -383,6 +383,20 @@ def main():
     print(f"F4 round 49 (CTV covenant): committed "
           f"template spend matches; redirect, skim, and "
           f"wrong-input-index spends rejected")
+    from .taproot_tree import taproot_tree_demo
+    _tt = taproot_tree_demo()
+    print(f"F4 round 50 (Taproot trees): "
+          f"{_tt['leaves']} leaves, every merkle proof "
+          f"verifies in {_tt['proof_length']} hashes, "
+          f"forged leaf rejected, branch hashing "
+          f"order-independent")
+    from .miniscript import miniscript_demo
+    _mn = miniscript_demo()
+    print(f"F4 round 50 (Miniscript): vault policy "
+          f"compiles with {_mn['vault_path_count']} "
+          f"satisfaction paths (hot now, cold after "
+          f"12960 blocks); 2-of-3 has "
+          f"{_mn['multisig_path_count']} paths")
 
 if __name__ == "__main__":
     main()

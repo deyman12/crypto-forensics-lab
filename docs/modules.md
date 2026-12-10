@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 146 modules + 6 `__init__.py`
-  files (152 Python files in total)
-- **Grand total — 178 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 55 test functions)
+- **`platforms/`** — 5 packages, 148 modules + 6 `__init__.py`
+  files (154 Python files in total)
+- **Grand total — 180 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 56 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -751,6 +751,12 @@ executed to completion (261,955 survivors, pair at
   spec vectors.
 - **`covenant_ctv.py`** — CTV covenants (Round 49):
   BIP119 template-hash model and spend matching.
+- **`taproot_tree.py`** — Taproot script trees
+  (Round 50): tapleaf/tapbranch tagged hashes, merkle
+  proofs.
+- **`miniscript.py`** — Miniscript policies
+  (Round 50): policy compiler and satisfaction-path
+  enumeration.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
