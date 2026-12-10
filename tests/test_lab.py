@@ -953,7 +953,11 @@ def test_flagship_round33():
     # point in tiny_bias_boundary.json)
     from platforms.signature_forensics.phase_map import min_signatures
     _ok8 = False
-    for _try in range(2):
+    # each draw is a fresh random key; at 44 signatures
+    # recovery is reliable but not certain per draw, and
+    # two retries proved too few in CI (Rounds 41 and 44
+    # each failed one Python version on this assertion)
+    for _try in range(6):
         _row8 = min_signatures(8, (44,), method="decimal")
         if _row8["min_signatures"] == 44:
             _ok8 = True
