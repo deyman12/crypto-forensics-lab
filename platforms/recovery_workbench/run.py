@@ -333,6 +333,12 @@ def main():
           f"same hash160 payload under valoper/osmo "
           f"prefixes; Tendermint validator address is "
           f"{_cs['validator_address_len']} hex chars")
+    from .bip322 import bip322_demo
+    _b3 = bip322_demo()
+    print(f"F4 round 45 (BIP322 signed messages): "
+          f"P2WPKH ownership proof verifies "
+          f"({_b3['proof_verifies']}); wrong message and "
+          f"wrong key rejected")
 
 if __name__ == "__main__":
     main()

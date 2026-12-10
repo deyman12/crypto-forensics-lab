@@ -607,3 +607,25 @@ test vector's payload under a different name. Validator
 consensus keys are ed25519, addressed Tendermint-style
 as 40 uppercase hex characters. Same bytes, wrong
 prefix, lost funds: naming is part of the address.
+
+
+## Round 45 — ECDSA DER encoding strictness and low-R grinding, BIP322 generic signed messages
+
+**Encodings** (F1, `der_encoding.py`): a signature is
+not bytes until encoded, and encoding freedom was
+malleability - pre-BIP66 parsers accepted padding and
+trailing variants of the same signature, changing txids
+without changing validity. Strict DER decode here
+rejects trailing garbage and unnecessary padding and
+round-trips cleanly; the high-S twin (r, n - s) still
+verifies mathematically, which is why low-S became a
+rule; and low-R grinding retries nonces until r needs
+no sign-padding byte, a fee optimization that must not
+weaken nonce generation. **BIP322** (F4, `bip322.py`):
+legacy message signing only ever covered P2PKH. BIP322
+signs a virtual transaction pair - to_spend commits to
+the tagged message hash and pays the address, to_sign
+spends it to OP_RETURN - so any address type can prove
+ownership through normal signature checks. Implemented
+for P2WPKH with a BIP143 sighash: key 1's proof
+verifies, wrong message and wrong key are rejected.

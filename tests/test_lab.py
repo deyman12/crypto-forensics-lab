@@ -1363,6 +1363,25 @@ def test_flagship_round44():
     assert cs["validator_address_len"] == 40
 
 
+def test_flagship_round45():
+    from platforms.signature_forensics.der_encoding import (
+        der_demo)
+    de = der_demo()
+    assert de["der_roundtrip"]
+    assert de["high_s_twin_verifies"]
+    assert de["trailing_garbage_rejected"]
+    assert de["unnecessary_padding_rejected"]
+    assert de["low_r_found"] and de["low_r_verifies"]
+    from platforms.recovery_workbench.bip322 import (
+        bip322_demo)
+    b3 = bip322_demo()
+    assert b3["address_script"] == \
+        "0014751e76e8199196d454941c45d1b3a323f1433bd6"
+    assert b3["proof_verifies"]
+    assert b3["wrong_message_rejected"]
+    assert b3["wrong_key_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1414,4 +1433,5 @@ if __name__ == "__main__":
     test_flagship_round42()
     test_flagship_round43()
     test_flagship_round44()
+    test_flagship_round45()
     print("all lab tests passed")

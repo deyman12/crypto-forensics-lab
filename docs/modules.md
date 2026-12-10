@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 136 modules + 6 `__init__.py`
-  files (142 Python files in total)
-- **Grand total — 168 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 50 test functions)
+- **`platforms/`** — 5 packages, 138 modules + 6 `__init__.py`
+  files (144 Python files in total)
+- **Grand total — 170 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 51 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -389,6 +389,8 @@ Headline: detector v4 precision/recall **1.00** on a
 - **`adaptor.py`** — adaptor signatures (Round 44):
   Schnorr pre-signatures, completion, secret extraction,
   atomic swap without hash locks.
+- **`der_encoding.py`** — ECDSA encodings (Round 45):
+  strict BIP66 DER, high-S malleation, low-R grinding.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -727,6 +729,9 @@ executed to completion (261,955 survivors, pair at
 - **`cosmos.py`** — Cosmos addresses (Round 44):
   bech32 account/valoper/osmo names over hash160,
   Tendermint ed25519 validator addresses.
+- **`bip322.py`** — BIP322 signed messages (Round 45):
+  to_spend/to_sign construction, BIP143 sighash, P2WPKH
+  ownership proofs.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

@@ -349,5 +349,15 @@ def main():
           f"which completes leg B - atomic swap without "
           f"a hash lock")
 
+    from platforms.signature_forensics.der_encoding import (
+        der_demo)
+    de = der_demo()
+    print(f"F1 round 45 (DER strictness): strict decode "
+          f"round-trips, trailing garbage and unnecessary "
+          f"padding rejected; high-S twin verifies "
+          f"mathematically ({de['high_s_twin_verifies']}); "
+          f"low-R grinding found a {de['low_r_der_length']}"
+          f"-byte encoding in {de['low_r_tries']} tries")
+
 if __name__ == "__main__":
     main()
