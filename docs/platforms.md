@@ -336,7 +336,7 @@ mostly-missing WIF" tools (12–20+ characters) are
 arithmetic fiction — the 4-byte checksum prunes
 candidates, it does not shrink the 58^k enumeration.
 
-## Round 36 — everything without a long probe
+## Round 36 — Schnorr bias, detector v5, generators II, Electrum, multisig, quantum, puzzle economics
 
 Six topics, all short-running. **Schnorr nonce bias**
 (F1, `schnorr_bias.py`): BIP340 signatures with 128-bit
