@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 129 modules + 6 `__init__.py`
-  files (135 Python files in total)
-- **Grand total — 161 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 47 test functions)
+- **`platforms/`** — 5 packages, 132 modules + 6 `__init__.py`
+  files (138 Python files in total)
+- **Grand total — 164 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 48 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -709,6 +709,12 @@ executed to completion (261,955 survivors, pair at
 - **`monero.py`** — Monero dual keys (Round 41):
   block-Base58 addresses, stealth one-time payments,
   view-key scanning, subaddresses.
+- **`lightning_keys.py`** — BOLT 3 key derivation
+  (Round 42): revocation/delayed/HTLC keys from
+  basepoints and per-commitment points.
+- **`bolt11.py`** — BOLT 11 invoices (Round 42):
+  bech32 payment requests, multiplier amounts in
+  millisatoshis, tagged fields.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -808,6 +814,9 @@ saved share from 13.9% to 50.4%. Full write-up:
   browser/GPU/ASIC expected years per block and revenue vs
   electricity; a browser tab expects one block per
   ~1.4 billion years.
+- **`lightning_penalty.py`** — Lightning penalty economics
+  (Round 42): old-state broadcast EV vs detection
+  probability, delay window, and stake.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

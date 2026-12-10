@@ -524,3 +524,35 @@ try-and-increment teaching model; production Monero
 uses a specific Elligator-style map and CLSAG, but the
 key separation, stealth algebra, and linkability are
 the real construction.
+
+
+## Round 42 — Lightning Network: BOLT 3 revocation key derivation, BOLT 11 invoices, penalty and watchtower economics
+
+Back to Bitcoin, one layer up: a Lightning channel is a
+sequence of commitment transactions, and old states are
+revoked by key algebra. **BOLT 3 key derivation** (F4,
+`lightning_keys.py`): delayed and HTLC keys are tweaks
+of basepoints by the per-commitment point; the
+revocation key combines the counterparty's revocation
+basepoint with the per-commitment point in both
+directions, so its private key needs both secrets -
+uncomputable for a live state, computable by the
+counterparty the moment a superseded state's
+per-commitment secret is revealed. Every derived private
+key is verified against its public key, and keys rotate
+per state. **BOLT 11 invoices** (F4, `bolt11.py`):
+bech32 payment requests with multiplier amounts
+(2500u = 250,000 sat exactly, pico amounts constrained
+to whole millisatoshis), timestamp, payment-hash,
+description and expiry tagged fields, round-trip exact
+with corrupted checksums rejected; signature
+verification is stated out of scope. **Penalty
+economics** (F5, `lightning_penalty.py`): broadcasting
+a revoked state risks the cheater's whole balance
+against the clawed-back gain, breaking even at
+gain/(gain+stake) detection - 20% in the worked example.
+Casual monitoring at 1% per block over a 144-block delay
+detects 76% and makes the bet worth about -282,000 sat
+in expectation (simulation agrees); only near-zero
+monitoring leaves it positive. That asymmetry, not
+impossibility, is Lightning's security argument.

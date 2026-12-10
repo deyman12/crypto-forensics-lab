@@ -1294,6 +1294,32 @@ def test_flagship_round41():
     assert r["different_signer_different_image"]
 
 
+def test_flagship_round42():
+    from platforms.recovery_workbench.lightning_keys import (
+        lightning_keys_demo)
+    ln = lightning_keys_demo()
+    assert ln["delayed_key_matches"]
+    assert ln["revocation_key_matches"]
+    assert ln["keys_rotate_per_state"]
+    from platforms.recovery_workbench.bolt11 import (
+        amount_to_msat, bolt11_demo)
+    b = bolt11_demo()
+    assert b["amount_msat"] == 250_000_000
+    assert b["roundtrip"]
+    assert b["checksum_rejects_corruption"]
+    assert amount_to_msat("1m") == 100_000_000
+    assert amount_to_msat("10000p") == 1000
+    from platforms.adversarial_econ.lightning_penalty import (
+        cheat_ev, lightning_penalty_demo)
+    lp = lightning_penalty_demo()
+    sc = lp["scenarios"]
+    assert sc["no_watchtower_p0.001_D144"]["ev_sat"] > 0
+    assert sc["casual_monitor_p0.01_D144"]["ev_sat"] < 0
+    assert sc["watchtower_p0.05_D720"]["p_detect"] == 1.0
+    assert abs(lp["simulation_ev_casual_monitor"]
+               - lp["analytic_ev_casual_monitor"]) < 20000
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1342,4 +1368,5 @@ if __name__ == "__main__":
     test_flagship_round39()
     test_flagship_round40()
     test_flagship_round41()
+    test_flagship_round42()
     print("all lab tests passed")

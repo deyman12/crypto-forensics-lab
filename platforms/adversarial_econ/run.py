@@ -208,5 +208,17 @@ def main():
           f"block solo - the browser solo-mining pitch is "
           f"off by nine orders of magnitude")
 
+    from platforms.adversarial_econ.lightning_penalty import (
+        lightning_penalty_demo)
+    lp = lightning_penalty_demo()
+    _casual = lp["scenarios"]["casual_monitor_p0.01_D144"]
+    print(f"F5 round 42 (Lightning penalty economics): "
+          f"cheating for {lp['gain_sat']:,} sat against a "
+          f"{lp['stake_sat']:,} sat stake breaks even at "
+          f"{_casual['breakeven_p_detect']:.0%} detection; "
+          f"casual monitoring (p=0.01/block, 144-block "
+          f"delay) detects {_casual['p_detect']:.0%}, EV "
+          f"{_casual['ev_sat']:,} sat - a bad bet")
+
 if __name__ == "__main__":
     main()

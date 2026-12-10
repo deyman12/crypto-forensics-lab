@@ -306,6 +306,19 @@ def main():
           f"spending power, one-time secret spends "
           f"({_xmr['one_time_secret_spends']}), stranger "
           f"recognizes nothing, subaddress differs")
+    from .lightning_keys import lightning_keys_demo
+    _ln = lightning_keys_demo()
+    print(f"F4 round 42 (Lightning BOLT 3 keys): delayed "
+          f"and revocation private keys match their public "
+          f"keys ({_ln['delayed_key_matches']}, "
+          f"{_ln['revocation_key_matches']}); revocation "
+          f"needs both secrets, keys rotate per state")
+    from .bolt11 import bolt11_demo
+    _b11 = bolt11_demo()
+    print(f"F4 round 42 (BOLT 11 invoice): "
+          f"{_b11['invoice_prefix']}... decodes to "
+          f"{_b11['amount_sat']:,} sat, round-trip exact, "
+          f"corrupted checksum rejected")
 
 if __name__ == "__main__":
     main()
