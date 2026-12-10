@@ -319,5 +319,15 @@ def main():
           f"{e7['cross_chain_replay_recovers_owner']} - the "
           f"domain separator binds chain and contract")
 
+    from platforms.signature_forensics.ring_signature import (
+        ring_demo)
+    rg = ring_demo()
+    print(f"F1 round 41 (ring signatures): LSAG signature "
+          f"from member 2 of {rg['ring_size']} verifies "
+          f"({rg['verifies']}), tampered message fails; "
+          f"same signer reuses the identical key image "
+          f"({rg['same_signer_same_key_image']}) - "
+          f"double-spend evidence without identity")
+
 if __name__ == "__main__":
     main()

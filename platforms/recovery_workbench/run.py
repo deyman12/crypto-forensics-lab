@@ -297,6 +297,15 @@ def main():
           f"({_ks['scrypt']['roundtrip']}, "
           f"{_ks['pbkdf2']['roundtrip']}), wrong passwords "
           f"rejected by MAC")
+    from .monero import monero_demo
+    _xmr = monero_demo()
+    print(f"F4 round 41 (Monero stealth addresses): "
+          f"{_xmr['address_length']}-char dual-key address "
+          f"round-trips; view key recognizes the payment "
+          f"({_xmr['view_key_recognizes']}) without "
+          f"spending power, one-time secret spends "
+          f"({_xmr['one_time_secret_spends']}), stranger "
+          f"recognizes nothing, subaddress differs")
 
 if __name__ == "__main__":
     main()

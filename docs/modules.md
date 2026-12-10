@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 127 modules + 6 `__init__.py`
-  files (133 Python files in total)
-- **Grand total — 159 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 46 test functions)
+- **`platforms/`** — 5 packages, 129 modules + 6 `__init__.py`
+  files (135 Python files in total)
+- **Grand total — 161 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 47 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -380,6 +380,9 @@ Headline: detector v4 precision/recall **1.00** on a
 - **`eip712.py`** — EIP-712 typed signatures (Round 40):
   domain separator + ERC-2612 Permit struct hash,
   ecrecover, cross-chain replay boundary.
+- **`ring_signature.py`** — LSAG ring signatures (Round 41):
+  sign as one of many, key-image linkability as
+  double-spend evidence without identity.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -703,6 +706,9 @@ executed to completion (261,955 survivors, pair at
 - **`keystore.py`** — Web3 Secret Storage (Round 40):
   scrypt/PBKDF2 + AES-128-CTR keystore decryption from
   spec (AES verified vs FIPS-197), MAC-checked.
+- **`monero.py`** — Monero dual keys (Round 41):
+  block-Base58 addresses, stealth one-time payments,
+  view-key scanning, subaddresses.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

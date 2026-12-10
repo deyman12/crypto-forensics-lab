@@ -1269,6 +1269,31 @@ def test_flagship_round40():
     assert ks["pbkdf2"]["roundtrip"]
 
 
+def test_flagship_round41():
+    # F4 Monero: dual keys, stealth, subaddress.
+    from platforms.recovery_workbench.monero import (
+        monero_demo)
+    x = monero_demo()
+    assert x["address_length"] == 95
+    assert x["address"].startswith("4")
+    assert x["address_roundtrip"]
+    assert x["view_key_recognizes"]
+    assert x["one_time_secret_spends"]
+    assert not x["stranger_recognizes"]
+    assert x["payments_unlinkable"]
+    assert x["subaddress"].startswith("8")
+    assert x["subaddress_differs"]
+    # F1 ring signatures: anonymity + linkability.
+    from platforms.signature_forensics.ring_signature import (
+        ring_demo)
+    r = ring_demo()
+    assert r["verifies"]
+    assert not r["tampered_message_verifies"]
+    assert r["same_signer_same_key_image"]
+    assert r["second_signature_verifies"]
+    assert r["different_signer_different_image"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1316,4 +1341,5 @@ if __name__ == "__main__":
     test_flagship_round38()
     test_flagship_round39()
     test_flagship_round40()
+    test_flagship_round41()
     print("all lab tests passed")

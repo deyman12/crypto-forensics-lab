@@ -496,3 +496,31 @@ Smart accounts complete the picture conceptually: when
 the wallet is a contract, validation logic replaces the
 single private key, and "lost key" stops meaning "lost
 funds" - at the price of trusting the account contract.
+
+
+## Round 41 — Monero ecosystem: dual view/spend keys, stealth addresses, subaddresses, ring signatures and key images
+
+Monero inverts the assumption every earlier ecosystem
+shared: the published address is never paid. **Dual keys
+and stealth addresses** (F4, `monero.py`): an address
+carries a spend public key B and a view public key A in
+95-character block Base58 (8-byte chunks, unlike
+Bitcoin's whole-string encoding); each payment goes to a
+one-time address P = Hs(rA)G + B with R = rG published
+alongside. The view secret alone recognizes the payment
+- auditing without spending power - while spending needs
+x = Hs(aR) + b; a stranger's view key recognizes
+nothing, and two payments to the same address land on
+unlinkable one-time keys. Subaddresses derive
+per-counterparty key pairs from the account keys.
+**Ring signatures** (F1, `ring_signature.py`): LSAG
+signing as one member of a five-key ring verifies
+without revealing which member signed, a tampered
+message fails, and the key image I = x * Hp(P) is
+identical across the same signer's signatures - the
+double-spend tell that needs no identity - while a
+different member's image differs. Hash-to-point is a
+try-and-increment teaching model; production Monero
+uses a specific Elligator-style map and CLSAG, but the
+key separation, stealth algebra, and linkability are
+the real construction.
