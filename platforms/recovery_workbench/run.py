@@ -278,5 +278,25 @@ def main():
           f"tries at ~{_sw['vanity']['rate_per_second']}/s "
           f"in Python")
 
+    from .ethereum import ethereum_demo
+    _eth = ethereum_demo()
+    print(f"F4 round 40 (Ethereum accounts): CREATE "
+          f"{_eth['create_nonce0']}, CREATE2 counterfactual "
+          f"smart account "
+          f"{_eth['counterfactual_smart_account']} computed "
+          f"before deployment; salt prefix 'ca' mined in "
+          f"{_eth['salt_mining']['tries']} tries at "
+          f"~{_eth['salt_mining']['rate_per_second']}/s "
+          f"pure-Python Keccak")
+    from .keystore import keystore_demo
+    _ks = keystore_demo()
+    print(f"F4 round 40 (keystore decryption): AES-128 "
+          f"FIPS-197 vector exact "
+          f"({_ks['aes_fips197_vector']}); scrypt and "
+          f"PBKDF2 keystores round-trip "
+          f"({_ks['scrypt']['roundtrip']}, "
+          f"{_ks['pbkdf2']['roundtrip']}), wrong passwords "
+          f"rejected by MAC")
+
 if __name__ == "__main__":
     main()

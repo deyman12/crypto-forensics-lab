@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 124 modules + 6 `__init__.py`
-  files (130 Python files in total)
-- **Grand total — 156 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 45 test functions)
+- **`platforms/`** — 5 packages, 127 modules + 6 `__init__.py`
+  files (133 Python files in total)
+- **Grand total — 159 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 46 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -377,6 +377,9 @@ Headline: detector v4 precision/recall **1.00** on a
   sign/verify byte-exact vs vector 1; deterministic
   nonces make ECDSA reuse algebra recover nothing;
   S-malleability and small-order checks.
+- **`eip712.py`** — EIP-712 typed signatures (Round 40):
+  domain separator + ERC-2612 Permit struct hash,
+  ecrecover, cross-chain replay boundary.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -694,6 +697,12 @@ executed to completion (261,955 survivors, pair at
   (Round 39): keypair formats, derivation-path variants
   (one mnemonic, four addresses), program-derived
   addresses (off-curve by construction), vanity grinding.
+- **`ethereum.py`** — Ethereum accounts (Round 40):
+  CREATE/CREATE2 address derivation, counterfactual
+  smart-account addresses, CREATE2 salt vanity mining.
+- **`keystore.py`** — Web3 Secret Storage (Round 40):
+  scrypt/PBKDF2 + AES-128-CTR keystore decryption from
+  spec (AES verified vs FIPS-197), MAC-checked.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

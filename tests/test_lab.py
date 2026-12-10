@@ -1241,6 +1241,34 @@ def test_flagship_round39():
     assert not _is_on_curve(digest)
 
 
+def test_flagship_round40():
+    # F4 Ethereum accounts: CREATE/CREATE2 known values.
+    from platforms.recovery_workbench.ethereum import (
+        create2_address, create_address, ethereum_demo)
+    sender = bytes.fromhex(
+        "6ac7ea33f8831ea9dcc53393aaa88b25a785dbf0")
+    assert create_address(sender, 0).lower() == \
+        "0xcd234a471b72ba2f1ccf0a70fcaba648a5eecd8d"
+    assert create2_address(bytes(20), bytes(32), b"\x00") == \
+        "0x4D1A2e2bB4F88F0250f26Ffff098B0b30B26BF38"
+    assert ethereum_demo()["salt_mining"]["address"] \
+        .lower().startswith("0xca")
+    # F1 EIP-712 permit + replay boundary.
+    from platforms.signature_forensics.eip712 import (
+        eip712_demo)
+    e7 = eip712_demo()
+    assert e7["permit_verifies"]
+    assert not e7["cross_chain_replay_recovers_owner"]
+    # F4 keystore: AES vector + both KDFs.
+    from platforms.recovery_workbench.keystore import (
+        keystore_demo)
+    ks = keystore_demo()
+    assert ks["aes_fips197_vector"]
+    assert ks["scrypt"]["roundtrip"]
+    assert ks["scrypt"]["wrong_password_rejected"]
+    assert ks["pbkdf2"]["roundtrip"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1287,4 +1315,5 @@ if __name__ == "__main__":
     test_flagship_round37()
     test_flagship_round38()
     test_flagship_round39()
+    test_flagship_round40()
     print("all lab tests passed")

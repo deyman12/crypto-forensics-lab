@@ -309,5 +309,15 @@ def main():
           f"S+L malleation rejected by strict verification "
           f"({ed['malleated_s_rejected_strict']})")
 
+    from platforms.signature_forensics.eip712 import (
+        eip712_demo)
+    e7 = eip712_demo()
+    print(f"F1 round 40 (EIP-712 permit): typed-data permit "
+          f"verifies by ecrecover ({e7['permit_verifies']}); "
+          f"the same signature replayed under another "
+          f"chain's domain recovers the owner="
+          f"{e7['cross_chain_replay_recovers_owner']} - the "
+          f"domain separator binds chain and contract")
+
 if __name__ == "__main__":
     main()

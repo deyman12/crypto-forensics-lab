@@ -465,3 +465,34 @@ because seed phrases were transmitted to a logging
 service - the entropy was fine, the supply chain was
 not. Solana's "durable nonce" accounts, despite the
 name, are unrelated to signing nonces.
+
+
+## Round 40 — Ethereum ecosystem: CREATE/CREATE2 addresses, EIP-712 typed signatures and permit, keystore decryption, smart-account model
+
+Ethereum differs more than Solana did: accounts are
+either keys or contracts, and a contract's address is a
+hash of its deployment, not a key. **Ethereum accounts**
+(F4, `ethereum.py`): CREATE derivation
+(keccak256(rlp([sender, nonce]))) and CREATE2
+(EIP-1014), both matching published examples; a
+counterfactual smart-account address computed before
+deployment, which is what makes ERC-4337 wallets able to
+receive funds pre-deployment; CREATE2 salt vanity mining
+measured at ~1,550 salts/s in pure-Python Keccak against
+16^k expected tries. **EIP-712 typed signatures** (F1,
+`eip712.py`): domain separator and ERC-2612 Permit
+struct hash from the specifications, signing, and
+ecrecover with the recovery-id search; the permit
+verifies under its own chainId domain and recovers a
+meaningless address under another chain's - the replay
+protection pre-EIP-155 signatures lacked, and the
+mechanism behind permit phishing when users sign what
+they cannot read. **Keystore decryption** (F4,
+`keystore.py`): Web3 Secret Storage from spec -
+scrypt/PBKDF2 key derivation, AES-128-CTR implemented
+from FIPS-197 (vector-exact), Keccak MAC checked before
+any key is returned, so wrong passwords fail loudly.
+Smart accounts complete the picture conceptually: when
+the wallet is a contract, validation logic replaces the
+single private key, and "lost key" stops meaning "lost
+funds" - at the price of trusting the account contract.
