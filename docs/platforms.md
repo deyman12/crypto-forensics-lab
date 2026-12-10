@@ -656,3 +656,22 @@ paying 3,500 sat to lift the package to 10 sat/vB.
 RBF reprices one transaction for 2,500 sat total; CPFP
 subsidizes someone else's for 4,000, and the child's
 bill grows with the parent's size.
+
+
+## Round 47 — XRP classic addresses and family seeds, hash time-locked contract script paths
+
+**XRP** (F4, `xrp.py`): the same hash160 account
+identity in XRP's own Base58 alphabet, so key 1's
+classic address rBgGZ9tc4him9KBzD8fKFiQz3fSZpaSwMH
+visibly mirrors Bitcoin's 1BgGZ9... under a different
+encoding; secrets travel as family seeds (version 0x21,
+16 bytes of entropy, starting with s), and one seed
+derives both secp256k1 and ed25519 accounts - different
+addresses per algorithm, a recovery trap when the
+choice goes unrecorded. **HTLC** (F4, `htlc.py`): the
+114-byte redeem script with its two branches built
+byte-exactly, minimal script-number timeout included,
+and both paths evaluated - claim only with the preimage
+before the deadline, refund only after it. The on-chain
+ancestor of Round 44's adaptor swap: same atomicity,
+but the revealed preimage links the legs publicly.

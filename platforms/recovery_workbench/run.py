@@ -345,6 +345,18 @@ def main():
           f"address {_zc['t1_address_key1']}; Sapling "
           f"viewing-key hierarchy model - full viewing "
           f"key carries no spend authority")
+    from .xrp import xrp_demo
+    _xr = xrp_demo()
+    print(f"F4 round 47 (XRP): key 1 classic address "
+          f"{_xr['classic_address_key1']} - the hash160 of "
+          f"1BgGZ9... in the ripple alphabet; family seed "
+          f"round-trips")
+    from .htlc import htlc_demo
+    _ht = htlc_demo()
+    print(f"F4 round 47 (HTLC): {_ht['script_len']}-byte "
+          f"redeem script; claim works only with the "
+          f"preimage before the timeout, refund only "
+          f"after it")
 
 if __name__ == "__main__":
     main()

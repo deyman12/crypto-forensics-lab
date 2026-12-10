@@ -1401,6 +1401,24 @@ def test_flagship_round46():
     assert fm["bigger_parent_costs_child_more"]
 
 
+def test_flagship_round47():
+    from platforms.recovery_workbench.xrp import xrp_demo
+    xr = xrp_demo()
+    assert xr["classic_address_key1"] == \
+        "rBgGZ9tc4him9KBzD8fKFiQz3fSZpaSwMH"
+    assert xr["address_payload_is_hash160"]
+    assert xr["seed_starts_with_s"]
+    assert xr["seed_roundtrip"]
+    from platforms.recovery_workbench.htlc import htlc_demo
+    ht = htlc_demo()
+    assert ht["script_starts_op_if"]
+    assert ht["claim_before_timeout"]
+    assert not ht["claim_wrong_preimage"]
+    assert not ht["claim_after_timeout"]
+    assert not ht["refund_before_timeout"]
+    assert ht["refund_after_timeout"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1454,4 +1472,5 @@ if __name__ == "__main__":
     test_flagship_round44()
     test_flagship_round45()
     test_flagship_round46()
+    test_flagship_round47()
     print("all lab tests passed")

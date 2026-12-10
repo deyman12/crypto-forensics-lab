@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 140 modules + 6 `__init__.py`
-  files (146 Python files in total)
-- **Grand total — 172 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 52 test functions)
+- **`platforms/`** — 5 packages, 142 modules + 6 `__init__.py`
+  files (148 Python files in total)
+- **Grand total — 174 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 53 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -735,6 +735,11 @@ executed to completion (261,955 survivors, pair at
 - **`zcash.py`** — Zcash (Round 46): transparent
   t1/t3 addresses exact, Sapling viewing-key hierarchy
   structural model.
+- **`xrp.py`** — XRP Ledger (Round 47): ripple-alphabet
+  Base58Check, classic addresses, family seeds.
+- **`htlc.py`** — hash time-locked contracts
+  (Round 47): redeem script construction, claim/refund
+  path evaluation.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
