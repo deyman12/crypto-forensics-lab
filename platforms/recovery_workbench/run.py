@@ -206,6 +206,16 @@ def main():
           f"rejected={_sl['incomplete_set_rejected']} - verified "
           f"against all 45 official SLIP39 test vectors")
 
+    from .wif_recovery import wif_recovery_demo
+    _wr = wif_recovery_demo(4)
+    print(f"F4 round 35 (partial-WIF recovery): 4 unknown "
+          f"characters recovered={_wr['recovered']} after "
+          f"{_wr['tried']:,} candidates in {_wr['seconds']} s "
+          f"(~{_wr['rate_per_second']:,}/s); the cliff: 6 "
+          f"unknown ~a day on one core, 8 ~a decade, 12+ "
+          f"fiction - checksum pruning does not shrink the "
+          f"58^k enumeration")
+
 
 if __name__ == "__main__":
     main()

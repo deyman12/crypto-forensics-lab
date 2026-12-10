@@ -253,6 +253,28 @@ def main():
           f"({ld['chain_recovered_too']}), account key "
           f"recovered ({ld['parent_recovered']})")
 
+    from platforms.signature_forensics.musig2 import musig2_demo
+    md = musig2_demo()
+    print(f"F1 round 35 (MuSig2, BIP327): 2-of-2 aggregate "
+          f"signature verifies under BIP340 "
+          f"({md['honest_signature_valid']}); a secnonce "
+          f"reused in two sessions stays underdetermined "
+          f"(extract={md['two_sessions_extract']}), reused "
+          f"in a third it surrenders the key "
+          f"({md['three_sessions_recovered']}) - verified "
+          f"against the official BIP327 vectors")
+
+    from platforms.signature_forensics.polynonce import (
+        polynonce_demo)
+    pd = polynonce_demo()
+    print(f"F1 round 35 (polynonce): arithmetic-progression "
+          f"nonces surrender the key from "
+          f"{pd['arithmetic_sigs_needed']} signatures "
+          f"({pd['arithmetic_recovered']}), quadratic from "
+          f"{pd['quadratic_sigs_needed']} "
+          f"({pd['quadratic_recovered']}); hashed-nonce "
+          f"control screens clean (kind={pd['control_kind']})")
+
 
 if __name__ == "__main__":
     main()

@@ -305,3 +305,33 @@ GF(256) with the digest-share integrity check, the
 4-round Feistel encryption of the master secret, and
 RS1024 checksums — passing all 45 official test
 vectors, valid combinations and rejections alike.
+
+## Round 35 — MuSig2, polynonce, partial-WIF recovery
+
+Three short-running topics, no long probes. `musig2.py`
+(F1) implements MuSig2 (BIP327) — key aggregation with
+coefficients, two-nonce generation, partial signing and
+aggregation — byte-exact against the official test
+vectors (5/5 key aggregation, 7/7 nonce generation, 7/7
+sign, 6/6 signature aggregation valid cases). The point
+of the module is the reuse boundary the two-nonce design
+buys: a partial signature is s = ±(k1 + b·k2) + e·a·g·d,
+so a secnonce replayed in two sessions leaves two
+equations in three unknowns and extracts nothing, while
+a third replay closes the system and the secret key
+falls out of a 3×3 linear solve. `polynonce.py` (F1)
+covers the hand-rolled-signer failure next door: ECDSA
+nonces in arithmetic progression (k, k+b, k+2b, …)
+surrender the key from three signatures, quadratic
+progressions from four — pure linear algebra, no lattice
+— with public-key-verified screening so honest hashed
+nonces screen clean. `wif_recovery.py` (F4) implements
+partial-WIF recovery honestly: enumeration of unknown
+characters with checksum pruning and address matching,
+measured at roughly 420k candidates/second. The
+feasibility cliff is the result: 4 unknown characters
+fall in under a minute, 6 take about a day on one core,
+8 about a decade, and the advertised "complete a
+mostly-missing WIF" tools (12–20+ characters) are
+arithmetic fiction — the 4-byte checksum prunes
+candidates, it does not shrink the 58^k enumeration.

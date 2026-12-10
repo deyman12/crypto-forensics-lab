@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 108 modules + 5 `__init__.py`
-  files (106 Python files in total)
-- **Grand total — 140 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 36 test functions)
+- **`platforms/`** — 5 packages, 111 modules + 6 `__init__.py`
+  files (117 Python files in total)
+- **Grand total — 143 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 41 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -360,6 +360,18 @@ Headline: detector v4 precision/recall **1.00** on a
   (Round 33): parent xpub + one child private key
   recovers the parent key by subtraction; the demo
   climbs two levels from a single leaf key.
+- **`musig2.py`** — MuSig2 (BIP327) key aggregation and
+  two-round signing (Round 35), byte-exact against the
+  official vectors (key aggregation, nonce generation,
+  sign, signature aggregation). The two-nonce defense
+  measured: a secnonce reused in two sessions is
+  underdetermined, reused in a third it surrenders the
+  secret key to a 3x3 linear solve.
+- **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
+  nonces in arithmetic progression surrender the key
+  from 3 signatures, quadratic from 4, no lattice;
+  screening verifies against the public key, so hashed
+  nonces screen clean.
 - **`unknown_bound.py`** — HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.
@@ -644,6 +656,12 @@ executed to completion (261,955 survivors, pair at
   and RS1024 checksums; wordlist in
   `slip39_wordlist.txt`. Passes all 45 official test
   vectors.
+- **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
+  enumeration of unknown characters with incremental
+  base58 arithmetic, checksum pruning, and address
+  verification (~420k candidates/s measured). The
+  feasibility cliff quantified: 6 unknown characters
+  ~a day on one core, 8 ~a decade, 12+ fiction.
 - **`run.py`** — Flagship 4 runner: estimator + one-word
   recovery demo + re-benchmarks. ~25 s on the development
   machine.

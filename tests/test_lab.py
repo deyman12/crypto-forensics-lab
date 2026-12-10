@@ -1022,6 +1022,55 @@ def test_flagship_round34():
     assert _ld["recovered_matches"] and _ld["incomplete_set_rejected"]
 
 
+def test_flagship_round35():
+    # F1 MuSig2 (BIP327): official key-aggregation and
+    # nonce-generation vectors byte-exact; then the reuse
+    # boundary - two sessions underdetermined, three
+    # surrender the key.
+    from platforms.signature_forensics.musig2 import (
+        key_agg, musig2_demo, nonce_gen_internal, xonly_pk)
+    pks = [bytes.fromhex(h) for h in (
+        "02F9308A019258C31049344F85F89D5229B531C845836F99B086"
+        "01F113BCE036F9",
+        "03DFF1D77F2A671C5F36183726DB2341BE58FEAE1DA2DECED84"
+        "3240F7B502BA659",
+        "023590A94E768F8E1815C2F24B4D80A8E3149316C3518CE7B7AD"
+        "338368D038CA66")]
+    assert xonly_pk(key_agg(pks)).hex() == (
+        "90539eede565f5d054f32cc0c220126889ed1e5d193baf15aef"
+        "344fe59d4610c")
+    _sec, _pub = nonce_gen_internal(
+        bytes.fromhex("0f" * 32), bytes.fromhex("02" * 32),
+        bytes.fromhex(
+            "024D4B6CD1361032CA9BD2AEB9D900AA4D45D9EAD80AC942"
+            "3374C451A7254D0766"),
+        bytes.fromhex("07" * 32), bytes.fromhex("01" * 32),
+        bytes.fromhex("08" * 32))
+    assert _pub.hex() == (
+        "02f7be7089e8376eb355272368766b17e88e7db72047d05e56aa"
+        "881ea52b3b35df02c29c8046fdd0ded4c7e55869137200fbdbfe"
+        "2eb654267b6d7013602caed3115a")
+    _md = musig2_demo()
+    assert _md["honest_signature_valid"]
+    assert _md["two_sessions_extract"] is None
+    assert _md["three_sessions_recovered"]
+    # F1 polynonce: arithmetic from 3 signatures, quadratic
+    # from 4, hashed-nonce control screens clean.
+    from platforms.signature_forensics.polynonce import (
+        polynonce_demo)
+    _pd = polynonce_demo()
+    assert _pd["arithmetic_recovered"]
+    assert _pd["quadratic_recovered"]
+    assert _pd["control_kind"] is None
+    # F4 partial-WIF recovery: 3 unknown characters by
+    # enumeration with checksum pruning + address match.
+    from platforms.recovery_workbench.wif_recovery import (
+        wif_recovery_demo)
+    _wr = wif_recovery_demo(3)
+    assert _wr["recovered"]
+    assert _wr["tried"] <= 58 ** 3
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1063,4 +1112,5 @@ if __name__ == "__main__":
     test_flagship_round31()
     test_flagship_round33()
     test_flagship_round34()
+    test_flagship_round35()
     print("all lab tests passed")
