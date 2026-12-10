@@ -978,6 +978,7 @@ def test_flagship_round34():
     _bd = bip85_demo()
     assert _bd["raw_entropy_matches_vector"]
     assert _bd["mnemonic_matches_vector"]
+    assert _bd["hex_matches_vector"]
     # F4 BIP352: the synthetic round trip, plus official
     # vector case 0 reproduced field-for-field (input
     # pubkeys, private-key sum, shared secret, output)

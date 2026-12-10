@@ -101,8 +101,12 @@ def bip85_mnemonic(xprv: str, num_words: int = 12,
 
 
 def bip85_hex(xprv: str, num_bytes: int, index: int = 0) -> str:
-    """Application 2': deterministic hex entropy."""
-    path = [PURPOSE, 2, num_bytes, index]
+    """Application 128169': deterministic hex entropy.
+    (Application 2' is the HD-seed WIF; an earlier version
+    of this module used it for hex by mistake - caught
+    when the module was packaged as a standalone tool and
+    checked against every specification vector.)"""
+    path = [PURPOSE, 128169, num_bytes, index]
     return bip85_entropy(xprv, path)[:num_bytes].hex()
 
 
@@ -116,4 +120,6 @@ def bip85_demo() -> dict:
             "child_mnemonic": child,
             "mnemonic_matches_vector": child ==
             "girl mad pet galaxy egg matter matrix prison "
-            "refuse sense ordinary nose"}
+            "refuse sense ordinary nose",
+            "hex_matches_vector":
+            bip85_hex(root, 64, 0).startswith("492db4698cf3b73a")}
