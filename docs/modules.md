@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 134 modules + 6 `__init__.py`
-  files (140 Python files in total)
-- **Grand total — 166 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 49 test functions)
+- **`platforms/`** — 5 packages, 136 modules + 6 `__init__.py`
+  files (142 Python files in total)
+- **Grand total — 168 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 50 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -386,6 +386,9 @@ Headline: detector v4 precision/recall **1.00** on a
 - **`threshold.py`** — threshold Schnorr (Round 43):
   Shamir shares, Feldman VSS verification, Lagrange
   partial-signature combination.
+- **`adaptor.py`** — adaptor signatures (Round 44):
+  Schnorr pre-signatures, completion, secret extraction,
+  atomic swap without hash locks.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -721,6 +724,9 @@ executed to completion (261,955 survivors, pair at
 - **`passkey.py`** — passkeys (Round 43): P-256 ECDSA
   from curve parameters, WebAuthn assertion structure
   and full verification checks.
+- **`cosmos.py`** — Cosmos addresses (Round 44):
+  bech32 account/valoper/osmo names over hash160,
+  Tendermint ed25519 validator addresses.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

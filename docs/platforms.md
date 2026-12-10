@@ -584,3 +584,26 @@ rejected despite a genuine signature, and a cloned
 authenticator whose counter does not advance is
 rejected. This is the signer smart accounts validate
 when the wallet stops being a seed phrase.
+
+
+## Round 44 — Adaptor signatures and atomic swaps without hash locks, Cosmos account and validator addresses
+
+**Adaptor signatures** (F1, `adaptor.py`): a
+pre-signature against an adaptor point T = tG verifies
+as almost-a-signature and is not spendable; completing
+it requires adding t, and the completed signature then
+reveals t = s - s' to anyone holding the pre-signature.
+The demo runs a two-chain atomic swap on that algebra:
+both legs pre-signed against the same T, completing leg
+A publishes the secret that completes leg B - no hash
+lock, no on-chain link between the legs, the PTLC
+upgrade to Lightning's HTLCs. **Cosmos addresses** (F4,
+`cosmos.py`): Cosmos SDK account keys are secp256k1, and
+the address is bech32 over the same hash160 as a legacy
+Bitcoin address, with the human-readable part carrying
+chain and role - cosmos1, cosmosvaloper1, osmo1 for one
+key, whose payload for key 1 visibly matches the BIP84
+test vector's payload under a different name. Validator
+consensus keys are ed25519, addressed Tendermint-style
+as 40 uppercase hex characters. Same bytes, wrong
+prefix, lost funds: naming is part of the address.

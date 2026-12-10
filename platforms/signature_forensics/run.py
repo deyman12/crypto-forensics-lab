@@ -339,5 +339,15 @@ def main():
           f"verifies ({th['signature_verifies']}), 2 "
           f"shares reconstruct the wrong key")
 
+    from platforms.signature_forensics.adaptor import (
+        adaptor_demo)
+    ad = adaptor_demo()
+    print(f"F1 round 44 (adaptor signatures): "
+          f"pre-signatures verify but are not spendable; "
+          f"completing leg A reveals the adaptor secret "
+          f"by subtraction ({ad['secret_extracted']}), "
+          f"which completes leg B - atomic swap without "
+          f"a hash lock")
+
 if __name__ == "__main__":
     main()

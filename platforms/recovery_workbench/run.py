@@ -326,6 +326,13 @@ def main():
           f"({_pk['assertion_all_ok']}); phishing origin "
           f"rejected despite a genuine signature, cloned "
           f"authenticator counter rejected")
+    from .cosmos import cosmos_demo
+    _cs = cosmos_demo()
+    print(f"F4 round 44 (Cosmos addresses): key 1 is "
+          f"{_cs['cosmos_address_key1']} as an account, "
+          f"same hash160 payload under valoper/osmo "
+          f"prefixes; Tendermint validator address is "
+          f"{_cs['validator_address_len']} hex chars")
 
 if __name__ == "__main__":
     main()

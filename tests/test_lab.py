@@ -1339,6 +1339,26 @@ def test_flagship_round43():
     assert pk["cloned_counter_rejected"]
 
 
+def test_flagship_round44():
+    from platforms.signature_forensics.adaptor import (
+        adaptor_demo)
+    ad = adaptor_demo()
+    assert ad["pre_signatures_verify"]
+    assert ad["pre_signature_not_spendable"]
+    assert ad["leg_a_completed_valid"]
+    assert ad["secret_extracted"]
+    assert ad["leg_b_completed_valid"]
+    from platforms.recovery_workbench.cosmos import (
+        cosmos_demo)
+    cs = cosmos_demo()
+    # key 1 hash160 payload matches the BIP84 vector's
+    # payload (same hash, different naming)
+    assert cs["cosmos_address_key1"] == \
+        "cosmos1w508d6qejxtdg4y5r3zarvary0c5xw7k6ah60c"
+    assert cs["prefixes_differ"]
+    assert cs["validator_address_len"] == 40
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1389,4 +1409,5 @@ if __name__ == "__main__":
     test_flagship_round41()
     test_flagship_round42()
     test_flagship_round43()
+    test_flagship_round44()
     print("all lab tests passed")
