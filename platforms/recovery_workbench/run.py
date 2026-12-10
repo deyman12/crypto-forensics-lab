@@ -373,6 +373,16 @@ def main():
           f"finalizer builds a {_pr['witness_items']}-item "
           f"witness; under-signed and mismatched PSBTs "
           f"rejected")
+    from .descriptors import descriptors_demo
+    _ds = descriptors_demo()
+    print(f"F4 round 49 (descriptors): BIP380 vector "
+          f"{_ds['spec_vector_created']} reproduced "
+          f"exactly; payload and case errors detected")
+    from .covenant_ctv import covenant_demo
+    _cv = covenant_demo()
+    print(f"F4 round 49 (CTV covenant): committed "
+          f"template spend matches; redirect, skim, and "
+          f"wrong-input-index spends rejected")
 
 if __name__ == "__main__":
     main()

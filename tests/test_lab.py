@@ -1443,6 +1443,24 @@ def test_flagship_round48():
     assert pr["mismatch_rejected"]
 
 
+def test_flagship_round49():
+    from platforms.recovery_workbench.descriptors import (
+        descriptors_demo)
+    ds = descriptors_demo()
+    assert ds["spec_vector_valid"]
+    assert ds["spec_vector_created"] == "raw(deadbeef)#89f8spxm"
+    assert ds["payload_error_detected"]
+    assert ds["case_error_detected"]
+    assert ds["wpkh_checksum_ok"]
+    from platforms.recovery_workbench.covenant_ctv import (
+        covenant_demo)
+    cv = covenant_demo()
+    assert cv["committed_spend_matches"]
+    assert cv["redirect_rejected"]
+    assert cv["skim_rejected"]
+    assert cv["wrong_input_index_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1498,4 +1516,5 @@ if __name__ == "__main__":
     test_flagship_round46()
     test_flagship_round47()
     test_flagship_round48()
+    test_flagship_round49()
     print("all lab tests passed")

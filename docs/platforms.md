@@ -697,3 +697,23 @@ partial signatures (and refusing mismatched
 transactions), and a finalizer assembling the
 four-item witness - dummy element, two signatures,
 redeem script - while rejecting under-signed inputs.
+
+
+## Round 49 — Output script descriptors with the BIP380 checksum, covenant template hashes with OP_CHECKTEMPLATEVERIFY
+
+**Descriptors** (F4, `descriptors.py`): a seed alone
+does not say which addresses a wallet owns; descriptors
+name the whole template - script type, key origin,
+derivation - and the BIP380 checksum is a BCH code over
+a 96-character alphabet in three groups of 32, built so
+single-symbol and case errors are always detected.
+Implemented from the BIP and verified against its
+vectors: raw(deadbeef)#89f8spxm reproduced exactly,
+payload and case errors caught. **Covenants** (F4,
+`covenant_ctv.py`): CTV commits to a template hash of
+the spending transaction, so the only valid spend is
+the pre-committed one - vaults that can only unvault
+along a fixed path, congestion trees, payment pools.
+The model hashes the BIP119 field set; the committed
+spend matches while a redirect, a skimmed extra output,
+and a wrong input index are all rejected.
