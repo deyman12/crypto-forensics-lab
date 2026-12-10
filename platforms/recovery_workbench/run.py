@@ -253,5 +253,17 @@ def main():
           f"derivations (seed system x passphrase x purpose "
           f"x account x index, then BIP85 children)")
 
+    from .multichain import multichain_demo
+    _mc = multichain_demo()
+    print(f"F4 round 38 (multi-chain derivation): one seed "
+          f"opens ETH/EVM {_mc['addresses']['ETH/EVM']}, "
+          f"LTC {_mc['addresses']['LTC-segwit']}, "
+          f"TRX {_mc['addresses']['TRX']}, "
+          f"SOL {_mc['addresses']['SOL']}; Keccak-256 "
+          f"implemented from the permutation "
+          f"(sha3_256 is a different hash="
+          f"{_mc['sha3_is_not_keccak']}); a known TRX "
+          f"address is attributed to its chain by search")
+
 if __name__ == "__main__":
     main()

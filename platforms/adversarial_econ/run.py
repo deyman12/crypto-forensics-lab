@@ -196,5 +196,17 @@ def main():
           f"itself contributes nothing, only the weakness "
           f"class decides")
 
+    from platforms.adversarial_econ.solo_mining import (
+        solo_mining_demo)
+    sm = solo_mining_demo()
+    print(f"F5 round 38 (solo-mining economics): a browser "
+          f"tab at 10 MH/s expects one block per "
+          f"{sm['browser_expected_years']:.2g} years "
+          f"(probability per year "
+          f"{sm['browser_prob_per_year']:.2g}); even a "
+          f"400 TH/s industrial ASIC expects ~34 years per "
+          f"block solo - the browser solo-mining pitch is "
+          f"off by nine orders of magnitude")
+
 if __name__ == "__main__":
     main()

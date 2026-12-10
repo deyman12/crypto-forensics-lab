@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 120 modules + 6 `__init__.py`
-  files (126 Python files in total)
-- **Grand total — 152 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 43 test functions)
+- **`platforms/`** — 5 packages, 122 modules + 6 `__init__.py`
+  files (128 Python files in total)
+- **Grand total — 154 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 44 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -682,6 +682,10 @@ executed to completion (261,955 survivors, pair at
   correct seed, empty wallet - searches seed system
   (BIP39/Electrum) x passphrase x purpose x account x
   index, then BIP85 children, against a known address.
+- **`multichain.py`** — Multi-chain derivation (Round 38):
+  one seed to ETH/EVM (Keccak-256 from the permutation,
+  EIP-55), Litecoin (ltc1 + legacy), Tron, and Solana
+  (ed25519 SLIP-0010); cross-chain address attribution.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -777,6 +781,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 37): thirteen weakness classes at a 1 core-hour
   budget with measured per-candidate rates; algebraic
   classes fall 100%, correctly generated keys 0%.
+- **`solo_mining.py`** — Solo-mining economics (Round 38):
+  browser/GPU/ASIC expected years per block and revenue vs
+  electricity; a browser tab expects one block per
+  ~1.4 billion years.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

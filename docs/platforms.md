@@ -410,3 +410,27 @@ diverges. With Randstorm, Milk Sad, Profanity, and
 Coldcard, that completes the archaeology set: one failure
 — an entropy source that silently was not one — in five
 costumes.
+
+
+## Round 38 — multi-chain derivation (EVM, Litecoin, Tron, Solana), solo-mining economics
+
+Two topics from the wider wallet-tool landscape.
+**Multi-chain derivation** (F4, `multichain.py`): one
+BIP39 seed opens wallets on every chain - Ethereum/EVM
+at m/44'/60' with Keccak-256 implemented from the
+Keccak-f[1600] permutation (hashlib's sha3_256 is the
+NIST variant and silently produces wrong addresses),
+Litecoin segwit and legacy, Tron, and Solana through
+SLIP-0010 ed25519 hardened derivation. The canonical
+seed's EVM address and the SLIP-0010 master key match
+published vectors; a known address can be attributed to
+its chain by search, the cross-chain analogue of the
+lost-wallet search. **Solo-mining economics** (F5,
+`solo_mining.py`): at difficulty ~10^14, a browser tab
+hashing 10 MH/s expects one block per ~1.4 billion
+years (probability ~7x10^-10 per year, expected revenue
+about a hundredth of a cent against ~$26 of
+electricity); a 400 TH/s industrial ASIC still expects
+~34 years per block solo. The browser solo-mining pitch
+is off by nine orders of magnitude, under stated
+assumptions that survive any plausible parameter change.

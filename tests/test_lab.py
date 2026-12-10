@@ -1176,6 +1176,42 @@ def test_flagship_round37():
     assert ad["seed_replay_tries"] == 1235
 
 
+def test_flagship_round38():
+    # F4 multi-chain: known vectors for the canonical seed.
+    from platforms.recovery_workbench.multichain import (
+        find_chain, keccak256, multichain_addresses)
+    assert keccak256(b"").hex() == (
+        "c5d2460186f7233c927e7db2dcc703c0e500b653ca82273"
+        "b7bfad8045d85a470")
+    mnemonic = ("abandon abandon abandon abandon abandon "
+                "abandon abandon abandon abandon abandon "
+                "abandon about")
+    addrs = multichain_addresses(mnemonic)
+    assert addrs["ETH/EVM"] == \
+        "0x9858EfFD232B4033E47d90003D41EC34EcaEda94"
+    assert addrs["LTC-segwit"].startswith("ltc1q")
+    assert addrs["LTC-legacy"].startswith("L")
+    assert addrs["TRX"].startswith("T")
+    assert find_chain(mnemonic, addrs["SOL"]) == "SOL"
+    # SLIP-0010 ed25519 master key, official test vector 1
+    from platforms.recovery_workbench.multichain import (
+        _slip10_ed25519)
+    master = _slip10_ed25519(
+        bytes.fromhex("000102030405060708090a0b0c0d0e0f"), [])
+    assert master.hex() == (
+        "2b4be7f19ee27bbf30c667b642d5f4aa69fd169872f8fc3"
+        "059c08ebae2eb19e7")
+    # F5 solo mining: browser expectation is geological.
+    from platforms.adversarial_econ.solo_mining import (
+        solo_mining_demo)
+    sm = solo_mining_demo()
+    assert sm["browser_expected_years"] > 1e8
+    assert sm["browser_prob_per_year"] < 1e-8
+    for row in sm["rows"]:
+        assert row["expected_revenue_usd_year"] < \
+            row["electricity_usd_year"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1220,4 +1256,5 @@ if __name__ == "__main__":
     test_flagship_round35()
     test_flagship_round36()
     test_flagship_round37()
+    test_flagship_round38()
     print("all lab tests passed")
