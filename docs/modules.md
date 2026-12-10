@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 105 modules + 5 `__init__.py`
-  files (103 Python files in total)
-- **Grand total — 137 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 35 test functions)
+- **`platforms/`** — 5 packages, 108 modules + 5 `__init__.py`
+  files (106 Python files in total)
+- **Grand total — 140 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 36 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -624,6 +624,26 @@ executed to completion (261,955 survivors, pair at
   `stageb24_status.json`.
 - **`audit.py`** — Own-signature audit: exact nonce-reuse
   detection only, same evidence rule as Flagship 1.
+- **`bip85.py`** — BIP85 deterministic child secrets
+  (Round 34): hardened derivation plus the
+  HMAC-SHA512 "bip-entropy-from-k" one-way step;
+  applications 0' (raw), 39' (child mnemonics, 12/18/24
+  words) and 2' (hex). The specification's test vectors
+  reproduce exactly.
+- **`silent_payments.py`** — BIP352 silent payments
+  (Round 34): sp1 address encode/decode, sender output
+  creation across P2PKH (including malleated scriptSigs),
+  P2WPKH, P2SH-P2WPKH and P2TR inputs (taproot sign
+  normalization, NUMS script-path skips), and receiver
+  scanning with labels. Verified against the official
+  vectors: 31/31 sending cases, 32/32 receiving cases,
+  including the K_max = 2323 per-group limit.
+- **`slip39.py`** — SLIP39 mnemonic shares (Round 34):
+  two-level Shamir sharing over GF(256) with digest-share
+  integrity, the 4-round Feistel master-secret cipher,
+  and RS1024 checksums; wordlist in
+  `slip39_wordlist.txt`. Passes all 45 official test
+  vectors.
 - **`run.py`** — Flagship 4 runner: estimator + one-word
   recovery demo + re-benchmarks. ~25 s on the development
   machine.

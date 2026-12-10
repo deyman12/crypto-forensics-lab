@@ -279,3 +279,29 @@ corrected. `java_random.py` (F2) adds the
 java.util.Random family: a 48-bit LCG cloned from two
 observed nextInt() outputs by exhausting 16 hidden bits,
 predicting a victim's key exactly.
+
+## Round 34 — new topics: BIP85, silent payments, SLIP39
+
+Three wallet standards the lab had never touched, each
+implemented to its specification and verified against
+its official test vectors — all in F4, the wallet
+platform. `bip85.py` derives child secrets from a single
+master key down hardened paths, through the
+HMAC-SHA512 "bip-entropy-from-k" one-way step (the
+structural answer to F1's BIP32 leak: a child secret
+cannot climb back). The specification's vectors
+reproduce exactly, including the 12-, 18- and 24-word
+child mnemonics. `silent_payments.py` implements BIP352
+end to end: sp1 address encode/decode, the sender side
+(input pubkey extraction across P2PKH — including
+malleated scriptSigs — P2WPKH, P2SH-P2WPKH and P2TR,
+with the taproot sign normalization and NUMS-point
+script-path skips), and receiver scanning with labels.
+It reproduces all 31 official sending cases and all 32
+receiving cases field-for-field, including the K_max
+per-group limit of 2323 on both sides. `slip39.py`
+implements SLIP39: two-level Shamir sharing over
+GF(256) with the digest-share integrity check, the
+4-round Feistel encryption of the master secret, and
+RS1024 checksums — passing all 45 official test
+vectors, valid combinations and rejections alike.

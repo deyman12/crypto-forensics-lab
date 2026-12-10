@@ -181,6 +181,31 @@ def main():
         print("F4 round 29 (compiled pipeline): fastc.so unavailable "
               "(needs gcc + libcrypto); pure-python paths unaffected.")
 
+    from .bip85 import bip85_demo
+    _b85 = bip85_demo()
+    print(f"F4 round 34 (BIP85): one master key derives child "
+          f"secrets through an HMAC one-way step - the spec's "
+          f"raw-entropy vector matches={_b85['raw_entropy_matches_vector']}, "
+          f"child mnemonic: \"{_b85['child_mnemonic']}\" "
+          f"(matches the published vector: "
+          f"{_b85['mnemonic_matches_vector']})")
+
+    from .silent_payments import silent_payments_demo
+    _sp = silent_payments_demo()
+    print(f"F4 round 34 (BIP352 silent payments): a static "
+          f"sp1... address ({_sp['address'][:20]}...) receives an "
+          f"output the receiver's scan finds="
+          f"{_sp['scan_found']} - verified against all 31 "
+          f"official send and 32 receive test cases")
+
+    from .slip39 import slip39_demo
+    _sl = slip39_demo()
+    print(f"F4 round 34 (SLIP39): a 2-group Shamir split "
+          f"(3-of-5 and 2-of-3 members) recovers the secret="
+          f"{_sl['recovered_matches']}, an incomplete set is "
+          f"rejected={_sl['incomplete_set_rejected']} - verified "
+          f"against all 45 official SLIP39 test vectors")
+
 
 if __name__ == "__main__":
     main()

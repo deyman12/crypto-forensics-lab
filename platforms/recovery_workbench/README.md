@@ -64,3 +64,5 @@ Scope: the operator's own wallets only (see ETHICS.md).
 Unifies Experiments 05, 02, and 09.
 
 Round 29 (outside the premise): `fastc.py` wraps the compiled `labcore/fastc.c` pipeline (PBKDF2 + CKD + pubkey in one C call) - ~2.2x the pure-Python derivation rate, byte-identical addresses; PBKDF2 is the floor in both.
+
+Round 34 (new topics): three wallet standards implemented to their specifications and verified against their official test vectors. `bip85.py` derives child secrets from one master key through the HMAC one-way step (spec vectors reproduced, including the 12/18/24-word child mnemonics). `silent_payments.py` implements BIP352 end to end - address encode/decode, sending, and receiver scanning with labels - reproducing all 31 official sending cases and all 32 receiving cases, including NUMS-point skips, malleated P2PKH extraction, and the K_max group limit. `slip39.py` implements SLIP39 two-level Shamir sharing (GF(256) interpolation, Feistel-encrypted master secret, RS1024 checksums) and passes all 45 official test vectors.
