@@ -125,10 +125,11 @@ def main():
     print("phase map (smallest recovering signature count vs "
           "the information floor):")
     for row in phase_map():
+        margin = row['min_signatures'] - row['floor']
         print(f"  bias {row['bias_bits']:>2} bits: floor "
               f"{row['floor']}, measured {row['min_signatures']} "
               f"({row['method']}, {row['seconds']}s) - the "
-              f"lattice's price is one signature of margin")
+              f"lattice's price is {margin} signature(s) of margin")
     print("many-signature scaling (measured grid): dimension "
           "12 (32-bit bias, 10 sigs) recovers in ~16 s; "
           "dimension 22 exceeds a 110 s window; dimension 36 "
@@ -233,6 +234,24 @@ def main():
         print("F1 round 31 (G6K sieving): not installed - the "
               "sieving comparison needs the g6k build described "
               "in sieving.py; the platform is unaffected.")
+
+    from platforms.signature_forensics.bip340 import bip340_demo
+    bd = bip340_demo()
+    print(f"F1 round 33 (BIP340, the real construction): "
+          f"sign + verify per the specification "
+          f"({bd['signed_and_verified']}); byte-exact against "
+          f"the official BIP340 test vectors (19/19 verify, "
+          f"8/8 sign); nonce reuse still surrenders the key "
+          f"({bd['reuse_key_recovered']})")
+
+    from platforms.signature_forensics.bip32_leak import (
+        bip32_leak_demo)
+    ld = bip32_leak_demo()
+    print(f"F1 round 33 (BIP32 leak): a parent xpub plus one "
+          f"non-hardened child's private key climbs two "
+          f"levels - external chain key recovered "
+          f"({ld['chain_recovered_too']}), account key "
+          f"recovered ({ld['parent_recovered']})")
 
 
 if __name__ == "__main__":

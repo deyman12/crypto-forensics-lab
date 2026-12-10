@@ -255,3 +255,27 @@ instance **recovers the key** — LLL 4.3 s + BKZ-40
 probes during part of the run; an upper bound). The
 4-bit wall that resisted the lab's LLLs, BKZ-30 on both
 embeddings, and G6K falls to centering plus β=40.
+
+## Round 33 — quick wins: real BIP340, the BIP32 leak, a wider phase map
+
+A round of short, fully verifiable items — no long probes.
+`bip340.py` (F1) implements BIP340 Schnorr to the
+specification — tagged hashes, even-Y normalization,
+x-only keys — and is verified byte-exact against the
+official BIP340 test vectors: 19/19 verification results
+correct, 8/8 signing vectors reproduced. The Round 24
+nonce-reuse algebra is re-shown against real BIP340
+signatures: reuse still surrenders the key through one
+modular inverse. `bip32_leak.py` (F1) demonstrates the
+BIP32 non-hardened leak: a parent xpub plus one leaf
+private key climbs two levels, recovering the external
+chain key and then the account key itself. The phase map
+gains its 8-bit row: measured minimum 42 signatures
+against an information floor of 32 — the margin the
+lattice charges grows as the bias shrinks (1 signature at
+64/32 bits, 2 at 16 bits, ~10 at 8 bits), and the
+platform's older "one signature of margin" wording is
+corrected. `java_random.py` (F2) adds the
+java.util.Random family: a 48-bit LCG cloned from two
+observed nextInt() outputs by exhausting 16 hidden bits,
+predicting a victim's key exactly.

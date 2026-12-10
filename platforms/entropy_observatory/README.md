@@ -55,3 +55,5 @@ Modules:
 
 Unifies Experiments 01, 03, 06, 10, and 15. Generator families
 live in `labcore/rng.py`.
+
+Round 33: `java_random.py` adds the java.util.Random family - a 48-bit LCG whose full state falls to two observed nextInt() outputs (65,536 candidates for the 16 hidden bits); the demo clones the generator and predicts a victim's key exactly, verified against Java's canonical seed-42 output.

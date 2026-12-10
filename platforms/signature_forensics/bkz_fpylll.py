@@ -31,10 +31,15 @@ Measured on the reproducible probe instances (seed 0):
   lattice's Gaussian-heuristic length (~2^512) at this
   dimension - inside the reducers' approximation slack.
   At dimensions 19-46 the same construction worked
-  because the slack is smaller there. The production
-  fix is a rescaled/balanced embedding, a construction
-  change rather than a reducer change - recorded here
-  as the next step, not yet implemented.
+  because the slack is smaller there. The construction
+  change that eventually crossed this wall was not
+  rescaling (Round 30 proved rescaling changes nothing -
+  the scaled lattices are the same lattice) but the
+  CENTERED embedding of centered.py: it buys exactly one
+  bit of target-vs-heuristic gap, and with it fpylll
+  BKZ-40 recovered the 4-bit / 84-signature instance in
+  Round 31 (see sieving.py). This module's plain-embedding
+  numbers stand as the before picture.
 """
 import time
 

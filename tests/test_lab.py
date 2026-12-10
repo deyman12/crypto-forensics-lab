@@ -925,6 +925,50 @@ def test_flagship_round31():
     assert _res31["key"] is None
 
 
+def test_flagship_round33():
+    sys.path.insert(0, str(ROOT))
+    # F1 BIP340: official test vector 0 signs byte-exact and
+    # verifies; the reuse demo recovers the key
+    from platforms.signature_forensics.bip340 import (
+        pubkey_of, sign, verify, bip340_demo)
+    _sk = 3
+    _pub = bytes.fromhex(
+        "F9308A019258C31049344F85F89D5229B531C845836F99B08601F113BCE036F9")
+    assert pubkey_of(_sk) == _pub
+    _sig = sign(_sk, b"\x00" * 32, b"\x00" * 32)
+    assert _sig.hex().upper() == (
+        "E907831F80848D1069A5371B402410364BDF1C5F8307B0084C55F1CE2DCA8215"
+        "25F66A4A85EA8B71E482A74F382D2CE5EBEEE8FDB2172F477DF4900D310536C0")
+    assert verify(_pub, b"\x00" * 32, _sig)
+    assert not verify(_pub, b"\x01" * 32, _sig)
+    _bd = bip340_demo()
+    assert _bd["signed_and_verified"] and _bd["reuse_key_recovered"]
+    # F1 BIP32 leak: xpub + one leaf key climbs two levels
+    from platforms.signature_forensics.bip32_leak import bip32_leak_demo
+    _ld = bip32_leak_demo()
+    assert _ld["parent_recovered"] and _ld["chain_recovered_too"]
+    # F1 phase map at 8 bits: 44 signatures recover with
+    # bounded retries (the round-33 measured minimum was
+    # 42 on the reference draw; 44 is the recorded reliable
+    # point in tiny_bias_boundary.json)
+    from platforms.signature_forensics.phase_map import min_signatures
+    _ok8 = False
+    for _try in range(2):
+        _row8 = min_signatures(8, (44,), method="decimal")
+        if _row8["min_signatures"] == 44:
+            _ok8 = True
+            break
+    assert _ok8
+    # F2 Java Random: the seed-42 first output is the
+    # family's canonical fingerprint; the clone demo
+    # recovers the victim key from two observed outputs
+    from platforms.entropy_observatory.java_random import (
+        JavaRandom, java_random_demo)
+    assert JavaRandom(42).next_int() == -1170105035
+    _jd = java_random_demo()
+    assert _jd["key_recovered"] and _jd["address_match"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -964,4 +1008,5 @@ if __name__ == "__main__":
     test_flagship_round29()
     test_flagship_round30()
     test_flagship_round31()
+    test_flagship_round33()
     print("all lab tests passed")

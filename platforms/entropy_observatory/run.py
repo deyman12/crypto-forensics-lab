@@ -182,6 +182,16 @@ def main():
           f"({md['all_match']}) - the Milk Sad family is insecure "
           f"even before its 32-bit seed is considered")
 
+    from platforms.entropy_observatory.java_random import (
+        java_random_demo)
+    jd = java_random_demo()
+    print(f"Java Random (round 33): two observed nextInt() "
+          f"values leave 16 hidden state bits; exhausting "
+          f"them ({jd['candidates_tried']} candidates) clones "
+          f"the 48-bit LCG and predicts the victim's key "
+          f"exactly (key {jd['key_recovered']}, address "
+          f"{jd['address_match']})")
+
     from platforms.entropy_observatory.calendar_prior import era_order
     print(f"calendar prior: timestamp-era search order "
           f"{era_order()} - the replay budget visits plausible "

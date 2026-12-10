@@ -152,5 +152,19 @@
     "converged": true,
     "seconds": 50.1,
     "timed_out": false
+  },
+  {
+    "bias_bits": 8,
+    "signatures": 42,
+    "dimension": 44,
+    "leaked_bits_total": 336,
+    "margin_bits": 80,
+    "method": "decimal",
+    "seed": "random",
+    "recovered": true,
+    "converged": true,
+    "seconds": 11.4,
+    "timed_out": false,
+    "note": "phase-map minimum draw, Round 33 (ladder 34/36/38/40 failed on the same key)"
   }
 ]

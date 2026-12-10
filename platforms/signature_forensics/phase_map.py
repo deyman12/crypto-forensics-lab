@@ -42,11 +42,16 @@ def min_signatures(bias_bits: int, counts, method="decimal") -> dict:
 
 
 def phase_map() -> list:
-    """The cheap, reliable region of the map, measured live.
-    The expensive region (bias <= 8 bits) is recorded in
+    """The map, measured live. Round 33 extended it to
+    8-bit bias: the measured minimum was 42 signatures
+    (floor 32) on the reference draw - the margin the
+    lattice charges grows as the bias shrinks: 1 signature
+    at 64/32 bits, 2 at 16 bits, ~10 at 8 bits. Points at
+    4 bits and below are recorded in
     tiny_bias_boundary.json."""
     rows = []
     rows.append(min_signatures(64, (5, 6, 8), method="exact"))
     rows.append(min_signatures(32, (9, 10, 12), method="exact"))
     rows.append(min_signatures(16, (17, 20, 24), method="decimal"))
+    rows.append(min_signatures(8, (42, 44), method="decimal"))
     return rows

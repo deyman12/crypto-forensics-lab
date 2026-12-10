@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 102 modules + 5 `__init__.py`
+- **`platforms/`** — 5 packages, 105 modules + 5 `__init__.py`
   files (103 Python files in total)
-- **Grand total — 134 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 34 test functions)
+- **Grand total — 137 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 35 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -351,6 +351,15 @@ Headline: detector v4 precision/recall **1.00** on a
   numerically ("infinite number in GSO") under all three
   pre-reduction configurations. Heavy optional build;
   degrades cleanly.
+- **`bip340.py`** — BIP340 Schnorr to the specification
+  (Round 33): tagged hashes, even-Y, x-only keys.
+  Byte-exact against the official test vectors (19/19
+  verification results, 8/8 signing vectors); nonce-reuse
+  extraction against real BIP340 signatures.
+- **`bip32_leak.py`** — The BIP32 non-hardened leak
+  (Round 33): parent xpub + one child private key
+  recovers the parent key by subtraction; the demo
+  climbs two levels from a single leaf key.
 - **`unknown_bound.py`** — HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.
@@ -429,6 +438,12 @@ Full write-up: [Flagship Platforms](platforms.md).
   untempering: 624 observed outputs rebuild the full
   MT19937 state; the next 8 outputs are predicted
   exactly.
+- **`java_random.py`** — The java.util.Random family
+  (Round 33): a 48-bit LCG cloned from two observed
+  nextInt() outputs (65,536 candidates for the 16 hidden
+  bits); the demo predicts a victim's key exactly.
+  Fingerprint check: seed 42's first output is the
+  canonical -1170105035.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for
