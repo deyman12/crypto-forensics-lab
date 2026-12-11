@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 200 modules + 6 `__init__.py`
-  files (206 Python files in total)
-- **Grand total — 232 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 82 test functions)
+- **`platforms/`** — 5 packages, 202 modules + 6 `__init__.py`
+  files (208 Python files in total)
+- **Grand total — 234 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 83 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -555,6 +555,10 @@ Full write-up: [Flagship Platforms](platforms.md).
   period finding to factors.
 - **`cache_timing.py`** — cache side channels (Round 76):
   timing recovery, constant-time defense.
+- **`power_analysis.py`** — DPA (Round 77):
+  correlation attack, masking defense.
+- **`spectre_model.py`** — Spectre (Round 77):
+  speculative cache footprint.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for

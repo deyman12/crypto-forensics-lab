@@ -1117,3 +1117,14 @@ the attacker guessing. **RSA fault** (F1,
 `rsa_fault.py`): one corrupted CRT half makes
 gcd(s^e - m, N) reveal a prime factor - the Bellcore
 attack, defenses noted.
+
+
+## Round 77 — Differential power analysis, speculative execution leakage model
+
+**DPA** (F2, `power_analysis.py`): correlation over
+2000 simulated power traces recovers the key byte;
+masking with random shares defeats first-order
+correlation. **Spectre** (F2, `spectre_model.py`):
+trained predictor, speculative access past the bounds
+check, secret byte recovered from cache timing -
+architectural state rolls back, cache state does not.

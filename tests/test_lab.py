@@ -1856,6 +1856,18 @@ def test_flagship_round76():
     assert rf["factored_from_one_fault"]
 
 
+def test_flagship_round77():
+    from platforms.entropy_observatory.power_analysis import (
+        power_demo)
+    pw = power_demo()
+    assert pw["attack_works"]
+    assert pw["masking_defends"]
+    from platforms.entropy_observatory.spectre_model import (
+        spectre_demo)
+    sp = spectre_demo()
+    assert sp["leak_works"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1939,4 +1951,5 @@ if __name__ == "__main__":
     test_flagship_round74()
     test_flagship_round75()
     test_flagship_round76()
+    test_flagship_round77()
     print("all lab tests passed")

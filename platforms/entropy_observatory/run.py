@@ -327,5 +327,17 @@ def main():
           f"recovers the secret nibble by averaging; "
           f"constant-time defeats it")
 
+    from platforms.entropy_observatory.power_analysis import (
+        power_demo)
+    pw = power_demo()
+    print(f"F2 round 77 (DPA): correlation over "
+          f"{pw['traces']} traces recovers the key; "
+          f"masking defeats it")
+    from platforms.entropy_observatory.spectre_model import (
+        spectre_demo)
+    sp = spectre_demo()
+    print(f"F2 round 77 (Spectre): speculative cache "
+          f"footprint leaks the secret byte by timing")
+
 if __name__ == "__main__":
     main()
