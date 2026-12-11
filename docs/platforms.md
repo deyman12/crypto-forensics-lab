@@ -1148,3 +1148,15 @@ chain validates through DS hashes; a swapped zone key
 breaks it. **RPKI** (F5, `rpki.py`): legitimate
 announcement Valid, hijack Invalid, more-specific
 beyond maxLength Invalid, uncovered NotFound.
+
+
+## Round 80 — Proof-of-work difficulty adjustment, selfish mining thresholds
+
+**Difficulty** (F5, `difficulty_adjustment.py`):
+hashrate doubling halves block time for one epoch,
+then retargeting restores 600 seconds; a crash to
+half hashrate likewise self-corrects. **Selfish
+mining** (F5, `selfish_mining.py`): 20% hashrate
+earns only 11.3% of revenue withholding blocks, but
+40% earns 50.5% - the Eyal-Sirer threshold in
+simulation.

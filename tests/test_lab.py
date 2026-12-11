@@ -1893,6 +1893,19 @@ def test_flagship_round79():
     assert rp["uncovered"] == "NotFound"
 
 
+def test_flagship_round80():
+    from platforms.adversarial_econ.difficulty_adjustment import (
+        difficulty_demo)
+    da = difficulty_demo()
+    assert da["recovers_to_600"]
+    assert da["shock_epoch_fast"]
+    from platforms.adversarial_econ.selfish_mining import (
+        selfish_demo)
+    sm = selfish_demo()
+    assert not sm["alpha_20_profitable"]
+    assert sm["alpha_40_profitable"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1979,4 +1992,5 @@ if __name__ == "__main__":
     test_flagship_round77()
     test_flagship_round78()
     test_flagship_round79()
+    test_flagship_round80()
     print("all lab tests passed")

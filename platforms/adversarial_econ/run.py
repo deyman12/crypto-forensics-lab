@@ -277,5 +277,18 @@ def main():
     print(f"F5 round 79 (RPKI): legitimate Valid, hijack "
           f"Invalid, uncovered NotFound")
 
+    from platforms.adversarial_econ.difficulty_adjustment import (
+        difficulty_demo)
+    _da = difficulty_demo()
+    print(f"F5 round 80 (difficulty): hashrate shocks "
+          f"self-correct to 600s blocks within an epoch")
+    from platforms.adversarial_econ.selfish_mining import (
+        selfish_demo)
+    _sm = selfish_demo()
+    print(f"F5 round 80 (selfish mining): 20% hashrate "
+          f"earns {_sm['alpha_20_revenue_share']:.1%} "
+          f"(unprofitable); 40% earns "
+          f"{_sm['alpha_40_revenue_share']:.1%}")
+
 if __name__ == "__main__":
     main()
