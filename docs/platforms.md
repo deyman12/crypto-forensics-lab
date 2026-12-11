@@ -1318,3 +1318,12 @@ censoring blocks are invalid unless genuinely full.
 **Encrypted mempool** (F1, `encrypted_mempool.py`):
 ordering commits while contents are hidden; threshold
 decryption happens after, removing frontrunning.
+
+
+## Round 97 — Based rollup sequencing, preconfirmation commitments model
+
+**Based rollup** (F5, `based_rollup.py`): L1 proposer
+sequencing trades 12s latency for censorship
+resistance and atomic L1 composability.
+**Preconfirmations** (F5, `preconfs.py`): bonded
+inclusion promises honored or slashed.

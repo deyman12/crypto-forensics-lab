@@ -2115,6 +2115,19 @@ def test_flagship_round96():
     assert em["decrypts_after_ordering"]
 
 
+def test_flagship_round97():
+    from platforms.adversarial_econ.based_rollup import (
+        based_demo)
+    br = based_demo()
+    assert br["based_censorship_resistant"]
+    assert br["based_atomic_composability"]
+    from platforms.adversarial_econ.preconfs import (
+        preconf_demo)
+    pc = preconf_demo()
+    assert pc["honored_promise"]
+    assert pc["broken_promise_slashed"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2218,4 +2231,5 @@ if __name__ == "__main__":
     test_flagship_round94()
     test_flagship_round95()
     test_flagship_round96()
+    test_flagship_round97()
     print("all lab tests passed")

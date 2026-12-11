@@ -412,5 +412,16 @@ def main():
     print(f"F5 round 96 (inclusion lists): censoring "
           f"block invalid, full block excused")
 
+    from platforms.adversarial_econ.based_rollup import (
+        based_demo)
+    _br = based_demo()
+    print(f"F5 round 97 (based rollup): L1 sequencing, "
+          f"censorship resistant, atomic composability")
+    from platforms.adversarial_econ.preconfs import (
+        preconf_demo)
+    _pc = preconf_demo()
+    print(f"F5 round 97 (preconfirmations): bonded "
+          f"inclusion promises, broken ones slashed")
+
 if __name__ == "__main__":
     main()

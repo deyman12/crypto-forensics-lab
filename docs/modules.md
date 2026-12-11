@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 240 modules + 6 `__init__.py`
-  files (246 Python files in total)
-- **Grand total — 272 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 102 test functions)
+- **`platforms/`** — 5 packages, 242 modules + 6 `__init__.py`
+  files (248 Python files in total)
+- **Grand total — 274 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 103 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1048,6 +1048,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   anti-censorship enforcement.
 - **`encrypted_mempool.py`** — encrypted mempool (Round 96):
   order-then-decrypt model.
+- **`based_rollup.py`** — based rollup (Round 97):
+  L1 sequencing tradeoffs.
+- **`preconfs.py`** — preconfirmations (Round 97):
+  bonded inclusion promises.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
