@@ -1804,6 +1804,20 @@ def test_flagship_round72():
     assert ig["no_backtracking"]
 
 
+def test_flagship_round73():
+    from platforms.entropy_observatory.gsw_fhe import (
+        gsw_demo)
+    gw = gsw_demo()
+    assert gw["decrypt_one"] == 1
+    assert gw["decrypt_zero"] == 0
+    assert gw["sum_is_two"]
+    from platforms.entropy_observatory.ckks_approx import (
+        ckks_demo)
+    ck = ckks_demo()
+    assert ck["sum_error"] < 1e-9
+    assert ck["product_error"] < 1e-9
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1883,4 +1897,5 @@ if __name__ == "__main__":
     test_flagship_round70()
     test_flagship_round71()
     test_flagship_round72()
+    test_flagship_round73()
     print("all lab tests passed")

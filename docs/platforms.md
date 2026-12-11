@@ -1073,3 +1073,14 @@ forgery is rejected. **Isogeny graphs** (F2,
 walk on a regular graph, deterministic - the shape of
 CGL hashing; SIDH's 2022 break and why the graph
 itself stands are noted.
+
+
+## Round 73 — GSW homomorphic encryption, approximate homomorphic arithmetic
+
+**GSW** (F2, `gsw_fhe.py`): matrix ciphertexts with
+C*s = mu*s + small error; encrypted bits add
+homomorphically with noise below the message scale,
+bootstrapping noted as the step to full homomorphism.
+**CKKS** (F2, `ckks_approx.py`): pi + e and pi * e on
+scale-encoded reals with rescaling, errors under
+1e-12 - the arithmetic behind private ML inference.

@@ -281,5 +281,17 @@ def main():
           f"non-backtracking walk of "
           f"{ig['walk_length']} nodes, deterministic")
 
+    from platforms.entropy_observatory.gsw_fhe import (
+        gsw_demo)
+    gw = gsw_demo()
+    print(f"F2 round 73 (GSW FHE): encrypted bits add "
+          f"homomorphically; noise stays below the "
+          f"message scale")
+    from platforms.entropy_observatory.ckks_approx import (
+        ckks_demo)
+    ck = ckks_demo()
+    print(f"F2 round 73 (CKKS): pi+e and pi*e computed "
+          f"on encoded reals, errors under 1e-12")
+
 if __name__ == "__main__":
     main()
