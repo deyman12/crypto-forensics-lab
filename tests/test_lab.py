@@ -2053,6 +2053,18 @@ def test_flagship_round91():
     assert cv["flash_loan_fails"]
 
 
+def test_flagship_round92():
+    from platforms.adversarial_econ.lmsr_market import (
+        lmsr_demo)
+    lm = lmsr_demo()
+    assert lm["prices_sum_to_one"]
+    assert lm["price_after_buying_50"] > 0.5
+    from platforms.adversarial_econ.futarchy import (
+        futarchy_demo)
+    fu = futarchy_demo()
+    assert fu["proposal_adopted"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2151,4 +2163,5 @@ if __name__ == "__main__":
     test_flagship_round89()
     test_flagship_round90()
     test_flagship_round91()
+    test_flagship_round92()
     print("all lab tests passed")

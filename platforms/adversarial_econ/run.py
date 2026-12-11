@@ -373,5 +373,18 @@ def main():
     print(f"F5 round 91 (conviction voting): sustained "
           f"stake passes, flash loan fails")
 
+    from platforms.adversarial_econ.lmsr_market import (
+        lmsr_demo)
+    _lm = lmsr_demo()
+    print(f"F5 round 92 (LMSR): price "
+          f"{_lm['initial_price']} -> "
+          f"{_lm['price_after_buying_50']}, max loss "
+          f"{_lm['max_maker_loss']}")
+    from platforms.adversarial_econ.futarchy import (
+        futarchy_demo)
+    _fu = futarchy_demo()
+    print(f"F5 round 92 (futarchy): conditional markets "
+          f"adopt the higher-metric policy")
+
 if __name__ == "__main__":
     main()

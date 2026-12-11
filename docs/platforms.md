@@ -1270,3 +1270,12 @@ donor of 100; sybil splitting gains 9800, quantifying
 the identity requirement. **Conviction voting** (F5,
 `conviction_voting.py`): sustained stake accumulates
 past threshold while one-block flash-loan stake fails.
+
+
+## Round 92 — Futarchy prediction governance, LMSR automated market maker
+
+**LMSR** (F5, `lmsr_market.py`): buying 50 shares
+moves price 0.5 to 0.622 for 28.09; maker loss bounded
+at 69.31. **Futarchy** (F5, `futarchy.py`): conditional
+markets predict metric 0.69 if the proposal passes
+versus 0.354 if it fails, so it is adopted.
