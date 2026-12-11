@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 170 modules + 6 `__init__.py`
-  files (176 Python files in total)
-- **Grand total — 202 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 67 test functions)
+- **`platforms/`** — 5 packages, 172 modules + 6 `__init__.py`
+  files (178 Python files in total)
+- **Grand total — 204 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 68 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -411,6 +411,8 @@ Headline: detector v4 precision/recall **1.00** on a
   many-time keys from one-time leaves.
 - **`zk_proofs.py`** — zero knowledge (Round 61):
   Schnorr identification, simulator, Fiat-Shamir.
+- **`oblivious_transfer.py`** — oblivious transfer (Round 62):
+  1-of-2 OT, hidden choice.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -908,6 +910,8 @@ saved share from 13.9% to 50.4%. Full write-up:
   anonymity-set math, subset-sum fingerprinting.
 - **`bitvm.py`** — BitVM (Round 55): trace commitment,
   bisection challenge game, fraud proof isolation.
+- **`garbled_circuit.py`** — Yao garbled circuits (Round 62):
+  label-encrypted truth tables.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

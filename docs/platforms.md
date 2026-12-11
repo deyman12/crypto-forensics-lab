@@ -928,3 +928,18 @@ secretly this protocol. **Paillier** (F4, `paillier.py`):
 ciphertexts multiply to add plaintexts, so seven
 encrypted votes tally to five without any single vote
 being decrypted - the e-voting primitive.
+
+
+## Round 62 — Oblivious transfer protocols, Yao garbled circuits for two-party computation
+
+**Oblivious transfer** (F1, `oblivious_transfer.py`):
+the receiver learns exactly one of two secrets, the
+sender learns nothing about the choice, and the other
+secret stays hidden - Chou-Orlandi DH construction.
+OT is the atom of secure two-party computation.
+**Garbled circuits** (F5, `garbled_circuit.py`): random
+labels per wire value, truth tables encrypted under
+input labels, evaluator decrypts exactly one row per
+gate and learns only the output. The AND gate evaluates
+correctly for all four input combinations from labels
+that reveal nothing about the bits.

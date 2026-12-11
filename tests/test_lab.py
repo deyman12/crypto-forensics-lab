@@ -1657,6 +1657,20 @@ def test_flagship_round61():
     assert pa["probabilistic"]
 
 
+def test_flagship_round62():
+    from platforms.signature_forensics.oblivious_transfer import (
+        ot_demo)
+    ot = ot_demo()
+    assert ot["choice0_learns_m0"]
+    assert ot["choice1_learns_m1"]
+    assert ot["other_hidden_both"]
+    from platforms.adversarial_econ.garbled_circuit import (
+        garbled_demo)
+    gc = garbled_demo()
+    assert gc["and_truth_table_correct"]
+    assert gc["table_rows"] == 4
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1725,4 +1739,5 @@ if __name__ == "__main__":
     test_flagship_round59()
     test_flagship_round60()
     test_flagship_round61()
+    test_flagship_round62()
     print("all lab tests passed")

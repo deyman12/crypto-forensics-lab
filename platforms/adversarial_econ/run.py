@@ -251,5 +251,12 @@ def main():
           f"{bv['log2_bound']}); honest trace has no "
           f"divergence")
 
+    from platforms.adversarial_econ.garbled_circuit import (
+        garbled_demo)
+    gc = garbled_demo()
+    print(f"F5 round 62 (garbled circuits): AND gate "
+          f"truth table evaluates correctly from labels "
+          f"alone ({gc['and_truth_table_correct']})")
+
 if __name__ == "__main__":
     main()

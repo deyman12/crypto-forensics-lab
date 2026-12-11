@@ -436,5 +436,12 @@ def main():
           f"indistinguishable, Fiat-Shamir turns it into "
           f"a signature")
 
+    from platforms.signature_forensics.oblivious_transfer import (
+        ot_demo)
+    ot = ot_demo()
+    print(f"F1 round 62 (oblivious transfer): receiver "
+          f"learns exactly the chosen secret; the other "
+          f"stays hidden ({ot['other_hidden_both']})")
+
 if __name__ == "__main__":
     main()
