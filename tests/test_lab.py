@@ -1626,6 +1626,20 @@ def test_flagship_round59():
     assert mk["indices_advance"]
 
 
+def test_flagship_round60():
+    from platforms.interval_lab.rsa_accumulator import (
+        accumulator_demo)
+    ac = accumulator_demo()
+    assert ac["membership_verifies"]
+    assert ac["non_member_rejected"]
+    assert ac["value_changes_on_removal"]
+    from platforms.interval_lab.vdf import vdf_demo
+    vd = vdf_demo()
+    assert vd["verifies"]
+    assert vd["wrong_steps_rejected"]
+    assert vd["tampered_output_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1692,4 +1706,5 @@ if __name__ == "__main__":
     test_flagship_round57()
     test_flagship_round58()
     test_flagship_round59()
+    test_flagship_round60()
     print("all lab tests passed")

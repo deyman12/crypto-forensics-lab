@@ -145,5 +145,17 @@ def main():
           f"{ux['proof_length']} hashes; deletion splits "
           f"the tree and survivors stay provable")
 
+    from platforms.interval_lab.rsa_accumulator import (
+        accumulator_demo)
+    ac = accumulator_demo()
+    print(f"F3 round 60 (RSA accumulator): {ac['members']} "
+          f"members in one value; witness verifies, "
+          f"non-member rejected")
+    from platforms.interval_lab.vdf import vdf_demo
+    vd = vdf_demo()
+    print(f"F3 round 60 (VDF): {vd['steps']} sequential "
+          f"squarings, Wesolowski proof verifies; wrong "
+          f"steps and tampered output rejected")
+
 if __name__ == "__main__":
     main()

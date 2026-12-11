@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 166 modules + 6 `__init__.py`
-  files (172 Python files in total)
-- **Grand total — 198 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 65 test functions)
+- **`platforms/`** — 5 packages, 168 modules + 6 `__init__.py`
+  files (174 Python files in total)
+- **Grand total — 200 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 66 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -551,6 +551,10 @@ Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
   and closed.
 - **`utreexo.py`** — Utreexo accumulator (Round 52):
   merkle forest add/prove/delete model.
+- **`rsa_accumulator.py`** — RSA accumulators (Round 60):
+  set commitment, membership witnesses.
+- **`vdf.py`** — verifiable delay functions (Round 60):
+  repeated squaring, Wesolowski proofs.
 - **`dp_sweep.py`** — Distinguished-point parameter sweep:
   dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
   steps flat at ~13,871 throughout.

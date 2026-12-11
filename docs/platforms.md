@@ -898,3 +898,18 @@ keys makes one many-time key - 16 leaves, 4-hash
 authentication paths, indices advancing per signature.
 State is the price: never reuse a leaf, which is why
 XMSS is stateful and SPHINCS+ pays in size to avoid it.
+
+
+## Round 60 — RSA accumulators with membership witnesses, verifiable delay functions by repeated squaring
+
+**RSA accumulator** (F3, `rsa_accumulator.py`): one
+value commits to a whole set of primes; a membership
+witness raised to the member rebuilds the accumulator,
+verifying in one exponentiation regardless of set size
+- the stateless-validation primitive. Non-members
+cannot forge. **VDF** (F3, `vdf.py`): 100,000
+sequential squarings that cannot be parallelized, with
+Wesolowski's proof verifying in one exponentiation;
+wrong step counts and tampered outputs reject. The
+delay is the security: randomness beacons, leader
+election, proof-of-time.
