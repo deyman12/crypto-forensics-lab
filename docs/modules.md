@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 204 modules + 6 `__init__.py`
-  files (210 Python files in total)
-- **Grand total — 236 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 84 test functions)
+- **`platforms/`** — 5 packages, 206 modules + 6 `__init__.py`
+  files (212 Python files in total)
+- **Grand total — 238 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 85 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -861,6 +861,8 @@ executed to completion (261,955 survivors, pair at
   encryption (Round 65): subtree-cover revocation.
 - **`tls_key_schedule.py`** — TLS 1.3 keys (Round 78):
   HKDF label derivation.
+- **`dnssec.py`** — DNSSEC chain (Round 79):
+  DS/DNSKEY validation.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -976,6 +978,8 @@ saved share from 13.9% to 50.4%. Full write-up:
   Diffie-Hellman private set intersection.
 - **`differential_privacy.py`** — differential privacy (Round 63):
   Laplace mechanism, epsilon tradeoff.
+- **`rpki.py`** — RPKI validation (Round 79):
+  ROA origin states.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

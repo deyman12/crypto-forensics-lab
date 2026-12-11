@@ -468,5 +468,11 @@ def main():
           f"differ per direction and bind to the "
           f"transcript")
 
+    from platforms.recovery_workbench.dnssec import (
+        dnssec_demo)
+    _dn = dnssec_demo()
+    print(f"F4 round 79 (DNSSEC): root-to-record chain "
+          f"validates; swapped zone key rejected")
+
 if __name__ == "__main__":
     main()

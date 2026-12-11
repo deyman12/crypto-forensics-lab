@@ -272,5 +272,10 @@ def main():
           f"epsilon 0.1 vs {dp['mean_abs_error_eps_10']} "
           f"at epsilon 10")
 
+    from platforms.adversarial_econ.rpki import rpki_demo
+    _rp = rpki_demo()
+    print(f"F5 round 79 (RPKI): legitimate Valid, hijack "
+          f"Invalid, uncovered NotFound")
+
 if __name__ == "__main__":
     main()

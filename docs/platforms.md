@@ -1139,3 +1139,12 @@ derives direction keys bound to the transcript hash.
 with domain-separated leaf/node hashes; a 4-hash
 inclusion proof verifies in a 10-cert log, forgery
 rejected.
+
+
+## Round 79 — DNSSEC chain of trust, RPKI route origin validation
+
+**DNSSEC** (F4, `dnssec.py`): root -> TLD -> domain
+chain validates through DS hashes; a swapped zone key
+breaks it. **RPKI** (F5, `rpki.py`): legitimate
+announcement Valid, hijack Invalid, more-specific
+beyond maxLength Invalid, uncovered NotFound.

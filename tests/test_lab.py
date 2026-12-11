@@ -1880,6 +1880,19 @@ def test_flagship_round78():
     assert ct["forged_rejected"]
 
 
+def test_flagship_round79():
+    from platforms.recovery_workbench.dnssec import (
+        dnssec_demo)
+    dn = dnssec_demo()
+    assert dn["chain_validates"]
+    assert dn["swapped_key_rejected"]
+    from platforms.adversarial_econ.rpki import rpki_demo
+    rp = rpki_demo()
+    assert rp["legitimate"] == "Valid"
+    assert rp["hijack"] == "Invalid"
+    assert rp["uncovered"] == "NotFound"
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1965,4 +1978,5 @@ if __name__ == "__main__":
     test_flagship_round76()
     test_flagship_round77()
     test_flagship_round78()
+    test_flagship_round79()
     print("all lab tests passed")
