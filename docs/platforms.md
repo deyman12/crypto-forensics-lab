@@ -943,3 +943,18 @@ input labels, evaluator decrypts exactly one row per
 gate and learns only the output. The AND gate evaluates
 correctly for all four input combinations from labels
 that reveal nothing about the bits.
+
+
+## Round 63 — Private set intersection by Diffie-Hellman, differential privacy Laplace mechanism
+
+**PSI** (F5, `private_set_intersection.py`): hash each
+element to a curve point, blind with your secret,
+exchange, blind again - matching double-blinded values
+mark the intersection and nothing else is revealed.
+**Differential privacy** (F5, `differential_privacy.py`):
+Laplace noise scaled to sensitivity/epsilon makes the
+output distribution barely depend on any one person.
+Measured mean error on a count of 1000: 9.8 at epsilon
+0.1, 1.0 at epsilon 1, 0.1 at epsilon 10 - the
+privacy-accuracy tradeoff in numbers, with epsilons
+adding across queries as a budget.

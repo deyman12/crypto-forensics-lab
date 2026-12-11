@@ -258,5 +258,19 @@ def main():
           f"truth table evaluates correctly from labels "
           f"alone ({gc['and_truth_table_correct']})")
 
+    from platforms.adversarial_econ.private_set_intersection import (
+        psi_demo)
+    ps = psi_demo()
+    print(f"F5 round 63 (PSI): intersection "
+          f"{ps['intersection']} found without revealing "
+          f"either set")
+    from platforms.adversarial_econ.differential_privacy import (
+        dp_demo)
+    dp = dp_demo()
+    print(f"F5 round 63 (differential privacy): mean "
+          f"error {dp['mean_abs_error_eps_0_1']} at "
+          f"epsilon 0.1 vs {dp['mean_abs_error_eps_10']} "
+          f"at epsilon 10")
+
 if __name__ == "__main__":
     main()

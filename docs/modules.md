@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 172 modules + 6 `__init__.py`
-  files (178 Python files in total)
-- **Grand total — 204 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 68 test functions)
+- **`platforms/`** — 5 packages, 174 modules + 6 `__init__.py`
+  files (180 Python files in total)
+- **Grand total — 206 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 69 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -912,6 +912,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   bisection challenge game, fraud proof isolation.
 - **`garbled_circuit.py`** — Yao garbled circuits (Round 62):
   label-encrypted truth tables.
+- **`private_set_intersection.py`** — PSI (Round 63):
+  Diffie-Hellman private set intersection.
+- **`differential_privacy.py`** — differential privacy (Round 63):
+  Laplace mechanism, epsilon tradeoff.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

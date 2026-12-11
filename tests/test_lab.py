@@ -1671,6 +1671,19 @@ def test_flagship_round62():
     assert gc["table_rows"] == 4
 
 
+def test_flagship_round63():
+    from platforms.adversarial_econ.private_set_intersection import (
+        psi_demo)
+    ps = psi_demo()
+    assert ps["intersection_correct"]
+    assert ps["disjoint_empty"]
+    from platforms.adversarial_econ.differential_privacy import (
+        dp_demo)
+    dp = dp_demo()
+    assert dp["accuracy_improves_with_epsilon"]
+    assert dp["mean_abs_error_eps_0_1"] > 5
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1740,4 +1753,5 @@ if __name__ == "__main__":
     test_flagship_round60()
     test_flagship_round61()
     test_flagship_round62()
+    test_flagship_round63()
     print("all lab tests passed")
