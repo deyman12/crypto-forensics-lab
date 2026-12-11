@@ -972,3 +972,18 @@ Rivest-Shamir-Wagner puzzles hide the key behind
 with the factorization, everyone else grinds, and
 stopping one step early fails. Messages addressed to
 the future, no trusted party required.
+
+
+## Round 65 — Searchable symmetric encryption index, broadcast encryption with revocation
+
+**Searchable encryption** (F4,
+`searchable_encryption.py`): an encrypted inverted
+index maps HMAC keyword tokens to encrypted document
+IDs; trapdoor search returns matching documents while
+the server sees no keywords - only search and access
+patterns leak. **Broadcast encryption** (F4,
+`broadcast_encryption.py`): users at tree leaves hold
+path keys; broadcasting to everyone except revoked
+users 2 and 5 covers the allowed set with 4 subtrees,
+allowed users decrypt, revoked users hold none of the
+covering keys.

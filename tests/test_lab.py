@@ -1697,6 +1697,21 @@ def test_flagship_round64():
     assert tl["early_attempt_fails"]
 
 
+def test_flagship_round65():
+    from platforms.recovery_workbench.searchable_encryption import (
+        sse_demo)
+    sse = sse_demo()
+    assert sse["bitcoin_results"] == ["doc-1", "doc-2"]
+    assert sse["missing_empty"]
+    assert sse["server_sees_no_keywords"]
+    from platforms.recovery_workbench.broadcast_encryption import (
+        broadcast_demo)
+    be = broadcast_demo()
+    assert be["allowed_decrypt"]
+    assert be["revoked_blocked"]
+    assert be["cover_size"] == 4
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1768,4 +1783,5 @@ if __name__ == "__main__":
     test_flagship_round62()
     test_flagship_round63()
     test_flagship_round64()
+    test_flagship_round65()
     print("all lab tests passed")

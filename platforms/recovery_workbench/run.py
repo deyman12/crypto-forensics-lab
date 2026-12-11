@@ -449,6 +449,17 @@ def main():
     print(f"F4 round 64 (timelock): opens after "
           f"{_tl['steps']} sequential squarings; early "
           f"attempt fails")
+    from .searchable_encryption import sse_demo
+    _sse = sse_demo()
+    print(f"F4 round 65 (searchable encryption): keyword "
+          f"search returns {_sse['bitcoin_results']} from "
+          f"an encrypted index the server cannot read")
+    from .broadcast_encryption import broadcast_demo
+    _be = broadcast_demo()
+    print(f"F4 round 65 (broadcast encryption): "
+          f"{_be['users']} users, revoked "
+          f"{_be['revoked']}, cover of "
+          f"{_be['cover_size']} subtrees; revoked blocked")
 
 if __name__ == "__main__":
     main()
