@@ -467,5 +467,18 @@ def main():
     print(f"F1 round 69 (three-party DH): one broadcast "
           f"round, all three agree on e(G,G)^abc")
 
+    from platforms.signature_forensics.r1cs import (
+        r1cs_demo)
+    rc = r1cs_demo()
+    print(f"F1 round 70 (R1CS): x^3+x+5 flattens to "
+          f"{rc['constraints']} constraints; tampered "
+          f"witness rejected")
+    from platforms.signature_forensics.kzg_commitments import (
+        kzg_demo)
+    kz = kzg_demo()
+    print(f"F1 round 70 (KZG): polynomial commitment "
+          f"opens at x=3 to {kz['value_at_3']}, proof "
+          f"one point")
+
 if __name__ == "__main__":
     main()

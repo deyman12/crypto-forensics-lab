@@ -1038,3 +1038,15 @@ matching private key; no certificates, at the price of
 key escrow. **Three-party DH** (F1, `three_party_dh.py`):
 Joux's protocol reaches e(G,G)^(abc) in one broadcast
 round, the first practical use of pairings.
+
+
+## Round 70 — SNARK arithmetization with R1CS, KZG polynomial commitments model
+
+**R1CS** (F1, `r1cs.py`): x^3 + x + 5 flattens to
+three rank-1 constraints over a five-wire witness;
+tampering with the output is caught. **KZG** (F1,
+`kzg_commitments.py`): commit to the same polynomial
+in one point, open at x=3 to 35 with a one-point
+quotient proof verified by a pairing equation - the
+engine under PLONK and EIP-4844 blobs, toxic-waste
+setup caveat stated.

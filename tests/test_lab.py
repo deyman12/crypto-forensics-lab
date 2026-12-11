@@ -1764,6 +1764,20 @@ def test_flagship_round69():
     assert tp["shared_secret_is_abc"]
 
 
+def test_flagship_round70():
+    from platforms.signature_forensics.r1cs import (
+        r1cs_demo)
+    rc = r1cs_demo()
+    assert rc["witness_valid"]
+    assert rc["tampered_rejected"]
+    assert rc["out"] == 35
+    from platforms.signature_forensics.kzg_commitments import (
+        kzg_demo)
+    kz = kzg_demo()
+    assert kz["opening_verifies"]
+    assert kz["wrong_value_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1840,4 +1854,5 @@ if __name__ == "__main__":
     test_flagship_round67()
     test_flagship_round68()
     test_flagship_round69()
+    test_flagship_round70()
     print("all lab tests passed")
