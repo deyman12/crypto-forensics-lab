@@ -485,5 +485,11 @@ def main():
     print(f"F4 round 84 (paymaster): sponsorship under "
           f"allowlist and per-user cap")
 
+    from platforms.recovery_workbench.light_client import (
+        light_client_demo)
+    _lc = light_client_demo()
+    print(f"F4 round 94 (light client): headers "
+          f"verified, fork and weak committee rejected")
+
 if __name__ == "__main__":
     main()

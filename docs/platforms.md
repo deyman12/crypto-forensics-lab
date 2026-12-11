@@ -1289,3 +1289,13 @@ false claims disputed; underbonded disputes rejected.
 **Schelling oracle** (F5, `schelling_oracle.py`):
 honest majority in effectively all trials at 80%
 individual honesty; flipping costs 10200 in bribes.
+
+
+## Round 94 — Bridge trust models, light-client verification relay
+
+**Bridge trust** (F5, `bridge_trust.py`): at 500M
+TVL, corrupting a 5-of-9 multisig costs 5M versus
+1B for light-client consensus - a 200x security
+ratio. **Light client** (F4, `light_client.py`):
+sync-committee header chain verified; fork headers
+and below-threshold committees rejected.

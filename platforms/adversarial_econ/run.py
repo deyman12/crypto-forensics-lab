@@ -398,5 +398,13 @@ def main():
           f"majority rate {_so['honest_majority_rate']}, "
           f"bribe cost {_so['bribe_cost_to_flip']}")
 
+    from platforms.adversarial_econ.bridge_trust import (
+        bridge_demo)
+    _bt = bridge_demo()
+    print(f"F5 round 94 (bridge trust): light-client "
+          f"corruption costs "
+          f"{_bt['security_ratio_light_vs_multisig']}x "
+          f"multisig")
+
 if __name__ == "__main__":
     main()

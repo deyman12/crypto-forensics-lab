@@ -2077,6 +2077,19 @@ def test_flagship_round93():
     assert so["honest_majority_rate"] > 0.99
 
 
+def test_flagship_round94():
+    from platforms.adversarial_econ.bridge_trust import (
+        bridge_demo)
+    bt = bridge_demo()
+    assert bt["multisig_cheapest_to_corrupt"]
+    assert bt["security_ratio_light_vs_multisig"] == 200
+    from platforms.recovery_workbench.light_client import (
+        light_client_demo)
+    lc = light_client_demo()
+    assert lc["headers_accepted"] == 5
+    assert lc["fork_header_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2177,4 +2190,5 @@ if __name__ == "__main__":
     test_flagship_round91()
     test_flagship_round92()
     test_flagship_round93()
+    test_flagship_round94()
     print("all lab tests passed")

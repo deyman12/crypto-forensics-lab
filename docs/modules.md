@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 234 modules + 6 `__init__.py`
-  files (240 Python files in total)
-- **Grand total — 266 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 99 test functions)
+- **`platforms/`** — 5 packages, 236 modules + 6 `__init__.py`
+  files (242 Python files in total)
+- **Grand total — 268 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 100 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1036,6 +1036,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   bonded assertions.
 - **`schelling_oracle.py`** — Schelling oracle (Round 93):
   focal-point voting.
+- **`bridge_trust.py`** — bridge trust (Round 94):
+  corruption cost comparison.
+- **`light_client.py`** — light client (Round 94):
+  header verification model.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
