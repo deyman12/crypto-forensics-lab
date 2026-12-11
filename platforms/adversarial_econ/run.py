@@ -329,5 +329,18 @@ def main():
           f"withholding at "
           f"{_da2['samples_30_probability']:.9f}")
 
+    from platforms.adversarial_econ.restaking import (
+        restaking_demo)
+    _rs = restaking_demo()
+    print(f"F5 round 85 (restaking): yield "
+          f"{_rs['annual_yield_eth']} ETH/yr vs worst-case "
+          f"slash {_rs['worst_case_slash_eth']} ETH")
+    from platforms.adversarial_econ.liquid_staking import (
+        lst_demo)
+    _lst = lst_demo()
+    print(f"F5 round 85 (liquid staking): exchange rate "
+          f"{_lst['exchange_rate']}, depeg discount "
+          f"{_lst['depeg_discount_pct']}% under stress")
+
 if __name__ == "__main__":
     main()

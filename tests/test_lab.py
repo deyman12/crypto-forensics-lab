@@ -1960,6 +1960,19 @@ def test_flagship_round84():
     assert pm["cap_enforced"]
 
 
+def test_flagship_round85():
+    from platforms.adversarial_econ.restaking import (
+        restaking_demo)
+    rs = restaking_demo()
+    assert rs["slash_exceeds_half_stake"]
+    assert rs["annual_yield_eth"] > 0
+    from platforms.adversarial_econ.liquid_staking import (
+        lst_demo)
+    lst = lst_demo()
+    assert lst["exchange_rate"] == 1.04
+    assert lst["rewards_earned"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2051,4 +2064,5 @@ if __name__ == "__main__":
     test_flagship_round82()
     test_flagship_round83()
     test_flagship_round84()
+    test_flagship_round85()
     print("all lab tests passed")

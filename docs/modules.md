@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 216 modules + 6 `__init__.py`
-  files (222 Python files in total)
-- **Grand total — 248 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 90 test functions)
+- **`platforms/`** — 5 packages, 218 modules + 6 `__init__.py`
+  files (224 Python files in total)
+- **Grand total — 250 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 91 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1000,6 +1000,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   bisection dispute game.
 - **`data_availability.py`** — DA sampling (Round 83):
   erasure-coded light verification.
+- **`restaking.py`** — restaking (Round 85):
+  correlated slashing exposure.
+- **`liquid_staking.py`** — liquid staking (Round 85):
+  exchange rate and depeg model.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

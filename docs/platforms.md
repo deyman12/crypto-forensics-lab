@@ -1202,3 +1202,12 @@ and prefund checks; replay and forged signatures are
 rejected. **Paymaster** (F4, `paymaster.py`): gas
 sponsorship under target allowlist and per-user cap;
 drain attempts rejected.
+
+
+## Round 85 — Restaking slashing exposure, liquid staking exchange rate model
+
+**Restaking** (F5, `restaking.py`): four services on
+32 ETH yield 2.4 ETH/yr against a 27.2 ETH worst-case
+correlated slash. **Liquid staking** (F5,
+`liquid_staking.py`): rewards lift the exchange rate
+to 1.04; stress depeg modeled at 3% below redemption.
