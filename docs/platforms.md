@@ -1182,3 +1182,13 @@ the attacker 9.71 X on a constant-product AMM.
 builders pay proposers 2.57 on average versus 0.48
 with a single builder - competition transfers MEV
 revenue to proposers.
+
+
+## Round 83 — Optimistic rollup fraud proofs, data availability sampling
+
+**Fraud proofs** (F5, `fraud_proofs.py`): bisection
+isolates the first inflated step (700 of 1024) in 10
+rounds; one L1 step execution decides. **DA sampling**
+(F5, `data_availability.py`): 2x erasure coding plus
+30 random samples detect data withholding with
+probability 0.999999999.

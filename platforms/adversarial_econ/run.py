@@ -316,5 +316,18 @@ def main():
           f"{_pb['avg_proposer_revenue_single_builder']} "
           f"single-builder")
 
+    from platforms.adversarial_econ.fraud_proofs import (
+        fraud_demo)
+    _fp = fraud_demo()
+    print(f"F5 round 83 (fraud proofs): bisection "
+          f"isolates step {_fp['disputed_step']} in "
+          f"{_fp['bisection_rounds']} rounds")
+    from platforms.adversarial_econ.data_availability import (
+        da_demo)
+    _da2 = da_demo()
+    print(f"F5 round 83 (DA sampling): 30 samples detect "
+          f"withholding at "
+          f"{_da2['samples_30_probability']:.9f}")
+
 if __name__ == "__main__":
     main()

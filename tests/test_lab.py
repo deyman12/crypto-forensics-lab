@@ -1933,6 +1933,19 @@ def test_flagship_round82():
     assert pb["competition_pays_more"]
 
 
+def test_flagship_round83():
+    from platforms.adversarial_econ.fraud_proofs import (
+        fraud_demo)
+    fp = fraud_demo()
+    assert fp["disputed_step"] == 700
+    assert fp["one_step_decides"]
+    from platforms.adversarial_econ.data_availability import (
+        da_demo)
+    da = da_demo()
+    assert da["samples_30_probability"] > 0.99999999
+    assert da["simulated_10"] > 0.99
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2022,4 +2035,5 @@ if __name__ == "__main__":
     test_flagship_round80()
     test_flagship_round81()
     test_flagship_round82()
+    test_flagship_round83()
     print("all lab tests passed")

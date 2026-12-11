@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 212 modules + 6 `__init__.py`
-  files (218 Python files in total)
-- **Grand total — 244 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 88 test functions)
+- **`platforms/`** — 5 packages, 214 modules + 6 `__init__.py`
+  files (220 Python files in total)
+- **Grand total — 246 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 89 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -992,6 +992,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   AMM ordering extraction.
 - **`pbs_auction.py`** — PBS auction (Round 82):
   builder competition model.
+- **`fraud_proofs.py`** — fraud proofs (Round 83):
+  bisection dispute game.
+- **`data_availability.py`** — DA sampling (Round 83):
+  erasure-coded light verification.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
