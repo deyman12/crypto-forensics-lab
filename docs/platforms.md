@@ -1028,3 +1028,13 @@ and 100 validator signatures aggregate into a single
 point verified against the summed public key - the
 mechanism Ethereum consensus runs on, with rogue-key
 defense by proof of possession noted.
+
+
+## Round 69 — Identity-based encryption, one-round three-party Diffie-Hellman
+
+**IBE** (F1, `identity_based.py`): Boneh-Franklin -
+encrypt to an email address, the PKG extracts the
+matching private key; no certificates, at the price of
+key escrow. **Three-party DH** (F1, `three_party_dh.py`):
+Joux's protocol reaches e(G,G)^(abc) in one broadcast
+round, the first practical use of pairings.

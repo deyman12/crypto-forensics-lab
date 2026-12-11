@@ -456,5 +456,16 @@ def main():
           f"{bl['aggregate_size_points']} point, verified "
           f"against the summed public key")
 
+    from platforms.signature_forensics.identity_based import (
+        ibe_demo)
+    ib = ibe_demo()
+    print(f"F1 round 69 (IBE): encrypt to an email "
+          f"address; only the extracted key decrypts")
+    from platforms.signature_forensics.three_party_dh import (
+        three_party_demo)
+    tp = three_party_demo()
+    print(f"F1 round 69 (three-party DH): one broadcast "
+          f"round, all three agree on e(G,G)^abc")
+
 if __name__ == "__main__":
     main()

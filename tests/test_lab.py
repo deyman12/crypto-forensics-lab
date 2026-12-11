@@ -1751,6 +1751,19 @@ def test_flagship_round68():
     assert bl["wrong_message_rejected"]
 
 
+def test_flagship_round69():
+    from platforms.signature_forensics.identity_based import (
+        ibe_demo)
+    ib = ibe_demo()
+    assert ib["alice_decrypts"]
+    assert ib["bob_cannot"]
+    from platforms.signature_forensics.three_party_dh import (
+        three_party_demo)
+    tp = three_party_demo()
+    assert tp["all_agree"]
+    assert tp["shared_secret_is_abc"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1826,4 +1839,5 @@ if __name__ == "__main__":
     test_flagship_round66()
     test_flagship_round67()
     test_flagship_round68()
+    test_flagship_round69()
     print("all lab tests passed")

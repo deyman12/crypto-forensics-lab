@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 184 modules + 6 `__init__.py`
-  files (190 Python files in total)
-- **Grand total — 216 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 74 test functions)
+- **`platforms/`** — 5 packages, 186 modules + 6 `__init__.py`
+  files (192 Python files in total)
+- **Grand total — 218 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 75 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -417,6 +417,10 @@ Headline: detector v4 precision/recall **1.00** on a
   exponent-model algebra.
 - **`bls_aggregation.py`** — BLS signatures (Round 68):
   aggregation into one point.
+- **`identity_based.py`** — IBE (Round 69):
+  Boneh-Franklin, identity as public key.
+- **`three_party_dh.py`** — Joux DH (Round 69):
+  one-round tripartite agreement.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
