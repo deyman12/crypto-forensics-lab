@@ -1061,3 +1061,15 @@ tampering with one row is caught. No trusted setup.
 folds 7 -> 3 -> 1 -> 0 across three challenge rounds,
 fold consistency verified against evaluations at x
 and -x - the proximity engine inside STARKs.
+
+
+## Round 72 — Multivariate UOV signatures, supersingular isogeny graph walks
+
+**UOV** (F1, `uov_signatures.py`): fix the vinegar
+variables, solve the oil variables by Gaussian
+elimination; the signature verifies and a flipped
+forgery is rejected. **Isogeny graphs** (F2,
+`isogeny_graph.py`): a hash-driven non-backtracking
+walk on a regular graph, deterministic - the shape of
+CGL hashing; SIDH's 2022 break and why the graph
+itself stands are noted.

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 190 modules + 6 `__init__.py`
-  files (196 Python files in total)
-- **Grand total — 222 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 77 test functions)
+- **`platforms/`** — 5 packages, 192 modules + 6 `__init__.py`
+  files (198 Python files in total)
+- **Grand total — 224 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 78 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -429,6 +429,8 @@ Headline: detector v4 precision/recall **1.00** on a
   transition constraints.
 - **`fri_folding.py`** — FRI folding (Round 71):
   low-degree proximity testing.
+- **`uov_signatures.py`** — UOV signatures (Round 72):
+  oil-and-vinegar central map.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -535,6 +537,8 @@ Full write-up: [Flagship Platforms](platforms.md).
   syndrome decoding.
 - **`mceliece.py`** — McEliece encryption (Round 67):
   scrambled generator, hidden decodable code.
+- **`isogeny_graph.py`** — isogeny graphs (Round 72):
+  non-backtracking walks, CGL hashing shape.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for

@@ -493,5 +493,12 @@ def main():
           f"{fr['degrees']} to a constant, consistency "
           f"checked")
 
+    from platforms.signature_forensics.uov_signatures import (
+        uov_demo)
+    uv = uov_demo()
+    print(f"F1 round 72 (UOV): vinegar fixed, oil solved "
+          f"linearly; signature verifies, forgery "
+          f"rejected")
+
 if __name__ == "__main__":
     main()

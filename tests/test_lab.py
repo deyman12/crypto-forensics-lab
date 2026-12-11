@@ -1791,6 +1791,19 @@ def test_flagship_round71():
     assert fr["fold_consistency"]
 
 
+def test_flagship_round72():
+    from platforms.signature_forensics.uov_signatures import (
+        uov_demo)
+    uv = uov_demo()
+    assert uv["signature_verifies"]
+    assert uv["forged_rejected"]
+    from platforms.entropy_observatory.isogeny_graph import (
+        isogeny_demo)
+    ig = isogeny_demo()
+    assert ig["deterministic"]
+    assert ig["no_backtracking"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1869,4 +1882,5 @@ if __name__ == "__main__":
     test_flagship_round69()
     test_flagship_round70()
     test_flagship_round71()
+    test_flagship_round72()
     print("all lab tests passed")

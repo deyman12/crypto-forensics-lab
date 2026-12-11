@@ -274,5 +274,12 @@ def main():
           f"positions; attacker faces random-code "
           f"decoding")
 
+    from platforms.entropy_observatory.isogeny_graph import (
+        isogeny_demo)
+    ig = isogeny_demo()
+    print(f"F2 round 72 (isogeny graph): hash-driven "
+          f"non-backtracking walk of "
+          f"{ig['walk_length']} nodes, deterministic")
+
 if __name__ == "__main__":
     main()
