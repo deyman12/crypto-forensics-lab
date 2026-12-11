@@ -432,6 +432,12 @@ def main():
     print(f"F4 round 58 (IPFS CID): v0 {_ip['cid_v0'][:12]}"
           f"... v1 {_ip['cid_v1'][:16]}...; tampered "
           f"content fails verification")
+    from .paillier import paillier_demo
+    _pa = paillier_demo()
+    print(f"F4 round 61 (Paillier): {_pa['votes']} "
+          f"encrypted votes tally to "
+          f"{_pa['encrypted_tally']} without decrypting "
+          f"any single vote")
 
 if __name__ == "__main__":
     main()

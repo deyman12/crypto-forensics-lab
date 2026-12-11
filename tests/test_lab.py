@@ -1640,6 +1640,23 @@ def test_flagship_round60():
     assert vd["tampered_output_rejected"]
 
 
+def test_flagship_round61():
+    from platforms.signature_forensics.zk_proofs import (
+        zk_demo)
+    zk = zk_demo()
+    assert zk["honest_identification"]
+    assert zk["simulated_transcript_verifies"]
+    assert zk["wrong_challenge_rejected"]
+    assert zk["fiat_shamir_verifies"]
+    assert zk["fiat_shamir_wrong_message_rejected"]
+    from platforms.recovery_workbench.paillier import (
+        paillier_demo)
+    pa = paillier_demo()
+    assert pa["tally_correct"]
+    assert pa["scalar_mul_correct"]
+    assert pa["probabilistic"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1707,4 +1724,5 @@ if __name__ == "__main__":
     test_flagship_round58()
     test_flagship_round59()
     test_flagship_round60()
+    test_flagship_round61()
     print("all lab tests passed")

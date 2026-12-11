@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 168 modules + 6 `__init__.py`
-  files (174 Python files in total)
-- **Grand total — 200 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 66 test functions)
+- **`platforms/`** — 5 packages, 170 modules + 6 `__init__.py`
+  files (176 Python files in total)
+- **Grand total — 202 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 67 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -409,6 +409,8 @@ Headline: detector v4 precision/recall **1.00** on a
   hash-only one-time signatures.
 - **`merkle_signatures.py`** — Merkle signatures (Round 59):
   many-time keys from one-time leaves.
+- **`zk_proofs.py`** — zero knowledge (Round 61):
+  Schnorr identification, simulator, Fiat-Shamir.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -795,6 +797,8 @@ executed to completion (261,955 survivors, pair at
   self-authenticating ed25519 addresses, checksum.
 - **`ipfs_cid.py`** — IPFS CIDs (Round 58): multihash,
   CIDv0/CIDv1 content addressing.
+- **`paillier.py`** — Paillier encryption
+  (Round 61): homomorphic addition, encrypted tally.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

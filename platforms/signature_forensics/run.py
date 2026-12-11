@@ -428,5 +428,13 @@ def main():
           f"{mk['path_length']}, indices advance per "
           f"signature")
 
+    from platforms.signature_forensics.zk_proofs import (
+        zk_demo)
+    zk = zk_demo()
+    print(f"F1 round 61 (zero knowledge): Schnorr "
+          f"identification verifies, simulator transcript "
+          f"indistinguishable, Fiat-Shamir turns it into "
+          f"a signature")
+
 if __name__ == "__main__":
     main()

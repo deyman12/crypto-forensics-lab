@@ -913,3 +913,18 @@ Wesolowski's proof verifying in one exponentiation;
 wrong step counts and tampered outputs reject. The
 delay is the security: randomness beacons, leader
 election, proof-of-time.
+
+
+## Round 61 — Zero-knowledge identification protocols, Paillier homomorphic encryption
+
+**Zero knowledge** (F1, `zk_proofs.py`): Schnorr
+identification proves knowledge of a discrete log -
+commit, challenge, respond - while a simulator without
+the secret produces indistinguishable transcripts,
+which is the formal content of zero knowledge.
+Fiat-Shamir hashes the challenge and the proof becomes
+a signature; every Schnorr signature in this lab is
+secretly this protocol. **Paillier** (F4, `paillier.py`):
+ciphertexts multiply to add plaintexts, so seven
+encrypted votes tally to five without any single vote
+being decrypted - the e-voting primitive.
