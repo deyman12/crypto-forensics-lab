@@ -1,7 +1,7 @@
 <h1 align="center">Crypto Forensics Lab</h1>
 
 <p align="center">
-  <em>How Bitcoin wallets actually get compromised — and why normal wallets do not.</em>
+  <em>Applied cryptography and blockchain protocols, rebuilt from scratch and measured — starting from how Bitcoin wallets actually get compromised.</em>
 </p>
 
 <p align="center">
@@ -24,6 +24,15 @@ This lab rebuilds every one of those failure modes —
 **synthetically, offline, with measured numbers** — across
 17 experiments and 5 flagship research platforms on a shared
 core. No real funds, no real wallets, no network access.
+
+One hundred deepening rounds later, the scope is wider than
+Bitcoin: the platforms now cover signature schemes and
+threshold cryptography, zero-knowledge proofs, post-quantum
+and homomorphic encryption, privacy protocols, rollup and
+data-availability design, MEV and governance economics, and
+the wallet formats of a dozen chains — 280 modules, each with
+a runnable demo and a test. The Bitcoin wallet-forensics core
+remains the foundation everything else grew from.
 
 ## Start here
 
