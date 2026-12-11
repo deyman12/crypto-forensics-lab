@@ -386,5 +386,17 @@ def main():
     print(f"F5 round 92 (futarchy): conditional markets "
           f"adopt the higher-metric policy")
 
+    from platforms.adversarial_econ.optimistic_oracle import (
+        oracle_demo)
+    _oo = oracle_demo()
+    print(f"F5 round 93 (optimistic oracle): undisputed "
+          f"claims accepted, false claims disputed")
+    from platforms.adversarial_econ.schelling_oracle import (
+        schelling_demo)
+    _so = schelling_demo()
+    print(f"F5 round 93 (Schelling oracle): honest "
+          f"majority rate {_so['honest_majority_rate']}, "
+          f"bribe cost {_so['bribe_cost_to_flip']}")
+
 if __name__ == "__main__":
     main()

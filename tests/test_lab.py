@@ -2065,6 +2065,18 @@ def test_flagship_round92():
     assert fu["proposal_adopted"]
 
 
+def test_flagship_round93():
+    from platforms.adversarial_econ.optimistic_oracle import (
+        oracle_demo)
+    oo = oracle_demo()
+    assert oo["undisputed_accepted"]
+    assert oo["false_claim_disputed"]
+    from platforms.adversarial_econ.schelling_oracle import (
+        schelling_demo)
+    so = schelling_demo()
+    assert so["honest_majority_rate"] > 0.99
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2164,4 +2176,5 @@ if __name__ == "__main__":
     test_flagship_round90()
     test_flagship_round91()
     test_flagship_round92()
+    test_flagship_round93()
     print("all lab tests passed")

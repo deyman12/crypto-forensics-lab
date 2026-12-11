@@ -1279,3 +1279,13 @@ moves price 0.5 to 0.622 for 28.09; maker loss bounded
 at 69.31. **Futarchy** (F5, `futarchy.py`): conditional
 markets predict metric 0.69 if the proposal passes
 versus 0.354 if it fails, so it is adopted.
+
+
+## Round 93 — Optimistic oracle disputes, Schelling-point escalation model
+
+**Optimistic oracle** (F5, `optimistic_oracle.py`):
+undisputed bonded claims accepted after liveness;
+false claims disputed; underbonded disputes rejected.
+**Schelling oracle** (F5, `schelling_oracle.py`):
+honest majority in effectively all trials at 80%
+individual honesty; flipping costs 10200 in bribes.

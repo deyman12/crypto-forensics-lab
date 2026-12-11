@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 232 modules + 6 `__init__.py`
-  files (238 Python files in total)
-- **Grand total — 264 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 98 test functions)
+- **`platforms/`** — 5 packages, 234 modules + 6 `__init__.py`
+  files (240 Python files in total)
+- **Grand total — 266 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 99 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1032,6 +1032,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   prediction market maker.
 - **`futarchy.py`** — futarchy (Round 92):
   conditional market governance.
+- **`optimistic_oracle.py`** — optimistic oracle (Round 93):
+  bonded assertions.
+- **`schelling_oracle.py`** — Schelling oracle (Round 93):
+  focal-point voting.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
