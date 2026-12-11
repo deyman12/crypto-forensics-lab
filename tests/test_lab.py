@@ -2013,6 +2013,19 @@ def test_flagship_round88():
     assert ps["mixed_epoch_shares_fail"]
 
 
+def test_flagship_round89():
+    from platforms.signature_forensics.anonymous_credentials import (
+        credential_demo)
+    ac = credential_demo()
+    assert ac["age_predicate_proven"]
+    assert ac["wrong_country_rejected"]
+    from platforms.signature_forensics.nullifiers import (
+        nullifier_demo)
+    nf = nullifier_demo()
+    assert nf["first_spend_ok"]
+    assert nf["double_spend_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2108,4 +2121,5 @@ if __name__ == "__main__":
     test_flagship_round86()
     test_flagship_round87()
     test_flagship_round88()
+    test_flagship_round89()
     print("all lab tests passed")

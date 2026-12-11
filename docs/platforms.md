@@ -1240,3 +1240,13 @@ combine to the message point; two reveal nothing.
 **Proactive sharing** (F1, `proactive_sharing.py`):
 zero-polynomial refresh changes every share,
 preserves the secret, and mixed-epoch shares fail.
+
+
+## Round 89 — Anonymous credential selective disclosure, nullifier double-spend prevention
+
+**Anonymous credentials** (F1,
+`anonymous_credentials.py`): age predicate proven
+from commitments while exact age and country stay
+hidden. **Nullifiers** (F1, `nullifiers.py`): first
+spend accepted, repeat nullifier rejected, distinct
+notes unlinkable.

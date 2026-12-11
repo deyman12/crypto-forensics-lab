@@ -524,5 +524,16 @@ def main():
     print(f"F1 round 88 (proactive sharing): refresh "
           f"preserves secret, mixed epochs fail")
 
+    from platforms.signature_forensics.anonymous_credentials import (
+        credential_demo)
+    _ac = credential_demo()
+    print(f"F1 round 89 (anonymous credentials): age "
+          f"predicate proven, other attributes hidden")
+    from platforms.signature_forensics.nullifiers import (
+        nullifier_demo)
+    _nf = nullifier_demo()
+    print(f"F1 round 89 (nullifiers): double-spend "
+          f"rejected, notes unlinkable")
+
 if __name__ == "__main__":
     main()
