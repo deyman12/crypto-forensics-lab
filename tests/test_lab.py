@@ -1737,6 +1737,20 @@ def test_flagship_round67():
     assert mc["all_error_positions_decrypt"]
 
 
+def test_flagship_round68():
+    from platforms.signature_forensics.pairings import (
+        pairing_demo)
+    pr = pairing_demo()
+    assert pr["bilinearity_holds"]
+    assert pr["distributivity_holds"]
+    from platforms.signature_forensics.bls_aggregation import (
+        bls_demo)
+    bl = bls_demo()
+    assert bl["single_verifies"]
+    assert bl["aggregate_verifies"]
+    assert bl["wrong_message_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1811,4 +1825,5 @@ if __name__ == "__main__":
     test_flagship_round65()
     test_flagship_round66()
     test_flagship_round67()
+    test_flagship_round68()
     print("all lab tests passed")

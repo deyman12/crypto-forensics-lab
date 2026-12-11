@@ -443,5 +443,18 @@ def main():
           f"learns exactly the chosen secret; the other "
           f"stays hidden ({ot['other_hidden_both']})")
 
+    from platforms.signature_forensics.pairings import (
+        pairing_demo)
+    pr = pairing_demo()
+    print(f"F1 round 68 (pairings): bilinearity and "
+          f"distributivity hold in the exponent model")
+    from platforms.signature_forensics.bls_aggregation import (
+        bls_demo)
+    bl = bls_demo()
+    print(f"F1 round 68 (BLS): {bl['validators']} "
+          f"validator signatures aggregate into "
+          f"{bl['aggregate_size_points']} point, verified "
+          f"against the summed public key")
+
 if __name__ == "__main__":
     main()

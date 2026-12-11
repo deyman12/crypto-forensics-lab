@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 182 modules + 6 `__init__.py`
-  files (188 Python files in total)
-- **Grand total — 214 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 73 test functions)
+- **`platforms/`** — 5 packages, 184 modules + 6 `__init__.py`
+  files (190 Python files in total)
+- **Grand total — 216 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 74 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -413,6 +413,10 @@ Headline: detector v4 precision/recall **1.00** on a
   Schnorr identification, simulator, Fiat-Shamir.
 - **`oblivious_transfer.py`** — oblivious transfer (Round 62):
   1-of-2 OT, hidden choice.
+- **`pairings.py`** — bilinear pairings (Round 68):
+  exponent-model algebra.
+- **`bls_aggregation.py`** — BLS signatures (Round 68):
+  aggregation into one point.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;

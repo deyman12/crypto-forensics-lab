@@ -1015,3 +1015,16 @@ error, and only the key holder unscrambles and decodes.
 All seven error positions decrypt. The attacker faces
 decoding a random linear code, NP-hard and quantum-
 resistant since 1978; the price is enormous public keys.
+
+
+## Round 68 — Bilinear pairings on small curves, BLS signature aggregation model
+
+**Pairings** (F1, `pairings.py`): e(aP, bQ) =
+e(P, Q)^(ab) - bilinearity and distributivity checked
+exactly in exponent form, curve arithmetic labeled as
+abstracted. **BLS** (F1, `bls_aggregation.py`):
+signature x*H(m), verification one pairing equation,
+and 100 validator signatures aggregate into a single
+point verified against the summed public key - the
+mechanism Ethereum consensus runs on, with rogue-key
+defense by proof of possession noted.
