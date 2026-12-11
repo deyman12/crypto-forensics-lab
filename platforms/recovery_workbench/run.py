@@ -416,6 +416,12 @@ def main():
           f"exact ({_xn['rfc7748_vector_exact']}); "
           f"Noise-style ee/es/se handshake derives "
           f"matching session keys")
+    from .chacha_poly import chacha_demo
+    _cp = chacha_demo()
+    print(f"F4 round 57 (ChaCha20-Poly1305): RFC 8439 "
+          f"keystream exact "
+          f"({_cp['rfc8439_block_prefix_exact']}); AEAD "
+          f"round trip, tampering rejected")
 
 if __name__ == "__main__":
     main()

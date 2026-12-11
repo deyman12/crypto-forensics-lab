@@ -1575,6 +1575,22 @@ def test_flagship_round56():
     assert xn["handshake_keys_match"]
 
 
+def test_flagship_round57():
+    from platforms.recovery_workbench.chacha_poly import (
+        chacha_demo)
+    cp = chacha_demo()
+    assert cp["rfc8439_block_prefix_exact"]
+    assert cp["aead_round_trip"]
+    assert cp["tamper_rejected"]
+    from platforms.signature_forensics.double_ratchet import (
+        double_ratchet_demo)
+    dr = double_ratchet_demo()
+    assert dr["first_message"]
+    assert dr["second_message"]
+    assert dr["replay_rejected"]
+    assert dr["reply_after_dh_rotation"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1638,4 +1654,5 @@ if __name__ == "__main__":
     test_flagship_round54()
     test_flagship_round55()
     test_flagship_round56()
+    test_flagship_round57()
     print("all lab tests passed")

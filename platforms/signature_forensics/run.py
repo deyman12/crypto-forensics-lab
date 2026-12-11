@@ -404,5 +404,13 @@ def main():
           f"all shares verify against Feldman commitments, "
           f"group key is the sum nobody held whole")
 
+    from platforms.signature_forensics.double_ratchet import (
+        double_ratchet_demo)
+    dr = double_ratchet_demo()
+    print(f"F1 round 57 (double ratchet): per-message "
+          f"keys, replay rejected "
+          f"({dr['replay_rejected']}), DH rotation heals "
+          f"the session for the reply")
+
 if __name__ == "__main__":
     main()

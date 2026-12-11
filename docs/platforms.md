@@ -852,3 +852,19 @@ ephemeral-static, and static-ephemeral DH through HKDF
 so both sides derive matching session keys with forward
 secrecy and mutual authentication - the pattern behind
 Lightning's BOLT 8 transport.
+
+
+## Round 57 — Signal double ratchet forward secrecy, ChaCha20-Poly1305 authenticated encryption
+
+**ChaCha20-Poly1305** (F4, `chacha_poly.py`): the
+RFC 8439 AEAD from the spec - quarter-round stream
+cipher, Poly1305 one-time authenticator, keystream
+block reproduced exactly, tampering rejected.
+**Double ratchet** (F1, `double_ratchet.py`): every
+message keys from a symmetric chain that deletes old
+keys, so today's compromise cannot read yesterday
+(forward secrecy, replay rejected against the advanced
+chain), and each DH rotation mixes fresh entropy into
+the root key so one honest round trip locks a thief out
+again (post-compromise security). Built on the lab's
+X25519 and ChaCha20-Poly1305.
