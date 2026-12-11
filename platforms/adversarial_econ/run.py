@@ -290,5 +290,16 @@ def main():
           f"(unprofitable); 40% earns "
           f"{_sm['alpha_40_revenue_share']:.1%}")
 
+    from platforms.adversarial_econ.pos_slashing import (
+        slashing_demo)
+    _ps = slashing_demo()
+    print(f"F5 round 81 (slashing): double and surround "
+          f"votes slashable; honest sequence safe")
+    from platforms.adversarial_econ.casper_finality import (
+        casper_demo)
+    _cf = casper_demo()
+    print(f"F5 round 81 (Casper FFG): 2/3 justifies, "
+          f"next checkpoint finalizes; below 2/3 stalls")
+
 if __name__ == "__main__":
     main()

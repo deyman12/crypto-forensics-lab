@@ -1160,3 +1160,14 @@ mining** (F5, `selfish_mining.py`): 20% hashrate
 earns only 11.3% of revenue withholding blocks, but
 40% earns 50.5% - the Eyal-Sirer threshold in
 simulation.
+
+
+## Round 81 — Proof-of-stake slashing conditions, Casper finality gadget model
+
+**Slashing** (F5, `pos_slashing.py`): double votes
+and surround votes are attributable and slashable;
+honest sequences are safe. **Casper FFG** (F5,
+`casper_finality.py`): 2/3 stake justifies a
+checkpoint, the next justified checkpoint finalizes
+it, below 2/3 the chain stalls without forking
+finalized history.

@@ -1906,6 +1906,21 @@ def test_flagship_round80():
     assert sm["alpha_40_profitable"]
 
 
+def test_flagship_round81():
+    from platforms.adversarial_econ.pos_slashing import (
+        slashing_demo)
+    ps = slashing_demo()
+    assert ps["double_vote_slashable"]
+    assert ps["surround_vote_slashable"]
+    assert ps["honest_sequence_safe"]
+    from platforms.adversarial_econ.casper_finality import (
+        casper_demo)
+    cf = casper_demo()
+    assert cf["two_thirds_justifies"]
+    assert cf["next_checkpoint_finalizes"]
+    assert cf["below_two_thirds_stalls"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1993,4 +2008,5 @@ if __name__ == "__main__":
     test_flagship_round78()
     test_flagship_round79()
     test_flagship_round80()
+    test_flagship_round81()
     print("all lab tests passed")
