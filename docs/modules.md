@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 242 modules + 6 `__init__.py`
-  files (248 Python files in total)
-- **Grand total — 274 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 103 test functions)
+- **`platforms/`** — 5 packages, 244 modules + 6 `__init__.py`
+  files (250 Python files in total)
+- **Grand total — 276 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 104 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1052,6 +1052,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   L1 sequencing tradeoffs.
 - **`preconfs.py`** — preconfirmations (Round 97):
   bonded inclusion promises.
+- **`blob_fees.py`** — blob fees (Round 98):
+  EIP-4844 fee market.
+- **`peerdas.py`** — PeerDAS (Round 98):
+  column sampling custody.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

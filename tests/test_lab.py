@@ -2128,6 +2128,17 @@ def test_flagship_round97():
     assert pc["broken_promise_slashed"]
 
 
+def test_flagship_round98():
+    from platforms.adversarial_econ.blob_fees import (
+        blob_demo)
+    bf = blob_demo()
+    assert bf["congestion_raises_price"]
+    from platforms.interval_lab.peerdas import (
+        peerdas_demo)
+    pd = peerdas_demo()
+    assert pd["detection_rate"] > 0.99
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2232,4 +2243,5 @@ if __name__ == "__main__":
     test_flagship_round95()
     test_flagship_round96()
     test_flagship_round97()
+    test_flagship_round98()
     print("all lab tests passed")

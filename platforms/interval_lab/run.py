@@ -175,5 +175,11 @@ def main():
     print(f"F3 round 95 (state expiry): resurrection "
           f"with witness, forged balance rejected")
 
+    from platforms.interval_lab.peerdas import (
+        peerdas_demo)
+    _pd = peerdas_demo()
+    print(f"F3 round 98 (PeerDAS): column sampling "
+          f"detection {_pd['detection_rate']}")
+
 if __name__ == "__main__":
     main()

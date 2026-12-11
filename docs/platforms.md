@@ -1327,3 +1327,12 @@ sequencing trades 12s latency for censorship
 resistance and atomic L1 composability.
 **Preconfirmations** (F5, `preconfs.py`): bonded
 inclusion promises honored or slashed.
+
+
+## Round 98 — EIP-4844 blob fee market, PeerDAS data sampling model
+
+**Blob fees** (F5, `blob_fees.py`): fifty full blocks
+drive blob price from 1 to 321 through excess-gas
+exponential pricing. **PeerDAS** (F3, `peerdas.py`):
+eight column samples per node detect withholding at
+99.7% against a 65-of-128 column attack.

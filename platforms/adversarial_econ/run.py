@@ -423,5 +423,12 @@ def main():
     print(f"F5 round 97 (preconfirmations): bonded "
           f"inclusion promises, broken ones slashed")
 
+    from platforms.adversarial_econ.blob_fees import (
+        blob_demo)
+    _bf = blob_demo()
+    print(f"F5 round 98 (blob fees): congestion price "
+          f"{_bf['price_start']} -> "
+          f"{_bf['price_after_50_full_blocks']}")
+
 if __name__ == "__main__":
     main()
