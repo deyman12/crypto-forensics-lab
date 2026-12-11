@@ -2139,6 +2139,18 @@ def test_flagship_round98():
     assert pd["detection_rate"] > 0.99
 
 
+def test_flagship_round99():
+    from platforms.adversarial_econ.single_slot_finality import (
+        ssf_demo)
+    ssf = ssf_demo()
+    assert ssf["sigs_per_second_current"] > 80000
+    from platforms.signature_forensics.attestation_aggregation import (
+        aggregation_cost_demo)
+    agg = aggregation_cost_demo()
+    assert agg["aggregate_verifies"]
+    assert agg["wrong_message_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2244,4 +2256,5 @@ if __name__ == "__main__":
     test_flagship_round96()
     test_flagship_round97()
     test_flagship_round98()
+    test_flagship_round99()
     print("all lab tests passed")

@@ -1336,3 +1336,14 @@ drive blob price from 1 to 321 through excess-gas
 exponential pricing. **PeerDAS** (F3, `peerdas.py`):
 eight column samples per node detect withholding at
 99.7% against a 65-of-128 column attack.
+
+
+## Round 99 — Single-slot finality tradeoffs, attestation aggregation efficiency
+
+**SSF** (F5, `single_slot_finality.py`): finalizing
+every slot at 1M validators means 83333 signatures
+per second versus 8333 for a reduced set - speed
+against decentralization. **Attestation aggregation**
+(F1, `attestation_aggregation.py`): 100 validators'
+signatures aggregate to one point that verifies;
+wrong messages rejected.

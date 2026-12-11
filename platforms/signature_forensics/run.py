@@ -552,5 +552,11 @@ def main():
     print(f"F1 round 96 (encrypted mempool): order "
           f"committed before decryption")
 
+    from platforms.signature_forensics.attestation_aggregation import (
+        aggregation_cost_demo)
+    _agg = aggregation_cost_demo()
+    print(f"F1 round 99 (attestation aggregation): 100 "
+          f"validators, one aggregate point verifies")
+
 if __name__ == "__main__":
     main()

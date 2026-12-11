@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 244 modules + 6 `__init__.py`
-  files (250 Python files in total)
-- **Grand total — 276 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 104 test functions)
+- **`platforms/`** — 5 packages, 246 modules + 6 `__init__.py`
+  files (252 Python files in total)
+- **Grand total — 278 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 105 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1056,6 +1056,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   EIP-4844 fee market.
 - **`peerdas.py`** — PeerDAS (Round 98):
   column sampling custody.
+- **`single_slot_finality.py`** — SSF (Round 99):
+  validator load tradeoffs.
+- **`attestation_aggregation.py`** — attestation aggregation (Round 99):
+  BLS committee aggregates.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -430,5 +430,13 @@ def main():
           f"{_bf['price_start']} -> "
           f"{_bf['price_after_50_full_blocks']}")
 
+    from platforms.adversarial_econ.single_slot_finality import (
+        ssf_demo)
+    _ssf = ssf_demo()
+    print(f"F5 round 99 (SSF): "
+          f"{_ssf['sigs_per_second_current']} sigs/s at "
+          f"1M validators vs "
+          f"{_ssf['sigs_per_second_reduced_set']} reduced")
+
 if __name__ == "__main__":
     main()
