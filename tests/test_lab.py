@@ -2026,6 +2026,20 @@ def test_flagship_round89():
     assert nf["double_spend_rejected"]
 
 
+def test_flagship_round90():
+    from platforms.signature_forensics.semaphore import (
+        semaphore_demo)
+    sm = semaphore_demo()
+    assert sm["member_proven"] and sm["outsider_rejected"]
+    assert sm["different_scope_unlinkable"]
+    from platforms.signature_forensics.rate_limit_nullifier import (
+        rln_demo)
+    rl = rln_demo()
+    assert rl["three_actions_ok"]
+    assert rl["over_limit_rejected"]
+    assert rl["next_epoch_resets"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2122,4 +2136,5 @@ if __name__ == "__main__":
     test_flagship_round87()
     test_flagship_round88()
     test_flagship_round89()
+    test_flagship_round90()
     print("all lab tests passed")

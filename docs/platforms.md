@@ -1250,3 +1250,13 @@ from commitments while exact age and country stay
 hidden. **Nullifiers** (F1, `nullifiers.py`): first
 spend accepted, repeat nullifier rejected, distinct
 notes unlinkable.
+
+
+## Round 90 — Semaphore group membership proofs, rate-limiting nullifiers
+
+**Semaphore** (F1, `semaphore.py`): membership proven
+without identity; scope nullifiers repeat within a
+scope and unlink across scopes. **Rate-limiting
+nullifiers** (F1, `rate_limit_nullifier.py`): three
+anonymous actions per epoch, over-limit and counter
+reuse rejected, next epoch resets.

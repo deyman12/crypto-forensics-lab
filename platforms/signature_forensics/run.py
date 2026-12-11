@@ -535,5 +535,16 @@ def main():
     print(f"F1 round 89 (nullifiers): double-spend "
           f"rejected, notes unlinkable")
 
+    from platforms.signature_forensics.semaphore import (
+        semaphore_demo)
+    _sm = semaphore_demo()
+    print(f"F1 round 90 (Semaphore): membership proven, "
+          f"scope nullifiers unlinkable across scopes")
+    from platforms.signature_forensics.rate_limit_nullifier import (
+        rln_demo)
+    _rl = rln_demo()
+    print(f"F1 round 90 (rate-limit nullifiers): k "
+          f"actions per epoch, reuse rejected")
+
 if __name__ == "__main__":
     main()
