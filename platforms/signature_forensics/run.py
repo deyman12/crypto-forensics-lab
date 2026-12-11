@@ -480,5 +480,18 @@ def main():
           f"opens at x=3 to {kz['value_at_3']}, proof "
           f"one point")
 
+    from platforms.signature_forensics.stark_trace import (
+        stark_trace_demo)
+    st = stark_trace_demo()
+    print(f"F1 round 71 (STARK trace): {st['rows']}-row "
+          f"Fibonacci trace obeys its transition "
+          f"constraints; tampering caught")
+    from platforms.signature_forensics.fri_folding import (
+        fri_demo)
+    fr = fri_demo()
+    print(f"F1 round 71 (FRI): degree folds "
+          f"{fr['degrees']} to a constant, consistency "
+          f"checked")
+
 if __name__ == "__main__":
     main()

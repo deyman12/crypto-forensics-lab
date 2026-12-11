@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 188 modules + 6 `__init__.py`
-  files (194 Python files in total)
-- **Grand total — 220 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 76 test functions)
+- **`platforms/`** — 5 packages, 190 modules + 6 `__init__.py`
+  files (196 Python files in total)
+- **Grand total — 222 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 77 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -425,6 +425,10 @@ Headline: detector v4 precision/recall **1.00** on a
   constraints and witnesses.
 - **`kzg_commitments.py`** — KZG commitments (Round 70):
   constant-size polynomial openings.
+- **`stark_trace.py`** — STARK traces (Round 71):
+  transition constraints.
+- **`fri_folding.py`** — FRI folding (Round 71):
+  low-degree proximity testing.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;

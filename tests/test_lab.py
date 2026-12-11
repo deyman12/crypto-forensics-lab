@@ -1778,6 +1778,19 @@ def test_flagship_round70():
     assert kz["wrong_value_rejected"]
 
 
+def test_flagship_round71():
+    from platforms.signature_forensics.stark_trace import (
+        stark_trace_demo)
+    st = stark_trace_demo()
+    assert st["trace_valid"]
+    assert st["tampered_rejected"]
+    from platforms.signature_forensics.fri_folding import (
+        fri_demo)
+    fr = fri_demo()
+    assert fr["degrees"] == [7, 3, 1, 0]
+    assert fr["fold_consistency"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1855,4 +1868,5 @@ if __name__ == "__main__":
     test_flagship_round68()
     test_flagship_round69()
     test_flagship_round70()
+    test_flagship_round71()
     print("all lab tests passed")

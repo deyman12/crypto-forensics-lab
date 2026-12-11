@@ -1050,3 +1050,14 @@ in one point, open at x=3 to 35 with a one-point
 quotient proof verified by a pairing equation - the
 engine under PLONK and EIP-4844 blobs, toxic-waste
 setup caveat stated.
+
+
+## Round 71 — STARK execution traces, FRI low-degree testing model
+
+**Traces** (F1, `stark_trace.py`): a 64-row Fibonacci
+execution trace obeys its transition constraints;
+tampering with one row is caught. No trusted setup.
+**FRI** (F1, `fri_folding.py`): a degree-7 polynomial
+folds 7 -> 3 -> 1 -> 0 across three challenge rounds,
+fold consistency verified against evaluations at x
+and -x - the proximity engine inside STARKs.
