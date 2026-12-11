@@ -513,5 +513,16 @@ def main():
           f"{_ag['blocks']} blocks, {_ag['tree_levels']} "
           f"levels, 1 L1 verification")
 
+    from platforms.signature_forensics.threshold_decryption import (
+        threshold_demo)
+    _td = threshold_demo()
+    print(f"F1 round 88 (threshold decryption): 3 "
+          f"partials decrypt, 2 fail")
+    from platforms.signature_forensics.proactive_sharing import (
+        proactive_demo)
+    _ps2 = proactive_demo()
+    print(f"F1 round 88 (proactive sharing): refresh "
+          f"preserves secret, mixed epochs fail")
+
 if __name__ == "__main__":
     main()

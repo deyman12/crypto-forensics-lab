@@ -1230,3 +1230,13 @@ timeout refund flow.
 one root; L1 verifies once. **Proof market** (F5,
 `proof_market.py`): twenty competing provers clear
 at 0.64 average versus 1.51 with two.
+
+
+## Round 88 — Threshold decryption shares, proactive secret sharing refresh
+
+**Threshold decryption** (F1,
+`threshold_decryption.py`): three partial decryptions
+combine to the message point; two reveal nothing.
+**Proactive sharing** (F1, `proactive_sharing.py`):
+zero-polynomial refresh changes every share,
+preserves the secret, and mixed-epoch shares fail.

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 222 modules + 6 `__init__.py`
-  files (228 Python files in total)
-- **Grand total — 254 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 93 test functions)
+- **`platforms/`** — 5 packages, 224 modules + 6 `__init__.py`
+  files (230 Python files in total)
+- **Grand total — 256 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 94 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1012,6 +1012,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   recursive validity proofs.
 - **`proof_market.py`** — proof market (Round 87):
   prover auction economics.
+- **`threshold_decryption.py`** — threshold decryption (Round 88):
+  partial decryptions.
+- **`proactive_sharing.py`** — proactive sharing (Round 88):
+  share refresh epochs.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -2000,6 +2000,19 @@ def test_flagship_round87():
     assert pm["more_provers_cheaper"]
 
 
+def test_flagship_round88():
+    from platforms.signature_forensics.threshold_decryption import (
+        threshold_demo)
+    td = threshold_demo()
+    assert td["three_partials_decrypt"]
+    assert td["two_partials_fail"]
+    from platforms.signature_forensics.proactive_sharing import (
+        proactive_demo)
+    ps = proactive_demo()
+    assert ps["secret_preserved"]
+    assert ps["mixed_epoch_shares_fail"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2094,4 +2107,5 @@ if __name__ == "__main__":
     test_flagship_round85()
     test_flagship_round86()
     test_flagship_round87()
+    test_flagship_round88()
     print("all lab tests passed")
