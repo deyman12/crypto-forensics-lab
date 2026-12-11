@@ -1260,3 +1260,13 @@ scope and unlink across scopes. **Rate-limiting
 nullifiers** (F1, `rate_limit_nullifier.py`): three
 anonymous actions per epoch, over-limit and counter
 reuse rejected, next epoch resets.
+
+
+## Round 91 — Quadratic funding matching, conviction voting accumulation model
+
+**Quadratic funding** (F5, `quadratic_funding.py`):
+100 donors of 1 earn 9900 matching versus 0 for one
+donor of 100; sybil splitting gains 9800, quantifying
+the identity requirement. **Conviction voting** (F5,
+`conviction_voting.py`): sustained stake accumulates
+past threshold while one-block flash-loan stake fails.

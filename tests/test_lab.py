@@ -2040,6 +2040,19 @@ def test_flagship_round90():
     assert rl["next_epoch_resets"]
 
 
+def test_flagship_round91():
+    from platforms.adversarial_econ.quadratic_funding import (
+        qf_demo)
+    qf = qf_demo()
+    assert qf["breadth_wins"]
+    assert qf["sybil_gain_vs_honest"] > 0
+    from platforms.adversarial_econ.conviction_voting import (
+        conviction_demo)
+    cv = conviction_demo()
+    assert cv["sustained_passes"]
+    assert cv["flash_loan_fails"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2137,4 +2150,5 @@ if __name__ == "__main__":
     test_flagship_round88()
     test_flagship_round89()
     test_flagship_round90()
+    test_flagship_round91()
     print("all lab tests passed")

@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 228 modules + 6 `__init__.py`
-  files (234 Python files in total)
-- **Grand total — 260 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 96 test functions)
+- **`platforms/`** — 5 packages, 230 modules + 6 `__init__.py`
+  files (236 Python files in total)
+- **Grand total — 262 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 97 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1024,6 +1024,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   group membership signaling.
 - **`rate_limit_nullifier.py`** — RLN (Round 90):
   anonymous rate limiting.
+- **`quadratic_funding.py`** — quadratic funding (Round 91):
+  matching formula, sybil sensitivity.
+- **`conviction_voting.py`** — conviction voting (Round 91):
+  stake-time accumulation.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

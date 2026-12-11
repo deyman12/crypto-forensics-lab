@@ -361,5 +361,17 @@ def main():
           f"{_pm2['avg_price_20_provers']} vs "
           f"{_pm2['avg_price_2_provers']} with 2")
 
+    from platforms.adversarial_econ.quadratic_funding import (
+        qf_demo)
+    _qf = qf_demo()
+    print(f"F5 round 91 (quadratic funding): breadth "
+          f"matching {_qf['broad_100x1_matching']} vs "
+          f"whale {_qf['whale_1x100_matching']}")
+    from platforms.adversarial_econ.conviction_voting import (
+        conviction_demo)
+    _cv = conviction_demo()
+    print(f"F5 round 91 (conviction voting): sustained "
+          f"stake passes, flash loan fails")
+
 if __name__ == "__main__":
     main()
