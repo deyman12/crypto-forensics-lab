@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 158 modules + 6 `__init__.py`
-  files (164 Python files in total)
-- **Grand total — 190 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 61 test functions)
+- **`platforms/`** — 5 packages, 160 modules + 6 `__init__.py`
+  files (166 Python files in total)
+- **Grand total — 192 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 62 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -401,6 +401,8 @@ Headline: detector v4 precision/recall **1.00** on a
   Chaum RSA blinding, Schnorr blind signing.
 - **`dlc.py`** — discreet log contracts (Round 54):
   oracle announcement, CET adaptor signatures, attestation.
+- **`frost_dkg.py`** — FROST DKG (Round 56):
+  dealerless key generation, Feldman commitments.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -774,6 +776,9 @@ executed to completion (261,955 survivors, pair at
   timelock backups, collusion break.
 - **`ark.py`** — Ark VTXOs (Round 55): round tree,
   connector-linked forfeits, unilateral exit proofs.
+- **`x25519_noise.py`** — X25519 and Noise
+  (Round 56): Montgomery ladder, RFC 7748 vector,
+  ee/es/se handshake key schedule.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

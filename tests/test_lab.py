@@ -1560,6 +1560,21 @@ def test_flagship_round55():
     assert bv["honest_trace_no_divergence"]
 
 
+def test_flagship_round56():
+    from platforms.signature_forensics.frost_dkg import (
+        frost_dkg_demo)
+    fd = frost_dkg_demo()
+    assert fd["all_shares_verified"]
+    assert fd["aggregate_shares_verify"]
+    assert fd["group_key_matches_sum"]
+    assert fd["threshold_reconstructs"]
+    from platforms.recovery_workbench.x25519_noise import (
+        x25519_demo)
+    xn = x25519_demo()
+    assert xn["rfc7748_vector_exact"]
+    assert xn["handshake_keys_match"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1622,4 +1637,5 @@ if __name__ == "__main__":
     test_flagship_round53()
     test_flagship_round54()
     test_flagship_round55()
+    test_flagship_round56()
     print("all lab tests passed")

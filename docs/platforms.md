@@ -835,3 +835,20 @@ challenger bisects to the first bad step, and script
 checks that single step. A lie at step 700 of 1024 is
 isolated in 10 rounds, the log2 bound; honest traces
 have no divergence to find.
+
+
+## Round 56 — FROST distributed key generation with verifiable shares, X25519 Diffie-Hellman and Noise-style handshake
+
+**FROST DKG** (F1, `frost_dkg.py`): Round 43's dealer
+is gone. Every participant deals their own polynomial,
+broadcasts Feldman commitments, and shares verify
+against them; the group key is the sum of constant-term
+commitments, a secret nobody held whole, and any 3 of 5
+aggregate shares reconstruct it. **X25519/Noise** (F4,
+`x25519_noise.py`): Montgomery ladder from RFC 7748,
+Alice's published key pair reproduced exactly, and a
+Noise-style handshake mixing ephemeral-ephemeral,
+ephemeral-static, and static-ephemeral DH through HKDF
+so both sides derive matching session keys with forward
+secrecy and mutual authentication - the pattern behind
+Lightning's BOLT 8 transport.

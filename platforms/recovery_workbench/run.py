@@ -410,6 +410,12 @@ def main():
           f"one round tree, unilateral exit proof "
           f"{_ak['proof_length']} hashes; forfeit blocked "
           f"until the next round's connector is spent")
+    from .x25519_noise import x25519_demo
+    _xn = x25519_demo()
+    print(f"F4 round 56 (X25519/Noise): RFC 7748 vector "
+          f"exact ({_xn['rfc7748_vector_exact']}); "
+          f"Noise-style ee/es/se handshake derives "
+          f"matching session keys")
 
 if __name__ == "__main__":
     main()

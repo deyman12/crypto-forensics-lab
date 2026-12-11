@@ -396,5 +396,13 @@ def main():
           f"completes only the attested CET, the other "
           f"stays stuck ({dl['unattested_cet_stuck']})")
 
+    from platforms.signature_forensics.frost_dkg import (
+        frost_dkg_demo)
+    fd = frost_dkg_demo()
+    print(f"F1 round 56 (FROST DKG): {fd['threshold']}-of-"
+          f"{fd['participants']} dealerless key generation; "
+          f"all shares verify against Feldman commitments, "
+          f"group key is the sum nobody held whole")
+
 if __name__ == "__main__":
     main()
