@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 174 modules + 6 `__init__.py`
-  files (180 Python files in total)
-- **Grand total — 206 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 69 test functions)
+- **`platforms/`** — 5 packages, 176 modules + 6 `__init__.py`
+  files (182 Python files in total)
+- **Grand total — 208 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 70 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -801,6 +801,10 @@ executed to completion (261,955 survivors, pair at
   CIDv0/CIDv1 content addressing.
 - **`paillier.py`** — Paillier encryption
   (Round 61): homomorphic addition, encrypted tally.
+- **`inner_product_fe.py`** — functional encryption
+  (Round 64): decrypt only the dot product.
+- **`timelock.py`** — timelock encryption (Round 64):
+  RSW repeated-squaring puzzles.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

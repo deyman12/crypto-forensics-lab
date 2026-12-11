@@ -958,3 +958,17 @@ Measured mean error on a count of 1000: 9.8 at epsilon
 0.1, 1.0 at epsilon 1, 0.1 at epsilon 10 - the
 privacy-accuracy tradeoff in numbers, with epsilons
 adding across queries as a budget.
+
+
+## Round 64 — Inner-product functional encryption, timelock encryption puzzles
+
+**Functional encryption** (F4, `inner_product_fe.py`):
+encrypt a vector, issue a key for a weight vector, and
+the holder learns only the dot product - 3000 and 2000
+for two different functions over the same ciphertext,
+never the values. **Timelock** (F4, `timelock.py`):
+Rivest-Shamir-Wagner puzzles hide the key behind
+50,000 sequential squarings; the encryptor shortcuts
+with the factorization, everyone else grinds, and
+stopping one step early fails. Messages addressed to
+the future, no trusted party required.

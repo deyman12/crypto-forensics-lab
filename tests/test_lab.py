@@ -1684,6 +1684,19 @@ def test_flagship_round63():
     assert dp["mean_abs_error_eps_0_1"] > 5
 
 
+def test_flagship_round64():
+    from platforms.recovery_workbench.inner_product_fe import (
+        ipfe_demo)
+    ip = ipfe_demo()
+    assert ip["dot_correct"]
+    assert ip["second_correct"]
+    from platforms.recovery_workbench.timelock import (
+        timelock_demo)
+    tl = timelock_demo()
+    assert tl["opens_after_work"]
+    assert tl["early_attempt_fails"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1754,4 +1767,5 @@ if __name__ == "__main__":
     test_flagship_round61()
     test_flagship_round62()
     test_flagship_round63()
+    test_flagship_round64()
     print("all lab tests passed")

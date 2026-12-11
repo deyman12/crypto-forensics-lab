@@ -438,6 +438,17 @@ def main():
           f"encrypted votes tally to "
           f"{_pa['encrypted_tally']} without decrypting "
           f"any single vote")
+    from .inner_product_fe import ipfe_demo
+    _ip = ipfe_demo()
+    print(f"F4 round 64 (functional encryption): "
+          f"encrypted vector reveals only dot products "
+          f"{_ip['dot_product']} and "
+          f"{_ip['second_function']}")
+    from .timelock import timelock_demo
+    _tl = timelock_demo()
+    print(f"F4 round 64 (timelock): opens after "
+          f"{_tl['steps']} sequential squarings; early "
+          f"attempt fails")
 
 if __name__ == "__main__":
     main()
