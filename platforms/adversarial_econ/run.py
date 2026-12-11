@@ -438,5 +438,11 @@ def main():
           f"1M validators vs "
           f"{_ssf['sigs_per_second_reduced_set']} reduced")
 
+    from platforms.adversarial_econ.realtime_proving import (
+        realtime_demo)
+    _rt = realtime_demo()
+    print(f"F5 round 100 (real-time proving): cluster "
+          f"meets slot, ~${_rt['daily_proving_cost_usd']}/day")
+
 if __name__ == "__main__":
     main()

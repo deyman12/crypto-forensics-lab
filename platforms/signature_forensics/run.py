@@ -558,5 +558,12 @@ def main():
     print(f"F1 round 99 (attestation aggregation): 100 "
           f"validators, one aggregate point verifies")
 
+    from platforms.signature_forensics.zkvm_cycles import (
+        zkvm_demo)
+    _zk = zkvm_demo()
+    print(f"F1 round 100 (zkVM): ETH block "
+          f"{_zk['eth_block_seconds_single_gpu']}s single "
+          f"GPU, {_zk['eth_block_seconds_10_gpus']}s on 10")
+
 if __name__ == "__main__":
     main()

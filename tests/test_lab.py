@@ -2151,6 +2151,18 @@ def test_flagship_round99():
     assert agg["wrong_message_rejected"]
 
 
+def test_flagship_round100():
+    from platforms.signature_forensics.zkvm_cycles import (
+        zkvm_demo)
+    zk = zkvm_demo()
+    assert zk["eth_block_seconds_10_gpus"] < zk["slot_seconds"]
+    from platforms.adversarial_econ.realtime_proving import (
+        realtime_demo)
+    rt = realtime_demo()
+    assert not rt["meets_slot_single"]
+    assert rt["meets_slot_cluster"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2257,4 +2269,5 @@ if __name__ == "__main__":
     test_flagship_round97()
     test_flagship_round98()
     test_flagship_round99()
+    test_flagship_round100()
     print("all lab tests passed")

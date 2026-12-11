@@ -1347,3 +1347,12 @@ against decentralization. **Attestation aggregation**
 (F1, `attestation_aggregation.py`): 100 validators'
 signatures aggregate to one point that verifies;
 wrong messages rejected.
+
+
+## Round 100 — zkVM execution cycles, real-time proving economics model
+
+**zkVM** (F1, `zkvm_cycles.py`): an Ethereum block at
+300M cycles takes 30s on one GPU, 3s on ten, inside
+the 12s slot. **Real-time proving** (F5,
+`realtime_proving.py`): single GPU misses the slot,
+cluster meets it at roughly $120/day modeled cost.

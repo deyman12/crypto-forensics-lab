@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 246 modules + 6 `__init__.py`
-  files (252 Python files in total)
-- **Grand total — 278 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 105 test functions)
+- **`platforms/`** — 5 packages, 248 modules + 6 `__init__.py`
+  files (254 Python files in total)
+- **Grand total — 280 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 106 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -1060,6 +1060,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   validator load tradeoffs.
 - **`attestation_aggregation.py`** — attestation aggregation (Round 99):
   BLS committee aggregates.
+- **`zkvm_cycles.py`** — zkVM cycles (Round 100):
+  proving cost model.
+- **`realtime_proving.py`** — real-time proving (Round 100):
+  slot-deadline economics.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
