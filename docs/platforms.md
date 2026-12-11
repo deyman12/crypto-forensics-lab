@@ -1309,3 +1309,12 @@ a 3.9x reduction enabling stateless verification.
 **State expiry** (F3, `state_expiry.py`): expired
 accounts resurrect with archived-root witnesses;
 forged balances rejected.
+
+
+## Round 96 — Inclusion lists against censorship, encrypted mempool threshold decryption
+
+**Inclusion lists** (F5, `inclusion_lists.py`):
+censoring blocks are invalid unless genuinely full.
+**Encrypted mempool** (F1, `encrypted_mempool.py`):
+ordering commits while contents are hidden; threshold
+decryption happens after, removing frontrunning.

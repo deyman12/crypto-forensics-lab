@@ -546,5 +546,11 @@ def main():
     print(f"F1 round 90 (rate-limit nullifiers): k "
           f"actions per epoch, reuse rejected")
 
+    from platforms.signature_forensics.encrypted_mempool import (
+        mempool_demo)
+    _em = mempool_demo()
+    print(f"F1 round 96 (encrypted mempool): order "
+          f"committed before decryption")
+
 if __name__ == "__main__":
     main()

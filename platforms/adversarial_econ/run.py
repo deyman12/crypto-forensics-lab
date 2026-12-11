@@ -406,5 +406,11 @@ def main():
           f"{_bt['security_ratio_light_vs_multisig']}x "
           f"multisig")
 
+    from platforms.adversarial_econ.inclusion_lists import (
+        inclusion_demo)
+    _il = inclusion_demo()
+    print(f"F5 round 96 (inclusion lists): censoring "
+          f"block invalid, full block excused")
+
 if __name__ == "__main__":
     main()

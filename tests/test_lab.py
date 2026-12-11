@@ -2102,6 +2102,19 @@ def test_flagship_round95():
     assert se["forged_balance_rejected"]
 
 
+def test_flagship_round96():
+    from platforms.adversarial_econ.inclusion_lists import (
+        inclusion_demo)
+    il = inclusion_demo()
+    assert il["compliant_block_valid"]
+    assert il["censoring_block_invalid"]
+    from platforms.signature_forensics.encrypted_mempool import (
+        mempool_demo)
+    em = mempool_demo()
+    assert not em["searcher_sees_plaintext"]
+    assert em["decrypts_after_ordering"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2204,4 +2217,5 @@ if __name__ == "__main__":
     test_flagship_round93()
     test_flagship_round94()
     test_flagship_round95()
+    test_flagship_round96()
     print("all lab tests passed")
