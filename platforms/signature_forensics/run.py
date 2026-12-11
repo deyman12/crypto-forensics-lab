@@ -389,5 +389,12 @@ def main():
           f"signer cannot link; Schnorr blind form "
           f"verifies ({bl['schnorr_blind_verifies']})")
 
+    from platforms.signature_forensics.dlc import dlc_demo
+    dl = dlc_demo()
+    print(f"F1 round 54 (DLC): CET pre-signatures verify "
+          f"for both outcomes; oracle attestation "
+          f"completes only the attested CET, the other "
+          f"stays stuck ({dl['unattested_cet_stuck']})")
+
 if __name__ == "__main__":
     main()

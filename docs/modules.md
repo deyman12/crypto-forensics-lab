@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 154 modules + 6 `__init__.py`
-  files (160 Python files in total)
-- **Grand total — 186 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 59 test functions)
+- **`platforms/`** — 5 packages, 156 modules + 6 `__init__.py`
+  files (162 Python files in total)
+- **Grand total — 188 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 60 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -399,6 +399,8 @@ Headline: detector v4 precision/recall **1.00** on a
   bit decomposition, OR-proof per bit, weighted sum check.
 - **`blind_signature.py`** — blind signatures (Round 53):
   Chaum RSA blinding, Schnorr blind signing.
+- **`dlc.py`** — discreet log contracts (Round 54):
+  oracle announcement, CET adaptor signatures, attestation.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -767,6 +769,9 @@ executed to completion (261,955 survivors, pair at
 - **`miniscript.py`** — Miniscript policies
   (Round 50): policy compiler and satisfaction-path
   enumeration.
+- **`statechain.py`** — statechains (Round 54):
+  off-chain UTXO ownership transfer, decreasing
+  timelock backups, collusion break.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

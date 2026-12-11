@@ -1529,6 +1529,23 @@ def test_flagship_round53():
     assert cj["payjoin_breaks_common_input_heuristic"]
 
 
+def test_flagship_round54():
+    from platforms.signature_forensics.dlc import dlc_demo
+    dl = dlc_demo()
+    assert dl["pre_signatures_verify"]
+    assert dl["attested_cet_completes"]
+    assert dl["unattested_cet_stuck"]
+    from platforms.recovery_workbench.statechain import (
+        statechain_demo)
+    sc = statechain_demo()
+    assert sc["current_owner"] == "carol"
+    assert sc["carol_can_spend"]
+    assert sc["alice_cannot_spend"]
+    assert sc["collusion_breaks_it"]
+    assert sc["newest_backup_first"]
+    assert sc["timelocks_decrease"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1589,4 +1606,5 @@ if __name__ == "__main__":
     test_flagship_round51()
     test_flagship_round52()
     test_flagship_round53()
+    test_flagship_round54()
     print("all lab tests passed")

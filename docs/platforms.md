@@ -797,3 +797,22 @@ subset-sum. PayJoin breaks the common-input-ownership
 heuristic instead, with the receiver contributing an
 input to a transaction that looks like an ordinary
 payment.
+
+
+## Round 54 — Discreet log contracts with oracle adaptor signatures, statechains and virtual UTXO ownership transfer
+
+**DLCs** (F1, `dlc.py`): funds lock in a 2-of-2 with
+one pre-signed contract execution transaction per
+outcome, each adaptor-encrypted to the oracle's
+announced point for that outcome. Attestation reveals
+only the true outcome's adaptor secret, so only that
+CET completes; the oracle never learns the contract
+exists and cannot settle a different outcome than it
+attests. **Statechains** (F4, `statechain.py`): a UTXO
+in a 2-of-2 with a statechain entity transfers
+off-chain as the entity co-signs new backups and
+deletes old key shares, timelocks decreasing so the
+latest owner exits first. The trust assumption is
+modeled explicitly: entity collusion with a previous
+owner breaks it, which is exactly what blinded,
+federated variants try to remove.

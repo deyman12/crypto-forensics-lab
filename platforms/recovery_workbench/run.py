@@ -397,6 +397,13 @@ def main():
           f"satisfaction paths (hot now, cold after "
           f"12960 blocks); 2-of-3 has "
           f"{_mn['multisig_path_count']} paths")
+    from .statechain import statechain_demo
+    _sc = statechain_demo()
+    print(f"F4 round 54 (statechains): UTXO transferred "
+          f"alice -> bob -> carol off-chain; only carol "
+          f"can spend, timelocks decrease so the newest "
+          f"backup exits first; entity collusion is the "
+          f"explicit trust break")
 
 if __name__ == "__main__":
     main()
