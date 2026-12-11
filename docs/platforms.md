@@ -1192,3 +1192,13 @@ rounds; one L1 step execution decides. **DA sampling**
 (F5, `data_availability.py`): 2x erasure coding plus
 30 random samples detect data withholding with
 probability 0.999999999.
+
+
+## Round 84 — ERC-4337 account abstraction, paymaster sponsorship model
+
+**Account abstraction** (F4, `account_abstraction.py`):
+UserOperation validation separates signature, nonce,
+and prefund checks; replay and forged signatures are
+rejected. **Paymaster** (F4, `paymaster.py`): gas
+sponsorship under target allowlist and per-user cap;
+drain attempts rejected.

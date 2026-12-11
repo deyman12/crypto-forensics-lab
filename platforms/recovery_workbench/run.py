@@ -474,5 +474,16 @@ def main():
     print(f"F4 round 79 (DNSSEC): root-to-record chain "
           f"validates; swapped zone key rejected")
 
+    from platforms.recovery_workbench.account_abstraction import (
+        aa_demo)
+    _aa = aa_demo()
+    print(f"F4 round 84 (ERC-4337): UserOp validates; "
+          f"replay and bad signature rejected")
+    from platforms.recovery_workbench.paymaster import (
+        paymaster_demo)
+    _pm = paymaster_demo()
+    print(f"F4 round 84 (paymaster): sponsorship under "
+          f"allowlist and per-user cap")
+
 if __name__ == "__main__":
     main()

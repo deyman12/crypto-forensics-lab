@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 214 modules + 6 `__init__.py`
-  files (220 Python files in total)
-- **Grand total — 246 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 89 test functions)
+- **`platforms/`** — 5 packages, 216 modules + 6 `__init__.py`
+  files (222 Python files in total)
+- **Grand total — 248 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 90 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -863,6 +863,10 @@ executed to completion (261,955 survivors, pair at
   HKDF label derivation.
 - **`dnssec.py`** — DNSSEC chain (Round 79):
   DS/DNSKEY validation.
+- **`account_abstraction.py`** — ERC-4337 (Round 84):
+  UserOperation validation model.
+- **`paymaster.py`** — paymaster (Round 84):
+  gas sponsorship policies.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

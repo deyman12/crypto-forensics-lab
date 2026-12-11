@@ -1946,6 +1946,20 @@ def test_flagship_round83():
     assert da["simulated_10"] > 0.99
 
 
+def test_flagship_round84():
+    from platforms.recovery_workbench.account_abstraction import (
+        aa_demo)
+    aa = aa_demo()
+    assert aa["valid_op"] and aa["replay_rejected"]
+    assert aa["bad_signature_rejected"]
+    from platforms.recovery_workbench.paymaster import (
+        paymaster_demo)
+    pm = paymaster_demo()
+    assert pm["sponsored"]
+    assert pm["non_allowlisted_rejected"]
+    assert pm["cap_enforced"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2036,4 +2050,5 @@ if __name__ == "__main__":
     test_flagship_round81()
     test_flagship_round82()
     test_flagship_round83()
+    test_flagship_round84()
     print("all lab tests passed")
