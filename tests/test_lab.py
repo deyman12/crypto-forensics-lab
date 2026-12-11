@@ -2090,6 +2090,18 @@ def test_flagship_round94():
     assert lc["fork_header_rejected"]
 
 
+def test_flagship_round95():
+    from platforms.interval_lab.verkle_witness import (
+        verkle_demo)
+    vk = verkle_demo()
+    assert vk["reduction_factor"] > 3
+    from platforms.interval_lab.state_expiry import (
+        expiry_demo)
+    se = expiry_demo()
+    assert se["resurrection_with_witness"]
+    assert se["forged_balance_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2191,4 +2203,5 @@ if __name__ == "__main__":
     test_flagship_round92()
     test_flagship_round93()
     test_flagship_round94()
+    test_flagship_round95()
     print("all lab tests passed")

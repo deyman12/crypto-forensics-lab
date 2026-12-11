@@ -163,5 +163,17 @@ def main():
           f"{_ct['proof_length']} hashes verifies in a "
           f"{_ct['log_size']}-cert log; forgery rejected")
 
+    from platforms.interval_lab.verkle_witness import (
+        verkle_demo)
+    _vk = verkle_demo()
+    print(f"F3 round 95 (Verkle): witness "
+          f"{_vk['merkle_witness_bytes']}B Merkle vs "
+          f"{_vk['verkle_witness_bytes']}B Verkle")
+    from platforms.interval_lab.state_expiry import (
+        expiry_demo)
+    _se = expiry_demo()
+    print(f"F3 round 95 (state expiry): resurrection "
+          f"with witness, forged balance rejected")
+
 if __name__ == "__main__":
     main()

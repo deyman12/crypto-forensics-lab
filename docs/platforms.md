@@ -1299,3 +1299,13 @@ TVL, corrupting a 5-of-9 multisig costs 5M versus
 ratio. **Light client** (F4, `light_client.py`):
 sync-committee header chain verified; fork headers
 and below-threshold committees rejected.
+
+
+## Round 95 — Verkle tree witnesses, state expiry resurrection model
+
+**Verkle** (F3, `verkle_witness.py`): at 16M accounts
+the witness drops from 768B Merkle to 196B Verkle,
+a 3.9x reduction enabling stateless verification.
+**State expiry** (F3, `state_expiry.py`): expired
+accounts resurrect with archived-root witnesses;
+forged balances rejected.
