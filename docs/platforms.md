@@ -1095,3 +1095,14 @@ detection threshold. **Teleportation** (F2,
 `quantum_teleportation.py`): all four Bell outcomes
 recover the unknown state exactly after correction,
 two classical bits sent, original destroyed.
+
+
+## Round 75 — Grover amplitude amplification, Shor period-finding model
+
+**Grover** (F2, `grover_search.py`): 25 iterations
+find 1 of 1024 items at 99.95% success; doubling the
+iterations collapses it to 0.02% - the souffle
+problem. **Shor** (F2, `shor_period.py`): period of
+7 mod 15 is 4, giving factors 3 and 5; 21 factors as
+3 and 7 by the same reduction quantum Fourier
+transform accelerates.

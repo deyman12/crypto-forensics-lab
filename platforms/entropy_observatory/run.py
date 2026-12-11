@@ -306,5 +306,19 @@ def main():
           f"outcomes recover the state with two classical "
           f"bits")
 
+    from platforms.entropy_observatory.grover_search import (
+        grover_demo)
+    gr = grover_demo()
+    print(f"F2 round 75 (Grover): {gr['optimal_iterations']} "
+          f"iterations find 1 of {gr['items']} at "
+          f"{gr['success_probability']:.1%}; overshooting "
+          f"collapses it")
+    from platforms.entropy_observatory.shor_period import (
+        shor_demo)
+    sh = shor_demo()
+    print(f"F2 round 75 (Shor): period of 7 mod 15 is "
+          f"{sh['period_7_mod_15']}, factors "
+          f"{sh['factors_15']} and {sh['factors_21']}")
+
 if __name__ == "__main__":
     main()

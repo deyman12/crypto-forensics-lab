@@ -1830,6 +1830,19 @@ def test_flagship_round74():
     assert qt["all_outcomes_recover"]
 
 
+def test_flagship_round75():
+    from platforms.entropy_observatory.grover_search import (
+        grover_demo)
+    gr = grover_demo()
+    assert gr["success_probability"] > 0.99
+    assert gr["overshoot_probability"] < 0.01
+    from platforms.entropy_observatory.shor_period import (
+        shor_demo)
+    sh = shor_demo()
+    assert sh["both_factored"]
+    assert sh["factors_15"] == [3, 5]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1911,4 +1924,5 @@ if __name__ == "__main__":
     test_flagship_round72()
     test_flagship_round73()
     test_flagship_round74()
+    test_flagship_round75()
     print("all lab tests passed")
