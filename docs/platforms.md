@@ -1171,3 +1171,14 @@ honest sequences are safe. **Casper FFG** (F5,
 checkpoint, the next justified checkpoint finalizes
 it, below 2/3 the chain stalls without forking
 finalized history.
+
+
+## Round 82 — MEV extraction ordering, proposer-builder separation model
+
+**MEV** (F5, `mev_ordering.py`): sandwiching a
+100-unit swap costs the victim 8.09 Y and profits
+the attacker 9.71 X on a constant-product AMM.
+**PBS** (F5, `pbs_auction.py`): eight competing
+builders pay proposers 2.57 on average versus 0.48
+with a single builder - competition transfers MEV
+revenue to proposers.

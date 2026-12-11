@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 210 modules + 6 `__init__.py`
-  files (216 Python files in total)
-- **Grand total — 242 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 87 test functions)
+- **`platforms/`** — 5 packages, 212 modules + 6 `__init__.py`
+  files (218 Python files in total)
+- **Grand total — 244 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 88 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -988,6 +988,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   double/surround vote conditions.
 - **`casper_finality.py`** — Casper FFG (Round 81):
   justify/finalize gadget.
+- **`mev_ordering.py`** — MEV sandwich (Round 82):
+  AMM ordering extraction.
+- **`pbs_auction.py`** — PBS auction (Round 82):
+  builder competition model.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

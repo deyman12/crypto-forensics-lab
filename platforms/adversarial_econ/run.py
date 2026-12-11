@@ -301,5 +301,20 @@ def main():
     print(f"F5 round 81 (Casper FFG): 2/3 justifies, "
           f"next checkpoint finalizes; below 2/3 stalls")
 
+    from platforms.adversarial_econ.mev_ordering import (
+        mev_demo)
+    _mv = mev_demo()
+    print(f"F5 round 82 (MEV sandwich): victim loses "
+          f"{_mv['victim_loss_y']} Y, attacker profits "
+          f"{_mv['attacker_profit_x']} X")
+    from platforms.adversarial_econ.pbs_auction import (
+        pbs_demo)
+    _pb = pbs_demo()
+    print(f"F5 round 82 (PBS): builder competition pays "
+          f"proposers "
+          f"{_pb['avg_proposer_revenue_competitive']} vs "
+          f"{_pb['avg_proposer_revenue_single_builder']} "
+          f"single-builder")
+
 if __name__ == "__main__":
     main()

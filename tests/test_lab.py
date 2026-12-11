@@ -1921,6 +1921,18 @@ def test_flagship_round81():
     assert cf["below_two_thirds_stalls"]
 
 
+def test_flagship_round82():
+    from platforms.adversarial_econ.mev_ordering import (
+        mev_demo)
+    mv = mev_demo()
+    assert mv["sandwich_profitable"]
+    assert mv["victim_loss_y"] > 0
+    from platforms.adversarial_econ.pbs_auction import (
+        pbs_demo)
+    pb = pbs_demo()
+    assert pb["competition_pays_more"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2009,4 +2021,5 @@ if __name__ == "__main__":
     test_flagship_round79()
     test_flagship_round80()
     test_flagship_round81()
+    test_flagship_round82()
     print("all lab tests passed")
