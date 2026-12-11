@@ -1712,6 +1712,18 @@ def test_flagship_round65():
     assert be["cover_size"] == 4
 
 
+def test_flagship_round66():
+    from platforms.entropy_observatory.lwe_encryption import (
+        lwe_demo)
+    lw = lwe_demo()
+    assert lw["all_correct"]
+    from platforms.entropy_observatory.lattice_basics import (
+        lattice_demo)
+    lb = lattice_demo()
+    assert lb["shortest_reduced"] < 2
+    assert lb["improvement"] > 50
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1784,4 +1796,5 @@ if __name__ == "__main__":
     test_flagship_round63()
     test_flagship_round64()
     test_flagship_round65()
+    test_flagship_round66()
     print("all lab tests passed")

@@ -987,3 +987,18 @@ path keys; broadcasting to everyone except revoked
 users 2 and 5 covers the allowed set with 4 subtrees,
 allowed users decrypt, revoked users hold none of the
 covering keys.
+
+
+## Round 66 — Learning-with-errors encryption, lattice shortest-vector intuition
+
+**LWE** (F2, `lwe_encryption.py`): Regev encryption
+from noisy linear equations at Kyber's modulus 3329 -
+200 of 200 bits decrypt correctly because accumulated
+noise stays small next to q/2 and rounds away. Without
+noise, linear algebra breaks it; with noise, lattice
+reduction is the best attack and believed quantum-hard.
+**Lattices** (F2, `lattice_basics.py`): Gram-Schmidt
+and LLL reduction turn a bad basis of norm ~100 into a
+shortest vector of 1.41, a 70x improvement - the same
+LLL this lab used as an HNP attack tool, here as the
+foundation under post-quantum schemes.

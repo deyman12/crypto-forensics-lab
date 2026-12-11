@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 178 modules + 6 `__init__.py`
-  files (184 Python files in total)
-- **Grand total — 210 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 71 test functions)
+- **`platforms/`** — 5 packages, 180 modules + 6 `__init__.py`
+  files (186 Python files in total)
+- **Grand total — 212 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 72 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -511,6 +511,10 @@ Full write-up: [Flagship Platforms](platforms.md).
   model (Round 37): unseeded PRNG state repeats signing
   nonces across process lifetimes; key recovered by reuse
   algebra; low-entropy seed replayed in 1,235 tries.
+- **`lwe_encryption.py`** — LWE encryption (Round 66):
+  Regev scheme, noise budget.
+- **`lattice_basics.py`** — lattice reduction (Round 66):
+  Gram-Schmidt, LLL, good vs bad bases.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for

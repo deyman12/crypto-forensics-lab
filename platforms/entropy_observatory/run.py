@@ -245,5 +245,20 @@ def main():
           f"seed itself replayed in {ad['seed_replay_tries']} "
           f"tries - the 2013 failure, modeled")
 
+    from platforms.entropy_observatory.lwe_encryption import (
+        lwe_demo)
+    lw = lwe_demo()
+    print(f"F2 round 66 (LWE): {lw['correct']}/"
+          f"{lw['trials']} bits decrypt correctly at "
+          f"dimension {lw['dimension']}, modulus "
+          f"{lw['modulus']} - noise rounds away")
+    from platforms.entropy_observatory.lattice_basics import (
+        lattice_demo)
+    lb = lattice_demo()
+    print(f"F2 round 66 (lattices): LLL turns basis norms "
+          f"{lb['bad_basis_norms']} into shortest vector "
+          f"{lb['shortest_reduced']} "
+          f"({lb['improvement']}x shorter)")
+
 if __name__ == "__main__":
     main()
