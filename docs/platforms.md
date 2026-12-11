@@ -1221,3 +1221,12 @@ the user minimum versus 1.25 for a single solver.
 **Cross-chain intent** (F5, `cross_chain_intent.py`):
 escrow, fast fill, proof-based settlement, and
 timeout refund flow.
+
+
+## Round 87 — Validity proof aggregation, proof market economics model
+
+**Proof aggregation** (F1, `proof_aggregation.py`):
+1024 block proofs aggregate through 10 levels into
+one root; L1 verifies once. **Proof market** (F5,
+`proof_market.py`): twenty competing provers clear
+at 0.64 average versus 1.51 with two.

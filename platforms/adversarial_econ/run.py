@@ -354,5 +354,12 @@ def main():
     print(f"F5 round 86 (cross-chain intent): escrow, "
           f"fill, proof, settle; timeout refunds")
 
+    from platforms.adversarial_econ.proof_market import (
+        proof_market_demo)
+    _pm2 = proof_market_demo()
+    print(f"F5 round 87 (proof market): 20 provers price "
+          f"{_pm2['avg_price_20_provers']} vs "
+          f"{_pm2['avg_price_2_provers']} with 2")
+
 if __name__ == "__main__":
     main()

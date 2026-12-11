@@ -1987,6 +1987,19 @@ def test_flagship_round86():
     assert cc["late_fill_rejected"]
 
 
+def test_flagship_round87():
+    from platforms.signature_forensics.proof_aggregation import (
+        aggregation_demo)
+    ag = aggregation_demo()
+    assert ag["tree_levels"] == 10
+    assert ag["l1_verifications"] == 1
+    assert ag["deterministic_root"]
+    from platforms.adversarial_econ.proof_market import (
+        proof_market_demo)
+    pm = proof_market_demo()
+    assert pm["more_provers_cheaper"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2080,4 +2093,5 @@ if __name__ == "__main__":
     test_flagship_round84()
     test_flagship_round85()
     test_flagship_round86()
+    test_flagship_round87()
     print("all lab tests passed")

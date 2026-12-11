@@ -506,5 +506,12 @@ def main():
     print(f"F1 round 76 (RSA fault): one glitched CRT "
           f"half, gcd factors the modulus")
 
+    from platforms.signature_forensics.proof_aggregation import (
+        aggregation_demo)
+    _ag = aggregation_demo()
+    print(f"F1 round 87 (proof aggregation): "
+          f"{_ag['blocks']} blocks, {_ag['tree_levels']} "
+          f"levels, 1 L1 verification")
+
 if __name__ == "__main__":
     main()
