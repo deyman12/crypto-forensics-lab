@@ -1843,6 +1843,19 @@ def test_flagship_round75():
     assert sh["factors_15"] == [3, 5]
 
 
+def test_flagship_round76():
+    from platforms.entropy_observatory.cache_timing import (
+        cache_timing_demo)
+    ct = cache_timing_demo()
+    assert ct["leaky_attack_works"]
+    assert ct["constant_time_defends"]
+    from platforms.signature_forensics.rsa_fault import (
+        rsa_fault_demo)
+    rf = rsa_fault_demo()
+    assert rf["correct_verifies"]
+    assert rf["factored_from_one_fault"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1925,4 +1938,5 @@ if __name__ == "__main__":
     test_flagship_round73()
     test_flagship_round74()
     test_flagship_round75()
+    test_flagship_round76()
     print("all lab tests passed")

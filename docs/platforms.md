@@ -1106,3 +1106,14 @@ problem. **Shor** (F2, `shor_period.py`): period of
 7 mod 15 is 4, giving factors 3 and 5; 21 factors as
 3 and 7 by the same reduction quantum Fourier
 transform accelerates.
+
+
+## Round 76 — Cache timing side channels, fault attacks on RSA-CRT
+
+**Cache timing** (F2, `cache_timing.py`): averaging
+200 noisy timings per guess recovers the secret
+nibble from a leaky lookup; constant-time code leaves
+the attacker guessing. **RSA fault** (F1,
+`rsa_fault.py`): one corrupted CRT half makes
+gcd(s^e - m, N) reveal a prime factor - the Bellcore
+attack, defenses noted.

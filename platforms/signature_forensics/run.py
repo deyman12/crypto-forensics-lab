@@ -500,5 +500,11 @@ def main():
           f"linearly; signature verifies, forgery "
           f"rejected")
 
+    from platforms.signature_forensics.rsa_fault import (
+        rsa_fault_demo)
+    rf = rsa_fault_demo()
+    print(f"F1 round 76 (RSA fault): one glitched CRT "
+          f"half, gcd factors the modulus")
+
 if __name__ == "__main__":
     main()

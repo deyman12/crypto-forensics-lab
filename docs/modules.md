@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 198 modules + 6 `__init__.py`
-  files (204 Python files in total)
-- **Grand total — 230 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 81 test functions)
+- **`platforms/`** — 5 packages, 200 modules + 6 `__init__.py`
+  files (206 Python files in total)
+- **Grand total — 232 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 82 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -431,6 +431,8 @@ Headline: detector v4 precision/recall **1.00** on a
   low-degree proximity testing.
 - **`uov_signatures.py`** — UOV signatures (Round 72):
   oil-and-vinegar central map.
+- **`rsa_fault.py`** — RSA fault attack (Round 76):
+  Bellcore CRT glitch factoring.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
@@ -551,6 +553,8 @@ Full write-up: [Flagship Platforms](platforms.md).
   amplitude amplification.
 - **`shor_period.py`** — Shor reduction (Round 75):
   period finding to factors.
+- **`cache_timing.py`** — cache side channels (Round 76):
+  timing recovery, constant-time defense.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for

@@ -320,5 +320,12 @@ def main():
           f"{sh['period_7_mod_15']}, factors "
           f"{sh['factors_15']} and {sh['factors_21']}")
 
+    from platforms.entropy_observatory.cache_timing import (
+        cache_timing_demo)
+    ct = cache_timing_demo()
+    print(f"F2 round 76 (cache timing): leaky lookup "
+          f"recovers the secret nibble by averaging; "
+          f"constant-time defeats it")
+
 if __name__ == "__main__":
     main()
