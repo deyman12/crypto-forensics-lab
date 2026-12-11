@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 194 modules + 6 `__init__.py`
-  files (200 Python files in total)
-- **Grand total — 226 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 79 test functions)
+- **`platforms/`** — 5 packages, 196 modules + 6 `__init__.py`
+  files (202 Python files in total)
+- **Grand total — 228 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 80 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -543,6 +543,10 @@ Full write-up: [Flagship Platforms](platforms.md).
   matrix ciphertexts, homomorphic addition.
 - **`ckks_approx.py`** — CKKS encoding (Round 73):
   approximate real arithmetic.
+- **`bb84_qkd.py`** — BB84 QKD (Round 74):
+  eavesdropper error injection.
+- **`quantum_teleportation.py`** — teleportation (Round 74):
+  Bell measurement corrections.
 - **`calendar_prior.py`** — Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for

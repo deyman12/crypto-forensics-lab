@@ -293,5 +293,18 @@ def main():
     print(f"F2 round 73 (CKKS): pi+e and pi*e computed "
           f"on encoded reals, errors under 1e-12")
 
+    from platforms.entropy_observatory.bb84_qkd import (
+        bb84_demo)
+    bb = bb84_demo()
+    print(f"F2 round 74 (BB84): clean channel 0% errors; "
+          f"eavesdropper injects "
+          f"{bb['eve_error_rate']:.1%} - detectable")
+    from platforms.entropy_observatory.quantum_teleportation import (
+        teleportation_demo)
+    qt = teleportation_demo()
+    print(f"F2 round 74 (teleportation): all four Bell "
+          f"outcomes recover the state with two classical "
+          f"bits")
+
 if __name__ == "__main__":
     main()

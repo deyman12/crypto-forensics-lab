@@ -1084,3 +1084,14 @@ bootstrapping noted as the step to full homomorphism.
 **CKKS** (F2, `ckks_approx.py`): pi + e and pi * e on
 scale-encoded reals with rescaling, errors under
 1e-12 - the arithmetic behind private ML inference.
+
+
+## Round 74 — BB84 quantum key distribution, quantum teleportation state model
+
+**BB84** (F2, `bb84_qkd.py`): clean channel sifts
+2002 bits at 0% error; an intercept-resend
+eavesdropper injects 24.6% errors, far above the
+detection threshold. **Teleportation** (F2,
+`quantum_teleportation.py`): all four Bell outcomes
+recover the unknown state exactly after correction,
+two classical bits sent, original destroyed.

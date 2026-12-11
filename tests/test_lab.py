@@ -1818,6 +1818,18 @@ def test_flagship_round73():
     assert ck["product_error"] < 1e-9
 
 
+def test_flagship_round74():
+    from platforms.entropy_observatory.bb84_qkd import (
+        bb84_demo)
+    bb = bb84_demo()
+    assert bb["clean_error_rate"] == 0.0
+    assert bb["eve_detectable"]
+    from platforms.entropy_observatory.quantum_teleportation import (
+        teleportation_demo)
+    qt = teleportation_demo()
+    assert qt["all_outcomes_recover"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1898,4 +1910,5 @@ if __name__ == "__main__":
     test_flagship_round71()
     test_flagship_round72()
     test_flagship_round73()
+    test_flagship_round74()
     print("all lab tests passed")
