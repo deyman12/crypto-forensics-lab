@@ -1128,3 +1128,14 @@ correlation. **Spectre** (F2, `spectre_model.py`):
 trained predictor, speculative access past the bounds
 check, secret byte recovered from cache timing -
 architectural state rolls back, cache state does not.
+
+
+## Round 78 — TLS 1.3 key schedule, certificate transparency logs
+
+**TLS** (F4, `tls_key_schedule.py`): HKDF-Extract
+chains early to handshake secrets, Expand-Label
+derives direction keys bound to the transcript hash.
+**CT logs** (F3, `ct_log.py`): RFC 6962 Merkle tree
+with domain-separated leaf/node hashes; a 4-hash
+inclusion proof verifies in a 10-cert log, forgery
+rejected.

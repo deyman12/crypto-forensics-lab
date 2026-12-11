@@ -1868,6 +1868,18 @@ def test_flagship_round77():
     assert sp["leak_works"]
 
 
+def test_flagship_round78():
+    from platforms.recovery_workbench.tls_key_schedule import (
+        tls_demo)
+    tl = tls_demo()
+    assert tl["client_server_keys_differ"]
+    assert tl["transcript_binding"]
+    from platforms.interval_lab.ct_log import ct_demo
+    ct = ct_demo()
+    assert ct["inclusion_verifies"]
+    assert ct["forged_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1952,4 +1964,5 @@ if __name__ == "__main__":
     test_flagship_round75()
     test_flagship_round76()
     test_flagship_round77()
+    test_flagship_round78()
     print("all lab tests passed")

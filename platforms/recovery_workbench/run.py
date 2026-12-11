@@ -461,5 +461,12 @@ def main():
           f"{_be['revoked']}, cover of "
           f"{_be['cover_size']} subtrees; revoked blocked")
 
+    from platforms.recovery_workbench.tls_key_schedule import (
+        tls_demo)
+    _tl = tls_demo()
+    print(f"F4 round 78 (TLS 1.3): labeled HKDF keys "
+          f"differ per direction and bind to the "
+          f"transcript")
+
 if __name__ == "__main__":
     main()

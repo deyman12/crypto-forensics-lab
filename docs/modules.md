@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 202 modules + 6 `__init__.py`
-  files (208 Python files in total)
-- **Grand total — 234 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 83 test functions)
+- **`platforms/`** — 5 packages, 204 modules + 6 `__init__.py`
+  files (210 Python files in total)
+- **Grand total — 236 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 84 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -607,6 +607,8 @@ Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
   set commitment, membership witnesses.
 - **`vdf.py`** — verifiable delay functions (Round 60):
   repeated squaring, Wesolowski proofs.
+- **`ct_log.py`** — certificate transparency (Round 78):
+  Merkle inclusion proofs.
 - **`dp_sweep.py`** — Distinguished-point parameter sweep:
   dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
   steps flat at ~13,871 throughout.
@@ -857,6 +859,8 @@ executed to completion (261,955 survivors, pair at
   encryption (Round 65): encrypted inverted index.
 - **`broadcast_encryption.py`** — broadcast
   encryption (Round 65): subtree-cover revocation.
+- **`tls_key_schedule.py`** — TLS 1.3 keys (Round 78):
+  HKDF label derivation.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

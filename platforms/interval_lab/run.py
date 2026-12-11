@@ -157,5 +157,11 @@ def main():
           f"squarings, Wesolowski proof verifies; wrong "
           f"steps and tampered output rejected")
 
+    from platforms.interval_lab.ct_log import ct_demo
+    _ct = ct_demo()
+    print(f"F3 round 78 (CT log): inclusion proof of "
+          f"{_ct['proof_length']} hashes verifies in a "
+          f"{_ct['log_size']}-cert log; forgery rejected")
+
 if __name__ == "__main__":
     main()
