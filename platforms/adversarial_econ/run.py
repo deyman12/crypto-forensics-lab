@@ -231,5 +231,15 @@ def main():
           f"sat/vB - total {fm['cpfp_total_fees']:,} sat "
           f"vs RBF's {fm['rbf_total_fee']:,}")
 
+    from platforms.adversarial_econ.coinjoin import (
+        coinjoin_demo)
+    cj = coinjoin_demo()
+    print(f"F5 round 53 (CoinJoin): {cj['participants']} "
+          f"equal outputs give {cj['anonymity_bits']} bits "
+          f"of anonymity (guess probability "
+          f"{cj['guess_probability']:.0%}); unequal amounts "
+          f"fingerprint owners by subset-sum; PayJoin "
+          f"breaks the common-input heuristic")
+
 if __name__ == "__main__":
     main()

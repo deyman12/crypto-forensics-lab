@@ -381,5 +381,13 @@ def main():
           f"({rp['range_proof_verifies']}); tampered bit "
           f"commitment and out-of-range value rejected")
 
+    from platforms.signature_forensics.blind_signature import (
+        blind_demo)
+    bl = blind_demo()
+    print(f"F1 round 53 (blind signatures): RSA blinded "
+          f"signature unblinds to a valid signature the "
+          f"signer cannot link; Schnorr blind form "
+          f"verifies ({bl['schnorr_blind_verifies']})")
+
 if __name__ == "__main__":
     main()

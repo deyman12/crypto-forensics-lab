@@ -779,3 +779,21 @@ counting - 13 UTXOs are three roots at heights 0, 2, 3.
 Proofs verify in tree-height hashes, deletion splits a
 tree and survivors stay provable, and validators keep
 only roots while spenders carry proofs.
+
+
+## Round 53 — Blind signatures for unlinkable issuance, CoinJoin anonymity sets and PayJoin
+
+**Blind signatures** (F1, `blind_signature.py`): the
+signer signs what they cannot see and cannot later
+link. RSA form multiplies the message hash by r^e,
+signs, and unblinds by dividing out r, yielding an
+ordinary signature; Schnorr form blinds nonce and
+challenge. The ecash issuance primitive: the mint signs
+coins it cannot trace at spend time. **CoinJoin** (F5,
+`coinjoin.py`): equal outputs hide each owner in the
+anonymity set - 50 participants is 5.64 bits, a 2%
+guess - while unequal amounts fingerprint owners by
+subset-sum. PayJoin breaks the common-input-ownership
+heuristic instead, with the receiver contributing an
+input to a transaction that looks like an ordinary
+payment.

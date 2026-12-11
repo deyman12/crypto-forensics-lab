@@ -1512,6 +1512,23 @@ def test_flagship_round52():
     assert ux["leaf_count_after_delete"] == 12
 
 
+def test_flagship_round53():
+    from platforms.signature_forensics.blind_signature import (
+        blind_demo)
+    bl = blind_demo()
+    assert bl["rsa_signature_verifies"]
+    assert bl["blinded_differs"]
+    assert bl["signer_cannot_link"]
+    assert bl["schnorr_blind_verifies"]
+    from platforms.adversarial_econ.coinjoin import (
+        coinjoin_demo)
+    cj = coinjoin_demo()
+    assert cj["anonymity_bits"] == 5.64
+    assert cj["guess_probability"] == 0.02
+    assert cj["equal_outputs_indistinguishable"]
+    assert cj["payjoin_breaks_common_input_heuristic"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1571,4 +1588,5 @@ if __name__ == "__main__":
     test_flagship_round50()
     test_flagship_round51()
     test_flagship_round52()
+    test_flagship_round53()
     print("all lab tests passed")
