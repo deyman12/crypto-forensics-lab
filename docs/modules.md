@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 156 modules + 6 `__init__.py`
-  files (162 Python files in total)
-- **Grand total — 188 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 60 test functions)
+- **`platforms/`** — 5 packages, 158 modules + 6 `__init__.py`
+  files (164 Python files in total)
+- **Grand total — 190 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 61 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -772,6 +772,8 @@ executed to completion (261,955 survivors, pair at
 - **`statechain.py`** — statechains (Round 54):
   off-chain UTXO ownership transfer, decreasing
   timelock backups, collusion break.
+- **`ark.py`** — Ark VTXOs (Round 55): round tree,
+  connector-linked forfeits, unilateral exit proofs.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
@@ -879,6 +881,8 @@ saved share from 13.9% to 50.4%. Full write-up:
   feerate economics.
 - **`coinjoin.py`** — CoinJoin and PayJoin (Round 53):
   anonymity-set math, subset-sum fingerprinting.
+- **`bitvm.py`** — BitVM (Round 55): trace commitment,
+  bisection challenge game, fraud proof isolation.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

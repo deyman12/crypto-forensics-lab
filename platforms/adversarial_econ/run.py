@@ -241,5 +241,15 @@ def main():
           f"fingerprint owners by subset-sum; PayJoin "
           f"breaks the common-input heuristic")
 
+    from platforms.adversarial_econ.bitvm import (
+        bitvm_demo)
+    bv = bitvm_demo()
+    print(f"F5 round 55 (BitVM): a lie at step "
+          f"{bv['first_bad_step']} of {bv['trace_length']} "
+          f"is isolated in {bv['bisection_rounds']} "
+          f"bisection rounds (log2 bound "
+          f"{bv['log2_bound']}); honest trace has no "
+          f"divergence")
+
 if __name__ == "__main__":
     main()

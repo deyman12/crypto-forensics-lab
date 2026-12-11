@@ -404,6 +404,12 @@ def main():
           f"can spend, timelocks decrease so the newest "
           f"backup exits first; entity collusion is the "
           f"explicit trust break")
+    from .ark import ark_demo
+    _ak = ark_demo()
+    print(f"F4 round 55 (Ark): {_ak['vtxos']} VTXOs in "
+          f"one round tree, unilateral exit proof "
+          f"{_ak['proof_length']} hashes; forfeit blocked "
+          f"until the next round's connector is spent")
 
 if __name__ == "__main__":
     main()

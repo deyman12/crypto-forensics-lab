@@ -1546,6 +1546,20 @@ def test_flagship_round54():
     assert sc["timelocks_decrease"]
 
 
+def test_flagship_round55():
+    from platforms.recovery_workbench.ark import ark_demo
+    ak = ark_demo()
+    assert ak["unilateral_exit_verifies"]
+    assert ak["proof_length"] == 3
+    assert ak["forfeit_blocked_before_connector"]
+    assert ak["forfeit_claimable_after_connector"]
+    from platforms.adversarial_econ.bitvm import bitvm_demo
+    bv = bitvm_demo()
+    assert bv["first_bad_step"] == 700
+    assert bv["bisection_rounds"] == 10
+    assert bv["honest_trace_no_divergence"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1607,4 +1621,5 @@ if __name__ == "__main__":
     test_flagship_round52()
     test_flagship_round53()
     test_flagship_round54()
+    test_flagship_round55()
     print("all lab tests passed")

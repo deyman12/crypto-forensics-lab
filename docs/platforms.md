@@ -816,3 +816,22 @@ latest owner exits first. The trust assumption is
 modeled explicitly: entity collusion with a previous
 owner breaks it, which is exactly what blinded,
 federated variants try to remove.
+
+
+## Round 55 — Ark virtual UTXO rounds with connectors, BitVM challenge-response bisection
+
+**Ark** (F4, `ark.py`): many users share one on-chain
+round transaction committing to a tree of virtual
+UTXOs. Each VTXO exits unilaterally by publishing its
+branch path, or spends off-chain through a forfeit that
+only becomes claimable when the next round's connector
+is spent - the operator cannot take the old VTXO
+without publishing the round that pays the new one.
+Eight VTXOs, three-hash exit proofs, forfeit blocked
+before the connector and claimable after. **BitVM**
+(F5, `bitvm.py`): arbitrary computation verified
+optimistically - the prover commits to a trace, a
+challenger bisects to the first bad step, and script
+checks that single step. A lie at step 700 of 1024 is
+isolated in 10 rounds, the log2 bound; honest traces
+have no divergence to find.
