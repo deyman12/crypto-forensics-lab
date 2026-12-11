@@ -1724,6 +1724,19 @@ def test_flagship_round66():
     assert lb["improvement"] > 50
 
 
+def test_flagship_round67():
+    from platforms.entropy_observatory.error_correcting_codes import (
+        codes_demo)
+    cd = codes_demo()
+    assert cd["clean_decode"]
+    assert cd["all_single_errors_corrected"]
+    assert cd["double_error_uncorrectable"]
+    from platforms.entropy_observatory.mceliece import (
+        mceliece_demo)
+    mc = mceliece_demo()
+    assert mc["all_error_positions_decrypt"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1797,4 +1810,5 @@ if __name__ == "__main__":
     test_flagship_round64()
     test_flagship_round65()
     test_flagship_round66()
+    test_flagship_round67()
     print("all lab tests passed")

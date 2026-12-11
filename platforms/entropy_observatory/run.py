@@ -260,5 +260,19 @@ def main():
           f"{lb['shortest_reduced']} "
           f"({lb['improvement']}x shorter)")
 
+    from platforms.entropy_observatory.error_correcting_codes import (
+        codes_demo)
+    cd = codes_demo()
+    print(f"F2 round 67 (codes): Hamming(7,4) corrects "
+          f"every single-bit error; double errors exceed "
+          f"its power")
+    from platforms.entropy_observatory.mceliece import (
+        mceliece_demo)
+    mc = mceliece_demo()
+    print(f"F2 round 67 (McEliece): scrambled generator "
+          f"decrypts at all {mc['trials']} error "
+          f"positions; attacker faces random-code "
+          f"decoding")
+
 if __name__ == "__main__":
     main()

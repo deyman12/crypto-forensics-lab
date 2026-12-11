@@ -1002,3 +1002,16 @@ and LLL reduction turn a bad basis of norm ~100 into a
 shortest vector of 1.41, a 70x improvement - the same
 LLL this lab used as an HNP attack tool, here as the
 foundation under post-quantum schemes.
+
+
+## Round 67 — McEliece code-based encryption, error-correcting codes and syndrome decoding
+
+**Codes** (F2, `error_correcting_codes.py`):
+Hamming(7,4) corrects every single-bit error by
+syndrome; double errors exceed its power. **McEliece**
+(F2, `mceliece.py`): the public key is a scrambled
+generator matrix SGP, encryption adds a deliberate
+error, and only the key holder unscrambles and decodes.
+All seven error positions decrypt. The attacker faces
+decoding a random linear code, NP-hard and quantum-
+resistant since 1978; the price is enormous public keys.
