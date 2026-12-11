@@ -1608,6 +1608,24 @@ def test_flagship_round58():
     assert ip["same_content_same_name"]
 
 
+def test_flagship_round59():
+    from platforms.signature_forensics.hash_signatures import (
+        hash_sig_demo)
+    hs = hash_sig_demo()
+    assert hs["lamport_verifies"]
+    assert hs["lamport_wrong_message_rejected"]
+    assert hs["lamport_signature_bytes"] == 8192
+    assert hs["winternitz_verifies"]
+    assert hs["winternitz_signature_bytes"] == 2144
+    from platforms.signature_forensics.merkle_signatures import (
+        merkle_sig_demo)
+    mk = merkle_sig_demo()
+    assert mk["first_verifies"]
+    assert mk["wrong_message_rejected"]
+    assert mk["second_leaf_verifies"]
+    assert mk["indices_advance"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1673,4 +1691,5 @@ if __name__ == "__main__":
     test_flagship_round56()
     test_flagship_round57()
     test_flagship_round58()
+    test_flagship_round59()
     print("all lab tests passed")

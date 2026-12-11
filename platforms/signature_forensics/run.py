@@ -412,5 +412,21 @@ def main():
           f"({dr['replay_rejected']}), DH rotation heals "
           f"the session for the reply")
 
+    from platforms.signature_forensics.hash_signatures import (
+        hash_sig_demo)
+    hs = hash_sig_demo()
+    print(f"F1 round 59 (hash signatures): Lamport "
+          f"{hs['lamport_signature_bytes']} B vs Winternitz "
+          f"{hs['winternitz_signature_bytes']} B "
+          f"({hs['winternitz_chains']} chains); both verify, "
+          f"wrong messages rejected")
+    from platforms.signature_forensics.merkle_signatures import (
+        merkle_sig_demo)
+    mk = merkle_sig_demo()
+    print(f"F1 round 59 (Merkle signatures): {mk['leaves']} "
+          f"one-time leaves under one root, path length "
+          f"{mk['path_length']}, indices advance per "
+          f"signature")
+
 if __name__ == "__main__":
     main()

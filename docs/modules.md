@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 164 modules + 6 `__init__.py`
-  files (170 Python files in total)
-- **Grand total — 196 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 64 test functions)
+- **`platforms/`** — 5 packages, 166 modules + 6 `__init__.py`
+  files (172 Python files in total)
+- **Grand total — 198 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 65 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -405,6 +405,10 @@ Headline: detector v4 precision/recall **1.00** on a
   dealerless key generation, Feldman commitments.
 - **`double_ratchet.py`** — Signal double ratchet (Round 57):
   DH + symmetric ratchets, forward secrecy, healing.
+- **`hash_signatures.py`** — Lamport/Winternitz (Round 59):
+  hash-only one-time signatures.
+- **`merkle_signatures.py`** — Merkle signatures (Round 59):
+  many-time keys from one-time leaves.
 - **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;

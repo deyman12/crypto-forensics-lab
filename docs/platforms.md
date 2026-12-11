@@ -882,3 +882,19 @@ CIDv0 base58 starting Qm, CIDv1 multibase base32
 starting bafy - where any peer verifies received bytes
 against the name itself. Location stops mattering;
 integrity is intrinsic, and tampered content fails.
+
+
+## Round 59 — Lamport and Winternitz one-time signatures, Merkle-tree hash-based signature scheme
+
+**Hash signatures** (F1, `hash_signatures.py`):
+signatures from hash functions alone, nothing a quantum
+computer is known to break. Lamport reveals one of two
+preimages per message bit (8,192-byte signatures);
+Winternitz hash chains with a checksum compress that to
+2,144 bytes over 67 chains. Both verify, wrong messages
+reject. **Merkle signatures** (F1,
+`merkle_signatures.py`): a tree over one-time public
+keys makes one many-time key - 16 leaves, 4-hash
+authentication paths, indices advancing per signature.
+State is the price: never reuse a leaf, which is why
+XMSS is stateful and SPHINCS+ pays in size to avoid it.
