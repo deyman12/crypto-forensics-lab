@@ -1973,6 +1973,20 @@ def test_flagship_round85():
     assert lst["rewards_earned"]
 
 
+def test_flagship_round86():
+    from platforms.adversarial_econ.intent_auction import (
+        intent_demo)
+    ia = intent_demo()
+    assert ia["competition_helps"]
+    assert ia["fill_rate"] > 0.99
+    from platforms.adversarial_econ.cross_chain_intent import (
+        cross_chain_demo)
+    cc = cross_chain_demo()
+    assert cc["settled_with_proof"]
+    assert cc["timeout_refund"]
+    assert cc["late_fill_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2065,4 +2079,5 @@ if __name__ == "__main__":
     test_flagship_round83()
     test_flagship_round84()
     test_flagship_round85()
+    test_flagship_round86()
     print("all lab tests passed")

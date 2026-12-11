@@ -1211,3 +1211,13 @@ drain attempts rejected.
 correlated slash. **Liquid staking** (F5,
 `liquid_staking.py`): rewards lift the exchange rate
 to 1.04; stress depeg modeled at 3% below redemption.
+
+
+## Round 86 — Intent solver auctions, cross-chain intent settlement model
+
+**Intent auction** (F5, `intent_auction.py`): ten
+competing solvers deliver average surplus 3.31 above
+the user minimum versus 1.25 for a single solver.
+**Cross-chain intent** (F5, `cross_chain_intent.py`):
+escrow, fast fill, proof-based settlement, and
+timeout refund flow.

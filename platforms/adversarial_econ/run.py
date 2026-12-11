@@ -342,5 +342,17 @@ def main():
           f"{_lst['exchange_rate']}, depeg discount "
           f"{_lst['depeg_discount_pct']}% under stress")
 
+    from platforms.adversarial_econ.intent_auction import (
+        intent_demo)
+    _ia = intent_demo()
+    print(f"F5 round 86 (intent auction): 10 solvers "
+          f"surplus {_ia['avg_surplus_10_solvers']} vs "
+          f"{_ia['avg_surplus_1_solver']} single")
+    from platforms.adversarial_econ.cross_chain_intent import (
+        cross_chain_demo)
+    _cc = cross_chain_demo()
+    print(f"F5 round 86 (cross-chain intent): escrow, "
+          f"fill, proof, settle; timeout refunds")
+
 if __name__ == "__main__":
     main()
