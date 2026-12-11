@@ -1591,6 +1591,23 @@ def test_flagship_round57():
     assert dr["reply_after_dh_rotation"]
 
 
+def test_flagship_round58():
+    from platforms.recovery_workbench.onion_address import (
+        onion_demo)
+    oa = onion_demo()
+    assert oa["length"] == 62
+    assert oa["round_trip"]
+    assert oa["typo_detected_or_key_changed"]
+    from platforms.recovery_workbench.ipfs_cid import (
+        ipfs_demo)
+    ip = ipfs_demo()
+    assert ip["cid_v0_starts_qm"]
+    assert ip["cid_v1_starts_bafy"]
+    assert ip["verify_original"]
+    assert not ip["verify_tampered"]
+    assert ip["same_content_same_name"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -1655,4 +1672,5 @@ if __name__ == "__main__":
     test_flagship_round55()
     test_flagship_round56()
     test_flagship_round57()
+    test_flagship_round58()
     print("all lab tests passed")

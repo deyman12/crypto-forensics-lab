@@ -868,3 +868,17 @@ chain), and each DH rotation mixes fresh entropy into
 the root key so one honest round trip locks a thief out
 again (post-compromise security). Built on the lab's
 X25519 and ChaCha20-Poly1305.
+
+
+## Round 58 — Tor onion service v3 addresses, IPFS content identifiers and multihash
+
+**Onion v3** (F4, `onion_address.py`): 56 base32
+characters encoding the ed25519 public key, a two-byte
+SHA3 checksum, and the version - the name is the key,
+so no directory is trusted to bind them, and typos are
+caught before connecting. **IPFS CID** (F4,
+`ipfs_cid.py`): content addressing via multihash -
+CIDv0 base58 starting Qm, CIDv1 multibase base32
+starting bafy - where any peer verifies received bytes
+against the name itself. Location stops mattering;
+integrity is intrinsic, and tampered content fails.

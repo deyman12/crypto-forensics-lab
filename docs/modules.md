@@ -19,10 +19,10 @@ where a behaviour lives, without grepping the tree.
 - **`tools/`** — 3 scripts
 - **`experiments/`** — 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 162 modules + 6 `__init__.py`
-  files (168 Python files in total)
-- **Grand total — 194 code modules** plus `main.py` and the
-  test suite (`tests/test_lab.py`, 63 test functions)
+- **`platforms/`** — 5 packages, 164 modules + 6 `__init__.py`
+  files (170 Python files in total)
+- **Grand total — 196 code modules** plus `main.py` and the
+  test suite (`tests/test_lab.py`, 64 test functions)
 
 Timings below are measured on the lab's development machine
 unless stated otherwise; the audit log at the bottom of this
@@ -783,6 +783,10 @@ executed to completion (261,955 survivors, pair at
   ee/es/se handshake key schedule.
 - **`chacha_poly.py`** — ChaCha20-Poly1305
   (Round 57): RFC 8439 AEAD from the spec.
+- **`onion_address.py`** — Tor onion v3 (Round 58):
+  self-authenticating ed25519 addresses, checksum.
+- **`ipfs_cid.py`** — IPFS CIDs (Round 58): multihash,
+  CIDv0/CIDv1 content addressing.
 - **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address

@@ -422,6 +422,16 @@ def main():
           f"keystream exact "
           f"({_cp['rfc8439_block_prefix_exact']}); AEAD "
           f"round trip, tampering rejected")
+    from .onion_address import onion_demo
+    _oa = onion_demo()
+    print(f"F4 round 58 (onion v3): {_oa['length']}-char "
+          f"self-authenticating address, round trip "
+          f"{_oa['round_trip']}, typo caught")
+    from .ipfs_cid import ipfs_demo
+    _ip = ipfs_demo()
+    print(f"F4 round 58 (IPFS CID): v0 {_ip['cid_v0'][:12]}"
+          f"... v1 {_ip['cid_v1'][:16]}...; tampered "
+          f"content fails verification")
 
 if __name__ == "__main__":
     main()
