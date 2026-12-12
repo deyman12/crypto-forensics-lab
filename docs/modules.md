@@ -1100,6 +1100,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   mix routing, per-hop integrity, replay tags.
 - **`drand_beacon.py`** — drand beacon (Round 108):
   threshold BLS partial signatures, Lagrange combine.
+- **`ctv_covenants.py`** — CTV/CSFS (Round 109): template
+  hash covenants, congestion trees, oracle signatures.
+- **`vault_design.py`** — vaults (Round 109): trigger,
+  delay, recovery race model.
+- **`bolt12_offers.py`** — BOLT12 (Round 109): reusable
+  offers, invoice requests, payer proof.
+- **`lightning_splicing.py`** — splicing (Round 109):
+  channel resize with in-flight HTLC constraints.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

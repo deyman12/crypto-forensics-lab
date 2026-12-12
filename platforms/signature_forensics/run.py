@@ -674,5 +674,17 @@ def main():
     print(f"F1 round 108 (drand): 3-of-5 beacon "
           f"valid={_dr['beacon_valid']}")
 
+    from platforms.signature_forensics.ctv_covenants import (
+        ctv_demo)
+    _ctv = ctv_demo()
+    print(f"F1 round 109 (CTV/CSFS): template spend "
+          f"valid={_ctv['ctv_template_spend_valid']}")
+
+    from platforms.signature_forensics.bolt12_offers import (
+        bolt12_demo)
+    _b12 = bolt12_demo()
+    print(f"F1 round 109 (BOLT12): offer reusable="
+          f"{_b12['offer_reusable']}")
+
 if __name__ == "__main__":
     main()

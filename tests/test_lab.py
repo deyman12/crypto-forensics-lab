@@ -2296,6 +2296,33 @@ def test_flagship_round108():
     assert dr["quorums_agree"]
 
 
+def test_flagship_round109():
+    from platforms.signature_forensics.ctv_covenants import (
+        ctv_demo)
+    ctv = ctv_demo()
+    assert ctv["ctv_template_spend_valid"]
+    assert ctv["ctv_tampered_spend_rejected"]
+    assert ctv["csfs_oracle_signature_valid"]
+    from platforms.adversarial_econ.vault_design import (
+        vault_demo)
+    vault = vault_demo()
+    assert vault["early_withdrawal_blocked"]
+    assert vault["recovery_during_delay_works"]
+    assert vault["withdrawal_after_delay_works"]
+    from platforms.signature_forensics.bolt12_offers import (
+        bolt12_demo)
+    b12 = bolt12_demo()
+    assert b12["offer_signature_valid"]
+    assert b12["payment_preimage_valid"]
+    assert b12["offer_reusable"]
+    from platforms.adversarial_econ.lightning_splicing import (
+        splicing_demo)
+    splice = splicing_demo()
+    assert splice["splice_out_blocked_by_htlc"]
+    assert splice["capacity_after_splice_in_sat"] > \
+        splice["capacity_before_sat"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2411,4 +2438,5 @@ if __name__ == "__main__":
     test_flagship_round106()
     test_flagship_round107()
     test_flagship_round108()
+    test_flagship_round109()
     print("all lab tests passed")

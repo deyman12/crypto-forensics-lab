@@ -1477,3 +1477,23 @@ BLS partial signatures combine by Lagrange
 interpolation into a beacon signature that verifies
 by pairing; different quorums produce the identical
 signature, wrong rounds are rejected.
+
+## Round 109 — CTV/CSFS covenants, vaults, BOLT12, splicing
+
+**CTV/CSFS** (F1, `ctv_covenants.py`): a coin committed
+to a transaction template hash spends only through
+that template; tampered outputs are rejected; a
+1024-leaf congestion tree is 10 levels deep. CSFS
+oracle signatures over arbitrary messages verify and
+reject wrong messages. **Vaults** (F5,
+`vault_design.py`): early withdrawal is blocked,
+recovery during the delay works, withdrawal after
+the delay works; the owner wins the race responding
+within half the delay and loses responding at the
+full delay. **BOLT12** (F1, `bolt12_offers.py`): a
+signed reusable offer issues fresh invoices per
+payer, wrong amounts are rejected, payment preimages
+verify. **Splicing** (F5, `lightning_splicing.py`):
+splice-in grows capacity from 1,000,000 to 1,498,000
+sat without closing; splice-out beyond HTLC-locked
+funds is blocked.
