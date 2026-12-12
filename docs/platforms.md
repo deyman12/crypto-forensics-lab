@@ -1516,3 +1516,21 @@ homomorphic-decryption gap disclosed. **iO** (F1,
 obfuscation unlocks only on the exact secret input;
 general iO remains impractical after zeroizing
 attacks broke multilinear-map candidates.
+
+## Round 111 — witness encryption, quantum money, ABE, garbled RAM
+
+**Witness encryption** (F1, `witness_encryption.py`):
+encrypt to a factoring statement with no key
+generation; only the factor witness decrypts, a wrong
+witness fails. **Quantum money** (F1,
+`quantum_money.py`): Wiesner BB84 banknotes, 100
+qubits per note; genuine notes verify and zero of 200
+simulated forgeries are accepted, matching the
+0.854 per-qubit bound. **CP-ABE** (F1,
+`abe_functional.py`): encrypt under the policy
+doctor AND hospital-a over BLS12-381 pairings; a
+satisfying key decrypts, a non-satisfying key is
+rejected. **Garbled RAM** (F1, `garbled_ram.py`):
+Path ORAM reads correctly with identical access
+shapes for every block, and the free-XOR garbled AND
+gate evaluates correctly on all inputs.

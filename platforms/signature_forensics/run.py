@@ -713,5 +713,30 @@ def main():
     print(f"F1 round 110 (iO): lockable obfuscation "
           f"unlocks={_io['correct_input_unlocks']}")
 
+    from platforms.signature_forensics.witness_encryption import (
+        witness_encryption_demo)
+    _we = witness_encryption_demo()
+    print(f"F1 round 111 (witness encryption): "
+          f"decrypts={_we['decrypts_with_witness']}")
+
+    from platforms.signature_forensics.quantum_money import (
+        quantum_money_demo)
+    _qm = quantum_money_demo()
+    print(f"F1 round 111 (quantum money): forgeries "
+          f"accepted={_qm['forgeries_accepted']}/"
+          f"{_qm['forgery_trials']}")
+
+    from platforms.signature_forensics.abe_functional import (
+        abe_demo)
+    _abe = abe_demo()
+    print(f"F1 round 111 (ABE): policy decrypts="
+          f"{_abe['satisfying_key_decrypts']}")
+
+    from platforms.signature_forensics.garbled_ram import (
+        garbled_ram_demo)
+    _gr = garbled_ram_demo()
+    print(f"F1 round 111 (garbled RAM): ORAM shapes "
+          f"identical={_gr['access_shapes_identical']}")
+
 if __name__ == "__main__":
     main()

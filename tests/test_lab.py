@@ -2346,6 +2346,30 @@ def test_flagship_round110():
     assert io["wrong_input_rejected"]
 
 
+def test_flagship_round111():
+    from platforms.signature_forensics.witness_encryption import (
+        witness_encryption_demo)
+    we = witness_encryption_demo()
+    assert we["decrypts_with_witness"]
+    assert we["wrong_witness_fails"]
+    from platforms.signature_forensics.quantum_money import (
+        quantum_money_demo)
+    qm = quantum_money_demo()
+    assert qm["genuine_note_verifies"]
+    assert qm["forgeries_accepted"] == 0
+    from platforms.signature_forensics.abe_functional import (
+        abe_demo)
+    abe = abe_demo()
+    assert abe["satisfying_key_decrypts"]
+    assert abe["non_satisfying_key_rejected"]
+    from platforms.signature_forensics.garbled_ram import (
+        garbled_ram_demo)
+    gr = garbled_ram_demo()
+    assert gr["oram_reads_correct"]
+    assert gr["access_shapes_identical"]
+    assert gr["garbled_and_correct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2463,4 +2487,5 @@ if __name__ == "__main__":
     test_flagship_round108()
     test_flagship_round109()
     test_flagship_round110()
+    test_flagship_round111()
     print("all lab tests passed")

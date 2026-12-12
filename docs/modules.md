@@ -1116,6 +1116,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   budget exhaustion and refresh.
 - **`io_obfuscation.py`** — iO (Round 110): lockable
   obfuscation, candidate history and status.
+- **`witness_encryption.py`** — witness encryption
+  (Round 111): encrypt to a factoring statement.
+- **`quantum_money.py`** — quantum money (Round 111):
+  Wiesner BB84 banknotes, forgery bound simulation.
+- **`abe_functional.py`** — CP-ABE (Round 111): LSSS
+  policy encryption over BLS12-381 pairings.
+- **`garbled_ram.py`** — garbled RAM (Round 111): Path
+  ORAM plus free-XOR garbled AND gate.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
