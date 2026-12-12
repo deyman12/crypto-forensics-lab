@@ -1442,3 +1442,18 @@ password registration and login; the server stores
 only an encrypted envelope, wrong passwords and
 unknown users are rejected, and a 3DH exchange
 produces the session key.
+
+## Round 107 — MLS TreeKEM, PQXDH handshake
+
+**MLS** (F1, `mls_treekem.py`): eight members in a
+binary ratchet tree; a commit removing one member
+uses four path encryptions, rotates the epoch secret,
+remaining members decrypt the path secret and the
+removed member cannot - blanking its whole path is
+what makes resolutions descend past nodes it knows.
+Simplified TreeKEM core without proposals, signing or
+HPKE. **PQXDH** (F1, `pqxdh.py`): X3DH DH combinations
+plus an ML-KEM encapsulation mixed into the session
+key; both sides derive the same key, the first
+message decrypts, and a tampered KEM ciphertext
+yields a different key.

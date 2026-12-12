@@ -636,5 +636,18 @@ def main():
           f"{_op['login_succeeds']}, wrong password "
           f"rejected={_op['wrong_password_rejected']}")
 
+    from platforms.signature_forensics.mls_treekem import (
+        mls_demo)
+    _mls = mls_demo()
+    print(f"F1 round 107 (MLS TreeKEM): removed member "
+          f"locked out="
+          f"{not _mls['removed_member_can_decrypt']}")
+
+    from platforms.signature_forensics.pqxdh import (
+        pqxdh_demo)
+    _pq = pqxdh_demo()
+    print(f"F1 round 107 (PQXDH): session keys match="
+          f"{_pq['session_keys_match']}")
+
 if __name__ == "__main__":
     main()

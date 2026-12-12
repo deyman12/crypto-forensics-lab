@@ -2256,6 +2256,21 @@ def test_flagship_round106():
     assert op["unknown_user_rejected"]
 
 
+def test_flagship_round107():
+    from platforms.signature_forensics.mls_treekem import (
+        mls_demo)
+    mls = mls_demo()
+    assert mls["epoch_secret_rotated"]
+    assert mls["remaining_member_can_decrypt"]
+    assert not mls["removed_member_can_decrypt"]
+    from platforms.signature_forensics.pqxdh import (
+        pqxdh_demo)
+    pq = pqxdh_demo()
+    assert pq["session_keys_match"]
+    assert pq["first_message_decrypts"]
+    assert pq["tampered_kem_key_differs"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2369,4 +2384,5 @@ if __name__ == "__main__":
     test_flagship_round104()
     test_flagship_round105()
     test_flagship_round106()
+    test_flagship_round107()
     print("all lab tests passed")

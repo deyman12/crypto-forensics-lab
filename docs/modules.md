@@ -1088,6 +1088,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   2-of-2 GG18-style MtA over Paillier.
 - **`opaque_pake.py`** — OPAQUE (Round 106): OPRF-blinded
   password login, envelope, 3DH session key.
+- **`mls_treekem.py`** — MLS TreeKEM (Round 107): binary
+  ratchet tree, path updates, member removal.
+- **`pqxdh.py`** — PQXDH (Round 107): X3DH plus ML-KEM
+  shared secret in the session key.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
