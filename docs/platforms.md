@@ -1413,3 +1413,18 @@ hash-protected outputs do not. Capacity model: about
 any block-size response. Four migration phases from
 PQ output type to the sunset decision on exposed
 legacy outputs.
+
+## Round 105 — BBS signatures, SD-JWT selective disclosure
+
+**BBS** (F1, `bbs_signatures.py`): issuer signs four
+messages once over BLS12-381; holder proves possession
+revealing two, unlinkably, with a Schnorr-style proof
+against the pairing check e(A', w) = e(Abar, P2).
+Wrong disclosed messages are rejected. Generator
+derivation is try-and-increment with cofactor
+clearing, not the draft hash-to-curve suite.
+**SD-JWT** (F1, `sd_jwt.py`): ES256 issuer signature
+over salted claim hashes; presenting two of five
+claims reconstructs exactly those plus the issuer,
+undisclosed claims stay absent, forged disclosures
+are rejected.

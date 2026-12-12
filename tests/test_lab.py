@@ -2227,6 +2227,21 @@ def test_flagship_round104():
         pq["tx_per_block"]["ML-DSA-65"]
 
 
+def test_flagship_round105():
+    from platforms.signature_forensics.bbs_signatures import (
+        bbs_demo)
+    bbs = bbs_demo()
+    assert bbs["full_signature_valid"]
+    assert bbs["selective_disclosure_valid"]
+    assert bbs["wrong_disclosed_message_rejected"]
+    from platforms.signature_forensics.sd_jwt import (
+        sd_jwt_demo)
+    sd = sd_jwt_demo()
+    assert sd["undisclosed_absent"]
+    assert sd["forged_disclosure_rejected"]
+    assert sd["reconstructed"]["country"] == "XX"
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2338,4 +2353,5 @@ if __name__ == "__main__":
     test_flagship_round102()
     test_flagship_round103()
     test_flagship_round104()
+    test_flagship_round105()
     print("all lab tests passed")

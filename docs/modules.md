@@ -1080,6 +1080,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   FIPS 205 hash-based signatures, WOTS+/XMSS/FORS.
 - **`pq_bitcoin_migration.py`** — PQ migration (Round 104):
   exposed output classes, block-capacity model, phases.
+- **`bbs_signatures.py`** — BBS signatures (Round 105):
+  multi-message signing, unlinkable selective disclosure.
+- **`sd_jwt.py`** — SD-JWT (Round 105): salted-hash claim
+  disclosures over ES256, subset presentation.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

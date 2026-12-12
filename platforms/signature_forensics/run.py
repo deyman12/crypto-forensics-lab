@@ -610,5 +610,18 @@ def main():
           f"{_slh['signature_bytes']}-byte signature "
           f"valid={_slh['signature_valid']}")
 
+    from platforms.signature_forensics.bbs_signatures import (
+        bbs_demo)
+    _bbs = bbs_demo()
+    print(f"F1 round 105 (BBS): selective disclosure "
+          f"valid={_bbs['selective_disclosure_valid']}")
+
+    from platforms.signature_forensics.sd_jwt import (
+        sd_jwt_demo)
+    _sd = sd_jwt_demo()
+    print(f"F1 round 105 (SD-JWT): 2 of 5 claims "
+          f"disclosed, undisclosed absent="
+          f"{_sd['undisclosed_absent']}")
+
 if __name__ == "__main__":
     main()
