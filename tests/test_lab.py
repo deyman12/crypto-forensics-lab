@@ -3015,6 +3015,31 @@ def test_flagship_round139():
     assert acc["worst_task"] == "recover"
 
 
+def test_flagship_round140():
+    from platforms.recovery_workbench.wallet_backup_ux import (
+        wallet_backup_ux_demo)
+    bu = wallet_backup_ux_demo()
+    assert bu["best_completion_method"] == "cloud_encrypted"
+    from platforms.recovery_workbench.cloud_backups import (
+        cloud_backups_demo)
+    cb = cloud_backups_demo()
+    assert cb["recovery_with_correct_password"]
+    assert not cb["recovery_with_wrong_password"]
+    assert not cb["provider_can_read_backup"]
+    from platforms.recovery_workbench.encrypted_backups import (
+        encrypted_backups_demo)
+    eb = encrypted_backups_demo()
+    assert eb["weak_password_crackable"]
+    assert not eb["strong_password_crackable"]
+    from platforms.recovery_workbench.backup_verification import (
+        backup_verification_demo)
+    bv = backup_verification_demo()
+    assert bv["restore_matches_original"]
+    assert bv["checksum_catches_corruption"]
+    assert bv["verified_backup_failures_per_100"] < \
+        bv["unverified_backup_failures_per_100"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3161,4 +3186,5 @@ if __name__ == "__main__":
     test_flagship_round137()
     test_flagship_round138()
     test_flagship_round139()
+    test_flagship_round140()
     print("all lab tests passed")

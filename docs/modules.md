@@ -1385,6 +1385,15 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`wallet_accessibility.py`** — wallet
   accessibility (Round 139, F4): WCAG checks,
   assistive-tech task success.
+- **`wallet_backup_ux.py`** — wallet backup UX
+  (Round 140, F4): method completion rates.
+- **`cloud_backups.py`** — cloud backups
+  (Round 140, F4): encrypted cloud storage, KDF.
+- **`encrypted_backups.py`** — encrypted backups
+  (Round 140, F4): password guessing cost.
+- **`backup_verification.py`** — backup
+  verification (Round 140, F4): test restores,
+  checksums.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

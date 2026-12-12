@@ -751,5 +751,31 @@ def main():
           f"{_acc['checks_passed']}/{_acc['checks']} checks, "
           f"WCAG {_acc['wcag_level']}")
 
+    from platforms.recovery_workbench.wallet_backup_ux import (
+        wallet_backup_ux_demo)
+    _bu = wallet_backup_ux_demo()
+    print(f"F4 round 140 (wallet backup UX): best method "
+          f"{_bu['best_completion_method']}")
+
+    from platforms.recovery_workbench.cloud_backups import (
+        cloud_backups_demo)
+    _cb = cloud_backups_demo()
+    print(f"F4 round 140 (cloud backups): recovery="
+          f"{_cb['recovery_with_correct_password']}")
+
+    from platforms.recovery_workbench.encrypted_backups import (
+        encrypted_backups_demo)
+    _eb = encrypted_backups_demo()
+    print(f"F4 round 140 (encrypted backups): weak "
+          f"crackable={_eb['weak_password_crackable']}")
+
+    from platforms.recovery_workbench.backup_verification import (
+        backup_verification_demo)
+    _bv = backup_verification_demo()
+    print(f"F4 round 140 (backup verification): "
+          f"{_bv['verified_backup_failures_per_100']} vs "
+          f"{_bv['unverified_backup_failures_per_100']} "
+          f"failures per 100")
+
 if __name__ == "__main__":
     main()

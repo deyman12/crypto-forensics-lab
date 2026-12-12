@@ -2029,3 +2029,23 @@ for raw RPC errors. **Wallet accessibility** (F4,
 (keyboard navigation and focus indicators fail);
 recovery is the hardest task for assistive-tech
 users at 59% success.
+
+## Round 140 — wallet backup UX, cloud backups, encrypted backups, backup verification
+
+**Wallet backup UX** (F4, `wallet_backup_ux.py`):
+cloud-encrypted backup completes best at 74 of 100
+users in 1 minute, paper seed 58, Shamir shares
+35, metal plate 16; 68 of 100 users have any
+backup. **Cloud backups** (F4, `cloud_backups.py`):
+the cloud stores ciphertext only under PBKDF2 with
+100k iterations; the correct password recovers, a
+wrong one does not, and the provider cannot read
+the backup. **Encrypted backups** (F4,
+`encrypted_backups.py`): a weak 6-character
+password falls in under a year, a medium
+passphrase costs 1.8 million years, a strong one
+far longer. **Backup verification** (F4,
+`backup_verification.py`): a test restore matches
+the original address and the checksum catches
+corruption; verified backups fail 3 per 100 versus
+24 per 100 unverified.
