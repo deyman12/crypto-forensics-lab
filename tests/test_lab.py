@@ -3064,6 +3064,30 @@ def test_flagship_round141():
         hw["attacker_accepts_empty_decoy"]
 
 
+def test_flagship_round142():
+    from platforms.recovery_workbench.wallet_threat_modeling import (
+        wallet_threat_modeling_demo)
+    tm = wallet_threat_modeling_demo()
+    assert tm["top_risk"] == "approval_drain"
+    assert tm["threats_modeled"] == 6
+    from platforms.recovery_workbench.supply_chain_security import (
+        supply_chain_security_demo)
+    sc = supply_chain_security_demo()
+    assert sc["hash_mismatch_detected"]
+    assert sc["all_versions_pinned"]
+    from platforms.recovery_workbench.firmware_verification import (
+        firmware_verification_demo)
+    fv = firmware_verification_demo()
+    assert fv["signature_valid"]
+    assert fv["tampered_firmware_rejected"]
+    assert fv["downgrade_refused"]
+    from platforms.recovery_workbench.reproducible_builds import (
+        reproducible_builds_demo)
+    rb = reproducible_builds_demo()
+    assert rb["deterministic_hashes_match"]
+    assert not rb["nondeterministic_hashes_match"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3212,4 +3236,5 @@ if __name__ == "__main__":
     test_flagship_round139()
     test_flagship_round140()
     test_flagship_round141()
+    test_flagship_round142()
     print("all lab tests passed")

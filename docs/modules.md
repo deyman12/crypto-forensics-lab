@@ -1402,6 +1402,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 141, F4): 25th word, typo wallets.
 - **`hidden_wallets.py`** — hidden wallets
   (Round 141, F4): decoy balances, duress PIN.
+- **`wallet_threat_modeling.py`** — wallet threat
+  modeling (Round 142, F4): STRIDE, risk scoring.
+- **`supply_chain_security.py`** — supply chain
+  security (Round 142, F4): pinning, SBOM, hashes.
+- **`firmware_verification.py`** — firmware
+  verification (Round 142, F4): signatures,
+  downgrade protection.
+- **`reproducible_builds.py`** — reproducible builds
+  (Round 142, F4): deterministic hashes.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

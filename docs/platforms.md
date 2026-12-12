@@ -2068,3 +2068,21 @@ wallet, and a typo opens a different, empty wallet.
 decoy holding 5% of the funds is accepted by an
 attacker 89 of 100 times, versus 34 for an empty
 decoy.
+
+## Round 142 — wallet threat modeling, supply chain security, firmware verification, reproducible builds
+
+**Wallet threat modeling** (F4,
+`wallet_threat_modeling.py`): six STRIDE threats
+scored; approval drain is the top risk at 0.445,
+and 2 risks sit above the 0.3 threshold.
+**Supply chain security** (F4,
+`supply_chain_security.py`): all 5 dependencies
+pinned with an SBOM; a tampered dependency is
+caught by hash mismatch, and 6 of 100 updates look
+suspicious. **Firmware verification** (F4,
+`firmware_verification.py`): the vendor signature
+verifies, tampered firmware is rejected, and a
+downgrade is refused. **Reproducible builds** (F4,
+`reproducible_builds.py`): three deterministic
+builders produce identical hashes, while
+nondeterministic builds diverge.

@@ -802,5 +802,29 @@ def main():
     print(f"F4 round 141 (hidden wallets): decoy accepted "
           f"{_hw['attacker_accepts_decoy']}/100")
 
+    from platforms.recovery_workbench.wallet_threat_modeling import (
+        wallet_threat_modeling_demo)
+    _tm = wallet_threat_modeling_demo()
+    print(f"F4 round 142 (threat modeling): top risk "
+          f"{_tm['top_risk']} at {_tm['top_risk_score']}")
+
+    from platforms.recovery_workbench.supply_chain_security import (
+        supply_chain_security_demo)
+    _sc = supply_chain_security_demo()
+    print(f"F4 round 142 (supply chain): tampered "
+          f"dependency detected={_sc['hash_mismatch_detected']}")
+
+    from platforms.recovery_workbench.firmware_verification import (
+        firmware_verification_demo)
+    _fv = firmware_verification_demo()
+    print(f"F4 round 142 (firmware verification): "
+          f"signature valid={_fv['signature_valid']}")
+
+    from platforms.recovery_workbench.reproducible_builds import (
+        reproducible_builds_demo)
+    _rb = reproducible_builds_demo()
+    print(f"F4 round 142 (reproducible builds): hashes "
+          f"match={_rb['deterministic_hashes_match']}")
+
 if __name__ == "__main__":
     main()
