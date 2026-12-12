@@ -699,5 +699,31 @@ def main():
     print(f"F4 round 137 (recovery drills): "
           f"{_rd['speedup_factor']}x faster with drills")
 
+    from platforms.recovery_workbench.account_recovery_ux import (
+        account_recovery_ux_demo)
+    _ar = account_recovery_ux_demo()
+    print(f"F4 round 138 (account recovery UX): "
+          f"{_ar['users_completing_recovery']}/100 complete")
+
+    from platforms.recovery_workbench.guardian_incentives import (
+        guardian_incentives_demo)
+    _gi = guardian_incentives_demo()
+    print(f"F4 round 138 (guardian incentives): "
+          f"{_gi['honest_approvals']} honest, "
+          f"{_gi['collusions']} collusions")
+
+    from platforms.recovery_workbench.deadman_switch_v2 import (
+        deadman_switch_v2_demo)
+    _dm = deadman_switch_v2_demo()
+    print(f"F4 round 138 (dead-man switch v2): "
+          f"{len(_dm['stages_fired_by_day_200'])} stages fired "
+          f"by day 200")
+
+    from platforms.recovery_workbench.estate_planning import (
+        estate_planning_demo)
+    _ep = estate_planning_demo()
+    print(f"F4 round 138 (estate planning): "
+          f"${_ep['total_value_usd']} inventoried")
+
 if __name__ == "__main__":
     main()

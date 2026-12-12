@@ -1991,3 +1991,23 @@ drills** (F4, `recovery_drills.py`): users who drill
 quarterly recover in 16.0 minutes on average versus
 133.9 minutes for those who never drill, 8.4x
 faster, with 5 failures per 100 versus 16.
+
+## Round 138 — account recovery UX, guardian incentives, dead-man switch v2, estate planning
+
+**Account recovery UX** (F4,
+`account_recovery_ux.py`): a guided five-step flow
+with an 83% overall success rate; 85 of 100 users
+complete it, 15 abandon, and the median recovery
+takes 74 hours. **Guardian incentives** (F4,
+`guardian_incentives.py`): 5 guardians with a $5
+approval fee and a $100 bond; 98 honest approvals,
+1 collusion (bond slashed), 1 unavailable, and
+quorum reached 100 of 100 times. **Dead-man switch
+v2** (F4, `deadman_switch_v2.py`): staged escalation
+notifies the executor at 90 days and releases 10%
+at 180 days, with full release only at 365 days;
+59 of 1,000 simulated owners trigger a false full
+release by going silent for a year. **Estate
+planning** (F4, `estate_planning.py`): 4 wallets
+worth $100,000 inventoried with no secrets in the
+inventory and a 2-of-3 sealed-instruction opening.

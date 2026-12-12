@@ -2970,6 +2970,28 @@ def test_flagship_round137():
         rd["undrilled_failures_per_100"]
 
 
+def test_flagship_round138():
+    from platforms.recovery_workbench.account_recovery_ux import (
+        account_recovery_ux_demo)
+    ar = account_recovery_ux_demo()
+    assert ar["overall_success_rate"] > 0.8
+    from platforms.recovery_workbench.guardian_incentives import (
+        guardian_incentives_demo)
+    gi = guardian_incentives_demo()
+    assert gi["quorum_reached_per_100"] >= 95
+    assert gi["bonds_slashed"] == gi["collusions"]
+    from platforms.recovery_workbench.deadman_switch_v2 import (
+        deadman_switch_v2_demo)
+    dm = deadman_switch_v2_demo()
+    assert not dm["full_released_by_day_200"]
+    assert dm["owner_can_cancel_any_stage"]
+    from platforms.recovery_workbench.estate_planning import (
+        estate_planning_demo)
+    ep = estate_planning_demo()
+    assert ep["total_value_usd"] == 100000
+    assert not ep["secrets_in_inventory"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3114,4 +3136,5 @@ if __name__ == "__main__":
     test_flagship_round135()
     test_flagship_round136()
     test_flagship_round137()
+    test_flagship_round138()
     print("all lab tests passed")

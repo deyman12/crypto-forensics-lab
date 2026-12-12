@@ -1367,6 +1367,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 137, F4): allowance inventory, revocation.
 - **`recovery_drills.py`** — recovery drills
   (Round 137, F4): timed simulated recovery.
+- **`account_recovery_ux.py`** — account recovery UX
+  (Round 138, F4): guided five-step flow.
+- **`guardian_incentives.py`** — guardian incentives
+  (Round 138, F4): fees, bonds, quorum.
+- **`deadman_switch_v2.py`** — dead-man switch v2
+  (Round 138, F4): staged escalation, split.
+- **`estate_planning.py`** — estate planning
+  (Round 138, F4): will, inventory, sealed
+  instructions.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
