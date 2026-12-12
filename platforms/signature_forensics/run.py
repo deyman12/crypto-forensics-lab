@@ -591,5 +591,17 @@ def main():
           f"{_vdf['sequential_squarings']} squarings, "
           f"verify {_vdf['verify_seconds']}s")
 
+    from platforms.signature_forensics.ml_kem import (
+        ml_kem_demo)
+    _kem = ml_kem_demo()
+    print(f"F1 round 103 (ML-KEM-768): shared secrets "
+          f"match={_kem['shared_secrets_match']}")
+
+    from platforms.signature_forensics.ml_dsa import (
+        ml_dsa_demo)
+    _dsa = ml_dsa_demo()
+    print(f"F1 round 103 (ML-DSA-65): signature "
+          f"valid={_dsa['signature_valid']}")
+
 if __name__ == "__main__":
     main()

@@ -2194,6 +2194,23 @@ def test_flagship_round102():
     assert vdf["verify_seconds"] < vdf["eval_seconds"]
 
 
+def test_flagship_round103():
+    from platforms.signature_forensics.ml_kem import (
+        ml_kem_demo)
+    kem = ml_kem_demo()
+    assert kem["shared_secrets_match"]
+    assert kem["tampered_implicit_rejection"]
+    assert kem["encapsulation_key_bytes"] == 1184
+    assert kem["ciphertext_bytes"] == 1088
+    from platforms.signature_forensics.ml_dsa import (
+        ml_dsa_demo)
+    dsa = ml_dsa_demo()
+    assert dsa["signature_valid"]
+    assert dsa["wrong_message_rejected"]
+    assert dsa["public_key_bytes"] == 1952
+    assert dsa["signature_bytes"] == 3309
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2303,4 +2320,5 @@ if __name__ == "__main__":
     test_flagship_round100()
     test_flagship_round101()
     test_flagship_round102()
+    test_flagship_round103()
     print("all lab tests passed")

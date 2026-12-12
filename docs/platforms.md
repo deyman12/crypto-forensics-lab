@@ -1384,3 +1384,15 @@ a 1024-bit RSA group evaluate in about half a second
 and verify in about 13 milliseconds; tampered proofs
 rejected. Demo modulus factorization is known to the
 setup, unlike production ceremonies.
+
+## Round 103 — ML-KEM-768, ML-DSA-65
+
+**ML-KEM-768** (F1, `ml_kem.py`): FIPS 203 module-LWE
+key encapsulation; encapsulation key 1184 bytes,
+ciphertext 1088 bytes, shared secrets match, tampered
+ciphertexts hit implicit rejection. **ML-DSA-65** (F1,
+`ml_dsa.py`): FIPS 204 lattice signatures; public key
+1952 bytes, signature 3309 bytes, valid signatures
+verify and wrong messages are rejected. Both are
+structured per spec and verified by roundtrip/tamper
+tests, not official test vectors.

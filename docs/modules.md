@@ -1072,6 +1072,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   QAP, prove and pairing verification over BLS12-381.
 - **`wesolowski_vdf.py`** — Wesolowski VDF (Round 102):
   sequential squarings in an RSA group, fast proof.
+- **`ml_kem.py`** — ML-KEM-768 (Round 103): FIPS 203
+  lattice key encapsulation with implicit rejection.
+- **`ml_dsa.py`** — ML-DSA-65 (Round 103): FIPS 204
+  lattice signatures, Fiat-Shamir with aborts.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
