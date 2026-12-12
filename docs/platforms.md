@@ -1750,3 +1750,21 @@ economics** (F5, `validator_economics.py`): total APR
 falls from 6.69% at 10M staked to 3.62% at 60M; a
 solo 32 ETH validator earns about $4,314 per year
 against $600 costs at a $3,000 ETH price.
+
+## Round 125 — orbit committees, rainbow staking, issuance curve reform, ePBS fork choice
+
+**Orbit committees** (F5, `orbit_committees.py`): a
+512-validator orbit fails with probability about
+8e-54 against a 1/3 adversary; an 8192 orbit cuts
+attestation load 122x versus the full million.
+**Rainbow staking** (F5, `rainbow_staking.py`): heavy
+operators hold 95% of stake, yet the light-only
+Nakamoto coefficient is 3334 versus 22 overall -
+solo stakers remain the decentralization backstop.
+**Issuance reform** (F5, `issuance_curve_reform.py`):
+capping issuance at the 30M-stake level saves
+741,735 ETH per year at 100M staked, cutting APR
+there from 1.64% to 0.90%. **ePBS fork choice** (F5,
+`epbs_fork_choice.py`): all 11 late payloads in 1000
+slots were reorged for missing the PTC threshold,
+while all 989 timely blocks survived.

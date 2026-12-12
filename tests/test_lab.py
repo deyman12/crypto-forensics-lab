@@ -2674,6 +2674,29 @@ def test_flagship_round124():
         econ["scenarios"][-1]["total_apr_pct"]
 
 
+def test_flagship_round125():
+    from platforms.adversarial_econ.orbit_committees import (
+        orbit_committees_demo)
+    orbit = orbit_committees_demo()
+    assert orbit["orbit_sizes"][1][
+        "failure_probability"] < 1e-50
+    from platforms.adversarial_econ.rainbow_staking import (
+        rainbow_staking_demo)
+    rainbow = rainbow_staking_demo()
+    assert rainbow["nakamoto_coefficient_light_only"] > \
+        rainbow["nakamoto_coefficient_all"]
+    from platforms.adversarial_econ.issuance_curve_reform import (
+        issuance_curve_demo)
+    issuance = issuance_curve_demo()
+    assert issuance["capped_savings_at_100m_eth"] > 0
+    from platforms.adversarial_econ.epbs_fork_choice import (
+        epbs_fork_choice_demo)
+    fork = epbs_fork_choice_demo()
+    assert fork["late_blocks_reorged"] == fork["late_blocks"]
+    assert fork["timely_blocks_survived"] == \
+        fork["timely_blocks"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2805,4 +2828,5 @@ if __name__ == "__main__":
     test_flagship_round122()
     test_flagship_round123()
     test_flagship_round124()
+    test_flagship_round125()
     print("all lab tests passed")

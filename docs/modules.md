@@ -1241,6 +1241,18 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`validator_economics.py`** — validator economics
   (Round 124, F5): issuance curve, APR, solo
   break-even.
+- **`orbit_committees.py`** — orbit committees
+  (Round 125, F5): SSF subset sampling, failure
+  probabilities.
+- **`rainbow_staking.py`** — rainbow staking
+  (Round 125, F5): heavy/light tiers, Nakamoto
+  coefficients.
+- **`issuance_curve_reform.py`** — issuance curve
+  reform (Round 125, F5): current vs capped vs
+  declining curves.
+- **`epbs_fork_choice.py`** — ePBS fork choice
+  (Round 125, F5): PTC timeliness, reorg of late
+  payloads.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

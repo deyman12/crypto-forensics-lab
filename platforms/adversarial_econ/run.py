@@ -578,5 +578,33 @@ def main():
           f"{_econ['scenarios'][1]['total_apr_pct']}% at 30M "
           f"staked")
 
+    from platforms.adversarial_econ.orbit_committees import (
+        orbit_committees_demo)
+    _orbit = orbit_committees_demo()
+    print(f"F5 round 125 (orbit committees): 512-orbit "
+          f"failure {_orbit['orbit_sizes'][1]['failure_probability']:.1e}")
+
+    from platforms.adversarial_econ.rainbow_staking import (
+        rainbow_staking_demo)
+    _rainbow = rainbow_staking_demo()
+    print(f"F5 round 125 (rainbow staking): Nakamoto "
+          f"{_rainbow['nakamoto_coefficient_all']} all, "
+          f"{_rainbow['nakamoto_coefficient_light_only']} "
+          f"light-only")
+
+    from platforms.adversarial_econ.issuance_curve_reform import (
+        issuance_curve_demo)
+    _issuance = issuance_curve_demo()
+    print(f"F5 round 125 (issuance reform): capped saves "
+          f"{_issuance['capped_savings_at_100m_eth']} ETH/yr "
+          f"at 100M staked")
+
+    from platforms.adversarial_econ.epbs_fork_choice import (
+        epbs_fork_choice_demo)
+    _fork = epbs_fork_choice_demo()
+    print(f"F5 round 125 (ePBS fork choice): late blocks "
+          f"reorged {_fork['late_blocks_reorged']}/"
+          f"{_fork['late_blocks']}")
+
 if __name__ == "__main__":
     main()
