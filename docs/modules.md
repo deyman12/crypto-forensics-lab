@@ -1341,6 +1341,16 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`multisig_coordination.py`** — multisig
   coordination (Round 134, F4): 2-of-3 quorum,
   untrusted coordinator.
+- **`seedless_onboarding.py`** — seedless onboarding
+  (Round 135, F4): enclave key, cloud + guardians.
+- **`social_login_wallets.py`** — social login
+  wallets (Round 135, F4): OIDC identity, stable
+  address.
+- **`gasless_ux.py`** — gasless UX (Round 135, F4):
+  paymaster sponsorship, token payment.
+- **`transaction_simulation.py`** — transaction
+  simulation (Round 135, F4): pre-sign outcome
+  preview, scam detection.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

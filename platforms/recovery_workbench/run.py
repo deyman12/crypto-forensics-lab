@@ -621,5 +621,31 @@ def main():
     print(f"F4 round 134 (multisig): quorum reached="
           f"{_ms['quorum_reached']}")
 
+    from platforms.recovery_workbench.seedless_onboarding import (
+        seedless_onboarding_demo)
+    _so = seedless_onboarding_demo()
+    print(f"F4 round 135 (seedless onboarding): "
+          f"{_so['onboarding_steps']} steps vs "
+          f"{_so['seed_phrase_steps']} with seed phrase")
+
+    from platforms.recovery_workbench.social_login_wallets import (
+        social_login_wallets_demo)
+    _sl = social_login_wallets_demo()
+    print(f"F4 round 135 (social login wallets): address "
+          f"stable={_sl['address_stable_per_identity']}")
+
+    from platforms.recovery_workbench.gasless_ux import (
+        gasless_ux_demo)
+    _gl = gasless_ux_demo()
+    print(f"F4 round 135 (gasless UX): user pays "
+          f"${_gl['user_pays_usd']} vs ${_gl['gas_cost_usd']} gas")
+
+    from platforms.recovery_workbench.transaction_simulation import (
+        transaction_simulation_demo)
+    _ts = transaction_simulation_demo()
+    print(f"F4 round 135 (tx simulation): "
+          f"{_ts['malicious_caught']}/"
+          f"{_ts['malicious_total']} malicious caught")
+
 if __name__ == "__main__":
     main()

@@ -1938,3 +1938,22 @@ the final transaction extracts. **Multisig
 coordination** (F4, `multisig_coordination.py`):
 2-of-3 quorum is reached with one party offline,
 and the coordinator cannot steal.
+
+## Round 135 — seedless onboarding, social login wallets, gasless UX, transaction simulation
+
+**Seedless onboarding** (F4, `seedless_onboarding.py`):
+the key is generated in-enclave and never shown;
+onboarding drops from 7 steps to 3, backed by a
+cloud share and 3 guardians. **Social login
+wallets** (F4, `social_login_wallets.py`): the
+address is derived from the OIDC identity and is
+stable per identity, but an issuer breach lets an
+attacker in, so a second recovery factor is
+required. **Gasless UX** (F4, `gasless_ux.py`): a
+transfer costs $1.26 in gas and the user pays
+$1.39 in tokens; the paymaster earns $3,780/month
+over 10,000 users, and the free tier blocks 889 of
+1,000 spam attempts. **Transaction simulation**
+(F4, `transaction_simulation.py`): all 10 malicious
+transactions in 100 are caught with zero false
+alarms, and unlimited approvals are flagged.

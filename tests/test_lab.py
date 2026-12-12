@@ -2899,6 +2899,30 @@ def test_flagship_round134():
     assert ms["quorum_with_one_party_offline"]
 
 
+def test_flagship_round135():
+    from platforms.recovery_workbench.seedless_onboarding import (
+        seedless_onboarding_demo)
+    so = seedless_onboarding_demo()
+    assert not so["seed_phrase_shown"]
+    assert so["recoverable"]
+    assert so["onboarding_steps"] < so["seed_phrase_steps"]
+    from platforms.recovery_workbench.social_login_wallets import (
+        social_login_wallets_demo)
+    sl = social_login_wallets_demo()
+    assert sl["address_stable_per_identity"]
+    assert sl["different_identity_different_address"]
+    from platforms.recovery_workbench.gasless_ux import (
+        gasless_ux_demo)
+    gl = gasless_ux_demo()
+    assert not gl["user_needs_eth"]
+    assert gl["monthly_profit_usd"] > 0
+    from platforms.recovery_workbench.transaction_simulation import (
+        transaction_simulation_demo)
+    ts = transaction_simulation_demo()
+    assert ts["malicious_caught"] == ts["malicious_total"]
+    assert ts["false_alarms"] == 0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3040,4 +3064,5 @@ if __name__ == "__main__":
     test_flagship_round132()
     test_flagship_round133()
     test_flagship_round134()
+    test_flagship_round135()
     print("all lab tests passed")
