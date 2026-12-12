@@ -2561,6 +2561,32 @@ def test_flagship_round119():
     assert intent["below_minimum_rejected"]
 
 
+def test_flagship_round120():
+    from platforms.adversarial_econ.cross_chain_messaging import (
+        cross_chain_demo)
+    cc = cross_chain_demo()
+    assert cc["message_delivered"]
+    assert cc["replay_rejected"]
+    assert cc["single_verifier_forgery_rejected"]
+    from platforms.adversarial_econ.bridge_security import (
+        bridge_security_demo)
+    bridge = bridge_security_demo()
+    assert bridge["honest_mint_ok"]
+    assert bridge["under_quorum_blocked"]
+    assert bridge["circuit_breaker_tripped"]
+    from platforms.adversarial_econ.light_client import (
+        light_client_demo)
+    lc = light_client_demo()
+    assert lc["tx_inclusion_proven"]
+    assert lc["fake_tx_rejected"]
+    assert lc["broken_link_rejected"]
+    from platforms.adversarial_econ.finality_gadget import (
+        finality_demo)
+    fin = finality_demo()
+    assert fin["epoch0_finalized"]
+    assert fin["conflicting_finalization_slashable"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2687,4 +2713,5 @@ if __name__ == "__main__":
     test_flagship_round117()
     test_flagship_round118()
     test_flagship_round119()
+    test_flagship_round120()
     print("all lab tests passed")

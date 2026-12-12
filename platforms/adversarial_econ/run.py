@@ -444,5 +444,33 @@ def main():
     print(f"F5 round 100 (real-time proving): cluster "
           f"meets slot, ~${_rt['daily_proving_cost_usd']}/day")
 
+    from platforms.adversarial_econ.cross_chain_messaging import (
+        cross_chain_demo)
+    _cc = cross_chain_demo()
+    print(f"F5 round 120 (cross-chain): delivered="
+          f"{_cc['message_delivered']}, replay rejected="
+          f"{_cc['replay_rejected']}")
+
+    from platforms.adversarial_econ.bridge_security import (
+        bridge_security_demo)
+    _bridge = bridge_security_demo()
+    print(f"F5 round 120 (bridge): quorum blocked="
+          f"{_bridge['under_quorum_blocked']}, breaker="
+          f"{_bridge['circuit_breaker_tripped']}")
+
+    from platforms.adversarial_econ.light_client import (
+        light_client_demo)
+    _lc = light_client_demo()
+    print(f"F5 round 120 (light client): inclusion="
+          f"{_lc['tx_inclusion_proven']}, headers="
+          f"{_lc['headers_verified']}")
+
+    from platforms.adversarial_econ.finality_gadget import (
+        finality_demo)
+    _fin = finality_demo()
+    print(f"F5 round 120 (finality): epoch0 finalized="
+          f"{_fin['epoch0_finalized']}, slashable="
+          f"{_fin['slashable_validators']}")
+
 if __name__ == "__main__":
     main()

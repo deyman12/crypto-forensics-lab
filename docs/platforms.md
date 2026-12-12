@@ -1667,3 +1667,18 @@ limit increases need a 2-day delay. **Intent swaps**
 (F1, `intent_swaps.py`): three solvers compete; the
 best bid settles at 4020 USDC against a 3900 minimum,
 below-minimum and expired intents are rejected.
+
+## Round 120 — cross-chain messaging, bridge security, light clients, finality gadgets
+
+**Cross-chain messaging** (F5,
+`cross_chain_messaging.py`): dual-verifier endpoint;
+messages deliver only with oracle and relayer
+agreement, replay rejected. **Bridge security** (F5,
+`bridge_security.py`): 6-of-9 validator quorum, hourly
+rate limit, circuit breaker on anomalous mint volume.
+**Light clients** (F5, `light_client.py`): SPV header
+chain verifies, Merkle inclusion proves a transaction,
+broken links and fraud roots are rejected.
+**Finality gadgets** (F5, `finality_gadget.py`):
+Casper FFG justification and finalization with 8-of-12
+attestations; conflicting finalization is slashable.

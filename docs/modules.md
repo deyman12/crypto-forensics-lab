@@ -1195,6 +1195,17 @@ saved share from 13.9% to 50.4%. Full write-up:
   increases.
 - **`intent_swaps.py`** — intent swaps (Round 119):
   solver auction, minimum-output settlement.
+- **`cross_chain_messaging.py`** — cross-chain
+  messaging (Round 120, F5): dual-verifier endpoint,
+  replay protection.
+- **`bridge_security.py`** — bridge security
+  (Round 120, F5): validator quorum, rate limits,
+  circuit breaker.
+- **`light_client.py`** — light clients (Round 120,
+  F5): SPV headers, Merkle inclusion, fraud detection.
+- **`finality_gadget.py`** — finality gadgets
+  (Round 120, F5): Casper FFG justification and
+  finalization, slashing.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
