@@ -1231,6 +1231,16 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 123, F5): threshold decryption after ordering.
 - **`mev_burn.py`** — MEV burn (Round 123, F5):
   burning builder bids, proposer income variance.
+- **`single_slot_finality.py`** — single-slot
+  finality (Round 99, deepened Round 124, F5):
+  latency and attestation load of one-slot finality.
+- **`proposer_timing_games.py`** — proposer timing
+  games (Round 124, F5): delay vs orphan equilibrium.
+- **`attestation_aggregation.py`** — attestation
+  aggregation (Round 124, F5): BLS compression ratios.
+- **`validator_economics.py`** — validator economics
+  (Round 124, F5): issuance curve, APR, solo
+  break-even.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

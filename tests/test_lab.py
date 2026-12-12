@@ -2652,6 +2652,28 @@ def test_flagship_round123():
     assert burn["total_burned_per_1000_slots"] > 100
 
 
+def test_flagship_round124():
+    from platforms.adversarial_econ.single_slot_finality import (
+        ssf_latency_demo)
+    ssf = ssf_latency_demo()
+    assert ssf["finality_speedup"] == 64
+    assert ssf["ssf_finality_seconds"] == 12
+    from platforms.adversarial_econ.proposer_timing_games import (
+        proposer_timing_demo)
+    timing = proposer_timing_demo()
+    assert 0 < timing["equilibrium_delay_seconds"] < 10
+    from platforms.adversarial_econ.attestation_aggregation import (
+        attestation_aggregation_demo)
+    agg = attestation_aggregation_demo()
+    assert agg["scenarios"][-1]["compression_ratio"] > 20
+    from platforms.adversarial_econ.validator_economics import (
+        validator_economics_demo)
+    econ = validator_economics_demo()
+    assert econ["solo_profitable"]
+    assert econ["scenarios"][0]["total_apr_pct"] > \
+        econ["scenarios"][-1]["total_apr_pct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2782,4 +2804,5 @@ if __name__ == "__main__":
     test_flagship_round121()
     test_flagship_round122()
     test_flagship_round123()
+    test_flagship_round124()
     print("all lab tests passed")

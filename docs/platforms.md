@@ -1731,3 +1731,22 @@ decryption succeeds in 100% of trials. **MEV burn**
 (F5, `mev_burn.py`): burning 268.72 per 1000 slots
 flattens proposer income variance to zero, value
 accruing to all holders via supply.
+
+## Round 124 — single-slot finality, proposer timing games, attestation aggregation, validator economics
+
+**Single-slot finality** (F5,
+`single_slot_finality.py`, deepened from Round 99):
+finality drops from about 13 minutes to 12 seconds,
+a 64x speedup, at the cost of 1,000,000 attestations
+per slot instead of 31,250. **Proposer timing games**
+(F5, `proposer_timing_games.py`): delaying a block
+raises MEV but also orphan risk; the equilibrium
+delay is 8 seconds with expected value 0.1835.
+**Attestation aggregation** (F5,
+`attestation_aggregation.py`): BLS aggregation
+compresses a slot's signatures 24x at 1M validators,
+from 2929.7 KB raw to 122.2 KB. **Validator
+economics** (F5, `validator_economics.py`): total APR
+falls from 6.69% at 10M staked to 3.62% at 60M; a
+solo 32 ETH validator earns about $4,314 per year
+against $600 costs at a $3,000 ETH price.

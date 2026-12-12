@@ -551,5 +551,32 @@ def main():
           f"{_burn['total_burned_per_1000_slots']} per 1000 "
           f"slots")
 
+    from platforms.adversarial_econ.single_slot_finality import (
+        ssf_latency_demo)
+    _ssf = ssf_latency_demo()
+    print(f"F5 round 124 (SSF): finality "
+          f"{_ssf['ssf_finality_seconds']}s vs "
+          f"{_ssf['current_finality_minutes']} min")
+
+    from platforms.adversarial_econ.proposer_timing_games import (
+        proposer_timing_demo)
+    _timing = proposer_timing_demo()
+    print(f"F5 round 124 (timing games): equilibrium "
+          f"{_timing['equilibrium_delay_seconds']}s")
+
+    from platforms.adversarial_econ.attestation_aggregation import (
+        attestation_aggregation_demo)
+    _agg = attestation_aggregation_demo()
+    print(f"F5 round 124 (attestation aggregation): "
+          f"{_agg['scenarios'][-1]['compression_ratio']}x at "
+          f"1M validators")
+
+    from platforms.adversarial_econ.validator_economics import (
+        validator_economics_demo)
+    _econ = validator_economics_demo()
+    print(f"F5 round 124 (validator economics): APR "
+          f"{_econ['scenarios'][1]['total_apr_pct']}% at 30M "
+          f"staked")
+
 if __name__ == "__main__":
     main()

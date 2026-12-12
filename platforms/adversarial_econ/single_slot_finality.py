@@ -26,3 +26,19 @@ def ssf_demo() -> dict:
         "finality_today_epochs": 2,
         "finality_ssf_slots": 1,
     }
+
+
+def ssf_latency_demo() -> dict:
+    """Latency comparison: 2-epoch finality vs SSF,
+    and the attestation load SSF demands."""
+    validators = 1_000_000
+    return {
+        "validators": validators,
+        "current_finality_minutes": 64 * 12 // 60,
+        "ssf_finality_seconds": 12,
+        "finality_speedup": 64,
+        "current_attestations_per_slot": validators // 32,
+        "ssf_attestations_per_slot": validators,
+        "ssf_attestation_bitfield_kb": validators // 8 // 1024,
+        "reorg_window_after_ssf": "zero slots",
+    }
