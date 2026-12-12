@@ -2461,6 +2461,29 @@ def test_flagship_round115():
     assert vss["reconstruction_correct"]
 
 
+def test_flagship_round116():
+    from platforms.signature_forensics.confidential_tx import (
+        confidential_tx_demo)
+    ct = confidential_tx_demo()
+    assert ct["balance_verifies"]
+    assert ct["range_proof_verifies"]
+    assert ct["inflation_breaks_balance"]
+    from platforms.signature_forensics.mimblewimble import (
+        mimblewimble_demo)
+    mw = mimblewimble_demo()
+    assert mw["tx1_valid"] and mw["tx2_valid"]
+    from platforms.signature_forensics.shielded_pool import (
+        shielded_pool_demo)
+    pool = shielded_pool_demo()
+    assert pool["spend_accepted"]
+    assert pool["double_spend_rejected"]
+    from platforms.signature_forensics.stealth_payments import (
+        stealth_demo)
+    stealth = stealth_demo()
+    assert stealth["recipient_controls_funds"]
+    assert stealth["payments_unlinkable"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2583,4 +2606,5 @@ if __name__ == "__main__":
     test_flagship_round113()
     test_flagship_round114()
     test_flagship_round115()
+    test_flagship_round116()
     print("all lab tests passed")

@@ -847,5 +847,33 @@ def main():
           f"{_vss['all_shares_verify']}, cheat caught="
           f"{_vss['cheating_dealer_caught']}")
 
+    from platforms.signature_forensics.confidential_tx import (
+        confidential_tx_demo)
+    _ct = confidential_tx_demo()
+    print(f"F1 round 116 (confidential tx): balance="
+          f"{_ct['balance_verifies']}, range proof="
+          f"{_ct['range_proof_verifies']}")
+
+    from platforms.signature_forensics.mimblewimble import (
+        mimblewimble_demo)
+    _mw = mimblewimble_demo()
+    print(f"F1 round 116 (Mimblewimble): cut-through "
+          f"{_mw['outputs_before_cut_through']} -> "
+          f"{_mw['outputs_after_cut_through']} outputs")
+
+    from platforms.signature_forensics.shielded_pool import (
+        shielded_pool_demo)
+    _pool = shielded_pool_demo()
+    print(f"F1 round 116 (shielded pool): spend="
+          f"{_pool['spend_accepted']}, double spend "
+          f"rejected={_pool['double_spend_rejected']}")
+
+    from platforms.signature_forensics.stealth_payments import (
+        stealth_demo)
+    _stealth = stealth_demo()
+    print(f"F1 round 116 (stealth): recipient controls="
+          f"{_stealth['recipient_controls_funds']}, view "
+          f"tag filter={_stealth['view_tag_filter_rate']}")
+
 if __name__ == "__main__":
     main()

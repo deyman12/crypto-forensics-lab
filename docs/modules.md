@@ -1159,6 +1159,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   Feldman dealing with complaints and disqualification.
 - **`pedersen_vss.py`** — VSS (Round 115): Pedersen
   hiding commitments, share verification.
+- **`confidential_tx.py`** — confidential transactions
+  (Round 116): Pedersen amounts, homomorphic balance,
+  bit-decomposition range proofs.
+- **`mimblewimble.py`** — Mimblewimble (Round 116):
+  kernel excess signatures and block cut-through.
+- **`shielded_pool.py`** — shielded pool (Round 116):
+  note commitments, nullifiers, Merkle membership.
+- **`stealth_payments.py`** — stealth addresses
+  (Round 116): dual-key one-time addresses, view tags.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

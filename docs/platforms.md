@@ -1601,3 +1601,21 @@ is consistent with the qualified contributions.
 **VSS** (F1, `pedersen_vss.py`): Pedersen commitments
 hide the secret while every share verifies and a
 cheating dealer is caught immediately.
+
+## Round 116 — confidential transactions, Mimblewimble, shielded pool, stealth payments
+
+**Confidential transactions** (F1,
+`confidential_tx.py`): amounts hidden in Pedersen
+commitments; balance verifies homomorphically, range
+proofs verify, inflation breaks the balance equation.
+**Mimblewimble** (F1, `mimblewimble.py`): kernel excess
+signatures validate both transactions; cut-through
+removes the intermediate output, leaving kernels and
+final outputs with no addresses or amounts on chain.
+**Shielded pool** (F1, `shielded_pool.py`): note spend
+accepted with Merkle membership and value balance;
+double-spend rejected by nullifier. **Stealth
+payments** (F1, `stealth_payments.py`): recipient
+finds and controls the one-time address, payments are
+unlinkable, view tags filter about 99.6% of foreign
+payments before full derivation.
