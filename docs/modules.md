@@ -1290,6 +1290,18 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`intent_centric_rollups.py`** — intent-centric
   rollups (Round 129, F5): solver competition, user
   outcomes.
+- **`account_abstraction_v2.py`** — account
+  abstraction v2 (Round 130, F4): EIP-7702 delegation,
+  EIP-7579 modules, batching.
+- **`paymaster_economics.py`** — paymaster economics
+  (Round 130, F4): sponsorship break-even, abuse
+  bound.
+- **`session_key_delegation.py`** — session key
+  delegation (Round 130, F4): narrowing scope,
+  revocation propagation.
+- **`social_recovery_v2.py`** — social recovery v2
+  (Round 130, F4): weighted guardians, timelock,
+  veto.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

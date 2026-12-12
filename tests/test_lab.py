@@ -2782,6 +2782,28 @@ def test_flagship_round129():
     assert intent["avg_intent_price_improvement_pct"] > 0
 
 
+def test_flagship_round130():
+    from platforms.recovery_workbench.account_abstraction_v2 import (
+        aa_v2_demo)
+    aa = aa_v2_demo()
+    assert aa["address_preserved_under_7702"]
+    assert aa["batching_gas_saved_pct"] > 50
+    from platforms.recovery_workbench.paymaster_economics import (
+        paymaster_economics_demo)
+    pm = paymaster_economics_demo()
+    assert pm["break_even_paying_share_pct"] == 30.0
+    from platforms.recovery_workbench.session_key_delegation import (
+        session_key_delegation_demo)
+    sk = session_key_delegation_demo()
+    assert sk["widening_blocked"]
+    assert sk["revocation_propagates"]
+    from platforms.recovery_workbench.social_recovery_v2 import (
+        social_recovery_v2_demo)
+    sr = social_recovery_v2_demo()
+    assert sr["honest_recovery_possible"]
+    assert sr["attacker_success_rate"] < 0.05
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2918,4 +2940,5 @@ if __name__ == "__main__":
     test_flagship_round127()
     test_flagship_round128()
     test_flagship_round129()
+    test_flagship_round130()
     print("all lab tests passed")

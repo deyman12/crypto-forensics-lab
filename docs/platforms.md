@@ -1842,3 +1842,25 @@ competing solvers improve user prices by 0.30% on
 average versus 0.50% slippage on direct
 transactions, with a 1.1% intent failure rate and no
 gas paid on failures.
+
+## Round 130 — account abstraction v2, paymaster economics, session key delegation, social recovery v2
+
+**Account abstraction v2** (F4,
+`account_abstraction_v2.py`): EIP-7702 keeps the EOA
+address while delegating to smart account code; a
+batch of 5 calls costs 41,000 gas versus 105,000
+separately, saving 61%; 7702 overhead is 5,000 gas
+versus 50,000 for ERC-4337. **Paymaster economics**
+(F4, `paymaster_economics.py`): sponsoring 10,000
+users costs $15,000 per month against $10,000
+revenue at a 20% paying share, losing $5,000; the
+break-even paying share is 30%. **Session key
+delegation** (F4, `session_key_delegation.py`): scope
+can only narrow down a delegation chain, caps and
+expiry are enforced, and revoking the parent revokes
+the child. **Social recovery v2** (F4,
+`social_recovery_v2.py`): weighted guardians (hardware
+counts double) with a 5-of-7 threshold and 72-hour
+timelock; an attacker compromising guardians at 20%
+each succeeds 1.22% of the time, while honest
+recovery reaches the threshold.

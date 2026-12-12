@@ -491,5 +491,30 @@ def main():
     print(f"F4 round 94 (light client): headers "
           f"verified, fork and weak committee rejected")
 
+    from platforms.recovery_workbench.account_abstraction_v2 import (
+        aa_v2_demo)
+    _aav2 = aa_v2_demo()
+    print(f"F4 round 130 (AA v2): batch saves "
+          f"{_aav2['batching_gas_saved_pct']}% gas")
+
+    from platforms.recovery_workbench.paymaster_economics import (
+        paymaster_economics_demo)
+    _pme = paymaster_economics_demo()
+    print(f"F4 round 130 (paymaster economics): break-even "
+          f"{_pme['break_even_paying_share_pct']}% paying share")
+
+    from platforms.recovery_workbench.session_key_delegation import (
+        session_key_delegation_demo)
+    _skd = session_key_delegation_demo()
+    print(f"F4 round 130 (session keys): widening blocked="
+          f"{_skd['widening_blocked']}, revocation propagates="
+          f"{_skd['revocation_propagates']}")
+
+    from platforms.recovery_workbench.social_recovery_v2 import (
+        social_recovery_v2_demo)
+    _srv2 = social_recovery_v2_demo()
+    print(f"F4 round 130 (social recovery v2): attacker "
+          f"success {_srv2['attacker_success_rate']}")
+
 if __name__ == "__main__":
     main()
