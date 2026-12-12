@@ -1652,3 +1652,18 @@ blocked, recovery executes after the delay.
 manufacturer certificate chain verifies, replay is
 rejected by the monotonic counter, unknown firmware
 is rejected.
+
+## Round 119 — account abstraction, session keys, spending limits, intent swaps
+
+**Account abstraction** (F1, `account_abstraction.py`):
+UserOperations validate and execute through an
+EntryPoint; replay rejected, paymaster sponsorship
+works, balance only charged for self-paid operations.
+**Session keys** (F1, `session_keys.py`): scoped keys
+enforce target, selector, cap, expiry and revocation.
+**Spending limits** (F1, `spending_limits.py`):
+rolling 24-hour limits block over-limit spends;
+limit increases need a 2-day delay. **Intent swaps**
+(F1, `intent_swaps.py`): three solvers compete; the
+best bid settles at 4020 USDC against a 3900 minimum,
+below-minimum and expired intents are rejected.

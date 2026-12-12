@@ -1185,6 +1185,16 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`hw_attestation.py`** — hardware attestation
   (Round 118): manufacturer cert chain, firmware
   policy, monotonic counter.
+- **`account_abstraction.py`** — account abstraction
+  (Round 119): ERC-4337 UserOperations, EntryPoint,
+  paymaster sponsorship.
+- **`session_keys.py`** — session keys (Round 119):
+  scoped, capped, expiring, revocable authority.
+- **`spending_limits.py`** — spending limits
+  (Round 119): rolling daily windows, delayed
+  increases.
+- **`intent_swaps.py`** — intent swaps (Round 119):
+  solver auction, minimum-output settlement.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

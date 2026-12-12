@@ -927,5 +927,32 @@ def main():
           f"{_hw['genuine_device_attests']}, replay "
           f"rejected={_hw['replay_rejected']}")
 
+    from platforms.signature_forensics.account_abstraction import (
+        account_abstraction_demo)
+    _aa = account_abstraction_demo()
+    print(f"F1 round 119 (account abstraction): userop "
+          f"executed={_aa['userop_executed']}, replay "
+          f"rejected={_aa['replay_rejected']}")
+
+    from platforms.signature_forensics.session_keys import (
+        session_keys_demo)
+    _sess = session_keys_demo()
+    print(f"F1 round 119 (session keys): cap enforced="
+          f"{_sess['cap_enforced']}, revocation="
+          f"{_sess['revocation_enforced']}")
+
+    from platforms.signature_forensics.spending_limits import (
+        spending_limits_demo)
+    _lim = spending_limits_demo()
+    print(f"F1 round 119 (spending limits): over-limit "
+          f"blocked={_lim['over_limit_blocked']}")
+
+    from platforms.signature_forensics.intent_swaps import (
+        intent_swaps_demo)
+    _intent = intent_swaps_demo()
+    print(f"F1 round 119 (intent swaps): settled="
+          f"{_intent['settled']}, output="
+          f"{_intent['output_usdc']} USDC")
+
 if __name__ == "__main__":
     main()

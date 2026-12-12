@@ -2535,6 +2535,32 @@ def test_flagship_round118():
     assert hw["unknown_firmware_rejected"]
 
 
+def test_flagship_round119():
+    from platforms.signature_forensics.account_abstraction import (
+        account_abstraction_demo)
+    aa = account_abstraction_demo()
+    assert aa["userop_executed"]
+    assert aa["replay_rejected"]
+    assert aa["paymaster_sponsored_executes"]
+    from platforms.signature_forensics.session_keys import (
+        session_keys_demo)
+    sess = session_keys_demo()
+    assert sess["in_scope_use_ok"]
+    assert sess["cap_enforced"]
+    assert sess["revocation_enforced"]
+    from platforms.signature_forensics.spending_limits import (
+        spending_limits_demo)
+    lim = spending_limits_demo()
+    assert lim["over_limit_blocked"]
+    assert lim["increase_applies_after_delay"]
+    from platforms.signature_forensics.intent_swaps import (
+        intent_swaps_demo)
+    intent = intent_swaps_demo()
+    assert intent["settled"]
+    assert intent["output_usdc"] >= intent["user_guarantee_min_buy"]
+    assert intent["below_minimum_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2660,4 +2686,5 @@ if __name__ == "__main__":
     test_flagship_round116()
     test_flagship_round117()
     test_flagship_round118()
+    test_flagship_round119()
     print("all lab tests passed")
