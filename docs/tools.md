@@ -6,7 +6,7 @@ title: Production Tools Catalog
 # Production Tools Catalog
 
 The lab's experiments graduate into standalone production tools:
-29 small, offline, standard-library-only Python packages, each
+53 small, offline, standard-library-only Python packages, each
 with its own repository, tests, CI, and release. Nothing here
 touches the network, and every tool that handles secrets reads
 them with hidden input and never stores them.
@@ -121,6 +121,81 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[Merkle Tree](https://github.com/deyman12/merkle-tree)** —
   Merkle root, inclusion proofs, and verification; single
   or double SHA256.
+
+
+## Wallet operations
+
+- **[Address Validator](https://github.com/deyman12/address-validator)** —
+  Validate and classify addresses across chains, with
+  checksum verification wherever the format carries one.
+- **[Tx Decoder](https://github.com/deyman12/tx-decoder)** —
+  Decode a raw Bitcoin transaction into readable JSON.
+- **[Descriptor Addresses](https://github.com/deyman12/descriptor-addresses)** —
+  Derive watch-only addresses from pkh/wpkh/sh(wpkh)/tr
+  descriptors.
+- **[Multisig Address](https://github.com/deyman12/multisig-address)** —
+  m-of-n multisig script plus P2SH and P2WSH addresses.
+- **[Coin Selection](https://github.com/deyman12/coin-selection)** —
+  Fee-aware UTXO selection, changeless exact match first.
+- **[Diceware Generator](https://github.com/deyman12/diceware-generator)** —
+  Passphrases with exact entropy accounting, 11 bits
+  per word.
+
+## Threshold and advanced signing
+
+- **[MuSig2 Coordinator](https://github.com/deyman12/musig2-coordinator)** —
+  BIP327 key aggregation and n-of-n signing sessions.
+- **[FROST Dealer](https://github.com/deyman12/frost-dealer)** —
+  k-of-n threshold Schnorr with Feldman share checks.
+- **[Adaptor Swap](https://github.com/deyman12/adaptor-swap)** —
+  Adaptor pre-sign, complete, and extract for atomic
+  swaps.
+- **[DLC Oracle](https://github.com/deyman12/dlc-oracle)** —
+  Oracle announcement and attestation for discreet log
+  contracts.
+- **[VRF Tool](https://github.com/deyman12/vrf-tool)** —
+  Verifiable random function prove and verify.
+- **[Pedersen Commit](https://github.com/deyman12/pedersen-commit)** —
+  Homomorphic commitments with opening proofs.
+
+## Other chains
+
+- **[Cardano Address](https://github.com/deyman12/cardano-address)** —
+  Shelley base, enterprise, and reward addresses.
+- **[XRP Toolkit](https://github.com/deyman12/xrp-toolkit)** —
+  Classic addresses and family seeds.
+- **[Cosmos Toolkit](https://github.com/deyman12/cosmos-toolkit)** —
+  Account addresses across Cosmos chain prefixes.
+- **[Tron Toolkit](https://github.com/deyman12/tron-toolkit)** —
+  Tron address derivation and validation.
+- **[Zcash Transparent](https://github.com/deyman12/zcash-transparent)** —
+  Transparent addresses and the Sapling key hierarchy.
+- **[Lightning Keys](https://github.com/deyman12/lightning-keys)** —
+  BOLT3 commitment and revocation key derivation.
+
+## Forensics and utilities
+
+- **[Entropy Auditor](https://github.com/deyman12/entropy-auditor)** —
+  Monobit, chi-square, runs, and entropy statistics for
+  RNG samples.
+- **[Nonce Bias Detector](https://github.com/deyman12/nonce-bias-detector)** —
+  Screen signature sets for nonce reuse and bias.
+- **[Puzzle Calculator](https://github.com/deyman12/puzzle-calculator)** —
+  Bitcoin Puzzle interval sizes, scan times, economics.
+- **[Hash Toolkit](https://github.com/deyman12/hash-toolkit)** —
+  SHA-2, SHA-3, Keccak-256, Blake2, Hash160.
+- **[Base Converter](https://github.com/deyman12/base-converter)** —
+  Hex, base64, base58check, and bech32 conversion with
+  checksum verification.
+- **[TOTP Tool](https://github.com/deyman12/totp-tool)** —
+  RFC 6238 two-factor codes: generate, verify, provision.
+
+## Desktop GUI
+
+- **[Crypto Tools GUI](https://github.com/deyman12/crypto-tools-gui)** —
+  All 53 tools in one offline desktop window: searchable
+  sidebar by category, masked secret fields, and the same
+  commands the CLIs run.
 
 ## How these relate to the lab
 

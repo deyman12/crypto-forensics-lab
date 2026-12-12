@@ -72,7 +72,7 @@ experiment page with its numbers.
 ## Production tools
 
 Experiments that proved themselves graduate into standalone
-offline tools — 29 so far, covering wallet recovery, address
+offline tools — 53 so far, covering wallet recovery, address
 derivation, transaction signing, inspection, and encryption.
 The full catalog lives on the documentation site:
 [Production Tools Catalog](https://deyman12.github.io/crypto-forensics-lab/tools.html).

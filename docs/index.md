@@ -49,7 +49,7 @@ synthetically, offline, and with measured numbers.
   </a>
   <a class="card" href="tools.html">
     <span class="card-title">Production Tools</span>
-    <span class="card-desc">29 standalone offline tools graduated from the lab: recovery, signing, inspection, encryption.</span>
+    <span class="card-desc">53 standalone offline tools graduated from the lab: recovery, signing, inspection, encryption.</span>
   </a>
   <a class="card" href="limitations.html">
     <span class="card-title">Limitations &amp; Scope</span>
