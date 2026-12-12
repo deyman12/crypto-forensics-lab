@@ -2394,6 +2394,25 @@ def test_flagship_round112():
     assert anon["exit_sees_destination"]
 
 
+def test_flagship_round113():
+    from platforms.signature_forensics.lattice_signature import (
+        lattice_signature_demo)
+    lat = lattice_signature_demo()
+    assert lat["signature_valid"]
+    assert lat["tampered_signature_rejected"]
+    from platforms.signature_forensics.code_based_kem import (
+        code_based_kem_demo)
+    assert code_based_kem_demo()["shared_secret_matches"]
+    from platforms.signature_forensics.isogeny_kem import (
+        isogeny_demo)
+    assert isogeny_demo()["shared_secret_matches"]
+    from platforms.signature_forensics.xmss_signatures import (
+        xmss_demo)
+    xmss = xmss_demo()
+    assert xmss["signature_valid"]
+    assert xmss["wrong_message_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2513,4 +2532,5 @@ if __name__ == "__main__":
     test_flagship_round110()
     test_flagship_round111()
     test_flagship_round112()
+    test_flagship_round113()
     print("all lab tests passed")

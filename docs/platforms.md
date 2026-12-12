@@ -1550,3 +1550,20 @@ correct record without revealing the index.
 three-hop layered circuit delivers the payload; the
 guard never sees the destination, the exit never sees
 the client.
+
+## Round 113 — lattice signatures, code-based KEM, CSIDH, XMSS
+
+**Lattice signature** (F1, `lattice_signature.py`):
+module-lattice Fiat-Shamir with aborts in the
+Dilithium family; valid signatures verify, tampering
+and wrong messages are rejected. **Code-based KEM**
+(F1, `code_based_kem.py`): QC-MDPC encapsulation with
+bit-flipping decapsulation recovers the shared secret
+with a 160-byte public key at toy size. **CSIDH** (F1,
+`isogeny_kem.py`): commutative isogeny group action
+over p=419 with degrees 3, 5, 7; both parties derive
+the same shared curve, no auxiliary points published.
+**XMSS** (F1, `xmss_signatures.py`): stateful
+hash-based signatures verify; leaf reuse leaks extra
+chain values on most chains, showing why state
+management is critical.

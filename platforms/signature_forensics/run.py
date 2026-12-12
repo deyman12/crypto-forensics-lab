@@ -766,5 +766,32 @@ def main():
           f"{_anon['payload_delivered']}, guard sees "
           f"destination={_anon['guard_sees_destination']}")
 
+    from platforms.signature_forensics.lattice_signature import (
+        lattice_signature_demo)
+    _lat = lattice_signature_demo()
+    print(f"F1 round 113 (lattice signature): valid="
+          f"{_lat['signature_valid']}, attempts="
+          f"{_lat['signing_attempts_with_aborts']}")
+
+    from platforms.signature_forensics.code_based_kem import (
+        code_based_kem_demo)
+    _code = code_based_kem_demo()
+    print(f"F1 round 113 (code-based KEM): shared secret "
+          f"matches={_code['shared_secret_matches']}")
+
+    from platforms.signature_forensics.isogeny_kem import (
+        isogeny_demo)
+    _iso = isogeny_demo()
+    print(f"F1 round 113 (CSIDH): shared secret matches="
+          f"{_iso['shared_secret_matches']}")
+
+    from platforms.signature_forensics.xmss_signatures import (
+        xmss_demo)
+    _xmss = xmss_demo()
+    print(f"F1 round 113 (XMSS): valid="
+          f"{_xmss['signature_valid']}, reuse leaks "
+          f"{_xmss['chains_leaking_extra_values_on_reuse']} "
+          f"chains")
+
 if __name__ == "__main__":
     main()

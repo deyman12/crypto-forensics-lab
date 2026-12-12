@@ -1132,6 +1132,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   single-server Paillier PIR.
 - **`anonymous_routing.py`** — anonymous routing
   (Round 112): Tor-style layered circuit encryption.
+- **`lattice_signature.py`** — lattice signature
+  (Round 113): module-lattice Fiat-Shamir with aborts.
+- **`code_based_kem.py`** — code-based KEM (Round 113):
+  QC-MDPC key exchange with bit-flipping decoding.
+- **`isogeny_kem.py`** — CSIDH (Round 113): commutative
+  isogeny group action at toy size.
+- **`xmss_signatures.py`** — XMSS (Round 113): stateful
+  hash-based Merkle signatures, reuse danger.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
