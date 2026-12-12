@@ -1068,6 +1068,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   arithmetic, G1/G2, Fp12 tower, Miller loop, Tate pairing.
 - **`bulletproofs.py`** — Bulletproofs (Round 101):
   inner-product argument and logarithmic range proof.
+- **`groth16.py`** — Groth16 (Round 102): trusted setup,
+  QAP, prove and pairing verification over BLS12-381.
+- **`wesolowski_vdf.py`** — Wesolowski VDF (Round 102):
+  sequential squarings in an RSA group, fast proof.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

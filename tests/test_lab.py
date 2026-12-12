@@ -2180,6 +2180,20 @@ def test_flagship_round101():
     assert range_verify(range_prove(255, n=8))
 
 
+def test_flagship_round102():
+    from platforms.signature_forensics.groth16 import (
+        groth16_demo)
+    g16 = groth16_demo()
+    assert g16["proof_valid"]
+    assert g16["wrong_public_input_rejected"]
+    from platforms.signature_forensics.wesolowski_vdf import (
+        wesolowski_demo)
+    vdf = wesolowski_demo()
+    assert vdf["proof_valid"]
+    assert vdf["tampered_proof_rejected"]
+    assert vdf["verify_seconds"] < vdf["eval_seconds"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2288,4 +2302,5 @@ if __name__ == "__main__":
     test_flagship_round99()
     test_flagship_round100()
     test_flagship_round101()
+    test_flagship_round102()
     print("all lab tests passed")

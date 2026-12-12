@@ -1370,3 +1370,17 @@ al. inner-product argument and range proof over
 secp256k1; a 16-bit range proof carries 13 group
 elements, verifies for in-range values including the
 0 and 255 edges at 8 bits, and rejects tampering.
+
+## Round 102 — Groth16 zk-SNARK, Wesolowski VDF
+
+**Groth16** (F1, `groth16.py`): full trusted setup,
+QAP reduction, proving and pairing verification over
+the Round 101 BLS12-381 implementation. Circuit
+x^3 + x + 5 = out with out public; proof is three
+group elements, verifies for the true output and
+rejects a wrong public input. **Wesolowski VDF** (F1,
+`wesolowski_vdf.py`): 50,000 sequential squarings in
+a 1024-bit RSA group evaluate in about half a second
+and verify in about 13 milliseconds; tampered proofs
+rejected. Demo modulus factorization is known to the
+setup, unlike production ceremonies.

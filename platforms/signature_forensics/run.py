@@ -578,5 +578,18 @@ def main():
           f"proof valid={_bp['value_in_range_proven']}, "
           f"{_bp['group_elements_in_proof']} group elements")
 
+    from platforms.signature_forensics.groth16 import (
+        groth16_demo)
+    _g16 = groth16_demo()
+    print(f"F1 round 102 (Groth16): x^3+x+5=35 proven, "
+          f"valid={_g16['proof_valid']}")
+
+    from platforms.signature_forensics.wesolowski_vdf import (
+        wesolowski_demo)
+    _vdf = wesolowski_demo()
+    print(f"F1 round 102 (Wesolowski VDF): "
+          f"{_vdf['sequential_squarings']} squarings, "
+          f"verify {_vdf['verify_seconds']}s")
+
 if __name__ == "__main__":
     main()

@@ -340,6 +340,18 @@ def pairing(p_g1, q_g2):
     return fp12_pow(f, exponent)
 
 
+def pairing_product(pairs) -> object:
+    """Product of pairings e(P_i, Q_i) with one shared
+    final exponentiation."""
+    f = FP12.one
+    for p_g1, q_g2 in pairs:
+        p12 = (fp12_from_int(p_g1[0]),
+               fp12_from_int(p_g1[1]))
+        f = fp12_mul(f, miller(twist_to_fp12(q_g2), p12))
+    exponent = (P_FIELD ** 12 - 1) // R_ORDER
+    return fp12_pow(f, exponent)
+
+
 def bls12_381_demo() -> dict:
     import time
     start = time.time()
