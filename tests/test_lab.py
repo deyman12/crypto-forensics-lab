@@ -2242,6 +2242,20 @@ def test_flagship_round105():
     assert sd["reconstructed"]["country"] == "XX"
 
 
+def test_flagship_round106():
+    from platforms.signature_forensics.threshold_ecdsa import (
+        threshold_ecdsa_demo)
+    te = threshold_ecdsa_demo()
+    assert te["signature_valid"]
+    assert te["wrong_message_rejected"]
+    from platforms.signature_forensics.opaque_pake import (
+        opaque_demo)
+    op = opaque_demo()
+    assert op["login_succeeds"]
+    assert op["wrong_password_rejected"]
+    assert op["unknown_user_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2354,4 +2368,5 @@ if __name__ == "__main__":
     test_flagship_round103()
     test_flagship_round104()
     test_flagship_round105()
+    test_flagship_round106()
     print("all lab tests passed")

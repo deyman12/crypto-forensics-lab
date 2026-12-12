@@ -1428,3 +1428,17 @@ over salted claim hashes; presenting two of five
 claims reconstructs exactly those plus the issuer,
 undisclosed claims stay absent, forged disclosures
 are rejected.
+
+## Round 106 — threshold ECDSA, OPAQUE PAKE
+
+**Threshold ECDSA** (F1, `threshold_ecdsa.py`): 2-of-2
+signing where neither party learns the key or nonce;
+multiplicative-to-additive conversion over Paillier
+handles the k^-1 * x product. Signature verifies as
+ordinary ECDSA. Honest-but-curious model - production
+GG18/CGGMP zero-knowledge range proofs are omitted.
+**OPAQUE** (F1, `opaque_pake.py`): OPRF-blinded
+password registration and login; the server stores
+only an encrypted envelope, wrong passwords and
+unknown users are rejected, and a 3DH exchange
+produces the session key.

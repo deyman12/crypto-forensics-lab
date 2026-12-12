@@ -623,5 +623,18 @@ def main():
           f"disclosed, undisclosed absent="
           f"{_sd['undisclosed_absent']}")
 
+    from platforms.signature_forensics.threshold_ecdsa import (
+        threshold_ecdsa_demo)
+    _te = threshold_ecdsa_demo()
+    print(f"F1 round 106 (threshold ECDSA): 2-of-2 "
+          f"valid={_te['signature_valid']}")
+
+    from platforms.signature_forensics.opaque_pake import (
+        opaque_demo)
+    _op = opaque_demo()
+    print(f"F1 round 106 (OPAQUE): login="
+          f"{_op['login_succeeds']}, wrong password "
+          f"rejected={_op['wrong_password_rejected']}")
+
 if __name__ == "__main__":
     main()

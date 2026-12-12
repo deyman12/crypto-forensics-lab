@@ -1084,6 +1084,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   multi-message signing, unlinkable selective disclosure.
 - **`sd_jwt.py`** — SD-JWT (Round 105): salted-hash claim
   disclosures over ES256, subset presentation.
+- **`threshold_ecdsa.py`** — threshold ECDSA (Round 106):
+  2-of-2 GG18-style MtA over Paillier.
+- **`opaque_pake.py`** — OPAQUE (Round 106): OPRF-blinded
+  password login, envelope, 3DH session key.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
