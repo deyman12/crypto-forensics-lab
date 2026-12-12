@@ -606,5 +606,36 @@ def main():
           f"reorged {_fork['late_blocks_reorged']}/"
           f"{_fork['late_blocks']}")
 
+    from platforms.adversarial_econ.execution_tickets import (
+        execution_tickets_demo)
+    _et = execution_tickets_demo()
+    print(f"F5 round 126 (execution tickets): protocol "
+          f"{_et['protocol_revenue_per_1000_slots']} per 1000 "
+          f"slots, revenue variance "
+          f"{_et['ticket_revenue_variance']}")
+
+    from platforms.adversarial_econ.mev_smoothing_pools import (
+        mev_smoothing_pools_demo)
+    _pool = mev_smoothing_pools_demo()
+    print(f"F5 round 126 (MEV smoothing): solo variance "
+          f"{_pool['solo_income_variance']} vs pooled "
+          f"{_pool['pooled_income_variance']}")
+
+    from platforms.adversarial_econ.validator_set_caps import (
+        validator_set_caps_demo)
+    _caps = validator_set_caps_demo()
+    print(f"F5 round 126 (validator caps): queue "
+          f"{_caps['queue_days_for_50000_new_validators']} "
+          f"days, consolidation "
+          f"{_caps['consolidation_factor']}x at 2048 ETH")
+
+    from platforms.adversarial_econ.solo_staking_ux import (
+        solo_staking_ux_demo)
+    _ux = solo_staking_ux_demo()
+    print(f"F5 round 126 (solo UX): DVT downtime "
+          f"{_ux['configurations']['dvt_4_of_7']['downtime_days_per_year']} "
+          f"days/yr vs solo "
+          f"{_ux['configurations']['solo']['downtime_days_per_year']}")
+
 if __name__ == "__main__":
     main()

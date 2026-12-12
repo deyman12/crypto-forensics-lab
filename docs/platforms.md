@@ -1768,3 +1768,22 @@ there from 1.64% to 0.90%. **ePBS fork choice** (F5,
 `epbs_fork_choice.py`): all 11 late payloads in 1000
 slots were reorged for missing the PTC threshold,
 while all 989 timely blocks survived.
+
+## Round 126 — execution tickets, MEV smoothing pools, validator set caps, solo staking UX
+
+**Execution tickets** (F5, `execution_tickets.py`):
+tickets average 0.2669 per slot and earn the
+protocol 266.88 per 1000 slots; ticket revenue
+variance is 0.0008 versus 0.0175 for raw MEV, about
+22x smoother. **MEV smoothing pools** (F5,
+`mev_smoothing_pools.py`): solo income variance is
+8.27 across 100 validators, pooled income variance
+is zero at a 2% fee. **Validator set caps** (F5,
+`validator_set_caps.py`): 50,000 new validators
+queue 27.8 days at 8-per-epoch churn; raising the
+minimum to 2048 ETH consolidates 1,000,000
+validators into 15,625. **Solo staking UX** (F5,
+`solo_staking_ux.py`): solo setup takes 14 steps
+versus 2 pooled and 6 with DVT; DVT cuts expected
+downtime from 0.61 to 0.06 days per year and
+slashing risk from 0.20% to 0.05%.

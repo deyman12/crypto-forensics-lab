@@ -1253,6 +1253,15 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`epbs_fork_choice.py`** — ePBS fork choice
   (Round 125, F5): PTC timeliness, reorg of late
   payloads.
+- **`execution_tickets.py`** — execution tickets
+  (Round 126, F5): ticket price discovery, protocol
+  revenue smoothing.
+- **`mev_smoothing_pools.py`** — MEV smoothing pools
+  (Round 126, F5): pooled vs solo income variance.
+- **`validator_set_caps.py`** — validator set caps
+  (Round 126, F5): churn queue, consolidation factor.
+- **`solo_staking_ux.py`** — solo staking UX
+  (Round 126, F5): setup burden, downtime, DVT.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

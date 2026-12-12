@@ -2697,6 +2697,30 @@ def test_flagship_round125():
         fork["timely_blocks"]
 
 
+def test_flagship_round126():
+    from platforms.adversarial_econ.execution_tickets import (
+        execution_tickets_demo)
+    et = execution_tickets_demo()
+    assert et["ticket_revenue_variance"] < \
+        et["proposer_mev_variance"]
+    assert et["protocol_revenue_per_1000_slots"] > 100
+    from platforms.adversarial_econ.mev_smoothing_pools import (
+        mev_smoothing_pools_demo)
+    pool = mev_smoothing_pools_demo()
+    assert pool["pooled_income_variance"] == 0.0
+    assert pool["solo_income_variance"] > 1.0
+    from platforms.adversarial_econ.validator_set_caps import (
+        validator_set_caps_demo)
+    caps = validator_set_caps_demo()
+    assert caps["consolidation_factor"] == 64
+    from platforms.adversarial_econ.solo_staking_ux import (
+        solo_staking_ux_demo)
+    ux = solo_staking_ux_demo()
+    assert ux["configurations"]["dvt_4_of_7"][
+        "downtime_days_per_year"] < ux["configurations"][
+            "solo"]["downtime_days_per_year"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2829,4 +2853,5 @@ if __name__ == "__main__":
     test_flagship_round123()
     test_flagship_round124()
     test_flagship_round125()
+    test_flagship_round126()
     print("all lab tests passed")
