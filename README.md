@@ -25,12 +25,12 @@ This lab rebuilds every one of those failure modes —
 17 experiments and 5 flagship research platforms on a shared
 core. No real funds, no real wallets, no network access.
 
-One hundred and eleven deepening rounds later, the scope is wider than
+One hundred and twelve deepening rounds later, the scope is wider than
 Bitcoin: the platforms now cover signature schemes and
 threshold cryptography, zero-knowledge proofs, post-quantum
 and homomorphic encryption, privacy protocols, rollup and
 data-availability design, MEV and governance economics, and
-the wallet formats of a dozen chains — 310 modules, each with
+the wallet formats of a dozen chains — 314 modules, each with
 a runnable demo and a test. The Bitcoin wallet-forensics core
 remains the foundation everything else grew from.
 

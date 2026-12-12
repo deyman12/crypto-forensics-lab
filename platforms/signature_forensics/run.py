@@ -738,5 +738,33 @@ def main():
     print(f"F1 round 111 (garbled RAM): ORAM shapes "
           f"identical={_gr['access_shapes_identical']}")
 
+    from platforms.signature_forensics.snark_folding import (
+        folding_demo)
+    _fold = folding_demo()
+    print(f"F1 round 112 (folding): "
+          f"{_fold['steps_folded']} steps folded, valid="
+          f"{_fold['folded_instance_valid']}")
+
+    from platforms.signature_forensics.mpc_in_head import (
+        mpc_in_head_demo)
+    _mpch = mpc_in_head_demo()
+    print(f"F1 round 112 (MPC-in-head): honest "
+          f"{_mpch['honest_accepted']}/"
+          f"{_mpch['repetitions']} accepted")
+
+    from platforms.signature_forensics.pir import pir_demo
+    _pir = pir_demo()
+    print(f"F1 round 112 (PIR): two-server="
+          f"{_pir['two_server_record_correct']}, "
+          f"single-server="
+          f"{_pir['single_server_record_correct']}")
+
+    from platforms.signature_forensics.anonymous_routing import (
+        anonymous_routing_demo)
+    _anon = anonymous_routing_demo()
+    print(f"F1 round 112 (anonymous routing): delivered="
+          f"{_anon['payload_delivered']}, guard sees "
+          f"destination={_anon['guard_sees_destination']}")
+
 if __name__ == "__main__":
     main()

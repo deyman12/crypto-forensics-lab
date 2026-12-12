@@ -2370,6 +2370,30 @@ def test_flagship_round111():
     assert gr["garbled_and_correct"]
 
 
+def test_flagship_round112():
+    from platforms.signature_forensics.snark_folding import (
+        folding_demo)
+    fold = folding_demo()
+    assert fold["folded_instance_valid"]
+    assert fold["tampered_step_rejected"]
+    from platforms.signature_forensics.mpc_in_head import (
+        mpc_in_head_demo)
+    mpch = mpc_in_head_demo()
+    assert mpch["honest_accepted"] == mpch["repetitions"]
+    assert mpch["tampered_view_rejected"] == \
+        mpch["forgery_trials"]
+    from platforms.signature_forensics.pir import pir_demo
+    pir = pir_demo()
+    assert pir["two_server_record_correct"]
+    assert pir["single_server_record_correct"]
+    from platforms.signature_forensics.anonymous_routing import (
+        anonymous_routing_demo)
+    anon = anonymous_routing_demo()
+    assert anon["payload_delivered"]
+    assert not anon["guard_sees_destination"]
+    assert anon["exit_sees_destination"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2488,4 +2512,5 @@ if __name__ == "__main__":
     test_flagship_round109()
     test_flagship_round110()
     test_flagship_round111()
+    test_flagship_round112()
     print("all lab tests passed")

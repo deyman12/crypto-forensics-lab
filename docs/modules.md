@@ -1124,6 +1124,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   policy encryption over BLS12-381 pairings.
 - **`garbled_ram.py`** — garbled RAM (Round 111): Path
   ORAM plus free-XOR garbled AND gate.
+- **`snark_folding.py`** — folding (Round 112): Nova-style
+  relaxed R1CS folding for IVC.
+- **`mpc_in_head.py`** — MPC-in-the-head (Round 112):
+  ZKBoo-style view commitments and opening.
+- **`pir.py`** — PIR (Round 112): two-server XOR PIR and
+  single-server Paillier PIR.
+- **`anonymous_routing.py`** — anonymous routing
+  (Round 112): Tor-style layered circuit encryption.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

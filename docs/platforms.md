@@ -1534,3 +1534,19 @@ rejected. **Garbled RAM** (F1, `garbled_ram.py`):
 Path ORAM reads correctly with identical access
 shapes for every block, and the free-XOR garbled AND
 gate evaluates correctly on all inputs.
+
+## Round 112 — SNARK folding, MPC-in-the-head, PIR, anonymous routing
+
+**Folding** (F1, `snark_folding.py`): 16 relaxed R1CS
+instances fold into one valid instance with constant
+proof size; a tampered step folds to an invalid
+instance. **MPC-in-the-head** (F1, `mpc_in_head.py`):
+ZKBoo-style proof of x*y=z; honest prover accepted
+40/40, tampered views rejected 60/60, soundness error
+1/3 per round. **PIR** (F1, `pir.py`): two-server XOR
+PIR and single-server Paillier PIR both retrieve the
+correct record without revealing the index.
+**Anonymous routing** (F1, `anonymous_routing.py`):
+three-hop layered circuit delivers the payload; the
+guard never sees the destination, the exit never sees
+the client.
