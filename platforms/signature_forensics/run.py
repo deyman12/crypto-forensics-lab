@@ -822,5 +822,30 @@ def main():
           f"PoP blocks="
           f"{not _agg['rogue_proof_of_possession_valid']}")
 
+    from platforms.signature_forensics.threshold_pq_decryption import (
+        threshold_pq_demo)
+    _tpq = threshold_pq_demo()
+    print(f"F1 round 115 (threshold PQ): quorum decrypts="
+          f"{_tpq['quorum_decrypts']}")
+
+    from platforms.signature_forensics.proactive_refresh import (
+        proactive_demo)
+    _pro = proactive_demo()
+    print(f"F1 round 115 (proactive): mixed epoch fails="
+          f"{_pro['mixed_epoch_reconstruction_fails']}")
+
+    from platforms.signature_forensics.pedersen_dkg import (
+        dkg_demo)
+    _dkg = dkg_demo()
+    print(f"F1 round 115 (DKG): cheater disqualified="
+          f"{_dkg['cheating_dealer_disqualified']}")
+
+    from platforms.signature_forensics.pedersen_vss import (
+        vss_demo)
+    _vss = vss_demo()
+    print(f"F1 round 115 (VSS): shares verify="
+          f"{_vss['all_shares_verify']}, cheat caught="
+          f"{_vss['cheating_dealer_caught']}")
+
 if __name__ == "__main__":
     main()

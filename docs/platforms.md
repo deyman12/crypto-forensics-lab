@@ -1585,3 +1585,19 @@ signatures** (F1, `aggregate_rogue_key.py`): BLS
 aggregation over BLS12-381 verifies; the rogue-key
 forgery verifies without proof of possession and is
 blocked by it.
+
+## Round 115 — threshold PQ decryption, proactive sharing, DKG, VSS
+
+**Threshold PQ** (F1, `threshold_pq_decryption.py`):
+LWE secret Shamir-shared over Z_3329; any 3 of 5
+partial decryptions combine to the plaintext, the
+secret is never reconstructed. **Proactive sharing**
+(F1, `proactive_refresh.py`): epoch refresh keeps the
+same secret under fresh shares; mixing shares across
+epochs reconstructs garbage. **DKG** (F1,
+`pedersen_dkg.py`): five dealers, one cheating;
+complaints disqualify the cheater and the group key
+is consistent with the qualified contributions.
+**VSS** (F1, `pedersen_vss.py`): Pedersen commitments
+hide the secret while every share verifies and a
+cheating dealer is caught immediately.

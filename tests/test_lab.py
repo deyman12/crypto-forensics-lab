@@ -2437,6 +2437,30 @@ def test_flagship_round114():
     assert not agg["rogue_proof_of_possession_valid"]
 
 
+def test_flagship_round115():
+    from platforms.signature_forensics.threshold_pq_decryption import (
+        threshold_pq_demo)
+    tpq = threshold_pq_demo()
+    assert tpq["quorum_decrypts"]
+    assert tpq["different_quorum_decrypts"]
+    from platforms.signature_forensics.proactive_refresh import (
+        proactive_demo)
+    pro = proactive_demo()
+    assert pro["epoch2_reconstructs"]
+    assert pro["mixed_epoch_reconstruction_fails"]
+    from platforms.signature_forensics.pedersen_dkg import (
+        dkg_demo)
+    dkg = dkg_demo()
+    assert dkg["cheating_dealer_disqualified"]
+    assert dkg["group_key_consistent"]
+    from platforms.signature_forensics.pedersen_vss import (
+        vss_demo)
+    vss = vss_demo()
+    assert vss["all_shares_verify"]
+    assert vss["cheating_dealer_caught"]
+    assert vss["reconstruction_correct"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2558,4 +2582,5 @@ if __name__ == "__main__":
     test_flagship_round112()
     test_flagship_round113()
     test_flagship_round114()
+    test_flagship_round115()
     print("all lab tests passed")

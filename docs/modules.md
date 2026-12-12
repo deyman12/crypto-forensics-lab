@@ -1149,6 +1149,16 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 114): OR-proof anonymity plus opener tracing.
 - **`aggregate_rogue_key.py`** — aggregate signatures
   (Round 114): BLS aggregation, rogue-key attack, PoP.
+- **`threshold_pq_decryption.py`** — threshold PQ
+  (Round 115): Shamir-shared LWE secret, partial
+  decryptions combined by Lagrange weights.
+- **`proactive_refresh.py`** — proactive sharing
+  (Round 115): epoch share refresh against mobile
+  adversaries.
+- **`pedersen_dkg.py`** — DKG (Round 115): joint
+  Feldman dealing with complaints and disqualification.
+- **`pedersen_vss.py`** — VSS (Round 115): Pedersen
+  hiding commitments, share verification.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
