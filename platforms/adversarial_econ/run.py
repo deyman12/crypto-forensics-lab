@@ -663,5 +663,34 @@ def main():
           f"{_dac['dac_collusion_probability']:.1e} vs DAS "
           f"{_dac['das_failure_probability']:.1e}")
 
+    from platforms.adversarial_econ.zkevm_proving import (
+        zkevm_proving_demo)
+    _zk = zkevm_proving_demo()
+    print(f"F5 round 128 (zkEVM): type 1 "
+          f"{_zk['proving_by_type']['type_1_ethereum_equivalent']['proving_time_seconds']}s "
+          f"vs type 4 "
+          f"{_zk['proving_by_type']['type_4_custom_vm']['proving_time_seconds']}s")
+
+    from platforms.adversarial_econ.validity_rollups import (
+        validity_rollups_demo)
+    _vr = validity_rollups_demo()
+    print(f"F5 round 128 (validity rollups): finality "
+          f"{_vr['finality_speedup']}x faster, "
+          f"${_vr['validity_cost_per_tx_usd']}/tx")
+
+    from platforms.adversarial_econ.shared_sequencing import (
+        shared_sequencing_demo)
+    _ss = shared_sequencing_demo()
+    print(f"F5 round 128 (shared sequencing): downtime "
+          f"{_ss['shared_downtime_slots_per_1000']} vs solo "
+          f"{_ss['solo_downtime_slots_per_1000']} slots")
+
+    from platforms.adversarial_econ.cross_rollup_atomicity import (
+        cross_rollup_atomicity_demo)
+    _atom = cross_rollup_atomicity_demo()
+    print(f"F5 round 128 (atomicity): shared sequencer "
+          f"failure {_atom['shared_sequencer_failure_rate']} "
+          f"vs HTLC {_atom['htlc_failure_rate']}")
+
 if __name__ == "__main__":
     main()

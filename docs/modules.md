@@ -1271,6 +1271,15 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`data_availability_committees.py`** — data
   availability committees (Round 127, F5): DAC
   collusion vs DAS, hybrid.
+- **`zkevm_proving.py`** — zkEVM proving (Round 128,
+  F5): circuit types, proving time and cost.
+- **`validity_rollups.py`** — validity rollups
+  (Round 128, F5): finality and cost vs optimistic.
+- **`shared_sequencing.py`** — shared sequencing
+  (Round 128, F5): one sequencer, many rollups.
+- **`cross_rollup_atomicity.py`** — cross-rollup
+  atomicity (Round 128, F5): HTLC vs shared
+  sequencer vs conditional settlement.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -1804,3 +1804,21 @@ data per transaction. **DACs** (F5,
 `data_availability_committees.py`): a 7-of-10 DAC
 colludes with probability 9.1e-6, DAS fails with
 probability 9.3e-10, and the hybrid fails at 8.5e-15.
+
+## Round 128 — zkEVM proving, validity rollups, shared sequencing, cross-rollup atomicity
+
+**zkEVM proving** (F5, `zkevm_proving.py`): a 15M-gas
+block takes 1800s to prove as Type 1 and 150s as
+Type 4, a 12x spread, costing $90 versus $7.50.
+**Validity rollups** (F5, `validity_rollups.py`):
+finality in 12 minutes versus 7 days optimistic,
+840x faster, at $0.05 per transaction with the
+prover taking 99.9% of batch cost. **Shared
+sequencing** (F5, `shared_sequencing.py`): a shared
+sequencer is down 4 slots per 1000 versus 34 for
+solo sequencers, and enables atomic cross-rollup
+transactions. **Cross-rollup atomicity** (F5,
+`cross_rollup_atomicity.py`): shared-sequencer
+atomicity fails 0.4% of the time versus 6.0% for
+HTLCs and 2.1% for conditional settlement, and
+settles in 12 seconds versus 30 minutes.

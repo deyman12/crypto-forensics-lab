@@ -2742,6 +2742,27 @@ def test_flagship_round127():
         dac["dac_collusion_probability"]
 
 
+def test_flagship_round128():
+    from platforms.adversarial_econ.zkevm_proving import (
+        zkevm_proving_demo)
+    zk = zkevm_proving_demo()
+    assert zk["fastest_vs_slowest"] == 12.0
+    from platforms.adversarial_econ.validity_rollups import (
+        validity_rollups_demo)
+    vr = validity_rollups_demo()
+    assert vr["finality_speedup"] == 840
+    assert vr["prover_cost_share_pct"] > 90
+    from platforms.adversarial_econ.shared_sequencing import (
+        shared_sequencing_demo)
+    ss = shared_sequencing_demo()
+    assert ss["atomic_cross_rollup_possible"]
+    from platforms.adversarial_econ.cross_rollup_atomicity import (
+        cross_rollup_atomicity_demo)
+    atom = cross_rollup_atomicity_demo()
+    assert atom["shared_sequencer_failure_rate"] < \
+        atom["htlc_failure_rate"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2876,4 +2897,5 @@ if __name__ == "__main__":
     test_flagship_round125()
     test_flagship_round126()
     test_flagship_round127()
+    test_flagship_round128()
     print("all lab tests passed")
