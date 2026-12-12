@@ -1351,6 +1351,14 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`transaction_simulation.py`** — transaction
   simulation (Round 135, F4): pre-sign outcome
   preview, scam detection.
+- **`cross_chain_wallets.py`** — cross-chain wallets
+  (Round 136, F4): BIP44 multi-chain derivation.
+- **`bridging_ux.py`** — bridging UX (Round 136, F4):
+  lock/mint fees, finality, refund path.
+- **`chain_abstraction.py`** — chain abstraction
+  (Round 136, F4): one intent, solver competition.
+- **`unified_balances.py`** — unified balances
+  (Round 136, F4): portfolio view, dust, pricing.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -647,5 +647,31 @@ def main():
           f"{_ts['malicious_caught']}/"
           f"{_ts['malicious_total']} malicious caught")
 
+    from platforms.recovery_workbench.cross_chain_wallets import (
+        cross_chain_wallets_demo)
+    _ccw = cross_chain_wallets_demo()
+    print(f"F4 round 136 (cross-chain wallets): "
+          f"{len(_ccw['chains'])} chains, deterministic="
+          f"{_ccw['derivation_deterministic']}")
+
+    from platforms.recovery_workbench.bridging_ux import (
+        bridging_ux_demo)
+    _br = bridging_ux_demo()
+    print(f"F4 round 136 (bridging UX): "
+          f"{_br['bridges_succeeded']}/100 succeeded, "
+          f"{_br['bridges_stuck']} stuck")
+
+    from platforms.recovery_workbench.chain_abstraction import (
+        chain_abstraction_demo)
+    _ca = chain_abstraction_demo()
+    print(f"F4 round 136 (chain abstraction): settled on "
+          f"{_ca['settled_on']} at ${_ca['settlement_cost_usd']}")
+
+    from platforms.recovery_workbench.unified_balances import (
+        unified_balances_demo)
+    _ub = unified_balances_demo()
+    print(f"F4 round 136 (unified balances): total "
+          f"${_ub['total_usd']} across {_ub['chains']} chains")
+
 if __name__ == "__main__":
     main()

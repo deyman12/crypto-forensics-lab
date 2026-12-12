@@ -1957,3 +1957,20 @@ over 10,000 users, and the free tier blocks 889 of
 (F4, `transaction_simulation.py`): all 10 malicious
 transactions in 100 are caught with zero false
 alarms, and unlimited approvals are flagged.
+
+## Round 136 — cross-chain wallets, bridging UX, chain abstraction, unified balances
+
+**Cross-chain wallets** (F4,
+`cross_chain_wallets.py`): one seed derives
+deterministic addresses for Bitcoin, Ethereum,
+Solana, and Cosmos via BIP44 paths. **Bridging UX**
+(F4, `bridging_ux.py`): moving 1,000 USDC costs
+$5.00 (0.5%) and takes 14 minutes; 98 of 100
+bridges succeed, 1 refunds, 1 gets stuck. **Chain
+abstraction** (F4, `chain_abstraction.py`): a 10
+USDC intent settles on Arbitrum at $0.43, saving
+$0.89 against the worst bid, with 99 of 100 intents
+settling. **Unified balances** (F4,
+`unified_balances.py`): $9,450.50 across 4 chains,
+with 1 dust position worth $0.50 and 1 stale price
+feed.

@@ -2923,6 +2923,29 @@ def test_flagship_round135():
     assert ts["false_alarms"] == 0
 
 
+def test_flagship_round136():
+    from platforms.recovery_workbench.cross_chain_wallets import (
+        cross_chain_wallets_demo)
+    ccw = cross_chain_wallets_demo()
+    assert ccw["derivation_deterministic"]
+    assert ccw["different_seed_different_address"]
+    from platforms.recovery_workbench.bridging_ux import (
+        bridging_ux_demo)
+    br = bridging_ux_demo()
+    assert br["refund_path_exists"]
+    assert br["bridges_succeeded"] >= 90
+    from platforms.recovery_workbench.chain_abstraction import (
+        chain_abstraction_demo)
+    ca = chain_abstraction_demo()
+    assert ca["settled_on"] == "arbitrum"
+    assert ca["user_signs_once"]
+    from platforms.recovery_workbench.unified_balances import (
+        unified_balances_demo)
+    ub = unified_balances_demo()
+    assert ub["total_usd"] == 9450.5
+    assert ub["dust_positions"] == 1
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3065,4 +3088,5 @@ if __name__ == "__main__":
     test_flagship_round133()
     test_flagship_round134()
     test_flagship_round135()
+    test_flagship_round136()
     print("all lab tests passed")
