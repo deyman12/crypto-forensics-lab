@@ -1635,3 +1635,20 @@ reveals the witness and yields a valid signature.
 **Key rotation** (F1, `key_rotation.py`): 3-of-5
 reshared to 2-of-4 with the same secret and public
 key; old and new shares are incompatible.
+
+## Round 118 — ZK login, passkey recovery, social recovery, hardware attestation
+
+**ZK login** (F1, `zk_login.py`): JWT signature
+verified for real; address derived from issuer,
+subject and salt so the chain never sees the identity.
+**Passkey recovery** (F1, `passkey_recovery.py`):
+WebAuthn PRF output encrypts the seed backup; the
+owning passkey recovers it, another passkey cannot.
+**Social recovery** (F1, `social_recovery.py`):
+3-of-5 guardians, 100-block delay, owner veto;
+insufficient approvals and early execution are
+blocked, recovery executes after the delay.
+**Hardware attestation** (F1, `hw_attestation.py`):
+manufacturer certificate chain verifies, replay is
+rejected by the monotonic counter, unknown firmware
+is rejected.

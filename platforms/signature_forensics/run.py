@@ -900,5 +900,32 @@ def main():
           f"{_rot['same_secret_after_rotation']}, public "
           f"unchanged={_rot['public_key_unchanged']}")
 
+    from platforms.signature_forensics.zk_login import (
+        zk_login_demo)
+    _zklogin = zk_login_demo()
+    print(f"F1 round 118 (ZK login): JWT valid="
+          f"{_zklogin['jwt_signature_valid']}")
+
+    from platforms.signature_forensics.passkey_recovery import (
+        passkey_recovery_demo)
+    _passkey = passkey_recovery_demo()
+    print(f"F1 round 118 (passkey recovery): seed "
+          f"recovered={_passkey['seed_recovered']}")
+
+    from platforms.signature_forensics.social_recovery import (
+        social_recovery_demo)
+    _social = social_recovery_demo()
+    print(f"F1 round 118 (social recovery): executes "
+          f"after delay="
+          f"{_social['recovery_executes_after_delay']}, "
+          f"veto works={_social['owner_veto_blocks_attack']}")
+
+    from platforms.signature_forensics.hw_attestation import (
+        hw_attestation_demo)
+    _hw = hw_attestation_demo()
+    print(f"F1 round 118 (HW attestation): genuine="
+          f"{_hw['genuine_device_attests']}, replay "
+          f"rejected={_hw['replay_rejected']}")
+
 if __name__ == "__main__":
     main()

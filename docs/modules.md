@@ -1176,6 +1176,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 117): lattice pre-signature, witness reveal.
 - **`key_rotation.py`** — key rotation (Round 117):
   resharing to a new committee, same public key.
+- **`zk_login.py`** — ZK login (Round 118): JWT-based
+  identity, salted address derivation, proof binding.
+- **`passkey_recovery.py`** — passkey recovery
+  (Round 118): WebAuthn PRF-encrypted seed backup.
+- **`social_recovery.py`** — social recovery
+  (Round 118): guardian threshold, delay, owner veto.
+- **`hw_attestation.py`** — hardware attestation
+  (Round 118): manufacturer cert chain, firmware
+  policy, monotonic counter.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -2510,6 +2510,31 @@ def test_flagship_round117():
     assert rot["old_new_shares_incompatible"]
 
 
+def test_flagship_round118():
+    from platforms.signature_forensics.zk_login import (
+        zk_login_demo)
+    zklogin = zk_login_demo()
+    assert zklogin["jwt_signature_valid"]
+    assert zklogin["salt_changes_address"]
+    from platforms.signature_forensics.passkey_recovery import (
+        passkey_recovery_demo)
+    passkey = passkey_recovery_demo()
+    assert passkey["seed_recovered"]
+    assert passkey["other_passkey_cannot_recover"]
+    from platforms.signature_forensics.social_recovery import (
+        social_recovery_demo)
+    social = social_recovery_demo()
+    assert social["recovery_executes_after_delay"]
+    assert social["owner_veto_blocks_attack"]
+    assert social["delay_enforced"]
+    from platforms.signature_forensics.hw_attestation import (
+        hw_attestation_demo)
+    hw = hw_attestation_demo()
+    assert hw["genuine_device_attests"]
+    assert hw["replay_rejected"]
+    assert hw["unknown_firmware_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2634,4 +2659,5 @@ if __name__ == "__main__":
     test_flagship_round115()
     test_flagship_round116()
     test_flagship_round117()
+    test_flagship_round118()
     print("all lab tests passed")
