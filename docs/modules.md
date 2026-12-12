@@ -1437,6 +1437,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 145, F4): FIFO/LIFO gains, swaps.
 - **`portfolio_rebalancing.py`** — portfolio
   rebalancing (Round 145, F4): drift, thresholds.
+- **`wallet_notifications.py`** — wallet
+  notifications (Round 146, F4): channels, spam.
+- **`price_alerts.py`** — price alerts
+  (Round 146, F4): thresholds, fatigue.
+- **`gas_optimization.py`** — gas optimization
+  (Round 146, F4): EIP-1559, timing.
+- **`transaction_batching.py`** — transaction
+  batching (Round 146, F4): gas, atomicity.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

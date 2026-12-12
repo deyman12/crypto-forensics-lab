@@ -2140,3 +2140,20 @@ with 14 taxable swaps. **Portfolio rebalancing**
 (F4, `portfolio_rebalancing.py`): ETH drifted to
 62% against a 50% target, so rebalancing sells
 $12,000 of ETH to buy $2,000 BTC and $10,000 USDC.
+
+## Round 146 — wallet notifications, price alerts, gas optimization, transaction batching
+
+**Wallet notifications** (F4,
+`wallet_notifications.py`): of 100 weekly events,
+47 are spam and filtered, 53 delivered - 12 by
+push and 41 by email. **Price alerts** (F4,
+`price_alerts.py`): price sits above the $2,900
+threshold for 13 of 100 hours, with nine 10%
+moves in 24 hours; 20 alerts are read 15% of the
+time versus 85% for 3 alerts. **Gas optimization**
+(F4, `gas_optimization.py`): peak base fee 73.9
+gwei versus 10.6 off-peak, saving 85.7% on a
+21,000-gas transfer. **Transaction batching** (F4,
+`transaction_batching.py`): five calls cost
+355,000 gas separately and 271,000 batched, saving
+23.7%, with one signature instead of five.

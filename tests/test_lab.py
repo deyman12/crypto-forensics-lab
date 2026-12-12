@@ -3161,6 +3161,29 @@ def test_flagship_round145():
     assert pr["trades_usd"]["ETH"] == -12000.0
 
 
+def test_flagship_round146():
+    from platforms.recovery_workbench.wallet_notifications import (
+        wallet_notifications_demo)
+    wn = wallet_notifications_demo()
+    assert wn["spam_never_notified"]
+    assert wn["delivered"] == 100 - wn["spam_filtered"]
+    from platforms.recovery_workbench.price_alerts import (
+        price_alerts_demo)
+    pa = price_alerts_demo()
+    assert pa["read_rate_few"] > pa["read_rate_many"]
+    assert pa["hours_above_threshold"] > 0
+    from platforms.recovery_workbench.gas_optimization import (
+        gas_optimization_demo)
+    go = gas_optimization_demo()
+    assert go["savings_percent"] > 50
+    assert go["off_peak_cost_eth"] < go["peak_cost_eth"]
+    from platforms.recovery_workbench.transaction_batching import (
+        transaction_batching_demo)
+    tb = transaction_batching_demo()
+    assert tb["savings_percent"] == 23.7
+    assert tb["batch_reverts_on_bad_call"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3313,4 +3336,5 @@ if __name__ == "__main__":
     test_flagship_round143()
     test_flagship_round144()
     test_flagship_round145()
+    test_flagship_round146()
     print("all lab tests passed")

@@ -902,5 +902,29 @@ def main():
     print(f"F4 round 145 (rebalancing): needs rebalance="
           f"{_pr['needs_rebalance']}")
 
+    from platforms.recovery_workbench.wallet_notifications import (
+        wallet_notifications_demo)
+    _wn = wallet_notifications_demo()
+    print(f"F4 round 146 (wallet notifications): "
+          f"{_wn['spam_filtered']}/100 spam filtered")
+
+    from platforms.recovery_workbench.price_alerts import (
+        price_alerts_demo)
+    _pa = price_alerts_demo()
+    print(f"F4 round 146 (price alerts): "
+          f"{_pa['hours_above_threshold']}h above threshold")
+
+    from platforms.recovery_workbench.gas_optimization import (
+        gas_optimization_demo)
+    _go = gas_optimization_demo()
+    print(f"F4 round 146 (gas optimization): "
+          f"{_go['savings_percent']}% peak-to-off-peak saving")
+
+    from platforms.recovery_workbench.transaction_batching import (
+        transaction_batching_demo)
+    _tb = transaction_batching_demo()
+    print(f"F4 round 146 (transaction batching): "
+          f"{_tb['savings_percent']}% gas saved")
+
 if __name__ == "__main__":
     main()
