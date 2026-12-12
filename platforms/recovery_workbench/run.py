@@ -516,5 +516,31 @@ def main():
     print(f"F4 round 130 (social recovery v2): attacker "
           f"success {_srv2['attacker_success_rate']}")
 
+    from platforms.recovery_workbench.passkey_wallets import (
+        passkey_wallets_demo)
+    _pk = passkey_wallets_demo()
+    print(f"F4 round 131 (passkey wallets): assertion "
+          f"valid={_pk['assertion_valid']}, seed needed="
+          f"{_pk['seed_phrase_needed']}")
+
+    from platforms.recovery_workbench.webauthn_recovery import (
+        webauthn_recovery_demo)
+    _wr = webauthn_recovery_demo()
+    print(f"F4 round 131 (WebAuthn recovery): backup ok="
+          f"{_wr['recovery_with_backup_ok']}")
+
+    from platforms.recovery_workbench.biometric_signing import (
+        biometric_signing_demo)
+    _bio = biometric_signing_demo()
+    print(f"F4 round 131 (biometric signing): "
+          f"{_bio['session_biometric_prompts']} prompts per 100 "
+          f"txs vs {_bio['per_tx_biometric_prompts']} per-tx")
+
+    from platforms.recovery_workbench.device_bound_keys import (
+        device_bound_keys_demo)
+    _dbk = device_bound_keys_demo()
+    print(f"F4 round 131 (device-bound keys): export "
+          f"refused={_dbk['export_refused']}")
+
 if __name__ == "__main__":
     main()

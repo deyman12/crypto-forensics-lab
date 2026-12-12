@@ -2804,6 +2804,29 @@ def test_flagship_round130():
     assert sr["attacker_success_rate"] < 0.05
 
 
+def test_flagship_round131():
+    from platforms.recovery_workbench.passkey_wallets import (
+        passkey_wallets_demo)
+    pk = passkey_wallets_demo()
+    assert pk["assertion_valid"]
+    assert pk["tampered_challenge_rejected"]
+    from platforms.recovery_workbench.webauthn_recovery import (
+        webauthn_recovery_demo)
+    wr = webauthn_recovery_demo()
+    assert wr["recovery_with_backup_ok"]
+    assert wr["stranger_key_rejected"]
+    from platforms.recovery_workbench.biometric_signing import (
+        biometric_signing_demo)
+    bio = biometric_signing_demo()
+    assert bio["session_biometric_prompts"] < \
+        bio["per_tx_biometric_prompts"]
+    from platforms.recovery_workbench.device_bound_keys import (
+        device_bound_keys_demo)
+    dbk = device_bound_keys_demo()
+    assert dbk["export_refused"]
+    assert dbk["attestation_valid"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2941,4 +2964,5 @@ if __name__ == "__main__":
     test_flagship_round128()
     test_flagship_round129()
     test_flagship_round130()
+    test_flagship_round131()
     print("all lab tests passed")

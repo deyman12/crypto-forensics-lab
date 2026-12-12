@@ -1302,6 +1302,17 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`social_recovery_v2.py`** — social recovery v2
   (Round 130, F4): weighted guardians, timelock,
   veto.
+- **`p256.py`** — P-256 ECDSA (Round 131, F4):
+  secp256r1 arithmetic and verification for passkeys.
+- **`passkey_wallets.py`** — passkey wallets
+  (Round 131, F4): WebAuthn P-256 registration and
+  assertions.
+- **`webauthn_recovery.py`** — WebAuthn recovery
+  (Round 131, F4): backup authenticator recovery.
+- **`biometric_signing.py`** — biometric signing
+  (Round 131, F4): per-tx vs session policies.
+- **`device_bound_keys.py`** — device-bound keys
+  (Round 131, F4): non-exportable keys, attestation.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

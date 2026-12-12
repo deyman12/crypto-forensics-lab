@@ -1864,3 +1864,22 @@ counts double) with a 5-of-7 threshold and 72-hour
 timelock; an attacker compromising guardians at 20%
 each succeeds 1.22% of the time, while honest
 recovery reaches the threshold.
+
+## Round 131 — passkey wallets, WebAuthn recovery, biometric signing, device-bound keys
+
+**Passkey wallets** (F4, `passkey_wallets.py`, with
+`p256.py`): real P-256 ECDSA registration and
+assertion; tampered challenges and other devices
+are rejected, and no seed phrase is needed.
+**WebAuthn recovery** (F4, `webauthn_recovery.py`):
+a backup authenticator recovers the account behind
+a 24-hour timelock; a stranger's key cannot trigger
+it. **Biometric signing** (F4,
+`biometric_signing.py`): per-transaction biometrics
+need 100 prompts per 100 transactions with 6 false
+rejects, while session policy needs 10 prompts and
+blocks 12 transactions over a $100 cap. **Device-
+bound keys** (F4, `device_bound_keys.py`): keys are
+non-exportable with valid enclave attestation;
+migration is re-registration, recovery is the backup
+passkey.
