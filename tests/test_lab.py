@@ -2271,6 +2271,31 @@ def test_flagship_round107():
     assert pq["tampered_kem_key_differs"]
 
 
+def test_flagship_round108():
+    from platforms.signature_forensics.zk_email import (
+        zk_email_demo)
+    zk = zk_email_demo()
+    assert zk["dkim_signature_valid"]
+    assert zk["zk_claim_proof_valid"]
+    assert zk["forged_claim_rejected"]
+    from platforms.signature_forensics.tls_notary import (
+        tls_notary_demo)
+    tls = tls_notary_demo()
+    assert tls["disclosure_valid"]
+    assert tls["forged_chunk_rejected"]
+    from platforms.signature_forensics.sphinx_mixnet import (
+        sphinx_demo)
+    sph = sphinx_demo()
+    assert sph["message_delivered"]
+    assert sph["replay_rejected"]
+    from platforms.signature_forensics.drand_beacon import (
+        drand_demo)
+    dr = drand_demo()
+    assert dr["beacon_valid"]
+    assert dr["wrong_round_rejected"]
+    assert dr["quorums_agree"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2385,4 +2410,5 @@ if __name__ == "__main__":
     test_flagship_round105()
     test_flagship_round106()
     test_flagship_round107()
+    test_flagship_round108()
     print("all lab tests passed")

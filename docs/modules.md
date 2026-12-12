@@ -1092,6 +1092,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   ratchet tree, path updates, member removal.
 - **`pqxdh.py`** — PQXDH (Round 107): X3DH plus ML-KEM
   shared secret in the session key.
+- **`zk_email.py`** — ZK Email (Round 108): DKIM RSA
+  signatures with Guillou-Quisquater claim proofs.
+- **`tls_notary.py`** — TLSNotary (Round 108): shared MAC
+  key, Merkle-committed transcript, redacted disclosure.
+- **`sphinx_mixnet.py`** — Sphinx (Round 108): layered
+  mix routing, per-hop integrity, replay tags.
+- **`drand_beacon.py`** — drand beacon (Round 108):
+  threshold BLS partial signatures, Lagrange combine.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

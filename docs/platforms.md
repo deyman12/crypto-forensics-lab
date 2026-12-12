@@ -1457,3 +1457,23 @@ plus an ML-KEM encapsulation mixed into the session
 key; both sides derive the same key, the first
 message decrypts, and a tampered KEM ciphertext
 yields a different key.
+
+## Round 108 — ZK Email, TLSNotary, Sphinx, drand
+
+**ZK Email** (F1, `zk_email.py`): DKIM-style RSA
+signing of canonicalized headers plus a
+Guillou-Quisquater zero-knowledge proof of signature
+possession bound to a disclosed claim; the SNARK
+claim-to-headers binding is modeled and disclosed.
+**TLSNotary** (F1, `tls_notary.py`): client and notary
+share the record MAC key, the transcript is
+Merkle-committed and attested, and a single chunk
+discloses with proof while forged chunks are
+rejected. **Sphinx** (F1, `sphinx_mixnet.py`): three
+mix hops each learn only the next hop, the message
+delivers intact, and replayed packets are dropped.
+**drand** (F1, `drand_beacon.py`): 3-of-5 threshold
+BLS partial signatures combine by Lagrange
+interpolation into a beacon signature that verifies
+by pairing; different quorums produce the identical
+signature, wrong rounds are rejected.

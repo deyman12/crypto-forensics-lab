@@ -649,5 +649,30 @@ def main():
     print(f"F1 round 107 (PQXDH): session keys match="
           f"{_pq['session_keys_match']}")
 
+    from platforms.signature_forensics.zk_email import (
+        zk_email_demo)
+    _zk = zk_email_demo()
+    print(f"F1 round 108 (ZK Email): claim proof "
+          f"valid={_zk['zk_claim_proof_valid']}")
+
+    from platforms.signature_forensics.tls_notary import (
+        tls_notary_demo)
+    _tls = tls_notary_demo()
+    print(f"F1 round 108 (TLSNotary): disclosure "
+          f"valid={_tls['disclosure_valid']}")
+
+    from platforms.signature_forensics.sphinx_mixnet import (
+        sphinx_demo)
+    _sph = sphinx_demo()
+    print(f"F1 round 108 (Sphinx): delivered="
+          f"{_sph['message_delivered']}, replay "
+          f"rejected={_sph['replay_rejected']}")
+
+    from platforms.signature_forensics.drand_beacon import (
+        drand_demo)
+    _dr = drand_demo()
+    print(f"F1 round 108 (drand): 3-of-5 beacon "
+          f"valid={_dr['beacon_valid']}")
+
 if __name__ == "__main__":
     main()
