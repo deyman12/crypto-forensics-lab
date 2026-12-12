@@ -522,5 +522,34 @@ def main():
     print(f"F5 round 122 (Verkle): opening valid="
           f"{_verkle['single_opening_valid']}")
 
+    from platforms.adversarial_econ.enshrined_pbs import (
+        enshrined_pbs_demo)
+    _epbs = enshrined_pbs_demo()
+    print(f"F5 round 123 (ePBS): PTC timely "
+          f"{_epbs['epbs_ptc_timely_slots']}/"
+          f"{_epbs['slots']}")
+
+    from platforms.adversarial_econ.inclusion_lists import (
+        inclusion_delay_demo)
+    _il = inclusion_delay_demo()
+    print(f"F5 round 123 (inclusion lists): max delay "
+          f"{_il['max_delay_slots_with_inclusion_list']} slot "
+          f"vs {_il['max_delay_slots_no_inclusion_list']} "
+          f"without")
+
+    from platforms.adversarial_econ.encrypted_mempool import (
+        encrypted_mempool_demo)
+    _em = encrypted_mempool_demo()
+    print(f"F5 round 123 (encrypted mempool): decryption "
+          f"{_em['decryption_success_rate']}, sandwich "
+          f"{_em['sandwich_possible']}")
+
+    from platforms.adversarial_econ.mev_burn import (
+        mev_burn_demo)
+    _burn = mev_burn_demo()
+    print(f"F5 round 123 (MEV burn): burned "
+          f"{_burn['total_burned_per_1000_slots']} per 1000 "
+          f"slots")
+
 if __name__ == "__main__":
     main()

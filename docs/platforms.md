@@ -1714,3 +1714,20 @@ shrinks from 1142.6 KB (MPT) to 205.3 KB (Verkle).
 **Verkle trees** (F5, `verkle_trees.py`): 256-ary tree
 with elliptic-curve commitments; openings verify and
 tampering is rejected (teaching model, not IPA/KZG).
+
+## Round 123 — enshrined PBS, inclusion lists, encrypted mempool, MEV burn
+
+**Enshrined PBS** (F5, `enshrined_pbs.py`): no trusted
+relay; PTC of 128 attests payload timeliness, 975 of
+1000 slots timely, 25 late payloads penalized, builder
+payment enforced in-protocol. **Inclusion lists** (F5,
+`inclusion_lists.py`, deepened from Round 96):
+targeted transaction delay averages 0.67 slots and
+peaks at 5 without lists, versus 0.41 average and a
+hard 1-slot maximum with lists. **Encrypted mempool**
+(F5, `encrypted_mempool.py`): contents invisible
+before ordering, sandwich impossible, 8-of-12
+decryption succeeds in 100% of trials. **MEV burn**
+(F5, `mev_burn.py`): burning 268.72 per 1000 slots
+flattens proposer income variance to zero, value
+accruing to all holders via supply.

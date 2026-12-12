@@ -33,3 +33,34 @@ def inclusion_demo() -> dict:
         "censoring_block_invalid": not censoring,
         "full_block_excused": full_block,
     }
+
+
+def inclusion_delay_demo() -> dict:
+    """Delay simulation: targeted transaction under a
+    40% censoring builder share, with and without
+    inclusion lists."""
+    import random
+    rng = random.Random(20261212)
+    slots = 1000
+    censoring_share = 0.4
+    delays_no_il = []
+    for _ in range(slots):
+        delay = 0
+        while rng.random() < censoring_share:
+            delay += 1
+        delays_no_il.append(delay)
+    delays_il = [0 if rng.random() >= censoring_share
+                 else 1 for _ in range(slots)]
+    return {
+        "slots": slots,
+        "censoring_builder_share": censoring_share,
+        "avg_delay_slots_no_inclusion_list":
+            round(sum(delays_no_il) / slots, 2),
+        "max_delay_slots_no_inclusion_list":
+            max(delays_no_il),
+        "avg_delay_slots_with_inclusion_list":
+            round(sum(delays_il) / slots, 2),
+        "max_delay_slots_with_inclusion_list":
+            max(delays_il),
+        "censorship_resistance": "one-slot bound",
+    }

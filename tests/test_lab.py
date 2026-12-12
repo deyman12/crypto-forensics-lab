@@ -2629,6 +2629,29 @@ def test_flagship_round122():
     assert verkle["tampered_value_rejected"]
 
 
+def test_flagship_round123():
+    from platforms.adversarial_econ.enshrined_pbs import (
+        enshrined_pbs_demo)
+    epbs = enshrined_pbs_demo()
+    assert epbs["epbs_ptc_timely_slots"] > 900
+    assert not epbs["trusted_relay_needed"]
+    from platforms.adversarial_econ.inclusion_lists import (
+        inclusion_delay_demo)
+    il = inclusion_delay_demo()
+    assert il["max_delay_slots_with_inclusion_list"] == 1
+    assert il["max_delay_slots_no_inclusion_list"] > 1
+    from platforms.adversarial_econ.encrypted_mempool import (
+        encrypted_mempool_demo)
+    em = encrypted_mempool_demo()
+    assert not em["sandwich_possible"]
+    assert em["decryption_success_rate"] > 0.99
+    from platforms.adversarial_econ.mev_burn import (
+        mev_burn_demo)
+    burn = mev_burn_demo()
+    assert burn["mev_burn_income_variance"] == 0.0
+    assert burn["total_burned_per_1000_slots"] > 100
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2758,4 +2781,5 @@ if __name__ == "__main__":
     test_flagship_round120()
     test_flagship_round121()
     test_flagship_round122()
+    test_flagship_round123()
     print("all lab tests passed")

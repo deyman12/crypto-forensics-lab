@@ -1223,6 +1223,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   Verkle.
 - **`verkle_trees.py`** — Verkle trees (Round 122, F5):
   polynomial-commitment tree, opening proofs.
+- **`enshrined_pbs.py`** — enshrined PBS (Round 123,
+  F5): payload timeliness committee, enforced payment.
+- **`inclusion_lists.py`** — inclusion lists (Round
+  96, deepened Round 123, F5): censorship delay bound.
+- **`encrypted_mempool.py`** — encrypted mempool
+  (Round 123, F5): threshold decryption after ordering.
+- **`mev_burn.py`** — MEV burn (Round 123, F5):
+  burning builder bids, proposer income variance.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
