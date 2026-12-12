@@ -2163,6 +2163,23 @@ def test_flagship_round100():
     assert rt["meets_slot_cluster"]
 
 
+def test_flagship_round101():
+    from platforms.signature_forensics.bls12_381 import (
+        bls12_381_demo)
+    bls = bls12_381_demo()
+    assert bls["g1_generator_on_curve"]
+    assert bls["g2_generator_on_curve"]
+    assert bls["pairing_non_degenerate"]
+    assert bls["bilinear_e_2P_3Q_equals_e_P_Q_pow_6"]
+    from platforms.signature_forensics.bulletproofs import (
+        bulletproofs_demo, range_prove, range_verify)
+    bp = bulletproofs_demo()
+    assert bp["value_in_range_proven"]
+    assert bp["tampered_proof_rejected"]
+    assert range_verify(range_prove(0, n=8))
+    assert range_verify(range_prove(255, n=8))
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2270,4 +2287,5 @@ if __name__ == "__main__":
     test_flagship_round98()
     test_flagship_round99()
     test_flagship_round100()
+    test_flagship_round101()
     print("all lab tests passed")

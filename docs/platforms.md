@@ -1356,3 +1356,17 @@ wrong messages rejected.
 the 12s slot. **Real-time proving** (F5,
 `realtime_proving.py`): single GPU misses the slot,
 cluster meets it at roughly $120/day modeled cost.
+
+## Round 101 — BLS12-381 Tate pairing, Bulletproofs range proof
+
+**BLS12-381** (F1, `bls12_381.py`): real Fp/Fp2
+arithmetic, G1 and sextic-twist G2, an Fp2/Fp6/Fp12
+tower, Miller loop and final exponentiation. The Tate
+pairing is non-degenerate and bilinear:
+e(2P, 3Q) = e(P, Q)^6, verified numerically. Slower
+than the optimal ate pairing production libraries use.
+**Bulletproofs** (F1, `bulletproofs.py`): the Bunz et
+al. inner-product argument and range proof over
+secp256k1; a 16-bit range proof carries 13 group
+elements, verifies for in-range values including the
+0 and 255 edges at 8 bits, and rejects tampering.

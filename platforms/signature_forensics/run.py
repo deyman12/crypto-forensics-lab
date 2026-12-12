@@ -565,5 +565,18 @@ def main():
           f"{_zk['eth_block_seconds_single_gpu']}s single "
           f"GPU, {_zk['eth_block_seconds_10_gpus']}s on 10")
 
+    from platforms.signature_forensics.bls12_381 import (
+        bls12_381_demo)
+    _bls = bls12_381_demo()
+    print(f"F1 round 101 (BLS12-381): real Tate pairing, "
+          f"bilinear={_bls['bilinear_e_2P_3Q_equals_e_P_Q_pow_6']}")
+
+    from platforms.signature_forensics.bulletproofs import (
+        bulletproofs_demo)
+    _bp = bulletproofs_demo()
+    print(f"F1 round 101 (Bulletproofs): 16-bit range "
+          f"proof valid={_bp['value_in_range_proven']}, "
+          f"{_bp['group_elements_in_proof']} group elements")
+
 if __name__ == "__main__":
     main()
