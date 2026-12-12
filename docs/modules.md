@@ -1359,6 +1359,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 136, F4): one intent, solver competition.
 - **`unified_balances.py`** — unified balances
   (Round 136, F4): portfolio view, dust, pricing.
+- **`wallet_security_audits.py`** — wallet security
+  audits (Round 137, F4): six-check hygiene score.
+- **`phishing_defense.py`** — phishing defense
+  (Round 137, F4): allowlist, similarity detection.
+- **`approval_hygiene.py`** — approval hygiene
+  (Round 137, F4): allowance inventory, revocation.
+- **`recovery_drills.py`** — recovery drills
+  (Round 137, F4): timed simulated recovery.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

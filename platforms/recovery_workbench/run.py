@@ -673,5 +673,31 @@ def main():
     print(f"F4 round 136 (unified balances): total "
           f"${_ub['total_usd']} across {_ub['chains']} chains")
 
+    from platforms.recovery_workbench.wallet_security_audits import (
+        wallet_security_audits_demo)
+    _wa = wallet_security_audits_demo()
+    print(f"F4 round 137 (wallet audits): score "
+          f"{_wa['score']}/100, grade {_wa['grade']}")
+
+    from platforms.recovery_workbench.phishing_defense import (
+        phishing_defense_demo)
+    _ph = phishing_defense_demo()
+    print(f"F4 round 137 (phishing defense): "
+          f"{_ph['phishing_flagged']} flagged, "
+          f"{_ph['phishing_missed']} missed")
+
+    from platforms.recovery_workbench.approval_hygiene import (
+        approval_hygiene_demo)
+    _ah = approval_hygiene_demo()
+    print(f"F4 round 137 (approval hygiene): "
+          f"{_ah['unlimited_approvals']} unlimited, "
+          f"{_ah['stale_approvals']} stale")
+
+    from platforms.recovery_workbench.recovery_drills import (
+        recovery_drills_demo)
+    _rd = recovery_drills_demo()
+    print(f"F4 round 137 (recovery drills): "
+          f"{_rd['speedup_factor']}x faster with drills")
+
 if __name__ == "__main__":
     main()

@@ -2946,6 +2946,30 @@ def test_flagship_round136():
     assert ub["dust_positions"] == 1
 
 
+def test_flagship_round137():
+    from platforms.recovery_workbench.wallet_security_audits import (
+        wallet_security_audits_demo)
+    wa = wallet_security_audits_demo()
+    assert wa["score"] <= 100
+    assert wa["checks_passed"] + len(wa["failed_checks"]) == 6
+    from platforms.recovery_workbench.phishing_defense import (
+        phishing_defense_demo)
+    ph = phishing_defense_demo()
+    assert ph["phishing_missed"] == 0
+    assert ph["false_alarms"] == 0
+    from platforms.recovery_workbench.approval_hygiene import (
+        approval_hygiene_demo)
+    ah = approval_hygiene_demo()
+    assert ah["unlimited_approvals"] + ah["stale_approvals"] > 0
+    from platforms.recovery_workbench.recovery_drills import (
+        recovery_drills_demo)
+    rd = recovery_drills_demo()
+    assert rd["drilled_avg_recovery_minutes"] < \
+        rd["undrilled_avg_recovery_minutes"]
+    assert rd["drilled_failures_per_100"] < \
+        rd["undrilled_failures_per_100"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3089,4 +3113,5 @@ if __name__ == "__main__":
     test_flagship_round134()
     test_flagship_round135()
     test_flagship_round136()
+    test_flagship_round137()
     print("all lab tests passed")

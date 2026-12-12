@@ -1974,3 +1974,20 @@ settling. **Unified balances** (F4,
 `unified_balances.py`): $9,450.50 across 4 chains,
 with 1 dust position worth $0.50 and 1 stale price
 feed.
+
+## Round 137 — wallet security audits, phishing defense, approval hygiene, recovery drills
+
+**Wallet security audits** (F4,
+`wallet_security_audits.py`): a typical user passes
+4 of 6 checks for a score of 70/100 (grade B),
+failing on keys in cloud notes and no hardware
+wallet for large amounts. **Phishing defense** (F4,
+`phishing_defense.py`): all 5 lookalike domains are
+flagged with zero missed and zero false alarms.
+**Approval hygiene** (F4, `approval_hygiene.py`):
+of 12 approvals, 6 are unlimited and 8 are stale;
+revoking the stale ones costs $10.08. **Recovery
+drills** (F4, `recovery_drills.py`): users who drill
+quarterly recover in 16.0 minutes on average versus
+133.9 minutes for those who never drill, 8.4x
+faster, with 5 failures per 100 versus 16.
