@@ -2124,3 +2124,19 @@ recovery UX** (F4, `social_recovery_ux.py`): chosen
 guardians succeed 94 of 100 recoveries versus 69
 for random picks, and a practice recovery lifts it
 to 98.
+
+## Round 145 — wallet analytics, spending insights, tax reporting, portfolio rebalancing
+
+**Wallet analytics** (F4, `wallet_analytics.py`):
+280 transactions in 12 months, averaging 23.3 a
+month, with 5 counterparties covering 60% of
+activity; analytics run locally. **Spending
+insights** (F4, `spending_insights.py`): $1,720
+spent, DeFi largest at $800 and over its $500
+budget along with NFTs. **Tax reporting** (F4,
+`tax_reporting.py`): selling 1.2 ETH at $4,000
+gains $2,200 under FIFO and $1,650 under LIFO,
+with 14 taxable swaps. **Portfolio rebalancing**
+(F4, `portfolio_rebalancing.py`): ETH drifted to
+62% against a 50% target, so rebalancing sells
+$12,000 of ETH to buy $2,000 BTC and $10,000 USDC.

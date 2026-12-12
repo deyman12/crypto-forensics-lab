@@ -3138,6 +3138,29 @@ def test_flagship_round144():
         sr["chosen_guardian_success"]
 
 
+def test_flagship_round145():
+    from platforms.recovery_workbench.wallet_analytics import (
+        wallet_analytics_demo)
+    wa = wallet_analytics_demo()
+    assert wa["total_transactions"] == 280
+    assert wa["analytics_run_locally"]
+    from platforms.recovery_workbench.spending_insights import (
+        spending_insights_demo)
+    si = spending_insights_demo()
+    assert si["largest_category"] == "defi"
+    assert "defi" in si["over_budget"]
+    from platforms.recovery_workbench.tax_reporting import (
+        tax_reporting_demo)
+    tr = tax_reporting_demo()
+    assert tr["fifo_gain_usd"] == 2200.0
+    assert tr["lifo_gain_usd"] == 1650.0
+    from platforms.recovery_workbench.portfolio_rebalancing import (
+        portfolio_rebalancing_demo)
+    pr = portfolio_rebalancing_demo()
+    assert pr["needs_rebalance"]
+    assert pr["trades_usd"]["ETH"] == -12000.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3289,4 +3312,5 @@ if __name__ == "__main__":
     test_flagship_round142()
     test_flagship_round143()
     test_flagship_round144()
+    test_flagship_round145()
     print("all lab tests passed")

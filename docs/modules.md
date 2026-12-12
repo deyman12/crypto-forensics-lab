@@ -1429,6 +1429,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 144, F4): veto-weighted timelocks.
 - **`social_recovery_ux.py`** — social recovery UX
   (Round 144, F4): guardian selection, practice.
+- **`wallet_analytics.py`** — wallet analytics
+  (Round 145, F4): activity patterns, chains.
+- **`spending_insights.py`** — spending insights
+  (Round 145, F4): categories, budgets, trends.
+- **`tax_reporting.py`** — tax reporting
+  (Round 145, F4): FIFO/LIFO gains, swaps.
+- **`portfolio_rebalancing.py`** — portfolio
+  rebalancing (Round 145, F4): drift, thresholds.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

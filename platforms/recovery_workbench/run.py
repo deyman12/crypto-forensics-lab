@@ -876,5 +876,31 @@ def main():
     print(f"F4 round 144 (social recovery UX): chosen "
           f"guardians {_sr['chosen_guardian_success']}/100")
 
+    from platforms.recovery_workbench.wallet_analytics import (
+        wallet_analytics_demo)
+    _wa = wallet_analytics_demo()
+    print(f"F4 round 145 (wallet analytics): "
+          f"{_wa['total_transactions']} txs in 12 months")
+
+    from platforms.recovery_workbench.spending_insights import (
+        spending_insights_demo)
+    _si = spending_insights_demo()
+    print(f"F4 round 145 (spending insights): "
+          f"${_si['total_spent_usd']} spent, over budget "
+          f"{_si['over_budget']}")
+
+    from platforms.recovery_workbench.tax_reporting import (
+        tax_reporting_demo)
+    _tr = tax_reporting_demo()
+    print(f"F4 round 145 (tax reporting): FIFO gain "
+          f"${_tr['fifo_gain_usd']} vs LIFO "
+          f"${_tr['lifo_gain_usd']}")
+
+    from platforms.recovery_workbench.portfolio_rebalancing import (
+        portfolio_rebalancing_demo)
+    _pr = portfolio_rebalancing_demo()
+    print(f"F4 round 145 (rebalancing): needs rebalance="
+          f"{_pr['needs_rebalance']}")
+
 if __name__ == "__main__":
     main()
