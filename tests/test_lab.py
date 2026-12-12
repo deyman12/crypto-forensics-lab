@@ -3088,6 +3088,29 @@ def test_flagship_round142():
     assert not rb["nondeterministic_hashes_match"]
 
 
+def test_flagship_round143():
+    from platforms.recovery_workbench.incident_response import (
+        incident_response_demo)
+    ir = incident_response_demo()
+    assert ir["runbook_exists"]
+    assert ir["severity_levels"] == 4
+    from platforms.recovery_workbench.key_compromise_playbooks import (
+        key_compromise_playbooks_demo)
+    kc = key_compromise_playbooks_demo()
+    assert kc["fast_response_save_rate"] > \
+        kc["slow_response_save_rate"]
+    from platforms.recovery_workbench.fund_recovery import (
+        fund_recovery_demo)
+    fr = fund_recovery_demo()
+    assert fr["fully_recovered"] + fr["partially_recovered"] + \
+        fr["lost"] == 100
+    from platforms.recovery_workbench.postmortems import (
+        postmortems_demo)
+    pm = postmortems_demo()
+    assert pm["blameless"]
+    assert pm["completion_rate"] > 0.5
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3237,4 +3260,5 @@ if __name__ == "__main__":
     test_flagship_round140()
     test_flagship_round141()
     test_flagship_round142()
+    test_flagship_round143()
     print("all lab tests passed")

@@ -826,5 +826,30 @@ def main():
     print(f"F4 round 142 (reproducible builds): hashes "
           f"match={_rb['deterministic_hashes_match']}")
 
+    from platforms.recovery_workbench.incident_response import (
+        incident_response_demo)
+    _ir = incident_response_demo()
+    print(f"F4 round 143 (incident response): avg "
+          f"detection {_ir['avg_detection_minutes']} min")
+
+    from platforms.recovery_workbench.key_compromise_playbooks import (
+        key_compromise_playbooks_demo)
+    _kc = key_compromise_playbooks_demo()
+    print(f"F4 round 143 (key compromise): fast save rate "
+          f"{_kc['fast_response_save_rate']} vs slow "
+          f"{_kc['slow_response_save_rate']}")
+
+    from platforms.recovery_workbench.fund_recovery import (
+        fund_recovery_demo)
+    _fr = fund_recovery_demo()
+    print(f"F4 round 143 (fund recovery): recovery rate "
+          f"{_fr['recovery_rate']}")
+
+    from platforms.recovery_workbench.postmortems import (
+        postmortems_demo)
+    _pm = postmortems_demo()
+    print(f"F4 round 143 (post-mortems): action items "
+          f"{_pm['completion_rate']} complete")
+
 if __name__ == "__main__":
     main()

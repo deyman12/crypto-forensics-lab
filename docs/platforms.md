@@ -2086,3 +2086,21 @@ downgrade is refused. **Reproducible builds** (F4,
 `reproducible_builds.py`): three deterministic
 builders produce identical hashes, while
 nondeterministic builds diverge.
+
+## Round 143 — incident response, key compromise playbooks, fund recovery, post-mortems
+
+**Incident response** (F4, `incident_response.py`):
+four severity levels; average detection 26.9
+minutes and containment 61.9 minutes, with 24 of
+100 incidents contained within 30 minutes.
+**Key compromise playbooks** (F4,
+`key_compromise_playbooks.py`): three playbooks
+(leaked seed, stolen device, malicious approval);
+a fast response saves funds 75% of the time versus
+43% for a slow one. **Fund recovery** (F4,
+`fund_recovery.py`): of 100 thefts, 25 are fully
+recovered, 7 partially, and 68 lost - a 32%
+recovery rate. **Post-mortems** (F4,
+`postmortems.py`): 78 action items across 20
+incidents, 73% completed, with 3 incidents
+recurring.

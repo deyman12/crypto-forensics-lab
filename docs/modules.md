@@ -1411,6 +1411,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   downgrade protection.
 - **`reproducible_builds.py`** — reproducible builds
   (Round 142, F4): deterministic hashes.
+- **`incident_response.py`** — incident response
+  (Round 143, F4): severity, detection, containment.
+- **`key_compromise_playbooks.py`** — key compromise
+  playbooks (Round 143, F4): scenario steps, save
+  rates.
+- **`fund_recovery.py`** — fund recovery (Round 143,
+  F4): tracing, freezes, recovery rates.
+- **`postmortems.py`** — post-mortems (Round 143,
+  F4): blameless review, action items.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
