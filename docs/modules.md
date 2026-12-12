@@ -1280,6 +1280,16 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`cross_rollup_atomicity.py`** — cross-rollup
   atomicity (Round 128, F5): HTLC vs shared
   sequencer vs conditional settlement.
+- **`rollup_economics.py`** — rollup economics
+  (Round 129, F5): revenue, costs, break-even TPS.
+- **`sequencer_decentralization.py`** — sequencer
+  decentralization (Round 129, F5): rotation, BFT
+  committee, forced inclusion.
+- **`l2_fees.py`** — L2 fees (Round 129, F5):
+  congestion pricing, L1 comparison.
+- **`intent_centric_rollups.py`** — intent-centric
+  rollups (Round 129, F5): solver competition, user
+  outcomes.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -40,7 +40,7 @@ from pathlib import Path
 from typing import Iterable, Sequence
 
 ROOT = Path(__file__).resolve().parent
-LAB_VERSION = "1.126.0"
+LAB_VERSION = "1.127.0"
 
 try:  # Rich is an interface enhancement, not a lab dependency.
     from rich import box

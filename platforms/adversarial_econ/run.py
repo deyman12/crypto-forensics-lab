@@ -692,5 +692,29 @@ def main():
           f"failure {_atom['shared_sequencer_failure_rate']} "
           f"vs HTLC {_atom['htlc_failure_rate']}")
 
+    from platforms.adversarial_econ.rollup_economics import (
+        rollup_economics_demo)
+    _re = rollup_economics_demo()
+    print(f"F5 round 129 (rollup economics): break-even "
+          f"{_re['optimistic_break_even_tps']} TPS")
+
+    from platforms.adversarial_econ.sequencer_decentralization import (
+        sequencer_decentralization_demo)
+    _seq = sequencer_decentralization_demo()
+    print(f"F5 round 129 (sequencer decentralization): "
+          f"BFT down {_seq['bft_committee_down_slots']} slots")
+
+    from platforms.adversarial_econ.l2_fees import l2_fees_demo
+    _l2 = l2_fees_demo()
+    print(f"F5 round 129 (L2 fees): avg "
+          f"${_l2['avg_l2_fee_usd']}, "
+          f"{_l2['l2_cheaper_than_l1_ratio']}x cheaper than L1")
+
+    from platforms.adversarial_econ.intent_centric_rollups import (
+        intent_centric_rollups_demo)
+    _intent = intent_centric_rollups_demo()
+    print(f"F5 round 129 (intents): avg improvement "
+          f"{_intent['avg_intent_price_improvement_pct']}%")
+
 if __name__ == "__main__":
     main()

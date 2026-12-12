@@ -1822,3 +1822,23 @@ transactions. **Cross-rollup atomicity** (F5,
 atomicity fails 0.4% of the time versus 6.0% for
 HTLCs and 2.1% for conditional settlement, and
 settles in 12 seconds versus 30 minutes.
+
+## Round 129 — rollup economics, sequencer decentralization, L2 fees, intent-centric rollups
+
+**Rollup economics** (F5, `rollup_economics.py`): an
+optimistic rollup breaks even at 0.52 TPS and earns
+$10.3M per month at 200 TPS; a validity rollup loses
+$335,008 per month at 1 TPS because prover costs
+dominate, and earns $10.0M at 200 TPS.
+**Sequencer decentralization** (F5,
+`sequencer_decentralization.py`): a BFT committee of
+10 is down 0 slots per 1000 versus 34 for a single
+sequencer; rotation bounds censorship to 1 slot.
+**L2 fees** (F5, `l2_fees.py`): average L2 fee is
+$0.0075 with a 1.6x peak-to-average ratio, 267x
+cheaper than a $2 L1 transaction. **Intent-centric
+rollups** (F5, `intent_centric_rollups.py`): three
+competing solvers improve user prices by 0.30% on
+average versus 0.50% slippage on direct
+transactions, with a 1.1% intent failure rate and no
+gas paid on failures.

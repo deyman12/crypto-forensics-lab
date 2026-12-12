@@ -2763,6 +2763,25 @@ def test_flagship_round128():
         atom["htlc_failure_rate"]
 
 
+def test_flagship_round129():
+    from platforms.adversarial_econ.rollup_economics import (
+        rollup_economics_demo)
+    re = rollup_economics_demo()
+    assert re["optimistic_break_even_tps"] < 1.0
+    assert re["scenarios"][-1]["optimistic_profit_usd"] > 0
+    from platforms.adversarial_econ.sequencer_decentralization import (
+        sequencer_decentralization_demo)
+    seq = sequencer_decentralization_demo()
+    assert seq["bft_committee_down_slots"] == 0
+    from platforms.adversarial_econ.l2_fees import l2_fees_demo
+    l2 = l2_fees_demo()
+    assert l2["l2_cheaper_than_l1_ratio"] > 100
+    from platforms.adversarial_econ.intent_centric_rollups import (
+        intent_centric_rollups_demo)
+    intent = intent_centric_rollups_demo()
+    assert intent["avg_intent_price_improvement_pct"] > 0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2898,4 +2917,5 @@ if __name__ == "__main__":
     test_flagship_round126()
     test_flagship_round127()
     test_flagship_round128()
+    test_flagship_round129()
     print("all lab tests passed")
