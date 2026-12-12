@@ -1376,6 +1376,15 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`estate_planning.py`** — estate planning
   (Round 138, F4): will, inventory, sealed
   instructions.
+- **`wallet_ux_research.py`** — wallet UX research
+  (Round 139, F4): task success rates, SUS score.
+- **`onboarding_funnels.py`** — onboarding funnels
+  (Round 139, F4): step drop-off, seedless variant.
+- **`error_messages.py`** — error messages
+  (Round 139, F4): clarity, recovery rates.
+- **`wallet_accessibility.py`** — wallet
+  accessibility (Round 139, F4): WCAG checks,
+  assistive-tech task success.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

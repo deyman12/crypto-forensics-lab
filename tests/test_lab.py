@@ -2992,6 +2992,29 @@ def test_flagship_round138():
     assert not ep["secrets_in_inventory"]
 
 
+def test_flagship_round139():
+    from platforms.recovery_workbench.wallet_ux_research import (
+        wallet_ux_research_demo)
+    ux = wallet_ux_research_demo()
+    assert ux["worst_task"] == "backup_seed"
+    assert not ux["sus_above_average"]
+    from platforms.recovery_workbench.onboarding_funnels import (
+        onboarding_funnels_demo)
+    of = onboarding_funnels_demo()
+    assert of["biggest_drop_step"] == "backup_seed"
+    assert of["seedless_conversion"] > of["overall_conversion"]
+    from platforms.recovery_workbench.error_messages import (
+        error_messages_demo)
+    em = error_messages_demo()
+    assert em["recovery_after_clear_error"] > \
+        em["recovery_after_unclear_error"]
+    from platforms.recovery_workbench.wallet_accessibility import (
+        wallet_accessibility_demo)
+    acc = wallet_accessibility_demo()
+    assert acc["checks_passed"] == 4
+    assert acc["worst_task"] == "recover"
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3137,4 +3160,5 @@ if __name__ == "__main__":
     test_flagship_round136()
     test_flagship_round137()
     test_flagship_round138()
+    test_flagship_round139()
     print("all lab tests passed")

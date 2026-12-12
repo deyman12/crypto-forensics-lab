@@ -2011,3 +2011,21 @@ release by going silent for a year. **Estate
 planning** (F4, `estate_planning.py`): 4 wallets
 worth $100,000 inventoried with no secrets in the
 inventory and a 2-of-3 sealed-instruction opening.
+
+## Round 139 — wallet UX research, onboarding funnels, error messages, accessibility
+
+**Wallet UX research** (F4, `wallet_ux_research.py`):
+in a 100-participant study the worst task is
+backing up the seed phrase at 50% success, and the
+SUS score is 61.5, below the 68 average.
+**Onboarding funnels** (F4, `onboarding_funnels.py`):
+of 1,000 installs, 179 reach a first transaction
+(17.9%); the backup step loses the most users
+(375), and a seedless variant converts 37.4%.
+**Error messages** (F4, `error_messages.py`): clear
+actionable errors recover 84 of 100 users versus 34
+for raw RPC errors. **Wallet accessibility** (F4,
+`wallet_accessibility.py`): 4 of 6 WCAG checks pass
+(keyboard navigation and focus indicators fail);
+recovery is the hardest task for assistive-tech
+users at 59% success.

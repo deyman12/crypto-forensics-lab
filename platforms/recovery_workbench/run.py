@@ -725,5 +725,31 @@ def main():
     print(f"F4 round 138 (estate planning): "
           f"${_ep['total_value_usd']} inventoried")
 
+    from platforms.recovery_workbench.wallet_ux_research import (
+        wallet_ux_research_demo)
+    _ux = wallet_ux_research_demo()
+    print(f"F4 round 139 (wallet UX research): worst task "
+          f"{_ux['worst_task']} at {_ux['worst_task_success']}%")
+
+    from platforms.recovery_workbench.onboarding_funnels import (
+        onboarding_funnels_demo)
+    _of = onboarding_funnels_demo()
+    print(f"F4 round 139 (onboarding funnels): conversion "
+          f"{_of['overall_conversion']} vs seedless "
+          f"{_of['seedless_conversion']}")
+
+    from platforms.recovery_workbench.error_messages import (
+        error_messages_demo)
+    _em = error_messages_demo()
+    print(f"F4 round 139 (error messages): clear errors "
+          f"recover {_em['recovery_after_clear_error']}/100")
+
+    from platforms.recovery_workbench.wallet_accessibility import (
+        wallet_accessibility_demo)
+    _acc = wallet_accessibility_demo()
+    print(f"F4 round 139 (accessibility): "
+          f"{_acc['checks_passed']}/{_acc['checks']} checks, "
+          f"WCAG {_acc['wcag_level']}")
+
 if __name__ == "__main__":
     main()
