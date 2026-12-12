@@ -542,5 +542,30 @@ def main():
     print(f"F4 round 131 (device-bound keys): export "
           f"refused={_dbk['export_refused']}")
 
+    from platforms.recovery_workbench.threshold_passkeys import (
+        threshold_passkeys_demo)
+    _tp = threshold_passkeys_demo()
+    print(f"F4 round 132 (threshold passkeys): 2-of-3 "
+          f"reconstruction={_tp['reconstruction_matches']}")
+
+    from platforms.recovery_workbench.mpc_wallets import (
+        mpc_wallets_demo)
+    _mpc = mpc_wallets_demo()
+    print(f"F4 round 132 (MPC wallets): joint signature "
+          f"valid={_mpc['joint_signature_valid']}, key never "
+          f"assembled={_mpc['full_key_never_assembled']}")
+
+    from platforms.recovery_workbench.key_rotation_ux import (
+        key_rotation_ux_demo)
+    _kr = key_rotation_ux_demo()
+    print(f"F4 round 132 (key rotation): address preserved="
+          f"{_kr['address_preserved']}")
+
+    from platforms.recovery_workbench.inheritance_planning import (
+        inheritance_planning_demo)
+    _inh = inheritance_planning_demo()
+    print(f"F4 round 132 (inheritance): wrongful claim "
+          f"rate {_inh['wrongful_claim_success_rate']}")
+
 if __name__ == "__main__":
     main()

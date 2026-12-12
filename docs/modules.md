@@ -1313,6 +1313,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 131, F4): per-tx vs session policies.
 - **`device_bound_keys.py`** — device-bound keys
   (Round 131, F4): non-exportable keys, attestation.
+- **`threshold_passkeys.py`** — threshold passkeys
+  (Round 132, F4): 2-of-3 Shamir-shared P-256 key.
+- **`mpc_wallets.py`** — MPC wallets (Round 132, F4):
+  two-party ECDSA, key never assembled.
+- **`key_rotation_ux.py`** — key rotation UX
+  (Round 132, F4): staged rotation, grace period.
+- **`inheritance_planning.py`** — inheritance
+  planning (Round 132, F4): dead-man switch, veto
+  window.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

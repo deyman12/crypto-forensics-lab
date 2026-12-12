@@ -2827,6 +2827,30 @@ def test_flagship_round131():
     assert dbk["attestation_valid"]
 
 
+def test_flagship_round132():
+    from platforms.recovery_workbench.threshold_passkeys import (
+        threshold_passkeys_demo)
+    tp = threshold_passkeys_demo()
+    assert tp["reconstruction_matches"]
+    assert tp["signature_valid"]
+    from platforms.recovery_workbench.mpc_wallets import (
+        mpc_wallets_demo)
+    mpc = mpc_wallets_demo()
+    assert mpc["joint_signature_valid"]
+    assert not mpc["single_party_signature_valid"]
+    assert mpc["full_key_never_assembled"]
+    from platforms.recovery_workbench.key_rotation_ux import (
+        key_rotation_ux_demo)
+    kr = key_rotation_ux_demo()
+    assert kr["address_preserved"]
+    assert kr["old_key_rejected_after_revoke"]
+    from platforms.recovery_workbench.inheritance_planning import (
+        inheritance_planning_demo)
+    inh = inheritance_planning_demo()
+    assert inh["switch_armed"]
+    assert inh["wrongful_claim_success_rate"] < 0.02
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2965,4 +2989,5 @@ if __name__ == "__main__":
     test_flagship_round129()
     test_flagship_round130()
     test_flagship_round131()
+    test_flagship_round132()
     print("all lab tests passed")

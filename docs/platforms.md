@@ -1883,3 +1883,22 @@ bound keys** (F4, `device_bound_keys.py`): keys are
 non-exportable with valid enclave attestation;
 migration is re-registration, recovery is the backup
 passkey.
+
+## Round 132 — threshold passkeys, MPC wallets, key rotation UX, inheritance planning
+
+**Threshold passkeys** (F4, `threshold_passkeys.py`):
+a P-256 key Shamir-shared across 3 devices; any 2
+reconstruct it and sign a valid assertion, while one
+share alone reveals nothing and the public key never
+changes. **MPC wallets** (F4, `mpc_wallets.py`):
+genuine two-party ECDSA with a multiplicative nonce
+split; the joint signature verifies, a single
+party's signature does not, and the full key is
+never assembled. **Key rotation UX** (F4,
+`key_rotation_ux.py`): staged rotation keeps the
+address, the old key works for a 7-day grace period
+and is rejected after revocation. **Inheritance
+planning** (F4, `inheritance_planning.py`): a
+dead-man switch arms after 365 days of inactivity;
+wrongful claims succeed only 0.7% of the time
+because the owner can veto inside the 30-day window.
