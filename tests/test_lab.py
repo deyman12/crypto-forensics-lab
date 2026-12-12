@@ -2851,6 +2851,28 @@ def test_flagship_round132():
     assert inh["wrongful_claim_success_rate"] < 0.02
 
 
+def test_flagship_round133():
+    from platforms.recovery_workbench.stealth_address_ux import (
+        stealth_address_ux_demo)
+    sa = stealth_address_ux_demo()
+    assert sa["stealth_address_found"]
+    assert sa["filter_rate"] >= 0.98
+    from platforms.recovery_workbench.privacy_pools import (
+        privacy_pools_demo)
+    pp = privacy_pools_demo()
+    assert pp["membership_proof_valid"]
+    assert pp["flagged_withdrawal_blocked"]
+    from platforms.recovery_workbench.coin_control import (
+        coin_control_demo)
+    cc = coin_control_demo()
+    assert not cc["privacy_aware_mixed_labels"]
+    from platforms.recovery_workbench.fee_bumping_ux import (
+        fee_bumping_ux_demo)
+    fb = fee_bumping_ux_demo()
+    assert fb["rbf_cheaper_than_cpfp"]
+    assert fb["rbf_eta_minutes"] < fb["original_eta_minutes"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2990,4 +3012,5 @@ if __name__ == "__main__":
     test_flagship_round130()
     test_flagship_round131()
     test_flagship_round132()
+    test_flagship_round133()
     print("all lab tests passed")

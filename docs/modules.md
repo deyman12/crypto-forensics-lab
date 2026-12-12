@@ -1322,6 +1322,16 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`inheritance_planning.py`** — inheritance
   planning (Round 132, F4): dead-man switch, veto
   window.
+- **`stealth_address_ux.py`** — stealth address UX
+  (Round 133, F4): EIP-5564 one-time addresses,
+  view-tag scanning.
+- **`privacy_pools.py`** — privacy pools
+  (Round 133, F4): fixed denominations, Merkle
+  membership, association sets.
+- **`coin_control.py`** — coin control (Round 133,
+  F4): UTXO selection strategies, label-aware.
+- **`fee_bumping_ux.py`** — fee bumping UX
+  (Round 133, F4): RBF vs CPFP cost and ETA.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

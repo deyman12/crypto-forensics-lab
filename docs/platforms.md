@@ -1902,3 +1902,22 @@ planning** (F4, `inheritance_planning.py`): a
 dead-man switch arms after 365 days of inactivity;
 wrongful claims succeed only 0.7% of the time
 because the owner can veto inside the 30-day window.
+
+## Round 133 — stealth address UX, privacy pools, coin control, fee bumping UX
+
+**Stealth address UX** (F4, `stealth_address_ux.py`):
+EIP-5564 one-time addresses; the recipient finds
+the payment with the view key and the stealth key
+matches, while 1-byte view tags filter 99.0% of
+foreign payments. **Privacy pools** (F4,
+`privacy_pools.py`): fixed 1 ETH denominations in a
+16-deposit pool; the Merkle membership proof
+verifies, honest withdrawals are allowed, flagged
+deposits are blocked, leaving an anonymity set of
+13. **Coin control** (F4, `coin_control.py`):
+smallest-first needs 9 inputs and largest-first 2
+for a 120-unit payment; privacy-aware selection uses
+8 inputs without mixing labeled coins. **Fee bumping
+UX** (F4, `fee_bumping_ux.py`): RBF costs 9,520 extra
+satoshis versus 17,520 for CPFP to cut confirmation
+from 60 minutes to 10.

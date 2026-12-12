@@ -567,5 +567,32 @@ def main():
     print(f"F4 round 132 (inheritance): wrongful claim "
           f"rate {_inh['wrongful_claim_success_rate']}")
 
+    from platforms.recovery_workbench.stealth_address_ux import (
+        stealth_address_ux_demo)
+    _sa = stealth_address_ux_demo()
+    print(f"F4 round 133 (stealth addresses): found="
+          f"{_sa['stealth_address_found']}, view-tag filter "
+          f"rate {_sa['filter_rate']}")
+
+    from platforms.recovery_workbench.privacy_pools import (
+        privacy_pools_demo)
+    _pp = privacy_pools_demo()
+    print(f"F4 round 133 (privacy pools): membership "
+          f"proof={_pp['membership_proof_valid']}, anonymity "
+          f"set {_pp['anonymity_set']}")
+
+    from platforms.recovery_workbench.coin_control import (
+        coin_control_demo)
+    _cc = coin_control_demo()
+    print(f"F4 round 133 (coin control): privacy-aware "
+          f"mixed labels={_cc['privacy_aware_mixed_labels']}")
+
+    from platforms.recovery_workbench.fee_bumping_ux import (
+        fee_bumping_ux_demo)
+    _fb = fee_bumping_ux_demo()
+    print(f"F4 round 133 (fee bumping): RBF extra "
+          f"{_fb['rbf_extra_sat']} sat vs CPFP "
+          f"{_fb['cpfp_extra_sat']} sat")
+
 if __name__ == "__main__":
     main()
