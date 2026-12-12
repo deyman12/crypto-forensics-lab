@@ -637,5 +637,31 @@ def main():
           f"days/yr vs solo "
           f"{_ux['configurations']['solo']['downtime_days_per_year']}")
 
+    from platforms.adversarial_econ.peerdas import peerdas_demo
+    _peerdas = peerdas_demo()
+    print(f"F5 round 127 (PeerDAS): bandwidth "
+          f"{_peerdas['bandwidth_kib_per_node_per_slot']} KiB/node/slot")
+
+    from platforms.adversarial_econ.full_danksharding import (
+        full_danksharding_demo)
+    _full = full_danksharding_demo()
+    print(f"F5 round 127 (full danksharding): "
+          f"{_full['estimated_rollup_tps']} TPS, "
+          f"{_full['throughput_mb_per_second']} MB/s")
+
+    from platforms.adversarial_econ.blob_gas_economics import (
+        blob_gas_economics_demo)
+    _blob = blob_gas_economics_demo()
+    print(f"F5 round 127 (blob economics): blob "
+          f"{_blob['cost_ratio_calldata_vs_blob']}x cheaper "
+          f"than calldata")
+
+    from platforms.adversarial_econ.data_availability_committees import (
+        data_availability_committees_demo)
+    _dac = data_availability_committees_demo()
+    print(f"F5 round 127 (DACs): collusion "
+          f"{_dac['dac_collusion_probability']:.1e} vs DAS "
+          f"{_dac['das_failure_probability']:.1e}")
+
 if __name__ == "__main__":
     main()

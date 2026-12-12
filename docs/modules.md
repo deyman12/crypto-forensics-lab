@@ -1262,6 +1262,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 126, F5): churn queue, consolidation factor.
 - **`solo_staking_ux.py`** — solo staking UX
   (Round 126, F5): setup burden, downtime, DVT.
+- **`peerdas.py`** — PeerDAS (Round 127, F5): custody,
+  sampling bandwidth, reconstruction.
+- **`full_danksharding.py`** — full danksharding
+  (Round 127, F5): 64 blobs, throughput, node load.
+- **`blob_gas_economics.py`** — blob gas economics
+  (Round 127, F5): blob vs calldata cost per tx.
+- **`data_availability_committees.py`** — data
+  availability committees (Round 127, F5): DAC
+  collusion vs DAS, hybrid.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

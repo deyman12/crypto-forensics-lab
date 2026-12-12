@@ -1787,3 +1787,20 @@ validators into 15,625. **Solo staking UX** (F5,
 versus 2 pooled and 6 with DVT; DVT cuts expected
 downtime from 0.61 to 0.06 days per year and
 slashing risk from 0.20% to 0.05%.
+
+## Round 127 — PeerDAS, full danksharding, blob gas economics, data availability committees
+
+**PeerDAS** (F5, `peerdas.py`): 10,000 validators
+custody 8 of 512 columns each; a column is uncovered
+with probability about 3e-62, bandwidth is 4 KiB per
+node per slot, and 491 of 512 columns available
+reconstructs the data. **Full danksharding** (F5,
+`full_danksharding.py`): 64 blobs per block is 8.39
+MB per block and 0.7 MB/s, about 26,666 rollup TPS,
+at 132 KiB per node per slot. **Blob economics** (F5,
+`blob_gas_economics.py`): one blob costs $0.39 versus
+$125.83 via calldata, 320x cheaper, or $0.00004 of
+data per transaction. **DACs** (F5,
+`data_availability_committees.py`): a 7-of-10 DAC
+colludes with probability 9.1e-6, DAS fails with
+probability 9.3e-10, and the hybrid fails at 8.5e-15.

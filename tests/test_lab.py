@@ -2721,6 +2721,27 @@ def test_flagship_round126():
             "solo"]["downtime_days_per_year"]
 
 
+def test_flagship_round127():
+    from platforms.adversarial_econ.peerdas import peerdas_demo
+    peerdas = peerdas_demo()
+    assert peerdas["reconstructable"]
+    assert peerdas["column_uncovered_probability"] < 1e-50
+    from platforms.adversarial_econ.full_danksharding import (
+        full_danksharding_demo)
+    full = full_danksharding_demo()
+    assert full["blobs_per_block"] == 64
+    assert full["estimated_rollup_tps"] > 10000
+    from platforms.adversarial_econ.blob_gas_economics import (
+        blob_gas_economics_demo)
+    blob = blob_gas_economics_demo()
+    assert blob["cost_ratio_calldata_vs_blob"] > 100
+    from platforms.adversarial_econ.data_availability_committees import (
+        data_availability_committees_demo)
+    dac = data_availability_committees_demo()
+    assert dac["hybrid_failure_probability"] < \
+        dac["dac_collusion_probability"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2854,4 +2875,5 @@ if __name__ == "__main__":
     test_flagship_round124()
     test_flagship_round125()
     test_flagship_round126()
+    test_flagship_round127()
     print("all lab tests passed")
