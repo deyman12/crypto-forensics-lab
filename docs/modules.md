@@ -1420,6 +1420,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   F4): tracing, freezes, recovery rates.
 - **`postmortems.py`** — post-mortems (Round 143,
   F4): blameless review, action items.
+- **`wallet_insurance.py`** — wallet insurance
+  (Round 144, F4): premiums, claims, exclusions.
+- **`smart_contract_wallets_v2.py`** — smart
+  contract wallets v2 (Round 144, F4): modules,
+  timelocked upgrades, batching.
+- **`account_recovery_v2.py`** — account recovery v2
+  (Round 144, F4): veto-weighted timelocks.
+- **`social_recovery_ux.py`** — social recovery UX
+  (Round 144, F4): guardian selection, practice.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

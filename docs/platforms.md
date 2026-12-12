@@ -2104,3 +2104,23 @@ recovery rate. **Post-mortems** (F4,
 `postmortems.py`): 78 action items across 20
 incidents, 73% completed, with 3 incidents
 recurring.
+
+## Round 144 — wallet insurance, smart contract wallets v2, account recovery v2, social recovery UX
+
+**Wallet insurance** (F4, `wallet_insurance.py`):
+$100,000 of coverage costs $2,000/year for a clean
+wallet and $5,000 for a risky one; 49 of 100 claims
+are covered and 51 excluded, mostly phishing and
+user error. **Smart contract wallets v2** (F4,
+`smart_contract_wallets_v2.py`): pluggable modules
+with a 7-day timelocked upgrade requiring guardian
+approval; early and unapproved upgrades are
+rejected, and 5 calls batch into one transaction.
+**Account recovery v2** (F4,
+`account_recovery_v2.py`): median recovery drops
+from 72 hours to 24 when all guardians approve,
+stretching to 168 hours on objection. **Social
+recovery UX** (F4, `social_recovery_ux.py`): chosen
+guardians succeed 94 of 100 recoveries versus 69
+for random picks, and a practice recovery lifts it
+to 98.

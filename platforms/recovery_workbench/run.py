@@ -851,5 +851,30 @@ def main():
     print(f"F4 round 143 (post-mortems): action items "
           f"{_pm['completion_rate']} complete")
 
+    from platforms.recovery_workbench.wallet_insurance import (
+        wallet_insurance_demo)
+    _wi = wallet_insurance_demo()
+    print(f"F4 round 144 (wallet insurance): "
+          f"{_wi['claims_covered']}/100 claims covered")
+
+    from platforms.recovery_workbench.smart_contract_wallets_v2 import (
+        smart_contract_wallets_v2_demo)
+    _scw = smart_contract_wallets_v2_demo()
+    print(f"F4 round 144 (SC wallets v2): upgrade "
+          f"executed={_scw['upgrade_executed']}")
+
+    from platforms.recovery_workbench.account_recovery_v2 import (
+        account_recovery_v2_demo)
+    _arv = account_recovery_v2_demo()
+    print(f"F4 round 144 (account recovery v2): median "
+          f"{_arv['median_v2_hours']}h vs v1 "
+          f"{_arv['v1_timelock_hours']}h")
+
+    from platforms.recovery_workbench.social_recovery_ux import (
+        social_recovery_ux_demo)
+    _sr = social_recovery_ux_demo()
+    print(f"F4 round 144 (social recovery UX): chosen "
+          f"guardians {_sr['chosen_guardian_success']}/100")
+
 if __name__ == "__main__":
     main()

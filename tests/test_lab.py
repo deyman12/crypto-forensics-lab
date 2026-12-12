@@ -3111,6 +3111,33 @@ def test_flagship_round143():
     assert pm["completion_rate"] > 0.5
 
 
+def test_flagship_round144():
+    from platforms.recovery_workbench.wallet_insurance import (
+        wallet_insurance_demo)
+    wi = wallet_insurance_demo()
+    assert wi["claims_covered"] + wi["claims_excluded"] == 100
+    assert wi["premium_risky_usd_per_year"] > \
+        wi["premium_clean_usd_per_year"]
+    from platforms.recovery_workbench.smart_contract_wallets_v2 import (
+        smart_contract_wallets_v2_demo)
+    scw = smart_contract_wallets_v2_demo()
+    assert scw["upgrade_executed"]
+    assert scw["upgrade_before_timelock_rejected"]
+    assert scw["batched_calls"] == 5
+    from platforms.recovery_workbench.account_recovery_v2 import (
+        account_recovery_v2_demo)
+    arv = account_recovery_v2_demo()
+    assert arv["median_v2_hours"] < arv["v1_timelock_hours"]
+    assert arv["guardian_veto_blocks_stolen_key"]
+    from platforms.recovery_workbench.social_recovery_ux import (
+        social_recovery_ux_demo)
+    sr = social_recovery_ux_demo()
+    assert sr["chosen_guardian_success"] > \
+        sr["random_guardian_success"]
+    assert sr["practiced_recovery_success"] >= \
+        sr["chosen_guardian_success"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3261,4 +3288,5 @@ if __name__ == "__main__":
     test_flagship_round141()
     test_flagship_round142()
     test_flagship_round143()
+    test_flagship_round144()
     print("all lab tests passed")
