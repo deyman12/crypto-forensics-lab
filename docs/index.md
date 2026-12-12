@@ -47,6 +47,10 @@ synthetically, offline, and with measured numbers.
     <span class="card-title">Technical Reference</span>
     <span class="card-desc">Weak-wallet hunting as a field: cases, tools, pools, and the primary sources.</span>
   </a>
+  <a class="card" href="tools.html">
+    <span class="card-title">Production Tools</span>
+    <span class="card-desc">29 standalone offline tools graduated from the lab: recovery, signing, inspection, encryption.</span>
+  </a>
   <a class="card" href="limitations.html">
     <span class="card-title">Limitations &amp; Scope</span>
     <span class="card-desc">What the lab refuses to do, where its models stop, and its published corrections.</span>

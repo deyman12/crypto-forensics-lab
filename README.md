@@ -69,6 +69,14 @@ leak, silence saves nobody, and the biggest lever is whether
 owners ever hear about it. Every claim in that paragraph has an
 experiment page with its numbers.
 
+## Production tools
+
+Experiments that proved themselves graduate into standalone
+offline tools — 29 so far, covering wallet recovery, address
+derivation, transaction signing, inspection, and encryption.
+The full catalog lives on the documentation site:
+[Production Tools Catalog](https://deyman12.github.io/crypto-forensics-lab/tools.html).
+
 ## Contributing and disclosure
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for experiment

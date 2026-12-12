@@ -1,0 +1,131 @@
+---
+layout: default
+title: Production Tools Catalog
+---
+
+# Production Tools Catalog
+
+The lab's experiments graduate into standalone production tools:
+29 small, offline, standard-library-only Python packages, each
+with its own repository, tests, CI, and release. Nothing here
+touches the network, and every tool that handles secrets reads
+them with hidden input and never stores them.
+
+Install any of them the same way:
+
+```bash
+pip install git+https://github.com/deyman12/<tool>.git
+```
+
+## Wallet recovery and backup
+
+- **[Seed Rescue](https://github.com/deyman12/seed-rescue)** —
+  Recover your own BIP39 mnemonic with one or two missing
+  words, a forgotten passphrase, or typos. 12/18/24 words,
+  resumable search, feasibility estimates.
+- **[SeedSplit](https://github.com/deyman12/seedsplit)** —
+  Split a seed phrase into SLIP39 shares and recombine them,
+  with groups and passphrase support.
+- **[SeedForge](https://github.com/deyman12/seedforge)** —
+  BIP85 deterministic child entropy: derive mnemonics, WIF
+  keys, xprvs, hex, and passwords from one master seed.
+- **[WIF Rescue](https://github.com/deyman12/wif-rescue)** —
+  Recover your own private key from a damaged WIF string with
+  missing characters, with measured feasibility limits.
+- **[Electrum Seed](https://github.com/deyman12/electrum-seed)** —
+  Generate and validate Electrum seed phrases (legacy and
+  SegWit versions) and derive the first address. BIP39
+  phrases are correctly rejected.
+- **[Shamir Secret](https://github.com/deyman12/shamir-secret)** —
+  Split any secret into k-of-n Shamir shares over GF(256);
+  a checksum makes wrong share sets fail loudly.
+- **[Keystore Tool](https://github.com/deyman12/keystore-tool)** —
+  Decrypt, create, and inspect Ethereum Web3 Secret Storage
+  keystore files. AES-128-CTR and Keccak-256 from spec.
+- **[Brainwallet Auditor](https://github.com/deyman12/brainwallet-auditor)** —
+  See what your own brainwallet passphrase derives and how
+  grindable it is, so you can move funds off it.
+
+## Addresses and derivation
+
+- **[ChainKeys](https://github.com/deyman12/chainkeys)** —
+  First address on Bitcoin, Ethereum, Litecoin, Tron,
+  Solana, XRP, and Cosmos from one mnemonic, for auditing
+  your own wallet.
+- **[Xpub Toolkit](https://github.com/deyman12/xpub-toolkit)** —
+  Watch-only address derivation from extended public keys,
+  plus xpub/ypub/zpub conversion. Private keys refused.
+- **[Descriptor Toolkit](https://github.com/deyman12/descriptor-toolkit)** —
+  BIP380 descriptor checksums and a multisig descriptor
+  builder for wsh, sh-wsh, and Taproot.
+- **[Solana Wallet](https://github.com/deyman12/solana-wallet)** —
+  Keypair generation, every address a mnemonic restores to
+  across wallet conventions, and PDA derivation.
+- **[Monero Address](https://github.com/deyman12/monero-address)** —
+  Derive a Monero address and subaddresses from a spend
+  secret; parse and validate addresses.
+- **[Vanity Address](https://github.com/deyman12/vanity-address)** —
+  Bitcoin legacy addresses with a chosen prefix. Expected
+  tries computed exactly; impossible prefixes rejected.
+- **[OnionGen](https://github.com/deyman12/oniongen)** —
+  Tor v3 onion addresses with optional vanity prefix.
+
+## Signing and transactions
+
+- **[BTC Tx Signer](https://github.com/deyman12/btc-tx-signer)** —
+  Build and sign a P2WPKH transaction offline from a JSON
+  spec of UTXOs and outputs. Broadcast-ready hex out.
+- **[ETH Tx Signer](https://github.com/deyman12/eth-tx-signer)** —
+  Sign Ethereum transactions offline: EIP-1559 and legacy
+  EIP-155.
+- **[Sign Message](https://github.com/deyman12/sign-message)** —
+  Sign and verify Bitcoin messages with BIP322 for P2WPKH
+  addresses.
+- **[PSBT Inspector](https://github.com/deyman12/psbt-inspector)** —
+  Look before you sign: inputs, amounts, script types,
+  partial signature counts, outputs, and fee.
+- **[HTLC Builder](https://github.com/deyman12/htlc-builder)** —
+  Hash-time-locked contract scripts and P2WSH addresses for
+  atomic swaps, with claim/refund witness layouts.
+- **[Taproot Tree](https://github.com/deyman12/taproot-tree)** —
+  TapLeaf hashes, sorted TapBranch merkle root, and
+  inclusion proofs with BIP341 tagged hashing.
+- **[Miniscript Policy](https://github.com/deyman12/miniscript-policy)** —
+  Compile spending policies to script fragments and
+  enumerate every satisfaction path.
+
+## Inspection and privacy
+
+- **[SigAudit](https://github.com/deyman12/sigaudit)** —
+  Audit signatures for nonce reuse and related failures.
+  CRITICAL only when a key is actually recovered and
+  verified.
+- **[Silent Pay](https://github.com/deyman12/silent-pay)** —
+  BIP352 silent payments: address, decode, send, and scan,
+  offline with user-supplied transaction data.
+- **[Bolt11 Inspector](https://github.com/deyman12/bolt11-inspector)** —
+  Decode a Lightning invoice before paying: amount,
+  description, expiry, payment hash, expired flag.
+- **[CoinJoin Analyzer](https://github.com/deyman12/coinjoin-analyzer)** —
+  Equal-output anonymity sets, guessing probability, and
+  subset-sum fingerprints from transaction amounts.
+
+## Encryption and data
+
+- **[SealBox](https://github.com/deyman12/sealbox)** —
+  Encrypt files to a public key (X25519) or passphrase
+  (scrypt), ChaCha20-Poly1305 authenticated encryption.
+- **[TimeCapsule](https://github.com/deyman12/timecapsule)** —
+  Encrypt a message to the future with an RSW timelock
+  puzzle. No trusted party.
+- **[Merkle Tree](https://github.com/deyman12/merkle-tree)** —
+  Merkle root, inclusion proofs, and verification; single
+  or double SHA256.
+
+## How these relate to the lab
+
+Every tool above started as a lab experiment and was
+extracted, hardened, and packaged on its own: real CLI,
+known-answer tests, honest limits in the README, and a
+release only after CI passes on the exact head. The lab
+keeps the research; these are the parts you can install.
