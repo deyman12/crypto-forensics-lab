@@ -1619,3 +1619,19 @@ payments** (F1, `stealth_payments.py`): recipient
 finds and controls the one-time address, payments are
 unlinkable, view tags filter about 99.6% of foreign
 payments before full derivation.
+
+## Round 117 — threshold EdDSA, FROST, adaptor PQ, key rotation
+
+**Threshold EdDSA** (F1, `threshold_eddsa.py`): the
+last unshipped menu topic; 2-of-3 Ed25519 with
+per-party deterministic nonces, both quorums verify
+as ordinary Ed25519, same quorum is deterministic.
+**FROST** (F1, `frost_signing.py`): two-round
+threshold Schnorr with binding factors; 3-of-5
+quorums produce one ordinary Schnorr signature.
+**Adaptor PQ** (F1, `adaptor_pq.py`): lattice
+pre-signature valid against the statement; adapting
+reveals the witness and yields a valid signature.
+**Key rotation** (F1, `key_rotation.py`): 3-of-5
+reshared to 2-of-4 with the same secret and public
+key; old and new shares are incompatible.

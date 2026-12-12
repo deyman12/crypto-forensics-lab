@@ -1168,6 +1168,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   note commitments, nullifiers, Merkle membership.
 - **`stealth_payments.py`** — stealth addresses
   (Round 116): dual-key one-time addresses, view tags.
+- **`threshold_eddsa.py`** — threshold EdDSA
+  (Round 117): 2-of-3 Ed25519 with per-party nonces.
+- **`frost_signing.py`** — FROST (Round 117): two-round
+  threshold Schnorr with binding factors.
+- **`adaptor_pq.py`** — adaptor signatures PQ
+  (Round 117): lattice pre-signature, witness reveal.
+- **`key_rotation.py`** — key rotation (Round 117):
+  resharing to a new committee, same public key.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

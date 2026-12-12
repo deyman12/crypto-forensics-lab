@@ -2484,6 +2484,32 @@ def test_flagship_round116():
     assert stealth["payments_unlinkable"]
 
 
+def test_flagship_round117():
+    from platforms.signature_forensics.threshold_eddsa import (
+        threshold_eddsa_demo)
+    ted = threshold_eddsa_demo()
+    assert ted["quorum_signature_valid"]
+    assert ted["other_quorum_valid"]
+    assert ted["same_quorum_deterministic"]
+    from platforms.signature_forensics.frost_signing import (
+        frost_signing_demo)
+    frost = frost_signing_demo()
+    assert frost["quorum_signature_valid"]
+    assert frost["other_quorum_valid"]
+    from platforms.signature_forensics.adaptor_pq import (
+        adaptor_pq_demo)
+    adapt = adaptor_pq_demo()
+    assert adapt["pre_signature_valid"]
+    assert adapt["adapted_signature_valid"]
+    assert adapt["adapting_reveals_witness"]
+    from platforms.signature_forensics.key_rotation import (
+        key_rotation_demo)
+    rot = key_rotation_demo()
+    assert rot["same_secret_after_rotation"]
+    assert rot["public_key_unchanged"]
+    assert rot["old_new_shares_incompatible"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2607,4 +2633,5 @@ if __name__ == "__main__":
     test_flagship_round114()
     test_flagship_round115()
     test_flagship_round116()
+    test_flagship_round117()
     print("all lab tests passed")

@@ -875,5 +875,30 @@ def main():
           f"{_stealth['recipient_controls_funds']}, view "
           f"tag filter={_stealth['view_tag_filter_rate']}")
 
+    from platforms.signature_forensics.threshold_eddsa import (
+        threshold_eddsa_demo)
+    _ted = threshold_eddsa_demo()
+    print(f"F1 round 117 (threshold EdDSA): quorum valid="
+          f"{_ted['quorum_signature_valid']}")
+
+    from platforms.signature_forensics.frost_signing import (
+        frost_signing_demo)
+    _frost = frost_signing_demo()
+    print(f"F1 round 117 (FROST): quorum valid="
+          f"{_frost['quorum_signature_valid']}")
+
+    from platforms.signature_forensics.adaptor_pq import (
+        adaptor_pq_demo)
+    _adapt = adaptor_pq_demo()
+    print(f"F1 round 117 (adaptor PQ): adapted valid="
+          f"{_adapt['adapted_signature_valid']}")
+
+    from platforms.signature_forensics.key_rotation import (
+        key_rotation_demo)
+    _rot = key_rotation_demo()
+    print(f"F1 round 117 (key rotation): same secret="
+          f"{_rot['same_secret_after_rotation']}, public "
+          f"unchanged={_rot['public_key_unchanged']}")
+
 if __name__ == "__main__":
     main()
