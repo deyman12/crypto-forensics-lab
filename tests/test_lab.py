@@ -2413,6 +2413,30 @@ def test_flagship_round113():
     assert xmss["wrong_message_rejected"]
 
 
+def test_flagship_round114():
+    from platforms.signature_forensics.blind_pq_signature import (
+        blind_pq_demo)
+    blind = blind_pq_demo()
+    assert blind["token_redeems"]
+    assert blind["wrong_blinding_rejected"]
+    from platforms.signature_forensics.ring_anonymity import (
+        ring_anonymity_demo)
+    ring = ring_anonymity_demo()
+    assert ring["matched_decoys_effective_bits"] > 3.0
+    assert ring["mismatched_decoys_effective_bits"] < 1.0
+    from platforms.signature_forensics.group_signature import (
+        group_signature_demo)
+    group = group_signature_demo()
+    assert group["signature_valid"]
+    assert group["opener_traces_signer"]
+    from platforms.signature_forensics.aggregate_rogue_key import (
+        aggregate_rogue_demo)
+    agg = aggregate_rogue_demo()
+    assert agg["honest_aggregate_verifies"]
+    assert agg["rogue_key_forgery_verifies"]
+    assert not agg["rogue_proof_of_possession_valid"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2533,4 +2557,5 @@ if __name__ == "__main__":
     test_flagship_round111()
     test_flagship_round112()
     test_flagship_round113()
+    test_flagship_round114()
     print("all lab tests passed")

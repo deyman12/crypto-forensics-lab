@@ -1567,3 +1567,21 @@ the same shared curve, no auxiliary points published.
 hash-based signatures verify; leaf reuse leaks extra
 chain values on most chains, showing why state
 management is critical.
+
+## Round 114 — blind PQ, ring anonymity, group and aggregate signatures
+
+**Blind PQ** (F1, `blind_pq_signature.py`):
+commitment-based blind issuance signed with the
+lattice signature; tokens redeem, wrong blindings are
+rejected, signer never sees the message. **Ring
+anonymity** (F1, `ring_anonymity.py`): a 16-member
+ring gives 3.73 effective anonymity bits with
+age-matched decoys but only 0.06 bits with mismatched
+uniform decoys. **Group signatures** (F1,
+`group_signature.py`): OR-proof anonymity with
+ElGamal identity encryption; verifier learns only
+membership, opener traces the signer. **Aggregate
+signatures** (F1, `aggregate_rogue_key.py`): BLS
+aggregation over BLS12-381 verifies; the rogue-key
+forgery verifies without proof of possession and is
+blocked by it.

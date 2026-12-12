@@ -793,5 +793,34 @@ def main():
           f"{_xmss['chains_leaking_extra_values_on_reuse']} "
           f"chains")
 
+    from platforms.signature_forensics.blind_pq_signature import (
+        blind_pq_demo)
+    _blind = blind_pq_demo()
+    print(f"F1 round 114 (blind PQ): token redeems="
+          f"{_blind['token_redeems']}")
+
+    from platforms.signature_forensics.ring_anonymity import (
+        ring_anonymity_demo)
+    _ring = ring_anonymity_demo()
+    print(f"F1 round 114 (ring anonymity): matched "
+          f"{_ring['matched_decoys_effective_bits']} bits "
+          f"vs mismatched "
+          f"{_ring['mismatched_decoys_effective_bits']} bits")
+
+    from platforms.signature_forensics.group_signature import (
+        group_signature_demo)
+    _group = group_signature_demo()
+    print(f"F1 round 114 (group signature): valid="
+          f"{_group['signature_valid']}, opener traces="
+          f"{_group['opener_traces_signer']}")
+
+    from platforms.signature_forensics.aggregate_rogue_key import (
+        aggregate_rogue_demo)
+    _agg = aggregate_rogue_demo()
+    print(f"F1 round 114 (aggregate): rogue forgery "
+          f"verifies={_agg['rogue_key_forgery_verifies']}, "
+          f"PoP blocks="
+          f"{not _agg['rogue_proof_of_possession_valid']}")
+
 if __name__ == "__main__":
     main()

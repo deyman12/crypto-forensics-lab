@@ -1140,6 +1140,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   isogeny group action at toy size.
 - **`xmss_signatures.py`** — XMSS (Round 113): stateful
   hash-based Merkle signatures, reuse danger.
+- **`blind_pq_signature.py`** — blind signatures
+  (Round 114): commitment-based blind issuance with a
+  lattice signature, PQ status.
+- **`ring_anonymity.py`** — ring anonymity (Round 114):
+  decoy selection and effective anonymity entropy.
+- **`group_signature.py`** — group signatures
+  (Round 114): OR-proof anonymity plus opener tracing.
+- **`aggregate_rogue_key.py`** — aggregate signatures
+  (Round 114): BLS aggregation, rogue-key attack, PoP.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
