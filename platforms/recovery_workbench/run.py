@@ -594,5 +594,32 @@ def main():
           f"{_fb['rbf_extra_sat']} sat vs CPFP "
           f"{_fb['cpfp_extra_sat']} sat")
 
+    from platforms.recovery_workbench.hardware_wallet_ux import (
+        hardware_wallet_ux_demo)
+    _hw = hardware_wallet_ux_demo()
+    print(f"F4 round 134 (hardware wallet UX): "
+          f"{_hw['users_verifying_address_on_device']}/"
+          f"{_hw['users_total']} verify on device")
+
+    from platforms.recovery_workbench.airgapped_signing import (
+        airgapped_signing_demo)
+    _ag = airgapped_signing_demo()
+    print(f"F4 round 134 (air-gapped signing): "
+          f"{_ag['large_tx_frames']} QR frames for 2 KB, "
+          f"verified={_ag['signature_verified']}")
+
+    from platforms.recovery_workbench.psbt_workflows import (
+        psbt_workflows_demo)
+    _psbt = psbt_workflows_demo()
+    print(f"F4 round 134 (PSBT): finalized="
+          f"{_psbt['finalized_with_two_sigs']}, extracted="
+          f"{_psbt['extracted_tx_present']}")
+
+    from platforms.recovery_workbench.multisig_coordination import (
+        multisig_coordination_demo)
+    _ms = multisig_coordination_demo()
+    print(f"F4 round 134 (multisig): quorum reached="
+          f"{_ms['quorum_reached']}")
+
 if __name__ == "__main__":
     main()

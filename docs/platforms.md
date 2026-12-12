@@ -1921,3 +1921,20 @@ for a 120-unit payment; privacy-aware selection uses
 UX** (F4, `fee_bumping_ux.py`): RBF costs 9,520 extra
 satoshis versus 17,520 for CPFP to cut confirmation
 from 60 minutes to 10.
+
+## Round 134 — hardware wallet UX, air-gapped signing, PSBT workflows, multisig coordination
+
+**Hardware wallet UX** (F4, `hardware_wallet_ux.py`):
+only 66 of 100 simulated users verify the receive
+address on the device screen, and a tampered
+destination is caught by the on-device check.
+**Air-gapped signing** (F4, `airgapped_signing.py`):
+unsigned and signed transactions travel by QR only;
+a 2 KB transaction needs 8 frames and the signature
+verifies. **PSBT workflows** (F4,
+`psbt_workflows.py`): finalization with one
+signature is rejected, with two it succeeds, and
+the final transaction extracts. **Multisig
+coordination** (F4, `multisig_coordination.py`):
+2-of-3 quorum is reached with one party offline,
+and the coordinator cannot steal.

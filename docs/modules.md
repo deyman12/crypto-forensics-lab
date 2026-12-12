@@ -1332,6 +1332,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   F4): UTXO selection strategies, label-aware.
 - **`fee_bumping_ux.py`** — fee bumping UX
   (Round 133, F4): RBF vs CPFP cost and ETA.
+- **`hardware_wallet_ux.py`** — hardware wallet UX
+  (Round 134, F4): on-device verification, firmware.
+- **`airgapped_signing.py`** — air-gapped signing
+  (Round 134, F4): QR transfer, offline signing.
+- **`psbt_workflows.py`** — PSBT workflows
+  (Round 134, F4): BIP 174 roles, finalization.
+- **`multisig_coordination.py`** — multisig
+  coordination (Round 134, F4): 2-of-3 quorum,
+  untrusted coordinator.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -2873,6 +2873,32 @@ def test_flagship_round133():
     assert fb["rbf_eta_minutes"] < fb["original_eta_minutes"]
 
 
+def test_flagship_round134():
+    from platforms.recovery_workbench.hardware_wallet_ux import (
+        hardware_wallet_ux_demo)
+    hw = hardware_wallet_ux_demo()
+    assert hw["firmware_genuine"]
+    assert hw["tampered_destination_caught"]
+    from platforms.recovery_workbench.airgapped_signing import (
+        airgapped_signing_demo)
+    ag = airgapped_signing_demo()
+    assert ag["signature_verified"]
+    assert not ag["usb_or_network_used"]
+    assert ag["large_tx_frames"] == 8
+    from platforms.recovery_workbench.psbt_workflows import (
+        psbt_workflows_demo)
+    psbt = psbt_workflows_demo()
+    assert psbt["finalize_with_one_sig_rejected"]
+    assert psbt["finalized_with_two_sigs"]
+    assert psbt["extracted_tx_present"]
+    from platforms.recovery_workbench.multisig_coordination import (
+        multisig_coordination_demo)
+    ms = multisig_coordination_demo()
+    assert ms["quorum_reached"]
+    assert not ms["coordinator_can_steal"]
+    assert ms["quorum_with_one_party_offline"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3013,4 +3039,5 @@ if __name__ == "__main__":
     test_flagship_round131()
     test_flagship_round132()
     test_flagship_round133()
+    test_flagship_round134()
     print("all lab tests passed")
