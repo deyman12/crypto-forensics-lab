@@ -2607,6 +2607,28 @@ def test_flagship_round121():
     assert based["avg_confirmation_seconds"] < 12
 
 
+def test_flagship_round122():
+    from platforms.adversarial_econ.data_availability_sampling import (
+        das_demo)
+    das = das_demo()
+    assert das["failure_prob_30_samples_half_withheld"] < 1e-8
+    assert das["samples_for_1e9_security"] == 30
+    from platforms.adversarial_econ.danksharding import (
+        danksharding_demo)
+    dank = danksharding_demo()
+    assert dank["blob_fee_after_20_full_blocks"] > 100
+    assert dank["throughput_uplift"] == 10
+    from platforms.adversarial_econ.stateless_clients import (
+        stateless_clients_demo)
+    stateless = stateless_clients_demo()
+    assert stateless["scenarios"][-1]["shrink_factor"] > 4
+    from platforms.adversarial_econ.verkle_trees import (
+        verkle_trees_demo)
+    verkle = verkle_trees_demo()
+    assert verkle["single_opening_valid"]
+    assert verkle["tampered_value_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2735,4 +2757,5 @@ if __name__ == "__main__":
     test_flagship_round119()
     test_flagship_round120()
     test_flagship_round121()
+    test_flagship_round122()
     print("all lab tests passed")

@@ -1214,6 +1214,15 @@ saved share from 13.9% to 50.4%. Full write-up:
   proposer-builder separation, relay failure modes.
 - **`based_rollups.py`** — based rollups (Round 121,
   F5): L1 sequencing, preconfirmations, revenue.
+- **`data_availability_sampling.py`** — DAS (Round 122,
+  F5): erasure-coded sampling, custody coverage.
+- **`danksharding.py`** — danksharding (Round 122, F5):
+  blob gas market, throughput ladder.
+- **`stateless_clients.py`** — stateless clients
+  (Round 122, F5): witness size comparison MPT vs
+  Verkle.
+- **`verkle_trees.py`** — Verkle trees (Round 122, F5):
+  polynomial-commitment tree, opening proofs.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

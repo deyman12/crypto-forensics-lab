@@ -1698,3 +1698,19 @@ withholds 2 bodies and censors 6 slots per 1000.
 **Based rollups** (F5, `based_rollups.py`): average
 confirmation 1.18s with 95% preconfs; no separate
 sequencer, revenue flows to L1.
+
+## Round 122 — data availability sampling, danksharding, stateless clients, Verkle trees
+
+**DAS** (F5, `data_availability_sampling.py`): 512x512
+erasure-coded matrix; 30 samples miss a 50%
+withholding with probability about 1e-9; 10,000
+validators custody the whole matrix. **Danksharding**
+(F5, `danksharding.py`): blob base fee rises to 1808
+after 20 full blocks and collapses after 20 empty
+ones; full danksharding reaches 0.7 MB/s, 10x
+proto-danksharding. **Stateless clients** (F5,
+`stateless_clients.py`): a 500-account block witness
+shrinks from 1142.6 KB (MPT) to 205.3 KB (Verkle).
+**Verkle trees** (F5, `verkle_trees.py`): 256-ary tree
+with elliptic-curve commitments; openings verify and
+tampering is rejected (teaching model, not IPA/KZG).

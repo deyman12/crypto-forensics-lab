@@ -498,5 +498,29 @@ def main():
     print(f"F5 round 121 (based rollups): avg confirmation "
           f"{_based['avg_confirmation_seconds']}s")
 
+    from platforms.adversarial_econ.data_availability_sampling import (
+        das_demo)
+    _das = das_demo()
+    print(f"F5 round 122 (DAS): 30 samples, failure "
+          f"{_das['failure_prob_30_samples_half_withheld']:.1e}")
+
+    from platforms.adversarial_econ.danksharding import (
+        danksharding_demo)
+    _dank = danksharding_demo()
+    print(f"F5 round 122 (danksharding): full "
+          f"{_dank['full_danksharding_mb_per_second']} MB/s")
+
+    from platforms.adversarial_econ.stateless_clients import (
+        stateless_clients_demo)
+    _stateless = stateless_clients_demo()
+    print(f"F5 round 122 (stateless): 500-account witness "
+          f"{_stateless['scenarios'][-1]['verkle_witness_kb']} KB")
+
+    from platforms.adversarial_econ.verkle_trees import (
+        verkle_trees_demo)
+    _verkle = verkle_trees_demo()
+    print(f"F5 round 122 (Verkle): opening valid="
+          f"{_verkle['single_opening_valid']}")
+
 if __name__ == "__main__":
     main()
