@@ -686,5 +686,32 @@ def main():
     print(f"F1 round 109 (BOLT12): offer reusable="
           f"{_b12['offer_reusable']}")
 
+    from platforms.signature_forensics.spdz_mpc import (
+        spdz_demo)
+    _spdz = spdz_demo()
+    print(f"F1 round 110 (SPDZ): 7*11+5="
+          f"{_spdz['result']}, cheating detected="
+          f"{_spdz['cheating_detected']}")
+
+    from platforms.signature_forensics.voprf import (
+        voprf_demo)
+    _voprf = voprf_demo()
+    print(f"F1 round 110 (VOPRF): rogue server "
+          f"rejected={_voprf['rogue_server_rejected']}")
+
+    from platforms.signature_forensics.fhe_bootstrapping import (
+        fhe_demo)
+    _fhe = fhe_demo()
+    print(f"F1 round 110 (FHE): budget "
+          f"{_fhe['initial_noise_budget_bits']} -> "
+          f"{_fhe['exhausted_budget_bits']} -> "
+          f"{_fhe['refreshed_budget_bits']} bits")
+
+    from platforms.signature_forensics.io_obfuscation import (
+        io_demo)
+    _io = io_demo()
+    print(f"F1 round 110 (iO): lockable obfuscation "
+          f"unlocks={_io['correct_input_unlocks']}")
+
 if __name__ == "__main__":
     main()

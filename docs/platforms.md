@@ -1497,3 +1497,22 @@ verify. **Splicing** (F5, `lightning_splicing.py`):
 splice-in grows capacity from 1,000,000 to 1,498,000
 sat without closing; splice-out beyond HTLC-locked
 funds is blocked.
+
+## Round 110 — SPDZ, VOPRF, FHE bootstrapping, iO
+
+**SPDZ** (F1, `spdz_mpc.py`): three parties compute
+7*11+5 = 82 on authenticated shares with a Beaver
+triple multiplication; tampering with a share fails
+the MAC check at opening. **VOPRF** (F1, `voprf.py`):
+blinded evaluation with a Chaum-Pedersen DLEQ proof;
+output is deterministic across blinds and a rogue
+server evaluating under a different key is rejected.
+**FHE bootstrapping** (F1, `fhe_bootstrapping.py`):
+real LWE encryption with exact noise tracking; 23
+doublings exhaust the budget from about 24.5 to 1.5
+bits, refresh restores about 23 bits, with the
+homomorphic-decryption gap disclosed. **iO** (F1,
+`io_obfuscation.py`): lockable point-function
+obfuscation unlocks only on the exact secret input;
+general iO remains impractical after zeroizing
+attacks broke multilinear-map candidates.

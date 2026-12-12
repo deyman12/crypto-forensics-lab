@@ -1108,6 +1108,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   offers, invoice requests, payer proof.
 - **`lightning_splicing.py`** — splicing (Round 109):
   channel resize with in-flight HTLC constraints.
+- **`spdz_mpc.py`** — SPDZ (Round 110): authenticated
+  shares, Beaver triples, MAC-checked opening.
+- **`voprf.py`** — VOPRF (Round 110): blinded evaluation
+  with Chaum-Pedersen DLEQ proof.
+- **`fhe_bootstrapping.py`** — FHE (Round 110): LWE noise
+  budget exhaustion and refresh.
+- **`io_obfuscation.py`** — iO (Round 110): lockable
+  obfuscation, candidate history and status.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

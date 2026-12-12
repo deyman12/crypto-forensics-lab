@@ -2323,6 +2323,29 @@ def test_flagship_round109():
         splice["capacity_before_sat"]
 
 
+def test_flagship_round110():
+    from platforms.signature_forensics.spdz_mpc import (
+        spdz_demo)
+    spdz = spdz_demo()
+    assert spdz["result_correct"]
+    assert spdz["cheating_detected"]
+    from platforms.signature_forensics.voprf import (
+        voprf_demo)
+    voprf = voprf_demo()
+    assert voprf["deterministic_output"]
+    assert voprf["rogue_server_rejected"]
+    from platforms.signature_forensics.fhe_bootstrapping import (
+        fhe_demo)
+    fhe = fhe_demo()
+    assert fhe["value_still_correct"]
+    assert fhe["refresh_restores_budget"]
+    from platforms.signature_forensics.io_obfuscation import (
+        io_demo)
+    io = io_demo()
+    assert io["correct_input_unlocks"]
+    assert io["wrong_input_rejected"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2439,4 +2462,5 @@ if __name__ == "__main__":
     test_flagship_round107()
     test_flagship_round108()
     test_flagship_round109()
+    test_flagship_round110()
     print("all lab tests passed")
