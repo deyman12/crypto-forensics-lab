@@ -3040,6 +3040,30 @@ def test_flagship_round140():
         bv["unverified_backup_failures_per_100"]
 
 
+def test_flagship_round141():
+    from platforms.recovery_workbench.seed_phrase_security import (
+        seed_phrase_security_demo)
+    sp = seed_phrase_security_demo()
+    assert sp["safest_storage"] == "metal_plate"
+    assert sp["worst_storage"] == "cloud_note"
+    from platforms.recovery_workbench.bip39_wordlist_ux import (
+        bip39_wordlist_ux_demo)
+    b39 = bip39_wordlist_ux_demo()
+    assert b39["checksum_validates"]
+    assert b39["checksum_catches_swap"]
+    assert b39["invalid_word_flagged"]
+    from platforms.recovery_workbench.passphrase_ux import (
+        passphrase_ux_demo)
+    pp = passphrase_ux_demo()
+    assert pp["same_seed_different_passphrase"]
+    assert pp["typo_opens_different_wallet"]
+    from platforms.recovery_workbench.hidden_wallets import (
+        hidden_wallets_demo)
+    hw = hidden_wallets_demo()
+    assert hw["attacker_accepts_decoy"] > \
+        hw["attacker_accepts_empty_decoy"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3187,4 +3211,5 @@ if __name__ == "__main__":
     test_flagship_round138()
     test_flagship_round139()
     test_flagship_round140()
+    test_flagship_round141()
     print("all lab tests passed")

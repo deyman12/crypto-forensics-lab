@@ -1394,6 +1394,14 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`backup_verification.py`** — backup
   verification (Round 140, F4): test restores,
   checksums.
+- **`seed_phrase_security.py`** — seed phrase
+  security (Round 141, F4): storage risks.
+- **`bip39_wordlist_ux.py`** — BIP39 wordlist UX
+  (Round 141, F4): autocomplete, checksum.
+- **`passphrase_ux.py`** — passphrase UX
+  (Round 141, F4): 25th word, typo wallets.
+- **`hidden_wallets.py`** — hidden wallets
+  (Round 141, F4): decoy balances, duress PIN.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

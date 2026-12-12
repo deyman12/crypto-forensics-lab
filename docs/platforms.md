@@ -2049,3 +2049,22 @@ far longer. **Backup verification** (F4,
 the original address and the checksum catches
 corruption; verified backups fail 3 per 100 versus
 24 per 100 unverified.
+
+## Round 141 — seed phrase security, BIP39 wordlist UX, passphrase UX, hidden wallets
+
+**Seed phrase security** (F4,
+`seed_phrase_security.py`): over 5 years per 1,000
+users, a metal plate loses 12 to theft and 4 to
+loss, while a cloud note loses 442 to theft and
+304 to loss - the worst storage. **BIP39 wordlist
+UX** (F4, `bip39_wordlist_ux.py`): autocomplete cuts
+typos from 28 to 4 per 100 restores, invalid words
+are flagged immediately, and the checksum validates
+a correct phrase while catching a swapped word.
+**Passphrase UX** (F4, `passphrase_ux.py`): the same
+seed with a different passphrase opens a different
+wallet, and a typo opens a different, empty wallet.
+**Hidden wallets** (F4, `hidden_wallets.py`): a
+decoy holding 5% of the funds is accepted by an
+attacker 89 of 100 times, versus 34 for an empty
+decoy.

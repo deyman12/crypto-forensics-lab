@@ -777,5 +777,30 @@ def main():
           f"{_bv['unverified_backup_failures_per_100']} "
           f"failures per 100")
 
+    from platforms.recovery_workbench.seed_phrase_security import (
+        seed_phrase_security_demo)
+    _sp = seed_phrase_security_demo()
+    print(f"F4 round 141 (seed phrase security): safest "
+          f"storage {_sp['safest_storage']}")
+
+    from platforms.recovery_workbench.bip39_wordlist_ux import (
+        bip39_wordlist_ux_demo)
+    _b39 = bip39_wordlist_ux_demo()
+    print(f"F4 round 141 (BIP39 wordlist UX): autocomplete "
+          f"saves {_b39['autocomplete_saves_users']} users/100")
+
+    from platforms.recovery_workbench.passphrase_ux import (
+        passphrase_ux_demo)
+    _pp = passphrase_ux_demo()
+    print(f"F4 round 141 (passphrase UX): typo opens "
+          f"different wallet="
+          f"{_pp['typo_opens_different_wallet']}")
+
+    from platforms.recovery_workbench.hidden_wallets import (
+        hidden_wallets_demo)
+    _hw = hidden_wallets_demo()
+    print(f"F4 round 141 (hidden wallets): decoy accepted "
+          f"{_hw['attacker_accepts_decoy']}/100")
+
 if __name__ == "__main__":
     main()
