@@ -1076,6 +1076,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   lattice key encapsulation with implicit rejection.
 - **`ml_dsa.py`** — ML-DSA-65 (Round 103): FIPS 204
   lattice signatures, Fiat-Shamir with aborts.
+- **`slh_dsa.py`** — SLH-DSA-SHAKE-128s (Round 104):
+  FIPS 205 hash-based signatures, WOTS+/XMSS/FORS.
+- **`pq_bitcoin_migration.py`** — PQ migration (Round 104):
+  exposed output classes, block-capacity model, phases.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

@@ -603,5 +603,12 @@ def main():
     print(f"F1 round 103 (ML-DSA-65): signature "
           f"valid={_dsa['signature_valid']}")
 
+    from platforms.signature_forensics.slh_dsa import (
+        slh_dsa_demo)
+    _slh = slh_dsa_demo()
+    print(f"F1 round 104 (SLH-DSA-128s): "
+          f"{_slh['signature_bytes']}-byte signature "
+          f"valid={_slh['signature_valid']}")
+
 if __name__ == "__main__":
     main()

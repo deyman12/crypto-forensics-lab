@@ -1396,3 +1396,20 @@ ciphertexts hit implicit rejection. **ML-DSA-65** (F1,
 verify and wrong messages are rejected. Both are
 structured per spec and verified by roundtrip/tamper
 tests, not official test vectors.
+
+## Round 104 — SLH-DSA-SHAKE-128s, post-quantum Bitcoin migration
+
+**SLH-DSA** (F1, `slh_dsa.py`): FIPS 205 hash-based
+signatures - WOTS+ in XMSS trees, 7-layer hypertree,
+FORS at the bottom. Public key 32 bytes, signature
+7856 bytes, valid signatures verify and wrong
+messages are rejected; roundtrip-verified, not
+official vectors. **PQ Bitcoin migration** (F5,
+`pq_bitcoin_migration.py`): P2PK, reused-address and
+Taproot key-path outputs expose public keys today;
+hash-protected outputs do not. Capacity model: about
+5934 Schnorr transactions per block falls to about
+685 with ML-DSA-65 and 472 with SLH-DSA-128s, before
+any block-size response. Four migration phases from
+PQ output type to the sunset decision on exposed
+legacy outputs.

@@ -2211,6 +2211,22 @@ def test_flagship_round103():
     assert dsa["signature_bytes"] == 3309
 
 
+def test_flagship_round104():
+    from platforms.signature_forensics.slh_dsa import (
+        slh_dsa_demo)
+    slh = slh_dsa_demo()
+    assert slh["signature_valid"]
+    assert slh["wrong_message_rejected"]
+    assert slh["public_key_bytes"] == 32
+    assert slh["signature_bytes"] == 7856
+    from platforms.adversarial_econ.pq_bitcoin_migration import (
+        pq_migration_demo)
+    pq = pq_migration_demo()
+    assert pq["ml_dsa_capacity_ratio"] < 0.2
+    assert pq["tx_per_block"]["Schnorr (current)"] > \
+        pq["tx_per_block"]["ML-DSA-65"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2321,4 +2337,5 @@ if __name__ == "__main__":
     test_flagship_round101()
     test_flagship_round102()
     test_flagship_round103()
+    test_flagship_round104()
     print("all lab tests passed")
