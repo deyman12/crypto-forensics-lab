@@ -1682,3 +1682,19 @@ broken links and fraud roots are rejected.
 **Finality gadgets** (F5, `finality_gadget.py`):
 Casper FFG justification and finalization with 8-of-12
 attestations; conflicting finalization is slashable.
+
+## Round 121 — restaking economics, MEV auctions, PBS, based rollups
+
+**Restaking** (F5, `restaking_economics.py`): 20
+operators secure 6 AVSs at 3.5x leverage; one AVS
+failure slashes 11 operators and leaves the worst
+other AVS at 85% security; net yield 5.1% after
+expected slashing. **MEV auctions** (F5,
+`mev_auctions.py`): alpha wins 47% of slots, proposer
+keeps 96% of MEV, censoring builder excludes 41
+transactions. **PBS** (F5, `pbs_design.py`): small
+validators earn 4.27x more with PBS than alone; relay
+withholds 2 bodies and censors 6 slots per 1000.
+**Based rollups** (F5, `based_rollups.py`): average
+confirmation 1.18s with 95% preconfs; no separate
+sequencer, revenue flows to L1.

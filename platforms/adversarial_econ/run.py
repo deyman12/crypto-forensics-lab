@@ -472,5 +472,31 @@ def main():
           f"{_fin['epoch0_finalized']}, slashable="
           f"{_fin['slashable_validators']}")
 
+    from platforms.adversarial_econ.restaking_economics import (
+        restaking_demo)
+    _restake = restaking_demo()
+    print(f"F5 round 121 (restaking): leverage "
+          f"{_restake['leverage_ratio']}x, net yield "
+          f"{_restake['net_yield_pct']}%")
+
+    from platforms.adversarial_econ.mev_auctions import (
+        mev_auctions_demo)
+    _mev = mev_auctions_demo()
+    print(f"F5 round 121 (MEV auctions): alpha wins "
+          f"{_mev['alpha_win_share']}, proposer keeps "
+          f"{_mev['proposer_revenue_share']}")
+
+    from platforms.adversarial_econ.pbs_design import (
+        pbs_demo)
+    _pbs = pbs_demo()
+    print(f"F5 round 121 (PBS): small validator uplift "
+          f"{_pbs['pbs_uplift_ratio']}x")
+
+    from platforms.adversarial_econ.based_rollups import (
+        based_rollups_demo)
+    _based = based_rollups_demo()
+    print(f"F5 round 121 (based rollups): avg confirmation "
+          f"{_based['avg_confirmation_seconds']}s")
+
 if __name__ == "__main__":
     main()

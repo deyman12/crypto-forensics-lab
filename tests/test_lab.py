@@ -2587,6 +2587,26 @@ def test_flagship_round120():
     assert fin["conflicting_finalization_slashable"]
 
 
+def test_flagship_round121():
+    from platforms.adversarial_econ.restaking_economics import (
+        restaking_demo)
+    restake = restaking_demo()
+    assert restake["leverage_ratio"] > 1.0
+    assert restake["net_yield_pct"] > 0
+    from platforms.adversarial_econ.mev_auctions import (
+        mev_auctions_demo)
+    mev = mev_auctions_demo()
+    assert mev["alpha_win_share"] < 1.0
+    assert mev["proposer_revenue_share"] > 0.8
+    from platforms.adversarial_econ.pbs_design import pbs_demo
+    pbs = pbs_demo()
+    assert pbs["pbs_uplift_ratio"] > 1.0
+    from platforms.adversarial_econ.based_rollups import (
+        based_rollups_demo)
+    based = based_rollups_demo()
+    assert based["avg_confirmation_seconds"] < 12
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -2714,4 +2734,5 @@ if __name__ == "__main__":
     test_flagship_round118()
     test_flagship_round119()
     test_flagship_round120()
+    test_flagship_round121()
     print("all lab tests passed")

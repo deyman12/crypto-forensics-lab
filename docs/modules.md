@@ -1206,6 +1206,14 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`finality_gadget.py`** — finality gadgets
   (Round 120, F5): Casper FFG justification and
   finalization, slashing.
+- **`restaking_economics.py`** — restaking economics
+  (Round 121, F5): leverage, slashing cascades, yield.
+- **`mev_auctions.py`** — MEV auctions (Round 121,
+  F5): builder competition, proposer revenue, censoring.
+- **`pbs_design.py`** — PBS (Round 121, F5):
+  proposer-builder separation, relay failure modes.
+- **`based_rollups.py`** — based rollups (Round 121,
+  F5): L1 sequencing, preconfirmations, revenue.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
