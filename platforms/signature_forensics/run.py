@@ -713,6 +713,33 @@ def main():
     print(f"F1 round 110 (iO): lockable obfuscation "
           f"unlocks={_io['correct_input_unlocks']}")
 
+    from platforms.signature_forensics.hnp_3bit import (
+        hnp_3bit_demo)
+    _h3 = hnp_3bit_demo()
+    print(f"F1 round 148 (HNP 3-bit): gap "
+          f"{_h3['gap_3bit_100']['gap_bits']} bits, "
+          f"recovered={_h3['frontier_3bit_100']['recovered']}")
+
+    from platforms.signature_forensics.tfhe_bootstrapping import (
+        tfhe_demo)
+    _tf = tfhe_demo()
+    print(f"F1 round 148 (TFHE): NAND correct="
+          f"{_tf['nand_correct']}, refresh correct="
+          f"{_tf['identity_correct']}, noise="
+          f"{_tf['noise_after_bootstrap']}")
+
+    from platforms.signature_forensics.plonk_kzg import (
+        plonk_demo)
+    _pl = plonk_demo()
+    print(f"F1 round 148 (PLONK): proof valid="
+          f"{_pl['proof_valid']}")
+
+    from platforms.signature_forensics.differential_aes import (
+        differential_aes_demo)
+    _da = differential_aes_demo()
+    print(f"F1 round 148 (Square attack): round key "
+          f"recovered={_da['round_key_recovered']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

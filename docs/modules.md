@@ -1458,6 +1458,17 @@ saved share from 13.9% to 50.4%. Full write-up:
   privacy (Round 147, F4): IP leaks, Tor.
 - **`stolen_fund_tracing.py`** — stolen-fund
   tracing (Round 147, F4): clustering, freeze.
+- **`hnp_3bit.py`** — HNP at 3 bits of bias
+  (Round 148, F1): gap analysis, bounded BKZ.
+- **`tfhe_bootstrapping.py`** — TFHE gate
+  bootstrapping (Round 148, F1): blind rotation,
+  GGSW, NAND.
+- **`plonk_kzg.py`** — PLONK with KZG
+  commitments (Round 148, F1): gates, permutation
+  argument, pairing verification.
+- **`differential_aes.py`** — differential
+  cryptanalysis of AES (Round 148, F1): Square
+  attack on 4 rounds.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

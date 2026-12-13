@@ -2184,3 +2184,32 @@ timing, and an own node leaks nothing.
 `stolen_fund_tracing.py`): of 50 cases, 34 cluster
 to an exchange deposit, 21 are reported within 24
 hours, and 12 are frozen - a 24% freeze rate.
+
+## Round 148 — HNP 3-bit lattice, TFHE bootstrapping, PLONK/KZG, differential cryptanalysis of AES
+
+**HNP at 3 bits of bias** (F1, `hnp_3bit.py`):
+the next rung past Round 31's 4-bit recovery.
+100 signatures give a 44-bit information margin
+at dimension 102, but the target-vs-Gaussian-
+heuristic gap shrinks below the 4-bit case, and
+a bounded BKZ attempt is measured against it
+(BKZ-30 did not finish in 900 s; BKZ-40 took
+4,934.5 s on the easier 4-bit instance). The
+8-bit control recovers under plain LLL, proving
+the pipeline. **TFHE bootstrapping** (F1,
+`tfhe_bootstrapping.py`): the real refresh Round
+110 simulated with the secret key - blind rotation
+with a GGSW bootstrapping key, sample extraction,
+and a NAND gate whose truth table is correct on
+all four inputs; post-bootstrap noise is about
+2^18 against a 2^29 signal. **PLONK with KZG**
+(F1, `plonk_kzg.py`): a universal-setup SNARK
+proving knowledge of x with x^2 + x + 5 = 17 in
+three gates, with the permutation argument
+linking the copied wires and every KZG opening
+verified by a pairing equation on BLS12-381.
+**Differential cryptanalysis of AES** (F1,
+`differential_aes.py`): the Square attack on
+4-round AES recovers the full last-round key from
+512 chosen plaintexts, one candidate per byte;
+10-round AES stands at 2^126 work.

@@ -3214,6 +3214,33 @@ def test_flagship_round147():
         sf["reported_within_24h"]
 
 
+
+def test_flagship_round148():
+    from platforms.signature_forensics.differential_aes import (
+        differential_aes_demo)
+    da = differential_aes_demo()
+    assert da["round_key_recovered"]
+    assert da["candidates_per_byte"] == [1] * 16
+    from platforms.signature_forensics.tfhe_bootstrapping import (
+        tfhe_demo)
+    tf = tfhe_demo()
+    assert tf["nand_correct"]
+    assert tf["identity_correct"]
+    assert tf["noise_after_bootstrap"] < (1 << 25)
+    from platforms.signature_forensics.plonk_kzg import (
+        plonk_demo)
+    pl = plonk_demo()
+    assert pl["proof_valid"]
+    from platforms.signature_forensics.hnp_3bit import (
+        hnp_3bit_demo)
+    h3 = hnp_3bit_demo()
+    assert h3["gap_3bit_100"]["dimension"] == 102
+    assert h3["gap_3bit_100"]["gap_bits"] < \
+        h3["gap_4bit_84"]["gap_bits"]
+    if h3["available"]:
+        assert h3["control_8bit_44_lll"]["recovered"]
+        assert "recovered" in h3["frontier_3bit_100"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3368,4 +3395,5 @@ if __name__ == "__main__":
     test_flagship_round145()
     test_flagship_round146()
     test_flagship_round147()
+    test_flagship_round148()
     print("all lab tests passed")
