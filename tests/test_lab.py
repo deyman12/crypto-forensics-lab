@@ -3396,6 +3396,54 @@ def test_flagship_round152():
     assert sr["attack_torsion_check"]
     assert sr["attack_recovers_kernel"]
 
+def test_flagship_round153():
+    from platforms.signature_forensics.tfhe_n256 import (
+        tfhe_n256_demo)
+    tf = tfhe_n256_demo()
+    assert tf["all_correct"]
+    assert tf["lut4_correct"] == tf["lut4_trials"] == 16
+    assert tf["lut5_correct"] == tf["lut5_trials"] == 32
+    assert tf["lut8_correct"] == tf["lut8_trials"] == 8
+    assert tf["rotation_error_dim64_max_abs"] <= 7
+    assert tf["rotation_error_dim32_max_abs"] <= 7
+    from platforms.signature_forensics.ckks_wide_evalmod import (
+        ckks_wide_evalmod_demo)
+    cw = ckks_wide_evalmod_demo()
+    assert cw["levels_refreshed"]
+    assert cw["evalmod_range"] == 8.0
+    assert cw["evalmod_fit_max_error"] < 1e-4
+    assert cw["modulus_before_bootstrap_bits"] <= 21
+    assert cw["modulus_after_bootstrap_bits"] > 200
+    assert cw["x4_bootstrapped_max_error"] < 0.05
+    assert cw["x8_post_bootstrap_max_error"] < 0.01
+    assert cw["x16_post_bootstrap_max_error"] < 1e-4
+    assert cw["bootstrap_wrap_range"] == [0, 3]
+    from platforms.signature_forensics.csidh_classgroup import (
+        csidh_classgroup_demo)
+    cg = csidh_classgroup_demo()
+    assert cg["prime"] == 19399379
+    assert cg["base_point_count"] == 19399380
+    assert cg["base_j"] == 1728
+    assert cg["class_number"] == 2581
+    assert cg["ideal_orders_lcm"] == 2581
+    assert cg["ideals_generate"]
+    assert cg["shared_j_alice"] == 4014615
+    assert cg["shared_match"]
+    from platforms.signature_forensics.sidh_secret_recovery import (
+        sidh_secret_recovery_demo)
+    ss = sidh_secret_recovery_demo()
+    assert ss["prime"] == 62207
+    assert ss["alice_degree"] == 256
+    assert ss["bob_degree"] == 243
+    assert ss["shared_match"]
+    assert ss["pairing_base_order"] == 256
+    assert ss["recovered_m"] == 37
+    assert ss["recovered_n"] == 91
+    assert ss["secret_recovered"]
+    assert ss["recombine_to_kernel"]
+    assert ss["recovered_public_j_match"]
+    assert ss["recovered_torsion_images_match"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3555,4 +3603,5 @@ if __name__ == "__main__":
     test_flagship_round150()
     test_flagship_round151()
     test_flagship_round152()
+    test_flagship_round153()
     print("all lab tests passed")

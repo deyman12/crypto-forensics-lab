@@ -868,6 +868,46 @@ def main():
           f"Richelot involution={_sr['richelot_involution_ok']}, "
           f"attack recovers kernel={_sr['attack_recovers_kernel']}")
 
+    from platforms.signature_forensics.tfhe_n256 import (
+        tfhe_n256_demo)
+    _tn = tfhe_n256_demo()
+    print(f"F1 round 153 (TFHE N=256): rotation error dim64 max="
+          f"{_tn['rotation_error_dim64_max_abs']}, dim32 max="
+          f"{_tn['rotation_error_dim32_max_abs']}, 4-bit="
+          f"{_tn['lut4_correct']}/{_tn['lut4_trials']}, 5-bit="
+          f"{_tn['lut5_correct']}/{_tn['lut5_trials']}, 8-bit="
+          f"{_tn['lut8_correct']}/{_tn['lut8_trials']}, all correct="
+          f"{_tn['all_correct']}")
+
+    from platforms.signature_forensics.ckks_wide_evalmod import (
+        ckks_wide_evalmod_demo)
+    _cw = ckks_wide_evalmod_demo()
+    print(f"F1 round 153 (CKKS wide EvalMod [-8, 8]): EvalMod fit "
+          f"error={_cw['evalmod_fit_max_error']:.2e}, modulus "
+          f"{_cw['modulus_before_bootstrap_bits']} bits -> "
+          f"{_cw['modulus_after_bootstrap_bits']} bits, x^4 error="
+          f"{_cw['x4_bootstrapped_max_error']:.4f}, post-bootstrap "
+          f"x^16 error={_cw['x16_post_bootstrap_max_error']:.2e}, "
+          f"Horner 13 multiplies error={_cw['horner_max_error']:.4f}")
+
+    from platforms.signature_forensics.csidh_classgroup import (
+        csidh_classgroup_demo)
+    _cg = csidh_classgroup_demo()
+    print(f"F1 round 153 (CSIDH class-group p={_cg['prime']}): "
+          f"class number={_cg['class_number']}, "
+          f"{_cg['class_group']}, shared j="
+          f"{_cg['shared_j_alice']}, match={_cg['shared_match']}")
+
+    from platforms.signature_forensics.sidh_secret_recovery import (
+        sidh_secret_recovery_demo)
+    _ss = sidh_secret_recovery_demo()
+    print(f"F1 round 153 (SIDH secret recovery): pairing base order="
+          f"{_ss['pairing_base_order']}, recovered secret="
+          f"{_ss['recovered_m']},{_ss['recovered_n']}, secret "
+          f"recovered={_ss['secret_recovered']}, recombine="
+          f"{_ss['recombine_to_kernel']}, public j match="
+          f"{_ss['recovered_public_j_match']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

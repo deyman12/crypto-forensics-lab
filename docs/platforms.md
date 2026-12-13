@@ -2523,3 +2523,111 @@ Disclosed: the gluing used is the split case (the
 Jacobian is a product); the general gluing of the
 paper is not reproduced, and the isogenies are
 single averaging-Velu steps, not chains.
+
+## Round 153 — TFHE at N = 256 with 4/5-bit tables and an 8-bit two-limb LUT, CKKS EvalMod over [-8, 8], CSIDH with explicit class-group structure, SIKE key recovery from the kernel to the secret scalars
+
+**TFHE at N = 256** (F1, `tfhe_n256.py`): Round 152
+disclosed that a 4-bit/5-bit table still needs a
+larger ring; this round builds it. N = 256, DIM =
+64 for the 4-bit and 8-bit tables, DIM = 32 for the
+5-bit table - a smaller LWE dimension buys the
+error budget the ring does not yet provide (a
+fully reliable 5-bit table at DIM = 64 needs N =
+512, too slow with the naive O(N^2) polynomial
+multiplication: one N = 256 bootstrap takes about
+12 s, against about 9 s at N = 128). The blind
+rotation error is measured first: max 3.0
+coefficients at DIM = 64, max 2.0 at DIM = 32
+(mean 1.22 and 0.7 over 40 samples each), well
+inside the window radii (7 for the 4-bit table,
+3 for the 5-bit). The 4-bit table (square mod 16)
+is correct on 16/16, the 5-bit table (square mod
+32) on 32/32, and the 8-bit two-limb table
+F(x) = S1(x mod 16) + 16 * S2(x // 16) on 8/8.
+Three bugs found and fixed along the way: the
+half-unit input offset was missing, so the
+rotation landed on the window edge instead of the
+window centre and half the values came out wrong
+(measured 8/16 before the fix, 12/16 after adding
+the offset but before the scale fix); the test
+polynomial must output at 2^27, not SIG (2^29) -
+the decoder reads the phase through the signed
+range [-2^31, 2^31), so at 2^28 a value of 9 sits
+just above 2^31 and decodes as -7 (measured: the
+three failures before the fix were exactly the
+inputs whose square mod 16 is 9, all reading -7;
+one more 9 read correctly only because its noise
+happened to push the phase below the boundary);
+and the 8-bit limbs are decoded separately and
+combined in plaintext, because a homomorphic
+combine would multiply the high limb's noise by
+16 and leave no decode margin at the largest scale
+that still fits F (2^24) - the combined value plus
+noise also wraps mod 2^32 (measured combined noise
+up to 4.3e9, the 2^32 wrap). **CKKS EvalMod over
+[-8, 8]** (F1, `ckks_wide_evalmod.py`): Round 152's
+sine/Chebyshev EvalMod covered [-4, 4]; this round
+extends it to [-8, 8], which needs a degree-71
+Chebyshev polynomial (degree 51 fits with error
+0.19, degree 61 with 5.5e-04, degree 71 with
+1.4e-07, degree 81 with 5.6e-12), a 2^2000
+bootstrap modulus for the 81 EvalMod levels, and
+a deeper post-bootstrap circuit: a 13-term
+geometric series in t = x^4, with t dropped to
+the current modulus before each multiply so both
+operands share a modulus. Composed EvalMod fit
+error 3.7e-05, modulus refreshed from 21 bits to
+301 bits, x^4 error 0.0275, x^8 error 0.00087,
+x^16 error 8.5e-06, the 13-multiply Horner circuit
+error 0.027. The fit error must be measured with
+Clenshaw in the Chebyshev basis, not monomial
+Horner: the degree-71 monomial form gives a
+spurious plaintext fit error of order 1e40.
+Disclosed: a genuine double bootstrap (a second
+bootstrap on a bootstrapped ciphertext) does NOT
+work in this toy - bootstrapping x^8 or x^16 after
+the first refresh returns CoeffToSlot wraps of
+order 2^250 and decrypted error of order 1e84, on
+both the Round 152 class and a 2^2000 subclass; a
+fresh ciphertext bootstraps fine a second time and
+the Galois rotation in isolation is correct on a
+post-bootstrap ciphertext, so the failure is inside
+the CoeffToSlot rescale pipeline at a large input
+modulus, root cause not yet identified. A real
+double bootstrap stays an open problem for this
+toy. **CSIDH with explicit class-group structure**
+(F1, `csidh_classgroup.py`): p = 19399379 =
+4 * 3 * 5 * 7 * 11 * 13 * 17 * 19 - 1 (verified
+prime), seven small primes, the field about 19x
+larger than Round 152. The class number h(-p) is
+2581, counted by enumerating reduced binary
+quadratic forms; 2581 = 29 * 89 (distinct primes,
+so the class group is cyclic of order 2581), and
+every one of the seven ideals has order 2581
+(found by iterating the CSIDH action on
+j-invariants - the first return to the base j; the
+order divides 2581 so checking steps 1, 29, 89
+suffices), so the seven ideals generate the full
+group. Alice and Bob arrive at the same shared j
+(4014615). **SIKE key recovery from the kernel to
+the secret scalars** (F1,
+`sidh_secret_recovery.py`): Round 152 recovered
+Alice's SIDH kernel as a subgroup; this round
+recovers her secret (mA, nA) from the kernel
+generator with the Weil pairing, computed by
+Miller's algorithm over Fp2. The pairing is
+bilinear and alternating, so e(RA, QA) =
+e(PA, QA)^mA and e(PA, RA) = e(PA, QA)^nA, and
+the discrete logs live in the group of 256-th
+roots of unity (cyclic of order 256, checked: the
+pairing base has order exactly 256), solved by
+brute force over 0..255. The recovered (37, 91)
+recombines to the kernel exactly, and re-running
+Alice's isogeny with the recovered secret
+reproduces her public j-invariant and the
+published torsion images. The kernel generator is
+the Round 152 attack's output; the new work is
+the scalar recovery from it. The (2,2)-isogeny
+chain and general gluing from the original option
+are deferred in favour of the secret-scalar
+recovery, disclosed.
