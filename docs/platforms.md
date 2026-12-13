@@ -2752,3 +2752,138 @@ sides arrive at the shared j (91580659,
 0.1 s for Round 153. Disclosed: the isogenies
 are single Velu averaging steps, not chains of
 small-degree isogenies, as in the prior rounds.
+
+## Round 155 — TFHE at N = 1024 with NTT (6-bit table at DIM = 64), CKKS triple bootstrap, CSIDH at a larger prime with a CSI-FiSh-style signature, general gluing gaps closed
+
+**TFHE at N = 1024 with NTT** (F1,
+`tfhe_n1024.py`): the Round 154 CRT primes all
+clear the 2-adic bar for a 2048-point NTT
+(v2(p - 1) = 23, 26, 25, all >= 11), and their
+product (2^87) exceeds the exact-convolution
+bound at N = 1024 (2^75). The NTT multiply is
+verified 35/35 exact vs naive, 24.0 ms/mul vs
+312.6 ms/mul naive (13.0x); the blind rotation
+precomputes each GGSW row's per-prime NTT once
+per key and shares each decomposed digit poly's
+NTT between the two GGSW polys it multiplies
+(1.5 NTTs per multiply instead of 9), landing a
+bootstrap at ~9.4-10.3 s at DIM = 64 (a plain
+NTT multiply would have made it ~20 s and the
+demo over an hour). Rotation error max 3.0 at
+DIM = 64, max 2.0 at DIM = 32. The 6-bit table
+is correct on 64/64 at DIM = 64 - the Round 154
+failure (62/64) is fixed; radius 7 is more than
+twice the measured rotation error. 4-bit 16/16,
+5-bit 16/16 on the stated even-input subset (the
+full 32 passed at N = 512; the subset keeps the
+demo inside its time budget), 6-bit at DIM = 32
+16/16 on a stated subset, 8-bit two-limb 8/8.
+The 8-bit SINGLE table is NOT feasible,
+measured: a follow-up probe on 32 even inputs
+gives 15/32, with neighbouring-window reads,
+gap/zero reads, and off-by-one failures - the
+margin analysis holds (radius 1 < rotation error
+max 3), and the two-limb path stays the working
+8-bit route. **CKKS triple bootstrap** (F1,
+`ckks_triple_bootstrap.py`): three bootstraps in
+sequence using the Round 154 exhaustion fix
+(exhaust the modulus to DELTA before EACH
+bootstrap after the first - 14 multiplies by
+encrypt(1) before bootstraps 2 and 3, under
+0.05 s each, added error 2.6e-9 and 1.3e-6).
+Wraps stay in [-1, 3] inside the sine EvalMod
+range [-8, 8] every time; modulus refreshed to
+301 bits at each bootstrap. x^4 error grows
+roughly additively, 0.0314 after the first,
+0.0596 after the second, 0.0814 after the third
+(+0.028 then +0.022 per bootstrap - each refresh
+preserves the input's existing error and adds its
+own EvalMod fit + rescale noise of ~0.02-0.03);
+x^8 after the third is 0.00681. The deep circuit
+after the third bootstrap is x^64 by repeated
+squaring plus the Round 153 Horner series (13
+multiplies in t = x^4). The Horner series stays
+usable (error 0.0834, vs 0.0274 for the control)
+- a deep circuit whose values stay near 1
+inherits the accumulated x^4 error essentially
+unchanged. Honest caveat: x^64 is NOT usable in
+any relative sense - its absolute error 3.5e-06
+looks tiny only because the true values are
+~5e-20 down to 1e-64, far below the noise floor;
+the decrypted x^64 is pure noise. The binding
+limit is additive error growth, not a
+third-bootstrap blow-up; extrapolating the
+per-bootstrap growth, a fourth bootstrap would
+likely exceed the 0.1 error line. **CSIDH at a
+larger prime with a CSI-FiSh-style signature**
+(F1, `csidh_signatures.py`): p = 911770859 =
+4 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 47 - 1
+(verified prime by self-contained deterministic
+Miller-Rabin, bases 2, 7, 61), eight small
+primes, the field about 47x larger than Round
+153. The class number is 18625 = 5^3 * 149,
+counted by enumerating reduced binary quadratic
+forms (cross-checked against the Round 153
+direct enumeration, which also gives 2581);
+18625 is not forced cyclic (unlike Round 153's
+29 * 89), so the exact group structure is not
+determined, disclosed. All eight ideals have
+order 18625, so they generate the full group;
+Alice and Bob arrive at the shared j
+(756008893). The signature is CSI-FiSh-style
+Fiat-Shamir over the class-group action: secret
+exponent vector sk in [-2, 2]^8, commitment
+C = [r]E0, SHA-256 challenge e in {-1, 0, 1}^8,
+response z = r + e - sk, verification
+[z]E_pk == [e]C. Sign and verify both pass; a
+modified message, a modified response, and a
+wrong public key are all rejected. Disclosed:
+toy parameters, not secure - the challenge space
+is only 3^8 = 6561, the exponents are small, and
+no rejection sampling is performed, so the
+response (range -5..5) leaks information about
+the secret key; real CSI-FiSh uses rejection
+sampling and larger bounds. **General gluing
+gaps closed** (F1, `sidh_gluing_complete.py`):
+the two disclosed gaps from Round 154, on the
+same prime p = 62207 and SIDH setup. (a) The
+greedy partition-choice heuristic is replaced
+by the paper's kernel-selection rule,
+implemented as torsion-graph kernel selection
+with deterministic chain navigation: the first
+kernel is the paper's K[2] (the graph partition
+pairing each torsion point with its image under
+the other party's isogeny), and continuation is
+a deterministic depth-first search for the first
+chain of length 8 to a split endpoint. It picks
+differently from the greedy rule at 4 of 8
+steps. What remains open for (a): the exact
+paper rule (pushing the full (2^a, 2^a)-kernel
+through the chain) needs Mumford-coordinate
+divisor arithmetic, not implemented in the
+toy's root-only model, and its 2-torsion
+consequence yields 0 split-endpoint chains in
+the toy's trace gluing (not a genuine Kani
+gluing), disclosed. (b) The
+endpoint-to-generator step is implemented:
+chain inversion is verified exactly, the
+product decomposition is computed (10 splits,
+all nonsingular - no factor is a SIDH curve, so
+the generator is not read off a product factor),
+and 0 of 15 pair-sums survive the full chain
+(the composed (2^8, 2^8)-isogeny kills J[2]), so
+the generator is resolved by subgroup search
+over the 2-parts with the torsion-image check
+(unique match: 128 * (PA + QA)). The recovered
+generator has order 256 and recombines to the
+kernel. The recovered secret is (1, 127), NOT
+(37, 91): it is 173 * (37, 91) mod 256, and the
+torsion-image check resolves the subgroup but
+not the scalar within it - the scalar is
+irrelevant for SIDH, since (1, 127) generates
+the same subgroup and reproduces Alice's public
+j, the torsion images, and the shared j (4241,
+18468). Recovering the exact scalars needs the
+paper's full 2^a-torsion push-forward + Weil
+pairing on the product factor (Mumford
+arithmetic), the remaining open gap, disclosed.

@@ -953,6 +953,54 @@ def main():
           f"{_sl['recovered_m']},{_sl['recovered_n']}, secret recovered="
           f"{_sl['secret_recovered']}")
 
+    from platforms.signature_forensics.tfhe_n1024 import (
+        tfhe_n1024_demo)
+    _t10 = tfhe_n1024_demo()
+    print(f"F1 round 155 (TFHE N=1024 + NTT): NTT verified="
+          f"{_t10['ntt_verified_cases']}/{_t10['ntt_verified_cases']} exact, "
+          f"{_t10['ntt_mean_ms_per_mul']:.1f} ms/mul vs "
+          f"{_t10['naive_mean_ms_per_mul']:.1f} ms/mul naive, rotation "
+          f"error dim64 max={_t10['rotation_error_dim64_max_abs']}, "
+          f"4-bit={_t10['lut4_correct']}/{_t10['lut4_trials']}, 5-bit="
+          f"{_t10['lut5_correct']}/{_t10['lut5_trials']}, 6-bit dim64="
+          f"{_t10['lut6_dim64_correct']}/{_t10['lut6_dim64_trials']}, "
+          f"6-bit dim32={_t10['lut6_dim32_correct']}/"
+          f"{_t10['lut6_dim32_trials']}, 8-bit={_t10['lut8_correct']}/"
+          f"{_t10['lut8_trials']}, 8-bit single feasible="
+          f"{_t10['lut8_single_feasible']}")
+
+    from platforms.signature_forensics.ckks_triple_bootstrap import (
+        ckks_triple_bootstrap_demo)
+    _tb = ckks_triple_bootstrap_demo()
+    print(f"F1 round 155 (CKKS triple bootstrap): triple bootstrap "
+          f"works={_tb['triple_bootstrap_works']}, x^4 errors="
+          f"{_tb['x4_after_first_bootstrap_max_error']:.4f}/"
+          f"{_tb['x4_after_second_bootstrap_max_error']:.4f}/"
+          f"{_tb['x4_after_third_bootstrap_max_error']:.4f}, x^8 after "
+          f"third={_tb['x8_after_third_bootstrap_max_error']:.4f}, "
+          f"Horner after third={_tb['horner_after_third_bootstrap_max_error']:.4f}")
+
+    from platforms.signature_forensics.csidh_signatures import (
+        csidh_signatures_demo)
+    _cs3 = csidh_signatures_demo()
+    print(f"F1 round 155 (CSIDH signatures p={_cs3['prime']}): class "
+          f"number={_cs3['class_number']}, shared j="
+          f"{_cs3['shared_j_alice']}, match={_cs3['shared_match']}, sign "
+          f"ok={_cs3['sign_ok']}, verify ok={_cs3['verify_ok']}, tamper "
+          f"rejected={_cs3['tamper_rejected']}")
+
+    from platforms.signature_forensics.sidh_gluing_complete import (
+        sidh_gluing_complete_demo)
+    _gc = sidh_gluing_complete_demo()
+    print(f"F1 round 155 (SIDH gluing complete): chain length="
+          f"{_gc['chain_length']}, split endpoint="
+          f"{_gc['chain_split_endpoint']}, kernel rule differs from greedy="
+          f"{_gc['kernel_rule_differs_from_greedy']}, generator order="
+          f"{_gc['endpoint_generator_order']}, recovered secret="
+          f"{_gc['recovered_m']},{_gc['recovered_n']}, exact match="
+          f"{_gc['secret_exact_match']}, shared j match="
+          f"{_gc['recovered_shared_j_match']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()
