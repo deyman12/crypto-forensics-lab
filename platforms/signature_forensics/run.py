@@ -908,6 +908,51 @@ def main():
           f"{_ss['recombine_to_kernel']}, public j match="
           f"{_ss['recovered_public_j_match']}")
 
+    from platforms.signature_forensics.tfhe_n512 import (
+        tfhe_n512_demo)
+    _tn5 = tfhe_n512_demo()
+    print(f"F1 round 154 (TFHE N=512 + NTT): NTT verified="
+          f"{_tn5['ntt_verified_cases']}/{_tn5['ntt_verified_cases']} exact, "
+          f"{_tn5['ntt_mean_ms_per_mul']:.1f} ms/mul vs "
+          f"{_tn5['naive_mean_ms_per_mul']:.1f} ms/mul naive, rotation "
+          f"error dim64 max={_tn5['rotation_error_dim64_max_abs']}, "
+          f"4-bit={_tn5['lut4_correct']}/{_tn5['lut4_trials']}, 5-bit="
+          f"{_tn5['lut5_correct']}/{_tn5['lut5_trials']}, 6-bit dim64="
+          f"{_tn5['lut6_dim64_correct']}/{_tn5['lut6_dim64_trials']}, "
+          f"6-bit dim32={_tn5['lut6_dim32_correct']}/"
+          f"{_tn5['lut6_dim32_trials']}, 8-bit={_tn5['lut8_correct']}/"
+          f"{_tn5['lut8_trials']}")
+
+    from platforms.signature_forensics.ckks_double_bootstrap_rootcause import (
+        ckks_double_bootstrap_rootcause_demo)
+    _cb = ckks_double_bootstrap_rootcause_demo()
+    print(f"F1 round 154 (CKKS double bootstrap root cause): direct "
+          f"second bootstrap error={_cb['failure']['stage4_output_max_error']:.2e}, "
+          f"double bootstrap works={_cb['double_bootstrap_works']}, "
+          f"post-second-bootstrap x^4 error="
+          f"{_cb['post_second_bootstrap_x4_max_error']:.4f}, x^8 error="
+          f"{_cb['x8_after_second_bootstrap_max_error']:.4f}")
+
+    from platforms.signature_forensics.sidh_general_gluing import (
+        sidh_general_gluing_demo)
+    _gg = sidh_general_gluing_demo()
+    print(f"F1 round 154 (SIDH general gluing + Richelot chain): "
+          f"mixed quadratics={_gg['gluing_mixed_quadratics']}/3, chain "
+          f"length={_gg['chain_length']}, split endpoint="
+          f"{_gg['chain_split_endpoint']}, stuck={_gg['chain_stuck']}, "
+          f"secret recovered={_gg['secret_recovered']}, recovered shared "
+          f"j match={_gg['recovered_shared_j_match']}")
+
+    from platforms.signature_forensics.sidh_secret_recovery_large import (
+        sidh_secret_recovery_large_demo)
+    _sl = sidh_secret_recovery_large_demo()
+    print(f"F1 round 154 (SIKE recovery at larger prime p="
+          f"{_sl['prime']}): Alice 2^15, Bob 3^8, shared match="
+          f"{_sl['shared_match']}, pairing base order="
+          f"{_sl['pairing_base_order']}, recovered secret="
+          f"{_sl['recovered_m']},{_sl['recovered_n']}, secret recovered="
+          f"{_sl['secret_recovered']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

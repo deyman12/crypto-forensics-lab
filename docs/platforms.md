@@ -2631,3 +2631,124 @@ the scalar recovery from it. The (2,2)-isogeny
 chain and general gluing from the original option
 are deferred in favour of the secret-scalar
 recovery, disclosed.
+
+## Round 154 — TFHE at N = 512 with NTT polynomial multiplication, the CKKS double-bootstrap root cause and a working second bootstrap, general gluing with a full (2,2)-isogeny chain, SIKE key recovery at a larger prime
+
+**TFHE at N = 512 with NTT polynomial
+multiplication** (F1, `tfhe_n512.py`): Round 153
+disclosed that a 5-bit table at DIM = 64 needs N
+= 512, and the naive O(N^2) polynomial
+multiplication makes that too slow (about 38 s
+per bootstrap, a 40-minute demo). This round
+replaces the convolution with twisted NTTs over
+three CRT primes (998244353, 469762049,
+167772161; CRT product 87 bits, above the 2^73
+exact-convolution bound), verified against naive
+multiplication on 35 random cases with exact
+agreement, 13.1 ms per multiply against 94.1 ms
+naive (7.2x faster), about 7-8 s per bootstrap at
+DIM = 64. The rotation error is measured first:
+max 3.0 coefficients at DIM = 64 and at DIM = 32
+(mean 1.3 and 1.03 over 40 samples each), the
+same distribution as N = 256 - the error does not
+scale with N. The 4-bit table is correct on 16/16,
+the 5-bit table on 32/32 at DIM = 64 (the Round
+153 target, achieved), the 8-bit two-limb table
+on 8/8, and the 6-bit table on 64/64 at DIM = 32.
+Honest failure, kept as-is: the 6-bit table at
+DIM = 64 is 62/64 - inputs 3 and 6 both read 0
+(want 9 and 36), the rotation landing on a gap
+coefficient, error 4 against radius 3, the
+predicted tail failure; the error budget, not
+the NTT or the window geometry, is the binding
+constraint at DIM = 64. **The CKKS
+double-bootstrap root cause** (F1,
+`ckks_double_bootstrap_rootcause.py`): Round 153
+left as an open problem the fact that a genuine
+double bootstrap does not work in this toy; this
+round solves it. The bootstrap is instrumented
+stage by stage (ModRaise, CoeffToSlot, EvalMod,
+SlotToCoeff) with a decrypt-and-measure after
+each stage, on a bootstrapped ciphertext against
+a fresh control. The Round 153 suspicion was
+wrong: the _re_im/linmap/Galois rescale pipeline
+is exonerated - its outputs track plaintext
+predictions to relative error 5.7e-07 (_re_im),
+2.2e-06 (linmaps), 3.0e-06 (CoeffToSlot). The
+mechanism: a bootstrap only accepts an input at
+the exhausted modulus DELTA, so ModRaise wraps K
+are small integers inside the sine EvalMod's [-8,
+8] fit range; bootstrapping at q_in = 2^281 makes
+the lifted coefficients about 3 * q_in, so
+CoeffToSlot slots reach order q_in/DELTA = 2^261,
+and the degree-71 Chebyshev sine, fit only on
+[-8, 8], evaluated at |t| ~ 1e78 grows like
+(t/8)^71 and returns garbage ~1e90 (measured
+EvalMod amplification 6.6e11, output error
+1.87e84). The first stage whose output leaves
+every valid range is CoeffToSlot; the destructive
+step is EvalMod. The fix is a caller
+precondition, not a change to the bootstrap
+itself: exhaust the modulus to DELTA before
+bootstrapping again (14 multiplies by encrypt(1),
+0.1 s, adds only about 7e-6 error) - the second
+bootstrap then wraps [0, 3], post-second-bootstrap
+x^4 error 0.0381, and squaring to x^8 after it
+gives error 0.00214 at modulus 2^281. A real
+double bootstrap works. **General gluing with a
+full (2,2)-isogeny chain** (F1,
+`sidh_general_gluing.py`): Round 153 deferred
+the general gluing and the isogeny chain; this
+round builds both. The genus-2 sextic is built
+from the same public torsion data as Round 152,
+but every quadratic now pairs x-coordinate traces
+from different curves - 3/3 mixed quadratics
+against 0/3 for the Round 152 split pairing -
+and a 9-step walk in the Richelot graph over Fp2
+(each step re-pairs the six roots into one of the
+15 partitions, never the backtracking pairing,
+preferring Frobenius-stable splitting pairings,
+chosen deterministically from public data only)
+reaches a split endpoint (all six endpoint roots
+Fp-rational) without getting stuck. All 9 steps
+are squarefree, non-degenerate, involution-ok,
+new curves, and the dual differs from the current
+curve. The torsion images recover Alice's kernel,
+the Weil pairing recovers her secret (37, 91),
+and a full SIDH re-run with the recovered secret
+reproduces the shared j (4241, 18468). Disclosed:
+the chain's partition-choice rule is a greedy
+heuristic, not the paper's kernel-selection rule,
+and no explicit isogeny formula on divisor
+classes is implemented; the step from the split
+endpoint to the explicit kernel generator is not
+implemented - the generator is identified by the
+torsion-image test as in Round 152; "split
+endpoint" is assessed only by all six sextic
+roots being Fp-rational, with no Igusa invariants
+or explicit product decomposition. **SIKE key
+recovery at a larger prime** (F1,
+`sidh_secret_recovery_large.py`): p = 214990847
+= 2^15 * 3^8 - 1 (verified prime by
+self-contained deterministic Miller-Rabin, bases
+2, 7, 61). The suggested a = 12, b = 8 is
+composite in both forms, so a full scan of a =
+9..15, b = 6..10 found (15, 8) as the smallest
+-1 form prime with a >= 12 and b >= 8; the -1
+form is required, since E0(Fp2) has order
+(p + 1)^2, so only p + 1 = 2^a * 3^b puts the
+full torsion on E0 over Fp2. Alice is a 2^15
+isogeny (degree 32768), Bob a 3^8 (degree 6561),
+up from 256/243 in Round 153. The discrete logs
+live in the group of 32768-th roots of unity and
+are solved by Pohlig-Hellman bit-by-bit (223 Fp2
+multiplications), cross-checked by brute force
+over 0..32767 (35,803 steps, agrees exactly).
+The recovered secret (12345, 23456) recombines
+to the kernel exactly and reproduces Alice's
+public j and the published torsion images; both
+sides arrive at the shared j (91580659,
+56549309). The demo runs in about 5 s against
+0.1 s for Round 153. Disclosed: the isogenies
+are single Velu averaging steps, not chains of
+small-degree isogenies, as in the prior rounds.

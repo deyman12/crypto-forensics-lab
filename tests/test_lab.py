@@ -3444,6 +3444,79 @@ def test_flagship_round153():
     assert ss["recovered_public_j_match"]
     assert ss["recovered_torsion_images_match"]
 
+def test_flagship_round154():
+    from platforms.signature_forensics.tfhe_n512 import (
+        tfhe_n512_demo)
+    tf = tfhe_n512_demo()
+    assert tf["ntt_verified_exact"]
+    assert tf["ntt_verified_cases"] == 35
+    assert tf["rotation_error_dim64_max_abs"] <= 7
+    assert tf["rotation_error_dim32_max_abs"] <= 7
+    assert tf["lut4_correct"] == tf["lut4_trials"] == 16
+    assert tf["lut5_correct"] == tf["lut5_trials"] == 32
+    assert tf["lut6_dim64_trials"] == 64
+    assert tf["lut6_dim64_correct"] >= 60
+    assert tf["lut6_dim32_correct"] == tf["lut6_dim32_trials"] == 64
+    assert tf["lut8_correct"] == tf["lut8_trials"] == 8
+    from platforms.signature_forensics.ckks_double_bootstrap_rootcause import (
+        ckks_double_bootstrap_rootcause_demo)
+    cb = ckks_double_bootstrap_rootcause_demo()
+    assert cb["double_bootstrap_works"]
+    assert cb["control"]["stage4_output_max_error"] < 0.05
+    assert cb["failure"]["stage4_output_max_error"] > 1e80
+    assert cb["post_second_bootstrap_x4_max_error"] < 0.1
+    assert cb["x8_after_second_bootstrap_max_error"] < 0.01
+    from platforms.signature_forensics.sidh_general_gluing import (
+        sidh_general_gluing_demo)
+    gg = sidh_general_gluing_demo()
+    assert gg["prime"] == 62207
+    assert gg["alice_degree"] == 256
+    assert gg["bob_degree"] == 243
+    assert gg["shared_match"]
+    assert gg["gluing_mixed_quadratics"] == 3
+    assert gg["gluing_sextic_squarefree"]
+    assert gg["gluing_dual_nondegenerate"]
+    assert gg["gluing_involution_ok"]
+    assert gg["chain_length"] == 9
+    assert gg["chain_all_squarefree"]
+    assert gg["chain_all_nondegenerate"]
+    assert gg["chain_all_involution_ok"]
+    assert gg["chain_all_new_curves"]
+    assert gg["chain_all_duals_differ"]
+    assert gg["chain_split_endpoint"]
+    assert not gg["chain_stuck"]
+    assert gg["kernel_order_ok"]
+    assert gg["attack_torsion_check"]
+    assert gg["pairing_base_order"] == 256
+    assert gg["recovered_m"] == 37
+    assert gg["recovered_n"] == 91
+    assert gg["secret_recovered"]
+    assert gg["recombine_to_kernel"]
+    assert gg["recovered_public_j_match"]
+    assert gg["recovered_torsion_images_match"]
+    assert gg["recovered_shared_match"]
+    assert gg["recovered_shared_j_match"]
+    from platforms.signature_forensics.sidh_secret_recovery_large import (
+        sidh_secret_recovery_large_demo)
+    sl = sidh_secret_recovery_large_demo()
+    assert sl["prime"] == 214990847
+    assert sl["a"] == 15
+    assert sl["b"] == 8
+    assert sl["prime_verified_miller_rabin"]
+    assert sl["alice_degree"] == 32768
+    assert sl["bob_degree"] == 6561
+    assert sl["shared_match"]
+    assert sl["kernel_order_full"]
+    assert sl["pairing_base_order"] == 32768
+    assert sl["dlog_method"] == "pohlig-hellman-bit-by-bit"
+    assert sl["dlog_bruteforce_crosscheck_ok"]
+    assert sl["recovered_m"] == 12345
+    assert sl["recovered_n"] == 23456
+    assert sl["secret_recovered"]
+    assert sl["recombine_to_kernel"]
+    assert sl["recovered_public_j_match"]
+    assert sl["recovered_torsion_images_match"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3604,4 +3677,5 @@ if __name__ == "__main__":
     test_flagship_round151()
     test_flagship_round152()
     test_flagship_round153()
+    test_flagship_round154()
     print("all lab tests passed")
