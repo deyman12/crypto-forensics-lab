@@ -769,6 +769,36 @@ def main():
           f"real-AES diagonal violations="
           f"{_id['real_aes']['diagonal_zero_violations']}")
 
+    from platforms.signature_forensics.bgv_bfv import bgv_bfv_demo
+    _bb = bgv_bfv_demo()
+    print(f"F1 round 150 (BGV): (5+1)^2="
+          f"{_bb['bgv']['square']}, depth-2="
+          f"{_bb['bgv']['depth2']}, switch drops "
+          f"{_bb['bgv']['switch_dropped_bits']} noise bits")
+    print(f"F1 round 150 (BFV): (5+1)^2="
+          f"{_bb['bfv']['square']}, depth-2="
+          f"{_bb['bfv']['depth2']}")
+
+    from platforms.signature_forensics.verkle_kzg import verkle_kzg_demo
+    _vk = verkle_kzg_demo()
+    print(f"F1 round 150 (Verkle KZG): {_vk['n_values']} values, "
+          f"{_vk['n_openings']} openings, multiproof="
+          f"{_vk['multiproof_valid']}, pairings batched="
+          f"{_vk['pairings_batched']}")
+
+    from platforms.signature_forensics.sqisign import sqisign_demo
+    _sq = sqisign_demo()
+    print(f"F1 round 150 (SQISign): {_sq['n_nodes']}-node graph, "
+          f"valid={_sq['valid_signature_accepted']}, wrong-msg "
+          f"rejected={_sq['wrong_message_rejected']}")
+
+    from platforms.signature_forensics.functional_bootstrapping import (
+        functional_bootstrapping_demo)
+    _fb = functional_bootstrapping_demo()
+    print(f"F1 round 150 (functional bootstrapping): "
+          f"{_fb['n_bootstraps']} bootstraps, all LUTs correct="
+          f"{_fb['all_correct']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

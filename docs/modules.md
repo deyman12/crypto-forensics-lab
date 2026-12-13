@@ -1486,6 +1486,31 @@ saved share from 13.9% to 50.4%. Full write-up:
   impossible differential cryptanalysis of AES
   (Round 149, F1): Biham-Keller subspace trail
   plus Mini-AES key recovery.
+- **`bgv_bfv.py`** — BGV and BFV homomorphic
+  encryption (Round 150, F1): the two
+  second-generation schemes on one shared RLWE
+  core; BGV's evaluation-key noise must be
+  scaled by t, BFV's multiply is lifted to
+  q * Delta before the rescale; the modulus
+  switch drops exactly 10 noise bits.
+- **`verkle_kzg.py`** — Verkle trees with KZG
+  multiproofs (Round 150, F1): arity-4,
+  depth-2 tree over 64 values with real KZG
+  commitments; twelve openings verified by one
+  G1 equality, zero pairings, with tampering
+  rejected.
+- **`sqisign.py`** — SQISign isogeny signatures
+  (Round 150, F1): secret 2-isogeny walk,
+  commitment, hash challenge, response of
+  prescribed degree over the 21-node
+  supersingular graph at p = 239; KLPT replaced
+  by explicit graph search (disclosed).
+- **`functional_bootstrapping.py`** — functional
+  bootstrapping (Round 150, F1): the TFHE
+  bootstrap as a programmable 3-bit lookup
+  table (AES S-box low bits, square mod 8,
+  threshold); the ring secret must be the LWE
+  secret zero-padded (measured, not assumed).
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

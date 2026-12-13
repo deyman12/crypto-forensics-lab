@@ -3273,6 +3273,53 @@ def test_flagship_round149():
     assert im["mini_aes"]["mixed_space_violations"] == 0
     assert im["mini_aes"]["key_recovery"]["key_recovered"]
 
+
+def test_flagship_round150():
+    from platforms.signature_forensics.bgv_bfv import bgv_bfv_demo
+    bb = bgv_bfv_demo()
+    assert bb["bgv"]["decrypt_correct"]
+    assert bb["bgv"]["square_correct"]
+    assert bb["bgv"]["depth2_correct"]
+    assert bb["bgv"]["switch_dropped_bits"] == 10
+    assert bb["bfv"]["decrypt_correct"]
+    assert bb["bfv"]["add_correct"]
+    assert bb["bfv"]["square_correct"]
+    assert bb["bfv"]["depth2_correct"]
+    from platforms.signature_forensics.verkle_kzg import verkle_kzg_demo
+    vk = verkle_kzg_demo()
+    assert vk["single_opening_valid"]
+    assert vk["multiproof_valid"]
+    assert vk["pairings_batched"] == 0
+    assert vk["tampered_value_rejected"]
+    assert vk["tampered_proof_rejected"]
+    assert vk["all_openings_individually_valid"]
+    assert vk["values_correct"]
+    from platforms.signature_forensics.sqisign import sqisign_demo
+    sq = sqisign_demo()
+    assert sq["n_nodes"] == 21
+    assert sq["every_node_degree_3"]
+    assert sq["asymmetric_edges"] == 0
+    assert sq["keygen_ok"]
+    assert sq["response_length"] == 8
+    assert sq["valid_signature_accepted"]
+    assert sq["wrong_message_rejected"]
+    assert sq["tampered_response_rejected"]
+    assert sq["second_message_accepted"]
+    from platforms.signature_forensics.functional_bootstrapping import (
+        functional_bootstrapping_demo)
+    fb = functional_bootstrapping_demo()
+    assert fb["all_correct"]
+    assert fb["n_bootstraps"] == 24
+    # Regression check: the TFHE key-generation
+    # construction (ring secret = LWE secret
+    # zero-padded) that functional bootstrapping
+    # depends on must still hold.
+    from platforms.signature_forensics.tfhe_bootstrapping import (
+        tfhe_demo)
+    tf = tfhe_demo()
+    assert tf["nand_correct"]
+    assert tf["identity_correct"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3429,4 +3476,5 @@ if __name__ == "__main__":
     test_flagship_round147()
     test_flagship_round148()
     test_flagship_round149()
+    test_flagship_round150()
     print("all lab tests passed")

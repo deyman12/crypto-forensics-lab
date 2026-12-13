@@ -2257,3 +2257,67 @@ differential is verified exhaustively over
 of a 3-round Mini-AES is recovered by guessing
 it in two independent 8-bit halves against the
 impossible condition.
+
+## Round 150 — BGV/BFV homomorphic encryption, Verkle trees with KZG multiproofs, SQISign isogeny signatures, functional bootstrapping
+
+**BGV and BFV** (F1, `bgv_bfv.py`): the two
+second-generation homomorphic encryption
+schemes on one shared RLWE core (ring degree
+8, ternary secret, gadget relinearisation at
+base 2^8). BGV (t = 16, q = 2^40) encrypts
+5, computes (5+1)^2 = 4 and a depth-2
+((5+1)^2+1)^2 = 9; its evaluation key must
+carry noise scaled by t, or relinearisation
+corrupts the message mod t. The modulus
+switch (divide by 2^10) drops the noise by
+exactly 10 bits, measured on the depth-2
+ciphertext. BFV (t = 256, q = 2^40,
+Delta = 2^32) encrypts 5, adds 5+3 = 8, and
+computes (5+1)^2 = 36 and depth-2 = 89; its
+multiply is lifted to Q2 = q * Delta so the
+tensor product (scale Delta^2) does not wrap
+mod q before the rescale. **Verkle trees with
+KZG multiproofs** (F1, `verkle_kzg.py`):
+arity 4, depth 2, 64 values, with real KZG
+commitments over BLS12-381 (reusing the Round
+148 PLONK machinery). Four queried leaves give
+twelve openings; the multiproof verifies them
+all with one G1 equality (zero pairings, versus
+twelve unbatched), and a tampered value and a
+tampered proof are both rejected; every opening
+is cross-checked against individual KZG
+verification. **SQISign** (F1, `sqisign.py`):
+an isogeny signature over the supersingular
+2-isogeny graph at p = 239 (21 nodes, every
+node degree 3, neighbour relation symmetric).
+Keygen is a secret 6-step walk from E0
+(j = 1728) to the public key; signing is a
+4-step commitment walk, a hash-derived
+4-step challenge walk, and a response walk of
+exactly 8 steps (degree 2^8) found by BFS
+over (node, length), which stands in for KLPT
+at this scale - disclosed, not hidden. A valid
+signature verifies, a wrong message and a
+tampered step are both rejected. **Functional
+bootstrapping** (F1, `functional_bootstrapping.py`):
+the Round 148 TFHE bootstrap turned into a
+programmable 3-bit lookup table (scale 2^28,
+rotation 16 per unit, window radius 4). Three
+tables are correct on all eight inputs: the
+low three bits of the AES 4-bit S-box, the
+square modulo 8, and a threshold at 4; 24
+bootstraps in about 67 s. A general 4-bit
+lookup is impossible with this layout (the
+negacyclic constraint), disclosed. The module
+also re-verifies the key-generation construction
+the bootstrap depends on: the ring secret must
+be the LWE secret zero-padded, not independently
+generated - measured in prototyping, an
+independent ring secret gives phase errors of
+4.7e7-2.6e9 with sign correct 4/6, against
+1.2e5-3.1e6 and 6/6 for the zero-padded form.
+The shipped Round 148 module already uses the
+zero-padded construction (checked against the
+repository); the Round 150 test regression-checks
+it, and the Round 148 demo still passes with its
+measured noise of 318,272.
