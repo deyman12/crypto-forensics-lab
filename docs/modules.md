@@ -1511,6 +1511,40 @@ saved share from 13.9% to 50.4%. Full write-up:
   table (AES S-box low bits, square mod 8,
   threshold); the ring secret must be the LWE
   secret zero-padded (measured, not assumed).
+- **`ckks_bootstrapping.py`** — CKKS bootstrapping
+  (Round 151, F1): a real ModRaise, CoeffToSlot
+  (rotations + Galois keys + Re/Im extraction),
+  EvalMod (degree-11 polynomial fit to the
+  centered mod function, evaluated by Horner),
+  and SlotToCoeff; a modulus-exhausted ciphertext
+  (2^20) is refreshed to 2^221 bits, x^4 error
+  0.028, post-bootstrap x^8 error 0.003.
+- **`tfhe_multiprecision.py`** — TFHE multi-precision
+  functional bootstrapping (Round 151, F1): a
+  4-bit lookup table (square mod 16, all 16
+  inputs), chained 3-bit bootstraps
+  (h(v) = g(f(v))), and a 6-bit multi-limb
+  function from two 3-bit bootstraps plus a
+  homomorphic combine; 48 bootstraps, all
+  correct. A 5-bit single table does not work
+  with this blind rotation (radius-1 windows
+  inside the rotation error, disclosed).
+- **`csidh_large.py`** — CSIDH at a larger prime
+  (Round 151, F1): p = 12011 = 4 * 3 * 7 * 11 * 13
+  - 1 (Round 113 used p = 419); isogenies by
+  Velu averaging, negative direction via the
+  quadratic twist; Alice and Bob arrive at the
+  same shared j-invariant (8096).
+- **`sidh_attack.py`** — SIDH and the
+  Castryck-Decru torsion-point attack
+  (Round 151, F1): supersingular isogeny
+  Diffie-Hellman over Fp2 at p = 863
+  (Alice 2^5, Bob 3^3), shared j-invariant
+  (681, 699) from both sides; enumerating
+  Alice's kernels gives 32 candidates from the
+  j-invariant alone, and exactly the 16
+  generators of her true kernel once the
+  published torsion images are checked.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

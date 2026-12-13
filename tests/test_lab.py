@@ -3320,6 +3320,39 @@ def test_flagship_round150():
     assert tf["nand_correct"]
     assert tf["identity_correct"]
 
+
+def test_flagship_round151():
+    from platforms.signature_forensics.ckks_bootstrapping import (
+        ckks_bootstrapping_demo)
+    cb = ckks_bootstrapping_demo()
+    assert cb["levels_refreshed"]
+    assert cb["modulus_before_bootstrap_bits"] <= 21
+    assert cb["modulus_after_bootstrap_bits"] > 200
+    assert cb["x4_bootstrapped_max_error"] < 0.05
+    assert cb["x8_post_bootstrap_max_error"] < 0.01
+    from platforms.signature_forensics.tfhe_multiprecision import (
+        tfhe_multiprecision_demo)
+    tm = tfhe_multiprecision_demo()
+    assert tm["all_correct"]
+    assert tm["lut4_correct"]
+    assert tm["chained"]["correct"]
+    assert tm["multi_limb_correct"]
+    assert tm["n_bootstraps_total"] == 48
+    from platforms.signature_forensics.csidh_large import (
+        csidh_large_demo)
+    cs = csidh_large_demo()
+    assert cs["prime"] == 12011
+    assert cs["base_point_count"] == 12012
+    assert cs["base_j"] == 1728
+    assert cs["shared_match"]
+    from platforms.signature_forensics.sidh_attack import (
+        sidh_attack_demo)
+    sa = sidh_attack_demo()
+    assert sa["shared_match"]
+    assert sa["attack_j_only_candidates"] == 32
+    assert sa["attack_with_torsion_candidates"] == 16
+    assert sa["attack_recovers_kernel"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3477,4 +3510,5 @@ if __name__ == "__main__":
     test_flagship_round148()
     test_flagship_round149()
     test_flagship_round150()
+    test_flagship_round151()
     print("all lab tests passed")

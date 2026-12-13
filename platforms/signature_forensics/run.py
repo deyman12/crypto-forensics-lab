@@ -799,6 +799,39 @@ def main():
           f"{_fb['n_bootstraps']} bootstraps, all LUTs correct="
           f"{_fb['all_correct']}")
 
+    from platforms.signature_forensics.ckks_bootstrapping import (
+        ckks_bootstrapping_demo)
+    _cb = ckks_bootstrapping_demo()
+    print(f"F1 round 151 (CKKS bootstrapping): modulus "
+          f"{_cb['modulus_before_bootstrap_bits']} bits -> "
+          f"{_cb['modulus_after_bootstrap_bits']} bits, x^4 error="
+          f"{_cb['x4_bootstrapped_max_error']:.4f}, post-bootstrap "
+          f"x^8 error={_cb['x8_post_bootstrap_max_error']:.4f}")
+
+    from platforms.signature_forensics.tfhe_multiprecision import (
+        tfhe_multiprecision_demo)
+    _tm = tfhe_multiprecision_demo()
+    print(f"F1 round 151 (TFHE multi-precision): "
+          f"{_tm['n_bootstraps_total']} bootstraps, 4-bit="
+          f"{_tm['lut4_correct']}, chained="
+          f"{_tm['chained']['correct']}, multi-limb="
+          f"{_tm['multi_limb_correct']}")
+
+    from platforms.signature_forensics.csidh_large import (
+        csidh_large_demo)
+    _cs = csidh_large_demo()
+    print(f"F1 round 151 (CSIDH p={_cs['prime']}): shared j="
+          f"{_cs['shared_j_alice']}, match={_cs['shared_match']}")
+
+    from platforms.signature_forensics.sidh_attack import (
+        sidh_attack_demo)
+    _sa = sidh_attack_demo()
+    print(f"F1 round 151 (SIDH + Castryck-Decru): shared match="
+          f"{_sa['shared_match']}, attack j-only="
+          f"{_sa['attack_j_only_candidates']}, with torsion="
+          f"{_sa['attack_with_torsion_candidates']}, kernel "
+          f"recovered={_sa['attack_recovers_kernel']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()
