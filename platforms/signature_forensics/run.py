@@ -740,6 +740,35 @@ def main():
     print(f"F1 round 148 (Square attack): round key "
           f"recovered={_da['round_key_recovered']}")
 
+    from platforms.signature_forensics.coppersmith_rsa import (
+        coppersmith_demo)
+    _co = coppersmith_demo()
+    print(f"F1 round 149 (Coppersmith): stereotyped e=3 "
+          f"recovered={_co['stereotyped_e3']['recovered']}, "
+          f"partial-exposure gap="
+          f"{_co['partial_exposure']['gap_bits']} bits")
+
+    from platforms.signature_forensics.halo2_recursion import (
+        halo2_demo)
+    _h2 = halo2_demo()
+    print(f"F1 round 149 (Halo2): lookups valid="
+          f"{_h2['lookup1_valid'] and _h2['lookup2_valid']}, "
+          f"batched pairing={_h2['batched_pairing_valid']}")
+
+    from platforms.signature_forensics.ckks_homomorphic import (
+        ckks_demo)
+    _ck = ckks_demo()
+    print(f"F1 round 149 (CKKS): (x+1)^2 max error="
+          f"{_ck['max_error']:.2e}")
+
+    from platforms.signature_forensics.impossible_differential_aes import (
+        impossible_differential_demo)
+    _id = impossible_differential_demo()
+    print(f"F1 round 149 (impossible differential): Mini-AES "
+          f"key recovered={_id['mini_aes']['key_recovery']['key_recovered']}, "
+          f"real-AES diagonal violations="
+          f"{_id['real_aes']['diagonal_zero_violations']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

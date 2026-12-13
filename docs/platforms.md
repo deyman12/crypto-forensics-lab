@@ -2213,3 +2213,47 @@ verified by a pairing equation on BLS12-381.
 4-round AES recovers the full last-round key from
 512 chosen plaintexts, one candidate per byte;
 10-round AES stands at 2^126 work.
+
+## Round 149 — Coppersmith RSA, Halo2 recursion, CKKS homomorphic encryption, impossible differential cryptanalysis of AES
+
+**Coppersmith RSA** (F1, `coppersmith_rsa.py`):
+the stereotyped-message attack at e=3 recovers
+the 64-bit unknown suffix of a 512-bit RSA
+message exactly, through a Howgrave-Graham
+lattice reduced with LLL. The partial-exposure
+attack (known high bits of p) is reported as a
+measured negative: at m=4 the shortest vector
+lands 1.6 bits above the Howgrave-Graham bound
+and the gcd returns the trivial factor, so this
+lattice does not factor - the asymptotic bound
+X < N^(1/4) needs the shifted lattice with
+larger m and BKZ. **Halo2 recursion** (F1,
+`halo2_recursion.py`): a lookup argument by
+polynomial divisibility (a witness value lies
+in the table iff the table polynomial is
+divisible by the witness polynomial), with KZG
+commitments opened at a Fiat-Shamir point, and
+two lookup proofs chained and verified in one
+batched pairing equation; an invalid witness
+and a tampered opening are both rejected.
+**CKKS homomorphic encryption** (F1,
+`ckks_homomorphic.py`): real CKKS at toy
+parameters (ring degree 8, four slots, scale
+2^20, modulus chain 2^60 -> 2^40) - canonical
+embedding encode, RLWE encrypt, multiply with
+gadget-decomposition relinearisation and
+rescale; (x+1)^2 is computed homomorphically
+with a maximum slot error of about 2.7e-5.
+**Impossible differential cryptanalysis of AES**
+(F1, `impossible_differential_aes.py`): the
+Biham-Keller subspace trail is verified on real
+AES (single byte -> column -> diagonal -> all
+16 bytes; MixColumns spreads one active byte
+to a full column), and 2,000 random pairs show
+zero diagonal violations and zero mixed-space
+violations. On Mini-AES the 2-round truncated
+differential is verified exhaustively over
+983,040 pairs, and the 16-bit last-round key
+of a 3-round Mini-AES is recovered by guessing
+it in two independent 8-bit halves against the
+impossible condition.

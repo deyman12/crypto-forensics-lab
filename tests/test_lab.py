@@ -3241,6 +3241,38 @@ def test_flagship_round148():
         assert h3["control_8bit_44_lll"]["recovered"]
         assert "recovered" in h3["frontier_3bit_100"]
 
+def test_flagship_round149():
+    from platforms.signature_forensics.coppersmith_rsa import (
+        coppersmith_demo)
+    co = coppersmith_demo()
+    if co["available"]:
+        assert co["stereotyped_e3"]["recovered"]
+        assert co["stereotyped_e3"]["check"]
+        assert not co["partial_exposure"]["recovered"]
+        assert co["partial_exposure"]["gap_bits"] > 0
+    from platforms.signature_forensics.ckks_homomorphic import (
+        ckks_demo)
+    ck = ckks_demo()
+    assert ck["max_error"] < 0.01
+    assert ck["encrypt_decrypt_max_error"] < 0.01
+    from platforms.signature_forensics.halo2_recursion import (
+        halo2_demo)
+    h2 = halo2_demo()
+    assert h2["lookup1_valid"]
+    assert h2["lookup2_valid"]
+    assert h2["invalid_witness_rejected"]
+    assert h2["batched_pairing_valid"]
+    assert h2["tampered_opening_rejected"]
+    from platforms.signature_forensics.impossible_differential_aes import (
+        impossible_differential_demo)
+    im = impossible_differential_demo()
+    assert im["real_aes"]["forward_trail_all_active_after_2_rounds"]
+    assert im["real_aes"]["mixcolumns_mds_spreads_single_byte"]
+    assert im["real_aes"]["diagonal_zero_violations"] == 0
+    assert im["real_aes"]["mixed_space_violations"] == 0
+    assert im["mini_aes"]["mixed_space_violations"] == 0
+    assert im["mini_aes"]["key_recovery"]["key_recovered"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3396,4 +3428,5 @@ if __name__ == "__main__":
     test_flagship_round146()
     test_flagship_round147()
     test_flagship_round148()
+    test_flagship_round149()
     print("all lab tests passed")

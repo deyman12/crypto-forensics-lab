@@ -1469,6 +1469,23 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`differential_aes.py`** — differential
   cryptanalysis of AES (Round 148, F1): Square
   attack on 4 rounds.
+- **`coppersmith_rsa.py`** — Coppersmith RSA
+  (Round 149, F1): stereotyped-message attack
+  recovers a 64-bit unknown suffix at e=3;
+  partial-exposure lattice measured honestly
+  (1.6-bit gap, no factor).
+- **`halo2_recursion.py`** — Halo2 recursion
+  (Round 149, F1): lookup by polynomial
+  divisibility, batched KZG verification,
+  Fiat-Shamir chain.
+- **`ckks_homomorphic.py`** — CKKS homomorphic
+  encryption (Round 149, F1): encode, RLWE
+  encrypt, multiply with relinearisation
+  and rescale.
+- **`impossible_differential_aes.py`** —
+  impossible differential cryptanalysis of AES
+  (Round 149, F1): Biham-Keller subspace trail
+  plus Mini-AES key recovery.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
