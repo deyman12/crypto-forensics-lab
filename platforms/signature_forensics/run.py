@@ -832,6 +832,42 @@ def main():
           f"{_sa['attack_with_torsion_candidates']}, kernel "
           f"recovered={_sa['attack_recovers_kernel']}")
 
+    from platforms.signature_forensics.ckks_bootstrapping_sine import (
+        ckks_bootstrapping_sine_demo)
+    _cs2 = ckks_bootstrapping_sine_demo()
+    print(f"F1 round 152 (CKKS sine/Chebyshev EvalMod): modulus "
+          f"{_cs2['modulus_before_bootstrap_bits']} bits -> "
+          f"{_cs2['modulus_after_bootstrap_bits']} bits, EvalMod fit "
+          f"error={_cs2['evalmod_fit_max_error']:.2e}, wrap range="
+          f"{_cs2['evalmod_wrap_range']}, x^4 error="
+          f"{_cs2['x4_bootstrapped_max_error']:.4f}, post-bootstrap "
+          f"x^16 error={_cs2['x16_post_bootstrap_max_error']:.4f}")
+
+    from platforms.signature_forensics.tfhe_gadget import (
+        tfhe_gadget_demo)
+    _tg = tfhe_gadget_demo()
+    print(f"F1 round 152 (TFHE gadget decomposition): rotation "
+          f"error max={_tg['rotation_error_max_abs']}, window radius="
+          f"{_tg['window_radius']}, 3-bit={_tg['lut3_correct']}/"
+          f"{_tg['lut3_trials']}, chained={_tg['chained_correct']}/"
+          f"{_tg['chained_trials']}, multi-limb="
+          f"{_tg['multi_limb_correct']}/{_tg['multi_limb_trials']}, "
+          f"all correct={_tg['all_correct']}")
+
+    from platforms.signature_forensics.csidh_huge import (
+        csidh_huge_demo)
+    _ch = csidh_huge_demo()
+    print(f"F1 round 152 (CSIDH p={_ch['prime']}): shared j="
+          f"{_ch['shared_j_alice']}, match={_ch['shared_match']}")
+
+    from platforms.signature_forensics.sidh_richelot import (
+        sidh_richelot_demo)
+    _sr = sidh_richelot_demo()
+    print(f"F1 round 152 (SIDH + Richelot): p={_sr['prime']}, "
+          f"Alice 2^8, Bob 3^5, shared match={_sr['shared_match']}, "
+          f"Richelot involution={_sr['richelot_involution_ok']}, "
+          f"attack recovers kernel={_sr['attack_recovers_kernel']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

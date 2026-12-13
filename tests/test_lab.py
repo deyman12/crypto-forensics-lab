@@ -3353,6 +3353,49 @@ def test_flagship_round151():
     assert sa["attack_with_torsion_candidates"] == 16
     assert sa["attack_recovers_kernel"]
 
+
+def test_flagship_round152():
+    from platforms.signature_forensics.ckks_bootstrapping_sine import (
+        ckks_bootstrapping_sine_demo)
+    cs = ckks_bootstrapping_sine_demo()
+    assert cs["levels_refreshed"]
+    assert cs["modulus_before_bootstrap_bits"] <= 21
+    assert cs["modulus_after_bootstrap_bits"] > 200
+    assert cs["x4_bootstrapped_max_error"] < 0.05
+    assert cs["x8_post_bootstrap_max_error"] < 0.01
+    assert cs["evalmod_fit_max_error"] < 1e-4
+    assert cs["evalmod_wrap_range"] == [0, 3]
+    from platforms.signature_forensics.tfhe_gadget import (
+        tfhe_gadget_demo)
+    tg = tfhe_gadget_demo()
+    assert tg["all_correct"]
+    assert tg["lut3_correct"] == tg["lut3_trials"] == 24
+    assert tg["chained_correct"] == tg["chained_trials"] == 24
+    assert tg["multi_limb_correct"] == tg["multi_limb_trials"] == 24
+    assert tg["rotation_error_max_abs"] <= 7
+    assert tg["exact_phase_max_error"] == 0.0
+    from platforms.signature_forensics.csidh_huge import (
+        csidh_huge_demo)
+    ch = csidh_huge_demo()
+    assert ch["prime"] == 1021019
+    assert ch["base_point_count"] == 1021020
+    assert ch["base_j"] == 1728
+    assert ch["shared_j_alice"] == 353462
+    assert ch["shared_match"]
+    from platforms.signature_forensics.sidh_richelot import (
+        sidh_richelot_demo)
+    sr = sidh_richelot_demo()
+    assert sr["prime"] == 62207
+    assert sr["alice_degree"] == 256
+    assert sr["bob_degree"] == 243
+    assert sr["shared_match"]
+    assert sr["richelot_sextic_squarefree"]
+    assert sr["richelot_dual_nondegenerate"]
+    assert sr["richelot_involution_ok"]
+    assert sr["richelot_kernel_order_ok"]
+    assert sr["attack_torsion_check"]
+    assert sr["attack_recovers_kernel"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3511,4 +3554,5 @@ if __name__ == "__main__":
     test_flagship_round149()
     test_flagship_round150()
     test_flagship_round151()
+    test_flagship_round152()
     print("all lab tests passed")

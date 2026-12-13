@@ -1545,6 +1545,70 @@ saved share from 13.9% to 50.4%. Full write-up:
   j-invariant alone, and exactly the 16
   generators of her true kernel once the
   published torsion images are checked.
+- **`ckks_bootstrapping_sine.py`** — CKKS
+  bootstrapping with a sine/Chebyshev EvalMod
+  (Round 152, F1): the centred-mod function is
+  evaluated as (1/2pi) arcsin(sin(2pi c)),
+  which kills every integer wrap; the sine is a
+  degree-41 Chebyshev polynomial evaluated by
+  Clenshaw (the monomial/Horner form is
+  numerically unstable in the encrypted domain,
+  measured error 1e14), the arcsin a degree-9
+  Taylor series; composed EvalMod fit error
+  1.6e-05, about 300x better than the
+  degree-11 least-squares fit of Round 151
+  (0.0053), and it covers every wrap in
+  [-4, 4], not just fitted clusters. Deeper
+  circuit: x^16 and x^16 + 2x^8 + 1 after one
+  bootstrap, errors 0.0 and 0.0042.
+- **`tfhe_gadget.py`** — TFHE with proper
+  gadget decomposition (Round 152, F1): the
+  blind-rotation rounding error is measured
+  (max 5 coefficients over 40 samples, mean
+  1.1) and the test-polynomial windows are
+  sized to it - radius 7, the widest window
+  that does not overlap its neighbour (radius
+  8 or more overwrites the neighbour's edge
+  and collapses the effective radius to 3 on
+  one side, which is itself a flake source,
+  measured). The centres are shifted by half
+  a spacing (8) with a matching half-unit
+  input offset, so no window wraps around
+  position 0: a window centred at 0 spans
+  positions 121..127 and 0..7, and the
+  negacyclic ring flips the sign of the
+  wrapped part when a negative rotation brings
+  it to position 0, so the extracted value
+  comes out negated (measured: input 0 through
+  the g table returned 2 instead of 6 - that
+  is -6 mod 8 - on half the trials). 3-bit
+  table 24/24, chained bootstraps 24/24,
+  6-bit multi-limb 24/24; the 6-bit combine
+  must carry the value at 2^26, since F * 2^28
+  overflows the 32-bit phase for F >= 16. A
+  4-bit/5-bit table still needs a larger ring
+  (N = 256), disclosed.
+- **`csidh_huge.py`** — CSIDH at an even larger
+  prime (Round 152, F1): p = 1021019 =
+  4 * 3 * 5 * 7 * 11 * 13 * 17 - 1, six small
+  primes (Round 151 used p = 12011, four
+  primes); the field is about 85x larger.
+  Alice and Bob arrive at the same shared
+  j-invariant (353462).
+- **`sidh_richelot.py`** — SIDH with the actual
+  Castryck-Decru (2,2)-isogeny/Richelot attack
+  (Round 152, F1): supersingular isogeny
+  Diffie-Hellman over Fp2 at p = 62207
+  (Alice 2^8, Bob 3^5), shared j-invariant
+  from both sides; the genus-2 sextic built
+  from the published torsion images is
+  squarefree, its Richelot dual is
+  non-degenerate, the dual-of-dual is an
+  involution (scalar multiple of the original),
+  and the torsion images recover Alice's
+  kernel. The split-case gluing is used; the
+  general gluing of the paper is not
+  reproduced, disclosed.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

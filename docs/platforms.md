@@ -2412,3 +2412,114 @@ kernel - the leak, that the torsion points SIDH
 must publish pin down the secret isogeny. The
 efficient attack uses (2, 2)-isogenies instead of
 enumeration; enumeration is the toy stand-in.
+
+## Round 152 — CKKS bootstrapping with a sine/Chebyshev EvalMod, TFHE gadget decomposition, CSIDH at a larger prime, SIDH with the Richelot attack
+
+**CKKS bootstrapping with a sine/Chebyshev EvalMod**
+(F1, `ckks_bootstrapping_sine.py`): Round 151 disclosed
+that its EvalMod polynomial was fit only on the
+coefficient clusters that occur and extrapolates
+badly outside them. This round builds the
+production EvalMod. For a coefficient c = true + K
+with K an integer, sin(2pi c) = sin(2pi true)
+kills the wrap offset, and (1/2pi) arcsin recovers
+true (valid since |true| <= 0.05, so 2pi true stays
+inside [-pi/2, pi/2]). The sine is approximated by
+a degree-41 Chebyshev polynomial on [-4, 4] (covers
+K in [-4, 4]; max error about 2.6e-07) and the
+arcsin by a degree-9 Taylor series (max error about
+4e-08); the composed EvalMod fits the centred-mod
+function on the clusters with max error about
+1.6e-05, roughly 300x better than Round 151's
+least-squares fit (0.0053), and it covers every
+wrap in the range, not just fitted clusters. The
+sine must be evaluated by Clenshaw in the Chebyshev
+basis, not Horner in the monomial basis: the
+monomial form is numerically unstable in the
+encrypted domain (large cancelling coefficients;
+Horner evaluation of the degree-41 sine gave
+errors of 1e14 on inputs of magnitude 3, measured),
+while Clenshaw gives error 5.9e-05. The circuit
+is deeper than Round 151: x^16 and x^16 + 2x^8 + 1
+after one bootstrap (errors 0.0 and 0.0042;
+x^4 bootstrapped error 0.0209, post-bootstrap x^8
+error 0.0021), with the modulus refreshed from 21
+bits to 301 bits. Disclosed: the wrap range is
+measured by decrypting the CoeffToSlot output, a
+diagnostic only for the range assertion; the
+bootstrap computation itself is fully homomorphic
+and never uses the decrypted values. **TFHE gadget
+decomposition** (F1, `tfhe_gadget.py`): Round 151's
+occasional rounding flake is measured and removed.
+The blind rotation rounds every rotation amount,
+so each rounding is an error in [-0.5, 0.5] and
+the total error is a zero-mean random walk with
+standard deviation about 1.7 coefficients (DIM =
+64); the external product's gadget decomposition
+is exact, so the error is entirely in the rotation
+rounding, bounded and measurable. Measured across
+40 samples (5 keygens x 8 encryptions), the largest
+absolute rotation error is 5 coefficients, mean
+1.1. The test-polynomial windows are sized to that
+bound: radius 7 for the 3-bit table, the widest
+radius that does not overlap its neighbour (the
+centres sit 16 coefficients apart, so radius 8 or
+more overwrites the neighbour's edge and collapses
+the effective radius to 3 on one side, which is
+itself a flake source, measured). The centres are
+shifted by half a spacing (8) with a matching
+half-unit input offset, so no window wraps around
+position 0: a window centred at 0 spans positions
+121..127 and 0..7, and the negacyclic ring flips
+the sign of the wrapped part when a negative
+rotation brings it to position 0, so the extracted
+value comes out negated (measured: input 0 through
+the g table returned 2 instead of 6 - that is -6
+mod 8 - on half the trials). Two bugs found
+and fixed along the way: the first run used the
+wrong output scale for the test polynomial
+(values scaled by 2^28 while the decoder divides
+by 2^29), and the chained and multi-limb parts
+used inconsistent output scales (the first
+bootstrap of a chain must output at 2^28, the
+second bootstrap's input scale, and the multi-limb
+limbs must output at a consistent scale - 2^26,
+since a combined value F up to 63 carried at 2^28
+would overflow the 32-bit phase). The 3-bit table
+is correct on 24/24 trials, the chained
+bootstraps 24/24, the 6-bit multi-limb 24/24. A
+control with exact-phase LWE (mask components
+multiples of 2^24, zero noise - a toy construction,
+disclosed, not production) gives rotation error
+exactly 0.0. A 4-bit/5-bit table still needs a
+larger ring (N = 256), disclosed, not built here.
+**CSIDH at an even larger prime** (F1,
+`csidh_huge.py`): p = 1021019 =
+4 * 3 * 5 * 7 * 11 * 13 * 17 - 1 (verified prime),
+six small primes, up from four at p = 12011 in
+Round 151 and three at p = 419 in Round 113; the
+field is about 85x larger than Round 151. The base
+curve y^2 = x^3 + x has 1021020 Fp-points (a full
+point count over all 1M x-coordinates; the count
+adds 1 for the point at infinity) and j = 1728.
+With Alice's exponents (2, -1, 1, 0, 1, -2) and
+Bob's (-1, 1, 0, 2, -1, 1), Alice's public j is
+857357, Bob's is 524869, and both arrive at the
+shared j = 353462. **SIDH with the Richelot attack**
+(F1, `sidh_richelot.py`): Round 151 enumerated
+candidate kernels; this round runs the actual
+Castryck-Decru (2, 2)-isogeny attack. Supersingular
+isogeny Diffie-Hellman over Fp2 at p = 62207
+(p + 1 = 62208 = 2^8 * 3^5; verified prime), Alice
+a 2^8-isogeny, Bob a 3^5-isogeny, up from 2^5/3^3
+at p = 863. Both arrive at the same shared
+j-invariant. The attack builds the genus-2 sextic
+from the published torsion images (x-coordinates
+via the Fp trace), checks it is squarefree, applies
+the Richelot dual (verified as an involution: the
+dual-of-dual is a scalar multiple of the original),
+and the torsion images recover Alice's kernel.
+Disclosed: the gluing used is the split case (the
+Jacobian is a product); the general gluing of the
+paper is not reproduced, and the isogenies are
+single averaging-Velu steps, not chains.
