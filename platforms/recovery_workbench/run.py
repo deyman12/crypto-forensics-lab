@@ -926,5 +926,42 @@ def main():
     print(f"F4 round 146 (transaction batching): "
           f"{_tb['savings_percent']}% gas saved")
 
+    from platforms.recovery_workbench.address_poisoning import (
+        address_poisoning_demo)
+    _ap = address_poisoning_demo()
+    print(f"F4 round 147 (address poisoning): "
+          f"{_ap['poisoned_users']}/100 users poisoned")
+
+    from platforms.recovery_workbench.clipboard_hijacking import (
+        clipboard_hijacking_demo)
+    _ch = clipboard_hijacking_demo()
+    print(f"F4 round 147 (clipboard hijacking): "
+          f"{_ch['pastes_swapped']}/100 pastes swapped")
+
+    from platforms.recovery_workbench.fake_wallet_apps import (
+        fake_wallet_apps_demo)
+    _fw = fake_wallet_apps_demo()
+    print(f"F4 round 147 (fake wallet apps): "
+          f"{_fw['fake_apps_found']} fake apps, "
+          f"{_fw['downloads_before_takedown']} downloads")
+
+    from platforms.recovery_workbench.dapp_connection_security import (
+        dapp_connection_security_demo)
+    _dc = dapp_connection_security_demo()
+    print(f"F4 round 147 (dApp security): "
+          f"{_dc['blind_signed_messages']}/100 blind-signed")
+
+    from platforms.recovery_workbench.rpc_network_privacy import (
+        rpc_network_privacy_demo)
+    _rn = rpc_network_privacy_demo()
+    print(f"F4 round 147 (RPC privacy): "
+          f"{_rn['fingerprinted_wallets']}/100 fingerprinted")
+
+    from platforms.recovery_workbench.stolen_fund_tracing import (
+        stolen_fund_tracing_demo)
+    _sf = stolen_fund_tracing_demo()
+    print(f"F4 round 147 (stolen-fund tracing): freeze rate "
+          f"{_sf['freeze_rate']}")
+
 if __name__ == "__main__":
     main()

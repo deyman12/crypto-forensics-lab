@@ -2157,3 +2157,30 @@ gwei versus 10.6 off-peak, saving 85.7% on a
 `transaction_batching.py`): five calls cost
 355,000 gas separately and 271,000 batched, saving
 23.7%, with one signature instead of five.
+
+## Round 147 — address poisoning, clipboard hijacking, fake wallet apps, dApp security, RPC privacy, stolen-fund tracing
+
+**Address poisoning** (F4, `address_poisoning.py`):
+28 of 100 users receive a poisoned lookalike
+address, and none of the 40 who check the full
+address fall for it. **Clipboard hijacking** (F4,
+`clipboard_hijacking.py`): 86 of 100 pastes are
+swapped on infected machines, only 8 users notice,
+and a hardware wallet screen catches all 86.
+**Fake wallet apps** (F4, `fake_wallet_apps.py`):
+20 fake apps found, 10 caught before any
+downloads, the rest downloaded 21,609 times before
+takedown; checking the publisher avoids 93 of 100.
+**dApp connection security** (F4,
+`dapp_connection_security.py`): 23 of 100
+connections blind-sign an EIP-712 message, 18 of
+them decoded first, and 41 grant unlimited Permit2
+approvals. **RPC and network privacy** (F4,
+`rpc_network_privacy.py`): all 1,000 queries to a
+public endpoint are linkable by IP, Tor hides the
+IP but 35 of 100 wallets are still fingerprinted by
+timing, and an own node leaks nothing.
+**Stolen-fund tracing** (F4,
+`stolen_fund_tracing.py`): of 50 cases, 34 cluster
+to an exchange deposit, 21 are reported within 24
+hours, and 12 are frozen - a 24% freeze rate.

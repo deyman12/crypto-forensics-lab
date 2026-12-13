@@ -1445,6 +1445,19 @@ saved share from 13.9% to 50.4%. Full write-up:
   (Round 146, F4): EIP-1559, timing.
 - **`transaction_batching.py`** — transaction
   batching (Round 146, F4): gas, atomicity.
+- **`address_poisoning.py`** — address poisoning
+  (Round 147, F4): lookalike history, defense.
+- **`clipboard_hijacking.py`** — clipboard
+  hijacking (Round 147, F4): paste swaps, screen.
+- **`fake_wallet_apps.py`** — fake wallet apps
+  (Round 147, F4): store provenance, takedown.
+- **`dapp_connection_security.py`** — dApp
+  connection security (Round 147, F4): blind
+  signing, Permit2.
+- **`rpc_network_privacy.py`** — RPC and network
+  privacy (Round 147, F4): IP leaks, Tor.
+- **`stolen_fund_tracing.py`** — stolen-fund
+  tracing (Round 147, F4): clustering, freeze.
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.

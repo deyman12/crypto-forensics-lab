@@ -3184,6 +3184,36 @@ def test_flagship_round146():
     assert tb["batch_reverts_on_bad_call"]
 
 
+def test_flagship_round147():
+    from platforms.recovery_workbench.address_poisoning import (
+        address_poisoning_demo)
+    ap = address_poisoning_demo()
+    assert ap["full_check_victims"] == 0
+    from platforms.recovery_workbench.clipboard_hijacking import (
+        clipboard_hijacking_demo)
+    ch = clipboard_hijacking_demo()
+    assert ch["hardware_wallet_catches"] == \
+        ch["pastes_swapped"]
+    from platforms.recovery_workbench.fake_wallet_apps import (
+        fake_wallet_apps_demo)
+    fw = fake_wallet_apps_demo()
+    assert fw["avoided_by_checking"] > 90
+    from platforms.recovery_workbench.dapp_connection_security import (
+        dapp_connection_security_demo)
+    dc = dapp_connection_security_demo()
+    assert dc["decoded_before_signing"] < \
+        dc["blind_signed_messages"]
+    from platforms.recovery_workbench.rpc_network_privacy import (
+        rpc_network_privacy_demo)
+    rn = rpc_network_privacy_demo()
+    assert rn["own_node_leakage"] == 0
+    from platforms.recovery_workbench.stolen_fund_tracing import (
+        stolen_fund_tracing_demo)
+    sf = stolen_fund_tracing_demo()
+    assert sf["frozen_by_exchange"] <= \
+        sf["reported_within_24h"]
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3337,4 +3367,5 @@ if __name__ == "__main__":
     test_flagship_round144()
     test_flagship_round145()
     test_flagship_round146()
+    test_flagship_round147()
     print("all lab tests passed")
