@@ -3239,3 +3239,203 @@ recomputed (the Round 155 b-loop had not
 reached its first 20,000-b checkpoint after
 ~7.5 minutes, so it was killed and the gap
 disclosed rather than blocking the demo).
+
+## Round 158 — Full 256-input verification of the corrected single-table 8-bit LUT, TFHE at N = 4096 as a margin buy, deeper post-band-bootstrap CKKS circuits, Richelot selection fix attempt, class number at the SeaSign prime, SeaSign scaled to a 5^10 challenge space
+
+**Full 256-input verification of the corrected
+single-table 8-bit LUT** (F1,
+`tfhe_lut8_full256.py`): closes the open item
+from Round 157, which verified only a 12-input
+subset. Same construction (N = 2048, spacing
+8, radius 3, input scale 2^23, seed 20261220).
+All 256 inputs through the corrected bootstrap:
+256/256 correct, feasible; the exact plaintext
+window-geometry check agrees 256/256; the
+live control in the demo passes 8/8. The sweep
+ran in 32 restart-safe stages of 8 inputs
+(8992.6 s total, about 2.5 hours; a machine
+restart killed the driver mid-stage-13 and the
+stage was re-run from scratch, the only
+interruption). No input failed; no gap or
+neighbour-window failure mode was observed
+anywhere. Results are shipped as
+`tfhe_lut8_full256_results.json` (31 KB, 256
+entries); the demo runs an 8-input live control
+only (274.4 s locally) and loads the shipped
+results, so the flagship test stays in the
+tens of minutes.
+
+**TFHE at N = 4096 as a margin buy** (F1,
+`tfhe_n4096.py`): the 8192-point NTT over the
+same three CRT primes (998244353 / 469762049 /
+167772161, v2 = 23/26/25, all clear the 2^13
+bar; CRT product 87 bits > 2^77 bound for the
+2^76 exact-convolution bound) verifies 12/12
+exact vs naive (6 dense, 4 small-signed-digit,
+2 binary), 232.5 ms/mul vs 10567.7 ms naive
+(45.5x). Rotation error at DIM = 64 (24
+samples): max 3.0 / mean 1.0 - it STAYS vs
+N = 2048's max 3.0 / mean 1.18, exactly as
+hypothesised (a sum of ~33 per-term rounding
+errors, uniform in [-0.5, 0.5] at any N).
+Error-feedback correction moves it to max 0.0 /
+mean 0.0 on the same ciphertexts. The corrected
+LUT8 probes pass 2/2 at spacing 16, radius 7 -
+radius 7 is more than twice the error max, so
+the table now has real margin. LUT6 control
+2/2. Six bootstraps, mean 107.91 s locally
+under heavy parallel load (the last five
+averaged 88.4 s; key generation plus
+bootstrapping-key NTT preparation took 341.9 s
+and the first bootstrap 207.69 s). Ramp noise
+std 1.242 / max 1.521 coefficients vs model
+0.943 (ratio 1.32), consistent with the sqrt(N)
+growth from N = 2048 (std 0.887). Full demo
+1155.0 s.
+
+**Deeper post-band-bootstrap CKKS circuits**
+(F1, `ckks_band_cascade.py`): chains a second
+circuit stage after the working 20-bit band
+bootstrap of Round 157 at q_in = 2^22. Stage 1
+reproduces Round 157 exactly (x^4 error
+0.0356, x^8 error 0.00329, wraps [-4, 12]).
+Direct second bootstraps fail catastrophically:
+squaring then bootstrapping x^8 at q_in = 2^280
+gives error ~2.39e84; squaring twice then
+bootstrapping x^16 at q_in = 2^260 gives
+~2.62e84. The wraps scale as (q_in / DELTA) *
+w, so at those moduli they are ~1e78 / ~1e72
+and EvalMod returns garbage - this reproduces
+Round 153's documented direct-second-bootstrap
+failure in the band regime. Chained second
+bootstraps (the exhaustion precondition:
+multiply by encryptions of 1 down to DELTA,
+then bootstrap) run cleanly with wraps [0, 3],
+but neither stays usable: x^8 error 0.0339
+and x^16 error 0.0302 after the second
+bootstrap, both above the usability bounds,
+because the bootstrap's absolute noise floor
+(~0.03) drowns the x^8 (max 0.0039) and x^16
+(max 1.5e-05) signals - and the x^16 error
+before the second bootstrap (1.92e-05) already
+exceeds the x^16 signal max. The usable
+pattern remains Round 156's: bootstrap x^4
+(large signal) and square afterwards. Demo
+400.6 s.
+
+**Richelot selection fix attempt** (F1,
+`sidh_richelot_fix.py`): the Round 157 open
+item stays OPEN - no Richelot map was
+obtained, and all three approaches are
+reported with their exact obstructions.
+Approach 1 (different Veronese monomial
+bases): degree <= 4 (35 monomials, rank 23,
+null_dim 12), degree <= 5 (56 monomials, rank
+55, null_dim 1), degree <= 6 (84 monomials,
+rank 55, null_dim 29) all select only the
+degenerate zero map; the affine chart, which
+excludes the zero map by construction, admits
+no monomial-vector solution (degree <= 4 has
+full column rank 35, null_dim 0; degree <= 6
+forces the constant monomial to zero in every
+nullspace vector). Approach 2 (direct Kummer
+map from the classical Richelot formulas on
+the sextic): no map constructed - the bracket
+dual and the cross-product dual are
+non-isomorphic curves (no Moebius map relates
+their root sets; the 15 j-invariants of
+4-point subsets differ), so the classical
+formulas are ambiguous as recalled; the naive
+correspondence fibres are invalid (the single
+divisors D_i = (r_i, 0) - infinity have order
+greater than 4) and the biquadratic fit is
+under-determined (rank 7, null_dim 2).
+Approach 3 (pin from the known 2-torsion
+push-forward): the translation-compatibility
+system (900 rows over the 10 degree <= 2
+monomials) has rank 6, null_dim 4 and is
+solved exactly, yielding 4 non-degenerate
+parameter triples (nodes 14/14, nonzero first
+component), but all four fail the Kummer test
+15/15 and the duplication test 15/15; since
+the translation solution set is complete, the
+true map is not in the quadratic family, and
+the duplication and translation rows are
+jointly inconsistent (combined rank 56,
+null_dim 0 over 56 columns). Because no map
+was obtained, the homomorphism check, the dual
+composition phi_hat(phi(D)) = 2D, and the
+chain composition could not run (all counts
+0). Open question flagged for the next round:
+whether the cross-product dual
+(Castryck-Decru convention) used by the chain
+is the classical Richelot dual. Demo 33.0 s.
+
+**Class number at the SeaSign prime** (F1,
+`csidh_class_number_large.py`): p =
+775917001859, verified prime with
+deterministic Miller-Rabin bases 2, 3, 5, 7,
+11, 13, 17 (the bases 2, 7, 61 cover only
+n < 2^32 and do not apply at this size).
+Max order cl(O_K): class number 628455 =
+3 * 5 * 41897, cyclic C628455 = C3 x C5 x
+C41897. Acting group cl(Z[sqrt(-p)]): class
+number 1885365 = 3^2 * 5 * 41897, exactly 3x
+the max order (the conductor ratio matches
+the p = 3 mod 8 prediction exactly) - and the
+group is NOT cyclic, unlike at the Round 157
+prime: C3 x C628455, Sylow-3 C3 x C3 (8
+elements of order 3, no element of order 9
+among the 868 probed trial forms and random
+products; the order-9 claim is a probe, not an
+exhaustive recount of all 1,885,365 forms).
+Prime-ideal orders in the acting group: [l_3]
+= 125691, [l_5] = 628455, [l_7] = 628455,
+[l_11] = 125691. Method: segmented-sieve
+factored reduced-form enumeration (a
+trial-division enumeration benchmarked first
+at 2.72 s on the Round 157 prime, extrapolating
+to ~1.3 hours at the new prime, so the sieve
+was used instead), validated against the Round
+157 answers 18625 / 55875 exactly, with BSGS
+verification at the new prime (generator order
+re-found by BSGS, seeded random elements with
+orders dividing h and g^h = 1, prime-ideal
+orders cross-checked by BSGS). Demo 222.4 s.
+
+**SeaSign scaled to a 5^10 challenge space**
+(F1, `csidh_seasign_scaled.py`): scales Round
+157's 3^10 = 59049 to 5^10 = 9765625 (10
+positions, 5-ary digits {-2, -1, 0, 1, 2},
+same prime and the same 10-prime setup; 3^12
+was not picked because it would need 12 primes
+dividing p+1, i.e. a fresh prime search plus a
+full CSIDH re-setup at a new prime, which does
+not fit the runtime budget). Rejection sampling
+re-derived for the wider challenge range (R =
+13 kept, max |e_i - sk_i| = 4, accept iff every
+coordinate of z = r + e - sk lies in [-9, 9]):
+expected acceptance (19/27)^10, about 0.0298;
+measured 0.0275 over 45 signatures (1635
+trials, ~33.5 trials per signature, vs Round
+157's 0.0806 / 12.4). All 45 signatures
+verify; key exchange at the same prime agrees
+(shared j = 595391586467). The leak before
+rejection sampling (20,000 synthetic samples
+per secret): mean gap 3.9992,
+total-variation distance 0.6417. After
+rejection sampling: synthetic total-variation
+distance 0.0089 at 5000 accepted signatures per
+secret (Round 157: 0.0082), per-secret means
+near 0, chi^2 28.44 vs uniform - the leak
+genuinely closes. The real-signature TV of 0.2
+is sampling noise, not a leak: 150 response
+coordinates per secret over 19 bins has an
+expected TV of ~0.2 for two identical uniform
+distributions. Tamper tests (modified message,
+modified response, wrong public key) all
+rejected. Disclosed trade-off: acceptance fell
+to ~0.03 at fixed R = 13; raising R (e.g. R =
+17, expected acceptance ~0.0746) would restore
+Round 157-level acceptance and is left open.
+Demo 351.9 s.

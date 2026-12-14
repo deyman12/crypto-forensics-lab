@@ -2379,6 +2379,118 @@ saved share from 13.9% to 50.4%. Full write-up:
 - **`run.py`** — Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
+- **`tfhe_lut8_full256.py`** — Full 256-input
+  verification of the corrected single-table 8-bit
+  LUT (Round 158, F1): closes the open item from
+  Round 157, which verified only a 12-input subset.
+  Same construction (N = 2048, spacing 8, radius 3,
+  input scale 2^23, seed 20261220). All 256 inputs
+  through the corrected bootstrap: 256/256 correct,
+  feasible; exact plaintext window-geometry check
+  256/256; live control 8/8. The sweep ran in 32
+  restart-safe stages of 8 inputs (8992.6 s total,
+  about 2.5 hours; a machine restart killed the
+  driver mid-stage-13 and the stage was re-run from
+  scratch). No input failed. Results shipped as
+  `tfhe_lut8_full256_results.json` (31 KB, 256
+  entries); the demo runs an 8-input live control
+  only (274.4 s locally) and loads the shipped
+  results.
+- **`tfhe_n4096.py`** — TFHE at N = 4096, the margin
+  buy (Round 158, F1): the 8192-point NTT over the
+  same three CRT primes (v2 = 23/26/25, all clear
+  the 2^13 bar; CRT product 87 bits > 2^77 bound
+  for the 2^76 exact-convolution bound) verifies
+  12/12 exact vs naive (6 dense, 4
+  small-signed-digit, 2 binary), 232.5 ms/mul vs
+  10567.7 ms naive (45.5x). Rotation error at
+  DIM = 64 (24 samples): max 3.0 / mean 1.0 - it
+  STAYS vs N = 2048's max 3.0 / mean 1.18;
+  error-feedback correction moves it to 0.0 / 0.0.
+  Corrected LUT8 probes 2/2 at spacing 16, radius
+  7 - radius 7 is more than twice the error max,
+  so the table now has real margin. LUT6 control
+  2/2. Six bootstraps, mean 107.91 s locally under
+  heavy parallel load (last five averaged 88.4 s).
+  Full demo 1155.0 s.
+- **`ckks_band_cascade.py`** — Deeper post-band-
+  bootstrap circuits at q_in = 2^22 (Round 158,
+  F1): chains a second circuit stage after the
+  working 20-bit band bootstrap of Round 157.
+  Stage 1 reproduces Round 157 exactly (x^4 error
+  0.0356, x^8 0.00329, wraps [-4, 12]). Direct
+  second bootstraps fail catastrophically: square
+  then bootstrap x^8 at q_in = 2^280 gives error
+  ~2.39e84; square twice then bootstrap x^16 at
+  q_in = 2^260 gives ~2.62e84 (wraps scale as
+  (q_in / DELTA) * w). Chained second bootstraps
+  (exhaustion precondition, wraps [0, 3]) run
+  cleanly but are not usable: x^8 error 0.0339
+  and x^16 error 0.0302 after the second
+  bootstrap, because the bootstrap noise floor
+  (~0.03) drowns the x^8 (max 0.0039) and x^16
+  (max 1.5e-05) signals. The usable pattern
+  remains Round 156's: bootstrap x^4 and square
+  afterwards. Demo 400.6 s.
+- **`sidh_richelot_fix.py`** — Richelot selection
+  fix attempt (Round 158, F1): the Round 157 open
+  item stays OPEN - no Richelot map obtained.
+  Veronese bases degree <= 4 (rank 23, null 12),
+  <= 5 (rank 55, null 1), <= 6 (rank 55, null 29)
+  all select only the zero map; the affine chart
+  admits no solution. Direct Kummer construction
+  from the classical Richelot formulas fails: the
+  bracket dual and the cross-product dual are
+  non-isomorphic curves, so the formulas are
+  ambiguous as recalled; the naive correspondence
+  fibres are invalid and the biquadratic fit is
+  under-determined (rank 7, null 2). Translation
+  pinning solves exactly (900 rows, rank 6, null
+  4) yielding 4 non-degenerate parameter triples,
+  but all fail the Kummer test 15/15 and the
+  duplication test 15/15; duplication and
+  translation rows are jointly inconsistent
+  (combined rank 56, null 0). Homomorphism,
+  dual-composition, and chain-composition checks
+  could not run (all counts 0). Open question for
+  the next round: whether the cross-product dual
+  (Castryck-Decru convention) is the classical
+  Richelot dual. Demo 33.0 s.
+- **`csidh_class_number_large.py`** — Class number
+  at the SeaSign prime (Round 158, F1):
+  p = 775917001859, verified prime with
+  deterministic Miller-Rabin bases 2, 3, 5, 7,
+  11, 13, 17. Max order cl(O_K): class number
+  628455 = 3 * 5 * 41897, cyclic C628455 = C3 x
+  C5 x C41897. Acting group cl(Z[sqrt(-p)]):
+  class number 1885365 = 3^2 * 5 * 41897, exactly
+  3x the max order; the group is NOT cyclic -
+  C3 x C628455, Sylow-3 C3 x C3 (8 elements of
+  order 3, no element of order 9 among the 868
+  probed trial forms and random products).
+  Prime-ideal orders in the acting group: [l_3]
+  = 125691, [l_5] = 628455, [l_7] = 628455,
+  [l_11] = 125691. Method: segmented-sieve
+  factored reduced-form enumeration, validated
+  against the Round 157 answers 18625 / 55875
+  exactly, with BSGS verification. Demo 222.4 s.
+- **`csidh_seasign_scaled.py`** — SeaSign at
+  challenge space 5^10 (Round 158, F1): scales
+  Round 157's 3^10 = 59049 to 5^10 = 9765625 (10
+  positions, 5-ary digits {-2, -1, 0, 1, 2}, same
+  prime and 10-prime setup; 3^12 was not picked
+  because it would need 12 primes dividing p+1).
+  Rejection sampling re-derived (R = 13 kept,
+  max |e_i - sk_i| = 4, accept iff z in [-9, 9]):
+  expected acceptance (19/27)^10, about 0.0298;
+  measured 0.0275 over 45 signatures (1635
+  trials). All 45 signatures verify; key
+  exchange agrees (shared j = 595391586467).
+  Leak before rejection sampling: TV 0.6417;
+  after: synthetic TV 0.0089 at 5000 accepted
+  signatures per secret (real-signature TV 0.2
+  is sampling noise). Tamper tests all rejected.
+  Demo 351.9 s.
 
 ## Round 28 audit log — number-consistency check
 

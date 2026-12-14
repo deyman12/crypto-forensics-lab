@@ -3794,6 +3794,189 @@ def test_flagship_round157():
     assert sl["tamper_response_rejected"]
     assert sl["tamper_pubkey_rejected"]
 
+def test_flagship_round158():
+    from platforms.signature_forensics.tfhe_lut8_full256 import (
+        tfhe_lut8_full256_demo)
+    lu = tfhe_lut8_full256_demo()
+    assert lu["lut8_full256_correct"] == 256
+    assert lu["lut8_full256_trials"] == 256
+    assert lu["lut8_full256_feasible"]
+    assert lu["lut8_full256_failed_inputs"] == []
+    assert lu["lut8_full256_geometry_correct"] == 256
+    assert lu["lut8_full256_geometry_trials"] == 256
+    assert lu["lut8_full256_live_control_correct"] == 8
+    assert lu["lut8_full256_live_control_trials"] == 8
+    assert lu["lut8_full256_sweep_stages"] == 32
+    assert lu["lut8_full256_sweep_seconds_total"] > 1000.0
+    # The demo itself runs 8 live-control bootstraps, not the
+    # 256-input sweep; this bound only guards against it
+    # accidentally re-running the full sweep.
+    assert lu["lut8_full256_seconds"] < 1800.0
+    from platforms.signature_forensics.tfhe_n4096 import tfhe_n4096_demo
+    tn = tfhe_n4096_demo()
+    assert tn["all_correct"]
+    assert tn["ring_degree"] == 4096
+    assert tn["gadget_base"] == 256
+    assert tn["gadget_levels"] == 4
+    assert tn["ntt_primes"] == [998244353, 469762049, 167772161]
+    assert tn["ntt_prime_v2"] == [23, 26, 25]
+    assert tn["ntt_crt_product_bits"] == 87
+    assert tn["ntt_exact_bound_bits"] == 76
+    assert tn["ntt_verified_cases"] == 12
+    assert tn["ntt_verified_exact"]
+    assert tn["ntt_speedup_vs_naive"] > 10.0
+    assert tn["decompose_exact"]
+    assert tn["ext_product_ntt_verified"]
+    assert tn["rotation_error_samples"] == 24
+    assert tn["rotation_error_max_abs"] == 3.0
+    assert tn["rotation_error_mean_abs"] < 1.5
+    assert tn["rotation_error_vs_n2048"] == "stays"
+    assert tn["rotation_error_corrected_max_abs"] == 0.0
+    assert tn["rotation_error_corrected_mean_abs"] == 0.0
+    assert tn["lut8_spacing"] == 16
+    assert tn["lut8_radius"] == 7
+    assert tn["lut8_probes_correct"] == 2
+    assert tn["lut8_probes_trials"] == 2
+    assert tn["lut8_probes_feasible"]
+    assert tn["lut6_correct"] == 2
+    assert tn["lut6_trials"] == 2
+    assert tn["bootstrap_count"] == 6
+    # Timing is an observation, not a correctness property:
+    # the local mean was 107.91 s under heavy parallel load
+    # (the last five bootstraps averaged 88.4 s), so the
+    # window is several times the local measurement, as in
+    # Round 157. The lower bound only guards against a
+    # degenerate instant return.
+    assert 5.0 < tn["bootstrap_seconds_mean"] < 600.0
+    from platforms.signature_forensics.ckks_band_cascade import (
+        ckks_band_cascade_demo)
+    cc = ckks_band_cascade_demo()
+    assert cc["band_20bit_q_in"] == 2 ** 22
+    assert cc["band_20bit_stage1_x4_error"] < 0.1
+    assert cc["band_20bit_stage1_x8_error"] < 0.01
+    assert cc["band_20bit_stage1_wrap_range"] == [-4.0, 12.0]
+    assert cc["band_20bit_stage1_works"]
+    # Direct second bootstraps fail catastrophically: the
+    # wraps scale as (q_in / DELTA) * w, so at q_in 2**280 /
+    # 2**260 they are ~1e78 / ~1e72 and EvalMod returns
+    # garbage. This is the measured negative result, not a
+    # bug in the test.
+    assert cc["stage2a_input_modulus_bits"] == 281
+    assert cc["stage2a_x8_error_after_second_bootstrap"] > 1e80
+    assert not cc["stage2a_wrap_range_inside_minus16_16"]
+    assert not cc["stage2a_usable"]
+    assert cc["stage2b_input_modulus_bits"] == 261
+    assert cc["stage2b_x16_error_after_second_bootstrap"] > 1e80
+    assert not cc["stage2b_usable"]
+    # The x16 error before the second bootstrap already
+    # exceeds the x16 signal max (1.52587890625e-05).
+    assert cc["stage2b_x16_error_before_second_bootstrap"] > 1.5e-05
+    # Chained second bootstraps (exhaustion precondition)
+    # run cleanly but are not usable: the bootstrap noise
+    # floor (~0.03) drowns the x^8 / x^16 signals.
+    assert cc["stage2a_chain_x8_error_after_second_bootstrap"] > 0.01
+    assert not cc["stage2a_chain_usable"]
+    assert cc["stage2b_chain_x16_error_after_second_bootstrap"] > 0.01
+    assert not cc["stage2b_chain_usable"]
+    assert set(cc["error_after_each_stage"]) == {
+        "x4_before_stage1_bootstrap",
+        "x4_after_stage1_bootstrap",
+        "x8_after_stage1_square",
+        "x8_after_stage2a_direct_bootstrap",
+        "x8_after_stage2a_chain_exhaustion",
+        "x8_after_stage2a_chain_bootstrap",
+        "x16_after_stage1_two_squares",
+        "x16_after_stage2b_direct_bootstrap",
+        "x16_after_stage2b_chain_exhaustion",
+        "x16_after_stage2b_chain_bootstrap",
+    }
+    from platforms.signature_forensics.sidh_richelot_fix import (
+        sidh_richelot_fix_demo)
+    rf = sidh_richelot_fix_demo()
+    assert rf["approach_that_works"] is None
+    assert not rf["richelot_map_obtained"]
+    assert len(rf["approaches_tried"]) == 3
+    assert isinstance(rf["obstruction"], str)
+    assert len(rf["obstruction"]) > 0
+    bases = rf["veronese_bases_tried"]
+    assert len(bases) == 5
+    # The degree<=5 system reproduces Round 157 exactly:
+    # rank 55, null_dim 1, selecting only the zero map.
+    deg5 = [b for b in bases
+            if b["rank"] == 55 and b["null_dim"] == 1]
+    assert len(deg5) == 1
+    assert deg5[0]["recovered_t_is_zero_map"]
+    for b in bases:
+        if b["basis"].startswith("affine"):
+            assert not b["recovered_t_is_zero_map"]
+        else:
+            assert b["recovered_t_is_zero_map"]
+    kd = rf["kummer_direct_construction"]
+    assert kd["attempted"]
+    assert not kd["descends"]
+    assert not kd["agrees_with_2torsion"]
+    assert rf["homomorphism_check_trials"] == 0
+    assert rf["homomorphism_check_passed"] == 0
+    assert rf["dual_composition_trials"] == 0
+    assert rf["dual_composition_passed"] == 0
+    assert rf["chain_composition_trials"] == 0
+    assert rf["chain_composition_passed"] == 0
+    from platforms.signature_forensics.csidh_class_number_large import (
+        csidh_class_number_large_demo)
+    cn = csidh_class_number_large_demo()
+    assert cn["prime"] == 775917001859
+    assert cn["prime_is_prime"]
+    assert cn["primality_bases"] == [2, 3, 5, 7, 11, 13, 17]
+    assert cn["class_number_max_order"] == 628455
+    assert cn["class_number_floor_order"] == 1885365
+    assert cn["class_group_max_order"]["structure"] == (
+        "cyclic C628455 = C3 x C5 x C41897")
+    assert cn["class_group_max_order"]["generator_order"] == 628455
+    assert cn["class_group_max_order"]["order_3_elements"] == 2
+    assert cn["class_group_max_order"]["order_5_elements"] == 4
+    # The acting group is NOT cyclic at this prime, unlike
+    # at the Round 157 prime: Sylow-3 is C3 x C3 (8 elements
+    # of order 3, no element of order 9 among the 868 probed
+    # trial forms and random products).
+    assert cn["class_group_floor_order"]["structure"] == (
+        "C3 x C628455 (Sylow-3 C3 x C3: 8 elements of order 3, "
+        "no element of order 9 among 868 trial forms and "
+        "random products; Sylow-5 rank 1, Sylow factors "
+        "C9 x C5 x C41897)")
+    assert cn["class_group_floor_order"]["generator_order"] == 628455
+    assert cn["class_group_floor_order"]["order_3_elements"] == 8
+    assert cn["class_group_floor_order"]["order_5_elements"] == 4
+    assert cn["prime_ideal_orders"][3] == 125691
+    assert cn["prime_ideal_orders"][5] == 628455
+    assert cn["prime_ideal_orders"][7] == 628455
+    assert cn["prime_ideal_orders"][11] == 125691
+    from platforms.signature_forensics.csidh_seasign_scaled import (
+        csidh_seasign_scaled_demo)
+    ss = csidh_seasign_scaled_demo()
+    assert ss["prime"] == 775917001859
+    assert ss["prime_bits"] == 40
+    assert ss["primes"] == [3, 5, 7, 11, 13, 17, 19, 23, 37, 47]
+    assert ss["challenge_space"] == 9765625
+    assert ss["challenge_base"] == 5
+    assert ss["challenge_positions"] == 10
+    assert abs(ss["acceptance_rate"]
+               - ss["expected_acceptance_rate"]) < 0.01
+    assert ss["total_signatures"] == 45
+    assert ss["verify_all_ok"]
+    assert ss["key_exchange_match"]
+    assert ss["before_total_variation_minus2_vs_plus2"] > 0.5
+    # The tight leak check is the synthetic TV at 5000
+    # accepted signatures per secret; the real-signature TV
+    # is noise-dominated (150 coordinates over 19 bins, so
+    # ~0.2 is expected even for identical uniforms) and is
+    # bounded loosely here.
+    assert ss["after_total_variation_minus2_vs_plus2_synthetic"] < 0.05
+    assert ss["after_total_variation_minus2_vs_plus2"] < 0.30
+    assert ss["tamper_rejected"]
+    assert ss["tamper_message_rejected"]
+    assert ss["tamper_response_rejected"]
+    assert ss["tamper_pubkey_rejected"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
