@@ -19,175 +19,175 @@ pip install git+https://github.com/deyman12/<tool>.git
 
 ## Wallet recovery and backup
 
-- **[Seed Rescue](https://github.com/deyman12/seed-rescue)** —
+- **[Seed Rescue](https://github.com/deyman12/seed-rescue)** v1.2.0 —
   Recover your own BIP39 mnemonic with one or two missing
   words, a forgotten passphrase, or typos. 12/18/24 words,
   resumable search, feasibility estimates.
-- **[SeedSplit](https://github.com/deyman12/seedsplit)** —
+- **[SeedSplit](https://github.com/deyman12/seedsplit)** v1.0.0 —
   Split a seed phrase into SLIP39 shares and recombine them,
   with groups and passphrase support.
-- **[SeedForge](https://github.com/deyman12/seedforge)** —
+- **[SeedForge](https://github.com/deyman12/seedforge)** v1.0.0 —
   BIP85 deterministic child entropy: derive mnemonics, WIF
   keys, xprvs, hex, and passwords from one master seed.
-- **[WIF Rescue](https://github.com/deyman12/wif-rescue)** —
+- **[WIF Rescue](https://github.com/deyman12/wif-rescue)** v1.0.0 —
   Recover your own private key from a damaged WIF string with
   missing characters, with measured feasibility limits.
-- **[Electrum Seed](https://github.com/deyman12/electrum-seed)** —
+- **[Electrum Seed](https://github.com/deyman12/electrum-seed)** v1.0.0 —
   Generate and validate Electrum seed phrases (legacy and
   SegWit versions) and derive the first address. BIP39
   phrases are correctly rejected.
-- **[Shamir Secret](https://github.com/deyman12/shamir-secret)** —
+- **[Shamir Secret](https://github.com/deyman12/shamir-secret)** v1.0.0 —
   Split any secret into k-of-n Shamir shares over GF(256);
   a checksum makes wrong share sets fail loudly.
-- **[Keystore Tool](https://github.com/deyman12/keystore-tool)** —
+- **[Keystore Tool](https://github.com/deyman12/keystore-tool)** v1.0.0 —
   Decrypt, create, and inspect Ethereum Web3 Secret Storage
   keystore files. AES-128-CTR and Keccak-256 from spec.
-- **[Brainwallet Auditor](https://github.com/deyman12/brainwallet-auditor)** —
+- **[Brainwallet Auditor](https://github.com/deyman12/brainwallet-auditor)** v1.0.0 —
   See what your own brainwallet passphrase derives and how
   grindable it is, so you can move funds off it.
 
 ## Addresses and derivation
 
-- **[ChainKeys](https://github.com/deyman12/chainkeys)** —
+- **[ChainKeys](https://github.com/deyman12/chainkeys)** v1.0.0 —
   First address on Bitcoin, Ethereum, Litecoin, Tron,
   Solana, XRP, and Cosmos from one mnemonic, for auditing
   your own wallet.
-- **[Xpub Toolkit](https://github.com/deyman12/xpub-toolkit)** —
+- **[Xpub Toolkit](https://github.com/deyman12/xpub-toolkit)** v1.0.0 —
   Watch-only address derivation from extended public keys,
   plus xpub/ypub/zpub conversion. Private keys refused.
-- **[Descriptor Toolkit](https://github.com/deyman12/descriptor-toolkit)** —
+- **[Descriptor Toolkit](https://github.com/deyman12/descriptor-toolkit)** v1.0.0 —
   BIP380 descriptor checksums and a multisig descriptor
   builder for wsh, sh-wsh, and Taproot.
-- **[Solana Wallet](https://github.com/deyman12/solana-wallet)** —
+- **[Solana Wallet](https://github.com/deyman12/solana-wallet)** v1.0.0 —
   Keypair generation, every address a mnemonic restores to
   across wallet conventions, and PDA derivation.
-- **[Monero Address](https://github.com/deyman12/monero-address)** —
+- **[Monero Address](https://github.com/deyman12/monero-address)** v1.0.0 —
   Derive a Monero address and subaddresses from a spend
   secret; parse and validate addresses.
-- **[Vanity Address](https://github.com/deyman12/vanity-address)** —
+- **[Vanity Address](https://github.com/deyman12/vanity-address)** v1.0.0 —
   Bitcoin legacy addresses with a chosen prefix. Expected
   tries computed exactly; impossible prefixes rejected.
-- **[OnionGen](https://github.com/deyman12/oniongen)** —
+- **[OnionGen](https://github.com/deyman12/oniongen)** v1.0.0 —
   Tor v3 onion addresses with optional vanity prefix.
 
 ## Signing and transactions
 
-- **[BTC Tx Signer](https://github.com/deyman12/btc-tx-signer)** —
+- **[BTC Tx Signer](https://github.com/deyman12/btc-tx-signer)** v1.0.0 —
   Build and sign a P2WPKH transaction offline from a JSON
   spec of UTXOs and outputs. Broadcast-ready hex out.
-- **[ETH Tx Signer](https://github.com/deyman12/eth-tx-signer)** —
+- **[ETH Tx Signer](https://github.com/deyman12/eth-tx-signer)** v1.0.0 —
   Sign Ethereum transactions offline: EIP-1559 and legacy
   EIP-155.
-- **[Sign Message](https://github.com/deyman12/sign-message)** —
+- **[Sign Message](https://github.com/deyman12/sign-message)** v1.0.0 —
   Sign and verify Bitcoin messages with BIP322 for P2WPKH
   addresses.
-- **[PSBT Inspector](https://github.com/deyman12/psbt-inspector)** —
+- **[PSBT Inspector](https://github.com/deyman12/psbt-inspector)** v1.0.0 —
   Look before you sign: inputs, amounts, script types,
   partial signature counts, outputs, and fee.
-- **[HTLC Builder](https://github.com/deyman12/htlc-builder)** —
+- **[HTLC Builder](https://github.com/deyman12/htlc-builder)** v1.0.0 —
   Hash-time-locked contract scripts and P2WSH addresses for
   atomic swaps, with claim/refund witness layouts.
-- **[Taproot Tree](https://github.com/deyman12/taproot-tree)** —
+- **[Taproot Tree](https://github.com/deyman12/taproot-tree)** v1.0.0 —
   TapLeaf hashes, sorted TapBranch merkle root, and
   inclusion proofs with BIP341 tagged hashing.
-- **[Miniscript Policy](https://github.com/deyman12/miniscript-policy)** —
+- **[Miniscript Policy](https://github.com/deyman12/miniscript-policy)** v1.0.0 —
   Compile spending policies to script fragments and
   enumerate every satisfaction path.
 
 ## Inspection and privacy
 
-- **[SigAudit](https://github.com/deyman12/sigaudit)** —
+- **[SigAudit](https://github.com/deyman12/sigaudit)** v1.0.0 —
   Audit signatures for nonce reuse and related failures.
   CRITICAL only when a key is actually recovered and
   verified.
-- **[Silent Pay](https://github.com/deyman12/silent-pay)** —
+- **[Silent Pay](https://github.com/deyman12/silent-pay)** v1.0.0 —
   BIP352 silent payments: address, decode, send, and scan,
   offline with user-supplied transaction data.
-- **[Bolt11 Inspector](https://github.com/deyman12/bolt11-inspector)** —
+- **[Bolt11 Inspector](https://github.com/deyman12/bolt11-inspector)** v1.0.0 —
   Decode a Lightning invoice before paying: amount,
   description, expiry, payment hash, expired flag.
-- **[CoinJoin Analyzer](https://github.com/deyman12/coinjoin-analyzer)** —
+- **[CoinJoin Analyzer](https://github.com/deyman12/coinjoin-analyzer)** v1.0.0 —
   Equal-output anonymity sets, guessing probability, and
   subset-sum fingerprints from transaction amounts.
 
 ## Encryption and data
 
-- **[SealBox](https://github.com/deyman12/sealbox)** —
+- **[SealBox](https://github.com/deyman12/sealbox)** v1.0.0 —
   Encrypt files to a public key (X25519) or passphrase
   (scrypt), ChaCha20-Poly1305 authenticated encryption.
-- **[TimeCapsule](https://github.com/deyman12/timecapsule)** —
+- **[TimeCapsule](https://github.com/deyman12/timecapsule)** v1.0.0 —
   Encrypt a message to the future with an RSW timelock
   puzzle. No trusted party.
-- **[Merkle Tree](https://github.com/deyman12/merkle-tree)** —
+- **[Merkle Tree](https://github.com/deyman12/merkle-tree)** v1.0.0 —
   Merkle root, inclusion proofs, and verification; single
   or double SHA256.
 
 
 ## Wallet operations
 
-- **[Address Validator](https://github.com/deyman12/address-validator)** —
+- **[Address Validator](https://github.com/deyman12/address-validator)** v1.0.0 —
   Validate and classify addresses across chains, with
   checksum verification wherever the format carries one.
-- **[Tx Decoder](https://github.com/deyman12/tx-decoder)** —
+- **[Tx Decoder](https://github.com/deyman12/tx-decoder)** v1.0.0 —
   Decode a raw Bitcoin transaction into readable JSON.
-- **[Descriptor Addresses](https://github.com/deyman12/descriptor-addresses)** —
+- **[Descriptor Addresses](https://github.com/deyman12/descriptor-addresses)** v1.0.0 —
   Derive watch-only addresses from pkh/wpkh/sh(wpkh)/tr
   descriptors.
-- **[Multisig Address](https://github.com/deyman12/multisig-address)** —
+- **[Multisig Address](https://github.com/deyman12/multisig-address)** v1.0.0 —
   m-of-n multisig script plus P2SH and P2WSH addresses.
-- **[Coin Selection](https://github.com/deyman12/coin-selection)** —
+- **[Coin Selection](https://github.com/deyman12/coin-selection)** v1.0.0 —
   Fee-aware UTXO selection, changeless exact match first.
-- **[Diceware Generator](https://github.com/deyman12/diceware-generator)** —
+- **[Diceware Generator](https://github.com/deyman12/diceware-generator)** v1.0.0 —
   Passphrases with exact entropy accounting, 11 bits
   per word.
 
 ## Threshold and advanced signing
 
-- **[MuSig2 Coordinator](https://github.com/deyman12/musig2-coordinator)** —
+- **[MuSig2 Coordinator](https://github.com/deyman12/musig2-coordinator)** v1.0.0 —
   BIP327 key aggregation and n-of-n signing sessions.
-- **[FROST Dealer](https://github.com/deyman12/frost-dealer)** —
+- **[FROST Dealer](https://github.com/deyman12/frost-dealer)** v1.0.0 —
   k-of-n threshold Schnorr with Feldman share checks.
-- **[Adaptor Swap](https://github.com/deyman12/adaptor-swap)** —
+- **[Adaptor Swap](https://github.com/deyman12/adaptor-swap)** v1.0.0 —
   Adaptor pre-sign, complete, and extract for atomic
   swaps.
-- **[DLC Oracle](https://github.com/deyman12/dlc-oracle)** —
+- **[DLC Oracle](https://github.com/deyman12/dlc-oracle)** v1.0.0 —
   Oracle announcement and attestation for discreet log
   contracts.
-- **[VRF Tool](https://github.com/deyman12/vrf-tool)** —
+- **[VRF Tool](https://github.com/deyman12/vrf-tool)** v1.0.0 —
   Verifiable random function prove and verify.
-- **[Pedersen Commit](https://github.com/deyman12/pedersen-commit)** —
+- **[Pedersen Commit](https://github.com/deyman12/pedersen-commit)** v1.0.0 —
   Homomorphic commitments with opening proofs.
 
 ## Other chains
 
-- **[Cardano Address](https://github.com/deyman12/cardano-address)** —
+- **[Cardano Address](https://github.com/deyman12/cardano-address)** v1.0.0 —
   Shelley base, enterprise, and reward addresses.
-- **[XRP Toolkit](https://github.com/deyman12/xrp-toolkit)** —
+- **[XRP Toolkit](https://github.com/deyman12/xrp-toolkit)** v1.0.0 —
   Classic addresses and family seeds.
-- **[Cosmos Toolkit](https://github.com/deyman12/cosmos-toolkit)** —
+- **[Cosmos Toolkit](https://github.com/deyman12/cosmos-toolkit)** v1.0.0 —
   Account addresses across Cosmos chain prefixes.
-- **[Tron Toolkit](https://github.com/deyman12/tron-toolkit)** —
+- **[Tron Toolkit](https://github.com/deyman12/tron-toolkit)** v1.0.0 —
   Tron address derivation and validation.
-- **[Zcash Transparent](https://github.com/deyman12/zcash-transparent)** —
+- **[Zcash Transparent](https://github.com/deyman12/zcash-transparent)** v1.0.0 —
   Transparent addresses and the Sapling key hierarchy.
-- **[Lightning Keys](https://github.com/deyman12/lightning-keys)** —
+- **[Lightning Keys](https://github.com/deyman12/lightning-keys)** v1.0.0 —
   BOLT3 commitment and revocation key derivation.
 
 ## Forensics and utilities
 
-- **[Entropy Auditor](https://github.com/deyman12/entropy-auditor)** —
+- **[Entropy Auditor](https://github.com/deyman12/entropy-auditor)** v1.0.0 —
   Monobit, chi-square, runs, and entropy statistics for
   RNG samples.
-- **[Nonce Bias Detector](https://github.com/deyman12/nonce-bias-detector)** —
+- **[Nonce Bias Detector](https://github.com/deyman12/nonce-bias-detector)** v1.0.0 —
   Screen signature sets for nonce reuse and bias.
-- **[Puzzle Calculator](https://github.com/deyman12/puzzle-calculator)** —
+- **[Puzzle Calculator](https://github.com/deyman12/puzzle-calculator)** v1.0.0 —
   Bitcoin Puzzle interval sizes, scan times, economics.
-- **[Hash Toolkit](https://github.com/deyman12/hash-toolkit)** —
+- **[Hash Toolkit](https://github.com/deyman12/hash-toolkit)** v1.0.0 —
   SHA-2, SHA-3, Keccak-256, Blake2, Hash160.
-- **[Base Converter](https://github.com/deyman12/base-converter)** —
+- **[Base Converter](https://github.com/deyman12/base-converter)** v1.0.0 —
   Hex, base64, base58check, and bech32 conversion with
   checksum verification.
-- **[TOTP Tool](https://github.com/deyman12/totp-tool)** —
+- **[TOTP Tool](https://github.com/deyman12/totp-tool)** v1.0.0 —
   RFC 6238 two-factor codes: generate, verify, provision.
 
 ## Desktop GUI
