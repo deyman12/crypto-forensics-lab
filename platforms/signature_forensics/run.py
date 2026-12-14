@@ -1001,6 +1001,58 @@ def main():
           f"{_gc['secret_exact_match']}, shared j match="
           f"{_gc['recovered_shared_j_match']}")
 
+    from platforms.signature_forensics.tfhe_gadget_error import (
+        tfhe_gadget_error_demo)
+    _ge = tfhe_gadget_error_demo()
+    _by = {v["gadget_base"]: v for v in _ge["variants"]}
+    print(f"F1 round 156 (TFHE gadget error): rotation error identical "
+          f"across gadgets={_ge['rotation_error_identical_across_gadgets']}, "
+          f"baseline max={_ge['rotation_error_baseline_max_abs']}, ramp "
+          f"noise std BG=64/{_by[64]['ramp_noise_std_coeffs']} vs BG=2048/"
+          f"{_by[2048]['ramp_noise_std_coeffs']} vs BG=65536/"
+          f"{_by[65536]['ramp_noise_std_coeffs']}, LUT8 single BG=64="
+          f"{_by[64]['lut8_single_correct']}/{_by[64]['lut8_single_trials']}, "
+          f"BG=256={_by[256]['lut8_single_correct']}/"
+          f"{_by[256]['lut8_single_trials']}, feasible="
+          f"{_ge['lut8_single_feasible']}")
+
+    from platforms.signature_forensics.ckks_quadruple_bootstrap import (
+        ckks_quadruple_bootstrap_demo)
+    _qb = ckks_quadruple_bootstrap_demo()
+    print(f"F1 round 156 (CKKS quadruple bootstrap): EvalMod [-16, 16] "
+          f"degree={_qb['evalmod_sine_degree']}, fit error="
+          f"{_qb['evalmod_fit_max_error']:.2e}, quadruple works="
+          f"{_qb['quadruple_bootstrap_works']}, x^4 errors="
+          f"{_qb['x4_after_first_bootstrap_max_error']:.4f}/"
+          f"{_qb['x4_after_second_bootstrap_max_error']:.4f}/"
+          f"{_qb['x4_after_third_bootstrap_max_error']:.4f}/"
+          f"{_qb['x4_after_fourth_bootstrap_max_error']:.4f}, x^8 after "
+          f"fourth={_qb['x8_after_fourth_bootstrap_max_error']:.4f}")
+
+    from platforms.signature_forensics.sidh_exact_scalar import (
+        sidh_exact_scalar_demo)
+    _es = sidh_exact_scalar_demo()
+    print(f"F1 round 156 (SIDH exact scalar): chain length="
+          f"{_es['chain_length']}, Mumford axioms="
+          f"{_es['mumford_group_axioms_ok']}, Weil e2 mismatches="
+          f"{_es['weil_j2_vs_combinatorial_mismatches']}, push-forward "
+          f"homomorphism={_es['pushforward_all_homomorphism_ok']}, "
+          f"generator scalar c={_es['endpoint_generator_scalar_c']}, "
+          f"recovered secret={_es['recovered_m']},{_es['recovered_n']}, "
+          f"exact match={_es['secret_exact_match']}, 128 odd scalars same "
+          f"public j={_es['scalar_ambiguity_same_public_j']}")
+
+    from platforms.signature_forensics.csidh_seasign import (
+        csidh_seasign_demo)
+    _ss2 = csidh_seasign_demo()
+    print(f"F1 round 156 (CSIDH SeaSign p={_ss2['prime']}): acceptance "
+          f"rate={_ss2['acceptance_rate']:.4f} (expected "
+          f"{_ss2['expected_acceptance_rate']:.4f}), total variation "
+          f"{_ss2['before_total_variation_minus2_vs_plus2']:.4f} -> "
+          f"{_ss2['after_total_variation_minus2_vs_plus2']:.4f}, verify all="
+          f"{_ss2['verify_all_ok']}, tamper rejected="
+          f"{_ss2['tamper_rejected']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

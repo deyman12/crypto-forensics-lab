@@ -3594,6 +3594,93 @@ def test_flagship_round155():
     assert gc["recovered_shared_match"]
     assert gc["recovered_shared_j_match"]
 
+def test_flagship_round156():
+    from platforms.signature_forensics.tfhe_gadget_error import (
+        tfhe_gadget_error_demo)
+    tg = tfhe_gadget_error_demo()
+    assert tg["all_correct"]
+    assert tg["decompose_exact_all"]
+    assert tg["ext_product_ntt_verified_all"]
+    assert tg["rotation_error_identical_across_gadgets"]
+    assert tg["rotation_error_baseline_max_abs"] == 3.0
+    assert not tg["lut8_single_feasible"]
+    by_base = {v["gadget_base"]: v for v in tg["variants"]}
+    assert by_base[64]["ramp_noise_std_coeffs"] < 0.1
+    assert by_base[2048]["ramp_noise_std_coeffs"] > 1.0
+    assert by_base[65536]["ramp_noise_std_coeffs"] > 10.0
+    assert by_base[64]["lut6_correct"] == 6
+    assert by_base[2048]["lut6_correct"] == 6
+    assert by_base[65536]["lut6_correct"] == 0
+    assert by_base[64]["lut8_single_correct"] == 9
+    assert by_base[256]["lut8_single_correct"] == 10
+    assert by_base[2048]["lut8_single_correct"] == 8
+    assert by_base[65536]["lut8_single_correct"] == 0
+    assert by_base[64]["lut8_single_trials"] == 12
+    from platforms.signature_forensics.ckks_quadruple_bootstrap import (
+        ckks_quadruple_bootstrap_demo)
+    cq = ckks_quadruple_bootstrap_demo()
+    assert cq["quadruple_bootstrap_works"]
+    assert cq["evalmod_sine_degree"] == 141
+    assert cq["evalmod_fit_max_error"] < 1e-7
+    assert cq["x4_after_first_bootstrap_max_error"] < 0.05
+    assert cq["x4_after_second_bootstrap_max_error"] < 0.05
+    assert cq["x4_after_third_bootstrap_max_error"] < 0.08
+    assert cq["x4_after_fourth_bootstrap_max_error"] < 0.1
+    assert not cq["x4_after_fourth_bootstrap_exceeds_0.1"]
+    assert cq["x8_after_fourth_bootstrap_max_error"] < 0.01
+    assert cq["x16_after_fourth_bootstrap_max_error"] < 1e-4
+    for key in ("first_bootstrap_wrap_range",
+                "second_bootstrap_wrap_range",
+                "third_bootstrap_wrap_range",
+                "fourth_bootstrap_wrap_range"):
+        assert min(cq[key]) >= -16
+        assert max(cq[key]) <= 16
+    assert cq["modulus_after_fourth_bootstrap_bits"] == 301
+    from platforms.signature_forensics.sidh_exact_scalar import (
+        sidh_exact_scalar_demo)
+    es = sidh_exact_scalar_demo()
+    assert es["prime"] == 62207
+    assert es["chain_length"] == 8
+    assert es["chain_split_endpoint"]
+    assert es["chain_inversion_ok"]
+    assert es["mumford_group_axioms_ok"]
+    assert es["mumford_two_torsion_group_law_mismatches"] == 0
+    assert es["weil_j2_vs_combinatorial_mismatches"] == 0
+    assert es["weil_j2_bilinear_mismatches"] == 0
+    assert es["pushforward_all_homomorphism_ok"]
+    assert es["pushforward_two_torsion_surviving"] == 0
+    assert es["split_factor_all_isomorphism_bijective"]
+    assert es["endpoint_generator_scalar_c"] == 173
+    assert es["recovered_m"] == 1
+    assert es["recovered_n"] == 127
+    assert not es["secret_exact_match"]
+    assert es["secret_recovered"]
+    assert es["recombine_to_kernel"]
+    assert es["recovered_public_j_match"]
+    assert es["recovered_torsion_images_match"]
+    assert es["recovered_shared_match"]
+    assert es["scalar_ambiguity_odd_scalars_checked"] == 128
+    assert es["scalar_ambiguity_same_subgroup"] == 128
+    assert es["scalar_ambiguity_same_public_j"] == 128
+    assert es["scalar_ambiguity_same_shared_j"] == 128
+    from platforms.signature_forensics.csidh_seasign import (
+        csidh_seasign_demo)
+    ss = csidh_seasign_demo()
+    assert ss["prime"] == 911770859
+    assert ss["primes"] == [3, 5, 7, 11, 13, 17, 19, 47]
+    assert ss["challenge_space"] == 6561
+    assert abs(ss["acceptance_rate"]
+               - ss["expected_acceptance_rate"]) < 0.02
+    assert ss["verify_all_ok"]
+    assert ss["before_total_variation_minus2_vs_plus2"] > 0.5
+    assert ss["after_total_variation_minus2_vs_plus2"] < 0.05
+    assert isinstance(ss["after_leak_closed"], str)
+    assert len(ss["after_leak_closed"]) > 0
+    assert ss["tamper_rejected"]
+    assert ss["tamper_message_rejected"]
+    assert ss["tamper_response_rejected"]
+    assert ss["tamper_pubkey_rejected"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3756,4 +3843,5 @@ if __name__ == "__main__":
     test_flagship_round153()
     test_flagship_round154()
     test_flagship_round155()
+    test_flagship_round156()
     print("all lab tests passed")

@@ -2887,3 +2887,161 @@ j, the torsion images, and the shared j (4241,
 paper's full 2^a-torsion push-forward + Weil
 pairing on the product factor (Mumford
 arithmetic), the remaining open gap, disclosed.
+
+## Round 156 — TFHE error budget attacked from the gadget side (single-table 8-bit LUT still not feasible), CKKS quadruple bootstrap with EvalMod over [-16, 16], exact-scalar recovery proved impossible from public data (Mumford arithmetic), SeaSign with rejection sampling closing the CSI-FiSh leak
+
+**TFHE error budget, attacked from the gadget
+side** (F1, `tfhe_gadget_error.py`): Round 155
+left the single-table 8-bit LUT unfeasible
+(radius 1 against rotation error max 3.0);
+this round attacks the error budget from the
+gadget side, with parameterised gadget versions
+of the N = 1024 machinery for four variants
+(base, levels) = (64, 6), (256, 4), (2048, 3 =
+Round 155 baseline), (65536, 2). The finding
+is a clean separation: the rotation error is
+gadget-independent (max 3.0, mean 1.25 for all
+four variants, bit-identical lists over 40
+samples each) - it comes entirely from rounding
+the rotation amounts, which no gadget
+decomposition touches - while the
+external-product noise spans 600x across the
+gadgets (ramp-probe std 0.051 / 0.271 / 1.769 /
+30.961 coefficients, tracking the first-order
+model within 0.71-1.15x). The coarse gadget
+(65536, 2 levels) destroys even the working
+6-bit table (0/6); the fine gadgets lift the
+single-table 8-bit LUT (square mod 256, 12
+stated inputs) to 9/12 (base 64), 10/12 (base
+256) and 8/12 (base 2048), but no gadget
+passes it - the residual failures are rotation
+errors (gap reads of 0, one neighbour read),
+so the single-table 8-bit LUT is NOT feasible
+for any gadget tried, and the two-limb table
+remains the working 8-bit path. Per-bootstrap
+time runs 19-21 s (base 64) down to 6.4 s
+(base 65536) against 9.6 s at the baseline;
+base 256 with 4 levels is the best variant to
+carry forward (noise 0.27 coefficients at 12.5
+s/bootstrap). A documented negative result on
+the headline, with the error-vs-gadget curve
+as the finding. **CKKS quadruple bootstrap
+with EvalMod over [-16, 16]** (F1,
+`ckks_quadruple_bootstrap.py`): four sequential
+bootstraps with the Round 154 exhaustion
+precondition before bootstraps 2, 3 and 4. The
+degree sweep at [-16, 16] needs degree 141
+(71 gives 1.6e08, 91 gives 1.2e05, 101 gives
+4.7e18, 111 gives 1.7e06, 121 gives 9.7e-03,
+131 gives 1.5e-05, 141 gives 9.4e-09, and
+151/161 stay at the same floor - the floor is
+the degree-9 arcsin Taylor error, not the
+sine); composed EvalMod fit error 9.44e-09,
+better than Round 153's 1.4e-07 at [-8, 8].
+The wider EvalMod needs 152 levels, so the
+bootstrap modulus grows 2^2000 to 2^3400 and
+the demo runs ~100 s. Wrap ranges [-1, 3] /
+[0, 2] / [-2, 3] / [-1, 4], all far inside
+[-16, 16] (max |slot|/range 0.249 at bootstrap
+4). x^4 errors 0.0239 -> 0.0375 -> 0.0600 ->
+0.0635 (increments +0.0136, +0.0225, +0.0034)
+- the 4th bootstrap does NOT push x^4 past
+0.1, so the naive +0.02-per-refresh
+extrapolation from Round 155 does not hold;
+the increments are noisy, not a clean additive
+constant, so "four refreshes stay usable" is a
+measurement on this seed/input, not a
+guarantee. x^8 after the fourth 0.00545, x^16
+2.5e-05, modulus 301 bits after each bootstrap.
+Disclosed: the widened range buys headroom, not
+a shorter path - wraps scale as 3 * q_in /
+DELTA, so [-16, 16] tolerates q_in up to
+~2^22.4, but this toy exhausts in 20-bit
+levels, so no reachable level lands in the
+extra headroom; finer grained levels (smaller
+DELTA) are the open follow-up. The Round 155
+caveat carries over: values far below 1
+underflow the noise floor on repeated squaring.
+**Exact-scalar recovery for the gluing attack,
+via Mumford arithmetic** (F1,
+`sidh_exact_scalar.py`): this round closes
+the last open gap from Round 155 by proving
+it cannot be closed. Mumford arithmetic is
+built for real: polynomial arithmetic over
+Fp2 plus Cantor addition/doubling/negation/
+scalar multiplication on the glued curve moved
+to a quintic model (t = 1/(x - r6)); group
+axioms hold on 60/60 random divisors, the 15
+pair-sum divisors are exactly Jac[2], and the
+Cantor group law matches the even-subset model
+on 0/256 mismatches. The Weil pairing e2 on
+Jac[2] (Miller-style) matches (-1)^|S cap T|
+on 0/256 pairs and is bilinear on 0/2197
+triples. The Richelot push-forward on the
+2-torsion, in Mumford coordinates, through all
+8 chain steps: 0/256 homomorphism mismatches
+per step, kernel exactly the step's three
+partition pair-sums, image size 4, image
+isotropic, and 0 of the 15 two-torsion divisors
+survive the full chain. The pairing on the
+split (product) factor: all 10 splits
+nonsingular, the map Jac[2] -> E1[2] x E2[2] a
+bijective homomorphism on all 10 splits,
+pairing preserved (e_Jac = e_E1 * e_E2) on
+0/2560 mismatches. And the enumeration that
+settles it: for all 128 odd scalars c,
+(c * 37, c * 91) mod 256 gives the same
+subgroup, the same codomain, the same public
+j, the same torsion images and the same shared
+j (128/128 on every check), so no public-data
+computation can prefer c=1 over c=173; the
+pairing recovers whichever c the generator
+carries (verified for c in {1, 3, 7, 173,
+255}). The recovered scalars are (1, 127),
+secret_exact_match is False, and in SIDH the
+secret IS the kernel subgroup, so (1, 127) is
+an equally valid secret key. Disclosed: the
+explicit Richelot isogeny on general
+(non-2-torsion) Mumford divisors is not
+implemented, so the push-forward covers the
+2-torsion, not the full 2^a-torsion - neither
+would change the conclusion, since the full
+push-forward would still only see public data.
+**SeaSign with rejection sampling** (F1,
+`csidh_seasign.py`): fixes the Round 155
+CSI-FiSh leak at the same prime p = 911770859
+(8 small primes, class number 18625 cited from
+Round 155, not recomputed). Rejection
+criterion: accept iff every coordinate of
+z = r + e - sk lies in [-10, 10], with
+randomness r in [-13, 13]^8. R - A = 3 is the
+maximum possible |e_i - sk_i|, so the
+acceptance window sits fully inside z's support
+for every secret and challenge - the accepted
+response is exactly uniform over [-10, 10]^8,
+independent of the secret, and the acceptance
+probability is secret-independent too:
+(21/27)^8 = (7/9)^8, about 0.1339. Measured
+over 60 real signatures (454 trials):
+acceptance rate 0.1322 vs 0.1339 expected,
+mean sign 0.214 s, mean verify 0.023 s, all 60
+verify. The leak before rejection sampling
+(20,000 synthetic samples per secret):
+response means 2.0014 / -1.9974 / -0.1228 for
+secrets all-2 / all+2 / mixed - mean(z) = -sk
+exactly - supports nearly disjoint,
+total-variation distance 0.7349, chi^2 vs
+uniform about 130,000. After rejection
+sampling: ranges coincide at [-10, 10] for
+every secret, means 0.012 / -0.053 / -0.024,
+chi^2 vs uniform 12.53 / 27.34 / 23.75 (20
+dof), total-variation distance 0.0111 (was
+0.7349). Tamper tests (modified message,
+modified response, wrong public key) all
+rejected. Challenge space 3^8 = 6561.
+Disclosed toy simplifications: small challenge
+space and bounds, and the commitment
+distribution is uniform only up to the
+standard SeaSign heuristic - exact uniformity
+is proven here only for the response, which is
+what rejection sampling controls.
