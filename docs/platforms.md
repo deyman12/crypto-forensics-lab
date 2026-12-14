@@ -3045,3 +3045,197 @@ distribution is uniform only up to the
 standard SeaSign heuristic - exact uniformity
 is proven here only for the response, which is
 what rejection sampling controls.
+
+## Round 157 — TFHE at N = 2048 with cumulative-rounding error feedback (single-table 8-bit LUT feasible on the subset), CKKS finer-grained levels fail on noise (the [-16, 16] band reached a different way), exact class-group structure with a Round 155 correction and the Richelot selection gap measured, SeaSign at a larger prime with a 9x challenge space
+
+**TFHE at N = 2048, attacking the rotation
+rounding itself** (F1, `tfhe_n2048.py`):
+Round 156 proved the rotation error is
+gadget-independent, so this round doubles
+the ring degree. The 4096-point NTT over
+the same CRT primes (998244353 / 469762049 /
+167772161, v2 = 23/26/25, all clear the 2^12
+bar; CRT product 87 bits > 2^76 bound)
+verifies 35/35 exact vs naive, 55.2 ms/mul
+vs 1310.8 ms naive (23.8x). Rotation error
+at N = 2048 (40 samples): max 3.0, mean 1.18
+- it STAYS vs N = 1024's max 3.0 / mean 1.25,
+exactly as hypothesised (a sum of ~33
+per-term rounding errors, uniform in [-0.5,
+0.5] at any N). Doubling N doubles the 8-bit
+table spacing 4 -> 8 and the window radius
+1 -> 3, so the baseline single-table LUT8
+(square mod 256, 12 inputs) is 11/12 -
+still NOT feasible, radius 3 exactly equals
+the error max, so there is no margin (one
+failure: input 231 read 0, want 113). The
+rotation-side improvement - cumulative
+rounding with error feedback, carrying the
+fractional residual forward in exact integer
+arithmetic over 2^-20 units, total error
+bounded by the final carry (<= 0.5
+coefficient) - measures max 0.0 / mean 0.0
+on the same 40 ciphertexts, better than the
+bound because the true total rotation is
+nearly integral. With the corrected bootstrap
+the single-table LUT8 is 12/12 on the same
+12 inputs, with noise at 0.11 output units,
+so real margin now exists. The corrected
+bootstrap deliberately mirrors the baseline
+loop exactly (same work, 31.19 s vs 32.21 s
+per bootstrap) so the two arms differ only
+in the rotation amounts; per-bootstrap mean
+over all 34 bootstraps is 31.31 s. LUT6
+control 6/6, ramp noise (BG = 256) std 0.887
+/ max 1.399 coefficients (model 0.667).
+Disclosed: the 12/12 is on a stated 12-input
+subset, not the full 256 inputs; the
+docstring names the next attacks if the table
+still fails under a fuller test (exact
+rotation, higher-precision phase,
+probabilistic windows, N = 4096 as a margin
+buy). **CKKS finer-grained levels plus a
+five-bootstrap refresh budget** (F1,
+`ckks_fine_levels.py`): closes the Round 156
+open follow-up, and the answer is a tradeoff
+curve. The band table (wraps = 3 * q_in /
+DELTA, first rescale level above DELTA):
+20-bit -> wrap bound 3,145,728 (no); 10-bit
+-> 3,072 (no); 5-bit -> 96 (no); 2-bit -> 12
+(yes, the only level in [-16, 16]). So the
+suggested 10/5-bit levels do NOT land a level
+in the band - only <= 2-bit levels do. EvalMod
+at [-16, 16] re-confirmed: degree 141, fit
+error 9.44e-09. Five sequential bootstraps at
+10-bit levels (modulus 2^1700): x^4 errors
+1.47e42, 9.66e41, 1.63e42, 2.09e42, 2.34e42;
+x^8 after the fifth 2.23e39 - the fifth (and
+first) bootstrap is NOT usable, it crosses
+0.1 at bootstrap 1 and never comes back.
+Stage attribution for bootstrap 1: ModRaise
+ratio 4.01, CoeffToSlot stage errors 0.86 /
+1.01 / 1.00 (pure noise), EvalMod
+amplification 1.05e44. At 5-bit levels
+(modulus 2^850): bootstrapped x^4 error
+1.41e21. The 2-bit band bootstrap (DELTA = 4,
+q_in = 16, true wrap bound 12.0, in-band)
+gives bootstrapped x^4 error 2260.2 - the
+band is reachable by rescale levels only
+where the toy cannot carry a message. Finer
+levels fail on noise, not time or modulus -
+key-switch noise grows like 1/DELTA, so
+shrinking DELTA 2^20 -> 2^10 multiplies
+bootstrap noise ~1000x while the modulus
+only halves (2^3400 -> 2^1700) and each
+bootstrap actually gets faster (11.5 s vs
+~23-27 s at 20-bit). The [-16, 16] headroom
+is real and usable, just via a different
+exhaustion step: a 20-bit band bootstrap
+honestly produced at q_in = 2^22 (encrypt at
+2^62, square twice) gives true wrap bound
+12.0, decrypted wraps [-4, 12] inside
+[-16, 16], bootstrapped x^4 error 0.0356,
+x^8 0.00329, 52.3 s, output 2^300. Disclosed:
+single seed/input, noisy per-seed increments,
+plaintext-vs-encrypted EvalMod fit, timing
+contention with sibling jobs. **Exact
+class-group structure plus the full Richelot
+isogeny on general Mumford divisors** (F1,
+`sidh_class_group_mumford.py`): part (a)
+SOLVED, with a Round 155 correction. cl(O_K),
+discriminant -p, is cyclic C18625 = C125 x
+C149 (all 18625 reduced forms enumerated;
+exactly 4 elements of order 5; generator form
+(5, 1, 45588543) order exactly 18625; axioms
+10/10; prime-ideal orders: l_3 -> 3725, all
+other l -> 18625). But the acting group is
+not cl(O_K): it is cl(Z[sqrt(-p)]),
+discriminant -4p, cyclic C55875 = C3 x C125
+x C149 (55875 forms enumerated; exactly 2
+elements of order 3, exactly 4 of order 5;
+generator (5, 2, 182354172) order exactly
+55875; axioms 10/10). Round 155's "all eight
+ideals order 18625" is wrong - its _ideal_order
+only tested divisors of 18625 and returned h
+when none hit. Walk evidence at the
+j-invariant level (base j = 1728): [l_3]
+order 11175 (j returns only at 11175, at no
+proper divisor), [l_5] no return at any
+divisor of 18625 (order 55875 from the
+forms), [l_7] order 18625. Form orders agree
+exactly: 3 -> 11175, 5 -> 55875, 7 -> 18625,
+11 -> 55875, 13 -> 18625, 17 -> 55875, 19 ->
+55875, 47 -> 55875. Twist caveat disclosed:
+the walk confirms orders at the j level only
+- the returned model at 11175 is a quadratic
+twist of E0, so the order claim rests on the
+form computation, the walk is supporting
+evidence only. Part (b) is the closest correct
+version, with the gap precisely disclosed:
+the Kummer quartic fits (rank 34, null_dim 1,
+0/20 fresh mismatches), the tangent cone and
+duplication fits are verified, but the
+combined Veronese selection system (rank 55,
+null_dim 1) selects only the degenerate zero
+map t = (32740, 9997, 12194) - 0/15 general
+points keep a nonzero first component - and
+an affine chart excluding the zero map admits
+no monomial-vector solution, so the true map
+does not satisfy the selection equations as
+constructed (row construction verified
+faithful, so the defect is in the selection
+equations themselves). Mumford recovery is
+built but blocked (anchor search 0/20 because
+the map is zero), so the general-divisor
+homomorphism check, dual composition, chain
+composition and the full 2^a-torsion
+push-forward cannot be run - all listed in
+remaining_open, with no exact-recovery claim.
+The impossibility conclusion is re-confirmed:
+rebuilding the gluing from R' = 173 * RA
+gives identical roots and chain, recovered
+scalars (1, 127) = 173 * (37, 91) mod 256,
+secret_exact_match False, public j (23100,
+1391) and shared j (4241, 18468) reproduced
+both sides. **SeaSign at a larger prime with
+a non-toy challenge space** (F1,
+`csidh_seasign_large.py`): scales Round 156
+beyond the toy. Prime p = 775917001859 =
+4 * 3 * 5 * 7 * 11 * 13 * 17 * 19 * 23 * 37 *
+47 - 1 - ten small primes (23 and 37 added),
+40 bits, 851x the Round 156 prime; primality
+verified with deterministic Miller-Rabin, p =
+3 mod 4 and 3 mod 8 as required; key exchange
+at the new prime agrees (shared j =
+595391586467). Challenge space {-1, 0, 1}^10
+= 3^10 = 59049 (~15.85 bits), 9x the 3^8 =
+6561 of Rounds 155/156 - soundness error per
+round drops from 1/6561 to 1/59049. Rejection
+sampling with the same exact-uniformity
+argument (R - A = 3 = max |e_i - sk_i|,
+accepted z exactly uniform over [-10, 10]^10,
+secret-independent): expected acceptance
+(21/27)^10 = (7/9)^10, about 0.0810; measured
+0.0749 over 45 signatures (601 trials, 12.34
+expected trials per signature). Mean sign
+2.323 s (max 8.267 s), mean verify 0.158 s
+(max 0.288 s); total demo 121.0 s. The leak
+before rejection sampling (20,000 synthetic
+samples per secret): means +1.9995 / -2.0015 /
+-0.0056, mean gap 4.001, total-variation
+distance 0.7334, chi^2 vs uniform about
+161,770. After rejection sampling: means
+-0.045 / -0.0311 / +0.0189, chi^2 vs uniform
+12.02 / 12.97 / 20.74, total-variation
+distance 0.0082 (was 0.7334). All 45
+signatures verify; tamper tests (modified
+message, modified response, wrong public key)
+all rejected. Disclosed: challenge space still
+only ~16 bits (vs ~128 in production SeaSign),
+small bounds, commitment uniformity only up
+to the SeaSign heuristic, and the class number
+at the new prime is unknown and not
+recomputed (the Round 155 b-loop had not
+reached its first 20,000-b checkpoint after
+~7.5 minutes, so it was killed and the gap
+disclosed rather than blocking the demo).

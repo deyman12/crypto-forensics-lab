@@ -1053,6 +1053,61 @@ def main():
           f"{_ss2['verify_all_ok']}, tamper rejected="
           f"{_ss2['tamper_rejected']}")
 
+    from platforms.signature_forensics.tfhe_n2048 import tfhe_n2048_demo
+    _n2 = tfhe_n2048_demo()
+    print(f"F1 round 157 (TFHE N=2048): NTT 4096-point "
+          f"{_n2['ntt_verified_exact']}/{_n2['ntt_verified_cases']} exact, "
+          f"speedup={_n2['ntt_speedup_vs_naive']}x, rotation error max="
+          f"{_n2['rotation_error_dim64_max_abs']} (vs N=1024: "
+          f"{_n2['rotation_error_vs_n1024']}), corrected max="
+          f"{_n2['rotation_error_corrected_max_abs']}, LUT8 single baseline="
+          f"{_n2['lut8_single_correct']}/{_n2['lut8_single_trials']}, "
+          f"corrected={_n2['lut8_single_corrected_correct']}/"
+          f"{_n2['lut8_single_corrected_trials']}, bootstrap mean="
+          f"{_n2['bootstrap_seconds_mean_all']} s")
+
+    from platforms.signature_forensics.ckks_fine_levels import (
+        ckks_fine_levels_demo)
+    _fl = ckks_fine_levels_demo()
+    print(f"F1 round 157 (CKKS fine levels): EvalMod [-16, 16] degree="
+          f"{_fl['evalmod_sine_degree']}, fit error="
+          f"{_fl['evalmod_fit_max_error']:.2e}, 10-bit five-bootstrap x^4 "
+          f"first={_fl['fine_10bit_x4_error_after_each_bootstrap'][0]:.2e} "
+          f"fifth={_fl['fine_10bit_x4_error_after_each_bootstrap'][4]:.2e} "
+          f"(usable={_fl['fine_10bit_fifth_bootstrap_usable_x4_lt_0.1']}), "
+          f"20-bit band bootstrap works={_fl['band_20bit_bootstrap_works']}, "
+          f"x^4={_fl['band_20bit_x4_after_bootstrap_max_error']:.4f}, wraps "
+          f"{_fl['band_20bit_wrap_range_decrypted_slots']} inside [-16, 16]="
+          f"{_fl['band_20bit_wrap_range_inside_minus16_16']}")
+
+    from platforms.signature_forensics.sidh_class_group_mumford import (
+        sidh_class_group_mumford_demo)
+    _cg = sidh_class_group_mumford_demo()
+    print(f"F1 round 157 (class group + Mumford): cl(O_K)="
+          f"{_cg['class_group_max_order']['structure']}, acting group="
+          f"{_cg['class_group_floor_order']['structure']}, [l_3] order="
+          f"{_cg['class_group_floor_order']['prime_ideal_orders'][3]}, "
+          f"[l_5] order="
+          f"{_cg['class_group_floor_order']['prime_ideal_orders'][5]}, "
+          f"Veronese selects zero map="
+          f"{_cg['veronese_selection']['selected_map_is_degenerate_zero_map']}, "
+          f"recovered secret={_cg['secret_reconfirmation']['recovered_m']},"
+          f"{_cg['secret_reconfirmation']['recovered_n']}, exact match="
+          f"{_cg['secret_reconfirmation']['secret_exact_match']}")
+
+    from platforms.signature_forensics.csidh_seasign_large import (
+        csidh_seasign_large_demo)
+    _sl = csidh_seasign_large_demo()
+    print(f"F1 round 157 (CSIDH SeaSign large p={_sl['prime']}): challenge "
+          f"space={_sl['challenge_space']}, acceptance rate="
+          f"{_sl['acceptance_rate']:.4f} (expected "
+          f"{_sl['expected_acceptance_rate']:.4f}), total variation "
+          f"{_sl['before_total_variation_minus2_vs_plus2']:.4f} -> "
+          f"{_sl['after_total_variation_minus2_vs_plus2']:.4f}, verify all="
+          f"{_sl['verify_all_ok']}, tamper rejected="
+          f"{_sl['tamper_rejected']}, key exchange match="
+          f"{_sl['key_exchange_match']}")
+
     from platforms.signature_forensics.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()

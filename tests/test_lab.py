@@ -3681,6 +3681,115 @@ def test_flagship_round156():
     assert ss["tamper_response_rejected"]
     assert ss["tamper_pubkey_rejected"]
 
+def test_flagship_round157():
+    from platforms.signature_forensics.tfhe_n2048 import tfhe_n2048_demo
+    tn = tfhe_n2048_demo()
+    assert tn["all_correct"]
+    assert tn["ring_degree"] == 2048
+    assert tn["gadget_base"] == 256
+    assert tn["gadget_levels"] == 4
+    assert tn["ntt_verified_cases"] == 35
+    assert tn["ntt_verified_exact"]
+    assert tn["ntt_speedup_vs_naive"] > 10.0
+    assert tn["decompose_exact"]
+    assert tn["ext_product_ntt_verified"]
+    assert tn["rotation_error_dim64_samples"] == 40
+    assert tn["rotation_error_dim64_max_abs"] == 3.0
+    assert tn["rotation_error_dim64_mean_abs"] < 1.5
+    assert tn["rotation_error_vs_n1024"] == "stays"
+    assert tn["rotation_error_corrected_max_abs"] == 0.0
+    assert tn["rotation_error_corrected_mean_abs"] == 0.0
+    assert tn["ramp_noise_std_coeffs"] < 1.5
+    assert tn["lut6_correct"] == 6
+    assert tn["lut6_trials"] == 6
+    assert tn["lut8_single_spacing"] == 8
+    assert tn["lut8_single_radius"] == 3
+    assert tn["lut8_single_correct"] == 11
+    assert tn["lut8_single_trials"] == 12
+    assert not tn["lut8_single_feasible"]
+    assert tn["lut8_single_corrected_correct"] == 12
+    assert tn["lut8_single_corrected_trials"] == 12
+    assert tn["lut8_single_corrected_feasible"]
+    assert tn["bootstrap_count"] == 34
+    assert 20.0 < tn["bootstrap_seconds_mean_all"] < 45.0
+    from platforms.signature_forensics.ckks_fine_levels import (
+        ckks_fine_levels_demo)
+    cf = ckks_fine_levels_demo()
+    assert cf["evalmod_sine_degree"] == 141
+    assert cf["evalmod_fit_max_error"] < 1e-7
+    band = cf["level_band_table"]
+    assert not band[20]["first_level_in_evalmod_range_minus16_16"]
+    assert not band[10]["first_level_in_evalmod_range_minus16_16"]
+    assert not band[5]["first_level_in_evalmod_range_minus16_16"]
+    assert band[2]["first_level_in_evalmod_range_minus16_16"]
+    assert band[2]["wrap_bound_first_level_above_delta"] == 12
+    assert len(cf["fine_10bit_x4_error_after_each_bootstrap"]) == 5
+    for err in cf["fine_10bit_x4_error_after_each_bootstrap"]:
+        assert err > 1e40
+    assert not cf["fine_10bit_fifth_bootstrap_usable_x4_lt_0.1"]
+    assert not cf["fine_10bit_five_bootstrap_works"]
+    assert cf["fine_10bit_x8_after_fifth_bootstrap_max_error"] > 1e30
+    assert cf["fine_5bit_x4_after_bootstrap_max_error"] > 1e20
+    assert cf["band_2bit_true_wrap_bound_from_modraise"] == 12.0
+    assert cf["band_2bit_x4_after_bootstrap_max_error"] > 1000.0
+    assert cf["band_20bit_bootstrap_works"]
+    assert cf["band_20bit_x4_after_bootstrap_max_error"] < 0.1
+    assert cf["band_20bit_x8_after_bootstrap_max_error"] < 0.01
+    assert cf["band_20bit_wrap_range_inside_minus16_16"]
+    assert min(cf["band_20bit_wrap_range_decrypted_slots"]) >= -16
+    assert max(cf["band_20bit_wrap_range_decrypted_slots"]) <= 16
+    from platforms.signature_forensics.sidh_class_group_mumford import (
+        sidh_class_group_mumford_demo)
+    cg = sidh_class_group_mumford_demo()
+    assert cg["csidh_prime"] == 911770859
+    assert cg["class_number_max_order"] == 18625
+    assert cg["class_number_floor_order"] == 55875
+    assert cg["class_group_max_order"]["structure"] == (
+        "cyclic C18625 = C125 x C149")
+    assert cg["class_group_max_order"]["generator_order"] == 18625
+    assert cg["class_group_max_order"]["order_5_elements"] == 4
+    assert cg["class_group_floor_order"]["structure"] == (
+        "cyclic C55875 = C3 x C125 x C149")
+    assert cg["class_group_floor_order"]["generator_order"] == 55875
+    assert cg["class_group_floor_order"]["order_3_elements"] == 2
+    assert cg["class_group_floor_order"]["order_5_elements"] == 4
+    assert cg["class_group_floor_order"]["prime_ideal_orders"][3] == 11175
+    assert cg["class_group_floor_order"]["prime_ideal_orders"][5] == 55875
+    assert cg["class_group_floor_order"]["prime_ideal_orders"][7] == 18625
+    assert cg["csidh_walk"]["ell3_order"] == 11175
+    assert cg["csidh_walk"]["ell7_order"] == 18625
+    assert isinstance(cg["round155_correction"], str)
+    assert len(cg["round155_correction"]) > 0
+    assert cg["veronese_selection"]["selected_map_is_degenerate_zero_map"]
+    assert isinstance(cg["remaining_open"], list)
+    assert len(cg["remaining_open"]) > 0
+    sr = cg["secret_reconfirmation"]
+    assert sr["recovered_scalar_c"] == 173
+    assert sr["recovered_m"] == 1
+    assert sr["recovered_n"] == 127
+    assert not sr["secret_exact_match"]
+    assert sr["recovered_is_scalar_multiple"]
+    assert sr["recovered_public_j_match"]
+    assert sr["recovered_shared_j_match"]
+    from platforms.signature_forensics.csidh_seasign_large import (
+        csidh_seasign_large_demo)
+    sl = csidh_seasign_large_demo()
+    assert sl["prime"] == 775917001859
+    assert sl["primes"] == [3, 5, 7, 11, 13, 17, 19, 23, 37, 47]
+    assert sl["prime_bits"] == 40
+    assert sl["challenge_space"] == 59049
+    assert abs(sl["acceptance_rate"]
+               - sl["expected_acceptance_rate"]) < 0.02
+    assert sl["total_signatures"] == 45
+    assert sl["verify_all_ok"]
+    assert sl["key_exchange_match"]
+    assert sl["before_total_variation_minus2_vs_plus2"] > 0.5
+    assert sl["after_total_variation_minus2_vs_plus2"] < 0.05
+    assert sl["tamper_rejected"]
+    assert sl["tamper_message_rejected"]
+    assert sl["tamper_response_rejected"]
+    assert sl["tamper_pubkey_rejected"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -3844,4 +3953,5 @@ if __name__ == "__main__":
     test_flagship_round154()
     test_flagship_round155()
     test_flagship_round156()
+    test_flagship_round157()
     print("all lab tests passed")
