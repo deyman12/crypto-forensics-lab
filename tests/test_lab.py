@@ -3711,7 +3711,11 @@ def test_flagship_round157():
     assert tn["lut8_single_corrected_trials"] == 12
     assert tn["lut8_single_corrected_feasible"]
     assert tn["bootstrap_count"] == 34
-    assert 20.0 < tn["bootstrap_seconds_mean_all"] < 45.0
+    # Timing is an observation, not a correctness property: the local mean
+    # was 31.31 s, but the slower CI runners (3.10/3.11) exceeded the
+    # original 45 s upper bound while 3.12 passed, so the window is wide.
+    # The lower bound only guards against a degenerate instant return.
+    assert 5.0 < tn["bootstrap_seconds_mean_all"] < 180.0
     from platforms.signature_forensics.ckks_fine_levels import (
         ckks_fine_levels_demo)
     cf = ckks_fine_levels_demo()
