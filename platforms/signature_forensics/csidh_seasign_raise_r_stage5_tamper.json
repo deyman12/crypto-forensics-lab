@@ -1,0 +1,26 @@
+{
+  "stage": "stage5_tamper",
+  "command": "stage5_tamper.py 1605",
+  "seed": 1605,
+  "input_size": "four tamper tests per R (R=17, R=21) on the first staged all_minus2 signature",
+  "start_time": "2026-12-15 10:51:20 UTC",
+  "per_r": {
+    "17": {
+      "tamper_message_rejected": true,
+      "tamper_response_rejected": true,
+      "tamper_challenge_rejected": true,
+      "tamper_pubkey_rejected": true,
+      "tamper_rejected": true,
+      "tamper_response_index": 0
+    },
+    "21": {
+      "tamper_message_rejected": true,
+      "tamper_response_rejected": true,
+      "tamper_challenge_rejected": true,
+      "tamper_pubkey_rejected": true,
+      "tamper_rejected": true,
+      "tamper_response_index": 0
+    }
+  },
+  "elapsed_seconds": 0.7
+}

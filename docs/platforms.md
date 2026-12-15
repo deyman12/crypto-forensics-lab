@@ -3554,3 +3554,159 @@ n = 180). Tamper tests all rejected. Class number
 and ideal orders at the new prime are not
 recomputed (disclosed). Demo 148.8 s under load
 (41.1 s quiet); runtime is tail-sensitive.
+
+## Round 160 — Second CKKS bootstrap after fresh scaling, full 8-step bracket-dual Richelot chain, class number at the new SeaSign prime, SeaSign acceptance restored by raising R
+
+**Second CKKS bootstrap after fresh scaling** (F1,
+`ckks_second_bootstrap_scaled.py`): the Round 159
+lever (scaling a fresh value x4 before its first
+bootstrap, scaled-back error 0.00726) tested end
+to end. Control reproduces Round 157 exactly (x4
+error 0.03557, x8 0.00329, wraps [-4, 12] at
+q_in = 2^22, seed 151, DELTA = 2^20). Main
+attempt d1 (fresh x4, then second bootstrap on
+x4): first-bootstrap scaled-back error 0.00752;
+second bootstrap on x4: **0.04399, vs the
+predicted ~0.022 — the prediction missed, and
+the attempt fails both bars** (relative bar
+0.03125, usable bar 0.01); x8 after bootstrap 2:
+0.00290 (74% of its 0.00391 signal — destroyed).
+Variant d2 (fresh x8, arcsin-safe): first
+scaled-back 0.00600; second bootstrap on x4:
+0.03097 — survives the relative bar by 0.00028
+(0.9% margin, marginal, not robust) but fails
+0.01. Variant d3 (narrow EvalMod [-8, 8]/deg-71
+second bootstrap on the x8 output): x4 0.03464,
+worse than d2. The second bootstrap's own added
+error was +0.0365 (d1), +0.0250 (d2), +0.0286
+(d3), all larger than Round 159's typical
++0.013-0.016 increments — the increment is noisy
+per seed, not a stable constant. Conclusion: the
+blocker is the second-bootstrap increment
+itself, not the carried error; the next lever is
+a larger bootstrap modulus or a different DELTA.
+Fresh scaling alone cannot close the gap at
+S <= 8, and S = 16 is arcsin-unsafe. Results
+shipped as
+`ckks_second_bootstrap_scaled_staged.json` (6
+bootstraps, 325.1 s staged); the demo loads it
+and runs in 0.1 s.
+
+**Full 8-step bracket-dual Richelot chain** (F1,
+`sidh_richelot_chain.py`): deterministic
+depth-first search with the bracket dual from
+the torsion-graph partition finds an 8-step
+chain to a split endpoint in 47 nodes, ~0.0 s.
+The bracket chain differs from the
+cross-product chain at 7/8 steps (only step 0
+agrees). Every step has the identical selection
+pattern: translation system 900 rows, rank 6,
+null_dim 4, 4 candidates, exactly 1 winner with
+14/14 nodes, Kummer bad 0/15, duplication bad
+0/15, confirmed clean at n = 30 (0/30, 0/30);
+bracket involution holds at every step. Step 0
+reproduces Round 159 exactly. Reverse check per
+step: exactly 1 reverse winner,
+reverse(forward(D)) ~ [2](D) passes 15/15 at
+all 8 steps. Endpoint is split. The chain
+completes end to end. Open items: the composed
+8-step map was not checked against [2^8] on
+Kummer coordinates (composing eight quadratic
+Kummer maps gives a degree-16 map and no helper
+for that composition exists); the endpoint
+product decomposition and endpoint-to-generator
+step were not re-run on the bracket-dual
+endpoint (the Round 155 results apply to the
+cross-product endpoint only). Demo 171.9-270.1 s
+across two runs, byte-identical results
+excluding timings.
+
+**Class number at the new SeaSign prime** (F1,
+`csidh_class_number_newprime.py`): at
+p = 922565315211539 (50 bits), maximal order
+cl(O_K), discriminant -p: h = 22,871,509
+= 797 x 28,697, cyclic C22871509 = C797 x
+C28697, generator (3, -1, 76880442934295) of
+order exactly h (verified by BSGS); exhaustive
+counts: 0 elements of order 3, 0 of order 5.
+Acting group cl(Z[sqrt(-p)]), discriminant -4p:
+h = 68,614,527 = 3 x 797 x 28,697, cyclic
+C68614527 = C3 x C797 x C28697, generator
+(3, -2, 307521771737180); exhaustive counts: 2
+elements of order 3, 0 of order 5. Conductor
+ratio confirmed exactly (3x, p = 3 mod 8).
+Prime-ideal orders (acting group): [l_3] =
+[l_5] = [l_11] = [l_13] = [l_17] = [l_19] =
+[l_23] = [l_29] = [l_37] = [l_41] = [l_47] =
+68,614,527 (full group order); [l_7] =
+22,871,509 (the only non-generator). Primality:
+Miller-Rabin bases 2, 3, 5, 7, 11, 13, 17 pass;
+those seven are deterministic only below
+3,474,749,660,383, so the first thirteen prime
+bases 2-41 (deterministic below 3.3 x 10^24)
+were also run and carry the proof. Validation:
+the same chunked code path re-derived the Round
+158 numbers at p = 775917001859 exactly. No
+order-9 probe was needed or run: 9 divides
+neither class number (3^1 only in h_floor), so
+no element of order 9 can exist. Method:
+chunked segmented-sieve factored reduced-form
+enumeration (200,000 b-values per chunk, 88
+chunks per discriminant, 4 workers, JSON
+checkpoint per finished chunk); max enumeration
+984 s wall, floor enumeration 5,512 s wall on
+the resumed run (one machine restart killed it
+at 7/88 chunks; it resumed from the checkpoint
+and lost only the in-flight chunk). Results
+shipped as
+`csidh_class_number_newprime_results.json`; the
+demo runs fast live checks only (109.2-153.6 s).
+
+**SeaSign acceptance restored by raising R**
+(F1, `csidh_seasign_raise_r.py`): same prime
+p = 922565315211539, same 5^12 challenge space,
+same three secrets as Round 159; only the
+signing loop is re-implemented, parameterised by
+(R, A) with R - A = 4 preserved. R = 17, A = 13:
+expected acceptance 0.0444, measured **0.0426**
+over 45 signatures (1057 trials); R = 21,
+A = 17: expected 0.0846, measured **0.0795**
+(566 trials). Growth vs R = 13: 2.73x / 5.10x;
+vs Round 158 (0.0298): 1.43x / 2.67x. Expected
+trials per signature: 67.8 -> 22.5 -> 11.8; mean
+sign time per signature (staged): 30.66 s ->
+9.10 s -> 4.90 s. Verify 45/45 at both R values;
+leak TV after, synthetic (5000 accepted
+signatures per secret): 0.0146 / 0.0173, both
+below 0.05 (real-signature TVs 0.1889 / 0.2111
+are noise-dominated at n = 180, as in Round
+159); tamper tests 4/4 rejected at both R
+values. Nothing breaks: the uniformity argument
+depends only on R - A = 4. Cost of raising R: a
+wider accepted response range (27 values at
+R = 17, 35 at R = 21, vs 19 at R = 13) and a
+slower trial, but the trial-count saving
+dominates. Staged artifacts ship as
+`csidh_seasign_raise_r_stage3_r17.json`,
+`csidh_seasign_raise_r_stage3_r21.json`,
+`csidh_seasign_raise_r_stage4_synth_r17.json`,
+`csidh_seasign_raise_r_stage4_synth_r21.json`,
+and `csidh_seasign_raise_r_stage5_tamper.json`;
+the demo loads them and runs a small live check
+(11.1-13.8 s).
+
+**N = 4096 LUT8 work skipped (partial result
+only):** the N = 4096 circuit and
+feasible-region map planned for this round were
+skipped by decision during the round: the
+measured per-bootstrap time in the sweep path
+was 485.6-612.9 s (mean 545.9 s, about 9.1
+minutes), far slower than the ~88 s estimate,
+which would have put the remaining ~160
+bootstraps at roughly a day of wall time. One
+point was measured before the stop: (spacing 12,
+radius 1) **8/8 correct, feasible in 4366.8 s**
+— the moved-boundary point (infeasible at
+radius 1 at N = 2048, feasible at N = 4096).
+No staged JSONs or module ship for this work in
+this round.

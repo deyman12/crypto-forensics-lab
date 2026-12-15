@@ -4160,6 +4160,123 @@ def test_flagship_round159():
     assert sg["total_seconds"] < 1200.0
 
 
+def test_flagship_round160():
+    # Track A1: second CKKS bootstrap after fresh scaling.
+    # The Round 159 lever (fresh x4 scaling, scaled-back
+    # error 0.00726) is tested end to end here. Headline is
+    # negative: the predicted ~0.022 second-bootstrap error
+    # missed on every variant.
+    from platforms.signature_forensics.ckks_second_bootstrap_scaled import (
+        ckks_second_bootstrap_scaled_demo)
+    ck = ckks_second_bootstrap_scaled_demo()
+    ctrl = ck["control_stage1_round157_reproduction"]
+    assert ctrl["reproduces_round157"] is True
+    assert abs(ctrl["stage1_x4_error"] - 0.03557348974228781) < 1e-9
+    assert abs(ctrl["stage1_x8_error"] - 0.003290841356769659) < 1e-9
+    assert ctrl["stage1_wrap_range"] == [-4, 12]
+    att = ck["attempts"]
+    d1 = att["d1_fresh_scale_s4_second_bootstrap"]
+    d2 = att["d2_fresh_scale_s8_second_bootstrap"]
+    d3 = att["d3_narrow_evalmod_second_bootstrap_s8"]
+    assert abs(d1["x4_error_after_first_bootstrap_scaled_back"]
+               - 0.007523580813929774) < 1e-9
+    assert abs(d2["x4_error_after_first_bootstrap_scaled_back"]
+               - 0.006003690394389047) < 1e-9
+    assert abs(d1["x4_error_after_second_bootstrap"]
+               - 0.04399231334139257) < 1e-9
+    assert abs(d2["x4_error_after_second_bootstrap"]
+               - 0.03096646892228853) < 1e-9
+    assert abs(d3["x4_error_after_second_bootstrap"]
+               - 0.03463959639561508) < 1e-9
+    # No second-bootstrap attempt is usable: d2 survives only
+    # the relative bar (0.0310 vs 0.03125 signal half) and
+    # fails 0.01. The two usable entries are the first
+    # bootstraps after fresh scaling (the Round 159 lever).
+    assert not any("second_bootstrap" in k
+                   for k in ck["usable_attempts"])
+    assert sorted(ck["usable_attempts"]) == sorted([
+        "d1_s4_first_bootstrap_scaled_back",
+        "d2_s8_first_bootstrap_scaled_back"])
+    assert sorted(ck["surviving_attempts"]) == sorted([
+        "d2_s8_second_bootstrap_x4",
+        "d1_s4_first_bootstrap_scaled_back",
+        "d2_s8_first_bootstrap_scaled_back"])
+    inc = ck["second_bootstrap_added_error"]
+    assert 0.02 < inc["d1_s4"] < 0.05
+    assert 0.02 < inc["d2_s8"] < 0.05
+    assert 0.02 < inc["d3_narrow_s8"] < 0.05
+
+    # Track B1: full 8-step bracket-dual Richelot chain.
+    from platforms.signature_forensics.sidh_richelot_chain import (
+        sidh_richelot_chain_demo)
+    ch = sidh_richelot_chain_demo()
+    assert ch["chain_complete"] is True
+    assert ch["chain_found"] is True
+    assert len(ch["steps"]) == 8
+    assert ch["endpoint_split"] is True
+    assert ch["reverse_composition_all_ok"] is True
+    assert ch["chain_differs_from_cross_count"] == 7
+    for s in ch["steps"]:
+        assert s["map_obtained"] is True
+        assert s["composition_ok"] is True
+        assert s["bracket_involution_ok"] is True
+        assert s["forward"]["winners"] == 1
+        ret = s["forward"]["winner_retest_n30"]
+        assert ret["nodes"] == 14
+        assert ret["kummer_bad"] == 0
+        assert ret["duplication_bad"] == 0
+        assert s["reverse"]["winners"] == 1
+    # Step 0 reproduces the Round 159 winner exactly.
+    assert ch["steps"][0]["forward"]["winning_t"] == [
+        [58917, 0], [36071, 0], [1540, 0]]
+    # Local demo measured 171.9-270.1 s; the window is
+    # several times that for CI load.
+    assert ch["total_seconds"] < 1800.0
+
+    # Track B2: class number at the new prime.
+    from platforms.signature_forensics.csidh_class_number_newprime import (
+        csidh_class_number_newprime_demo)
+    cn = csidh_class_number_newprime_demo()
+    assert cn["prime"] == 922565315211539
+    assert cn["prime_is_prime"] is True
+    assert cn["class_number_max_order"] == 22871509
+    assert cn["class_number_floor_order"] == 68614527
+    assert cn["class_number_max_order_factors"] == {
+        "797": 1, "28697": 1}
+    assert cn["class_number_floor_order_factors"] == {
+        "3": 1, "797": 1, "28697": 1}
+    assert cn["conductor_ratio_ok"] is True
+    assert cn["validation_old_prime"]["match"] is True
+    assert cn["prime_ideal_orders"][7] == 22871509
+    assert cn["prime_ideal_orders"][3] == 68614527
+    assert cn["prime_ideal_orders"][5] == 68614527
+    assert cn["prime_ideal_orders"][11] == 68614527
+    # Local demo measured 109.2-153.6 s; the window is
+    # several times that for CI load.
+    assert cn["total_seconds"] < 1200.0
+
+    # Track B3: raising R restores SeaSign acceptance.
+    from platforms.signature_forensics.csidh_seasign_raise_r import (
+        csidh_seasign_raise_r_demo)
+    rr = csidh_seasign_raise_r_demo()
+    assert rr["prime"] == 922565315211539
+    assert rr["challenge_space"] == 244140625
+    per_r = rr["per_r"]
+    assert abs(per_r["17"]["acceptance_rate"] - 0.0426) < 1e-9
+    assert abs(per_r["21"]["acceptance_rate"] - 0.0795) < 1e-9
+    assert abs(per_r["17"]["expected_acceptance_rate"] - 0.0444) < 1e-9
+    assert abs(per_r["21"]["expected_acceptance_rate"] - 0.0846) < 1e-9
+    assert per_r["17"]["verify_all_ok"] is True
+    assert per_r["21"]["verify_all_ok"] is True
+    assert per_r["17"]["total_signatures"] == 45
+    assert per_r["21"]["total_signatures"] == 45
+    assert (per_r["17"]["after_total_variation_minus2_vs_plus2_synthetic"]
+            < 0.05)
+    assert (per_r["21"]["after_total_variation_minus2_vs_plus2_synthetic"]
+            < 0.05)
+    assert rr["total_seconds"] < 1200.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4326,4 +4443,5 @@ if __name__ == "__main__":
     test_flagship_round157()
     test_flagship_round158()
     test_flagship_round159()
+    test_flagship_round160()
     print("all lab tests passed")
