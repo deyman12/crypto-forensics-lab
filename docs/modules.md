@@ -2491,6 +2491,154 @@ saved share from 13.9% to 50.4%. Full write-up:
   signatures per secret (real-signature TV 0.2
   is sampling noise). Tamper tests all rejected.
   Demo 351.9 s.
+- **`tfhe_lut8_circuit.py`** — Full 8-bit circuits
+  from the verified corrected single-table LUT8
+  (Round 159, F1): AES S-box evaluated with one
+  corrected bootstrap per input (N = 2048, spacing
+  8, radius 3, seed 20261220): 256/256 correct,
+  feasible; exact plaintext window-geometry check
+  256/256; live control 8/8. The S-box sweep ran
+  in 32 restart-safe stages of 8 inputs (14041.1 s
+  total, about 3.9 hours; a machine restart killed
+  the driver mid-stage-6 during keygen and the
+  stage was re-run from scratch). 8-bit adder with
+  carry propagation (one LUT8 bootstrap per bit
+  stage, carry in plaintext between stages —
+  disclosed): 8/8 pairs correct (64 bootstraps, 8
+  stages of 8, 2656.2 s). Total 320 bootstraps.
+  Results shipped as
+  `tfhe_lut8_circuit_sbox_results.json` and
+  `tfhe_lut8_circuit_adder_results.json`; the demo
+  runs an 8-input live control only (275.6 s
+  locally) and loads the shipped results. The
+  N = 4096 variant of these circuits is left open:
+  at N = 4096 the spacing is 16, radius 7, and a
+  bootstrap costs ~88 s, so 8 live-control
+  bootstraps alone would take ~12 min and break
+  the demo budget.
+- **`tfhe_lut8_feasible_map.py`** — LUT8
+  feasible-region map (Round 159, F1): 36 points,
+  288 bootstraps (14365.5 s sweep seconds, about
+  4.0 hours; a machine restart killed stage 2
+  after point (8,1) and the stage was re-run from
+  scratch). Probe: 8 fixed trials per point
+  (inputs 0, 1, 127, 128, 254, 255 plus 2
+  fixed-seed random), LUT = square mod 256. At
+  N = 2048 the only fully feasible spacing is 8
+  (max feasible radius 7); spacing 4 breaks at
+  radius 4; spacings 12, 16, 24, 32 are infeasible
+  at every probed radius. Two breakage mechanisms,
+  both exact: centre overwrite (window overlap)
+  and a negacyclic sign flip (the blind rotation
+  applies X^(-centre) with X^N = -1, so the read
+  is negated exactly when (centre mod 2N) >= N —
+  radius-independent, hits only high inputs). The
+  corrected geometry predicts every probed input's
+  outcome: zero geometry-vs-live mismatches across
+  all 36 points. At N = 4096 the boundary moves
+  for spacing 12 only ((12,4) feasible 8/8, was
+  3/8 at N = 2048). Results shipped as
+  `tfhe_lut8_feasible_map_results.json`; the demo
+  runs a 4-bootstrap live control (223.0 s
+  locally) and loads the shipped map.
+- **`ckks_noise_floor_cascade.py`** — CKKS cascade
+  respecting the ~0.03 noise floor (Round 159, F1):
+  stage 1 reproduces Round 157 exactly (x^4 error
+  0.03557, x^8 after one square 0.003291, wraps
+  [-4, 12] at q_in = 2^22). Low-degree
+  post-bootstrap circuits through a second
+  bootstrap: x^2 survives relatively (0.03413
+  after bootstrap 2, ratio 0.14 of its 0.25
+  signal) but is not usable (above the 0.01 bar);
+  x^4 identity 0.05157 and x^3 0.06940 do not
+  survive. Narrow EvalMod [-8, 8]/degree-71
+  (0.04762) and rescale-up S = 4 (0.03940) and
+  S = 16 (0.03654) give no floor improvement; the
+  floor is absolute and carried through (a
+  bootstrap adds only ~0.012-0.032 of new error on
+  top of its input's error). Next lever, probed
+  once and working: scaling a fresh x^4 up by 4
+  before its first bootstrap gives a scaled-back
+  error of 0.00726 (about 5x better, below the
+  0.01 usable bar) — the first realistic path to
+  a surviving second bootstrap on x^4. The 10
+  bootstraps were precomputed once (947.1 s) and
+  shipped as
+  `ckks_noise_floor_cascade_staged.json`; the demo
+  loads them and re-runs the cheap plaintext
+  analyses live (0.1 s).
+- **`sidh_richelot_dual.py`** — Richelot dual
+  question settled (Round 159, F1): the
+  cross-product dual (Castryck-Decru convention)
+  used by the chain is NOT the classical Richelot
+  dual. The classical dual is the bracket dual,
+  confirmed against the literature (Bending 1999
+  sec. 3; Castryck-Decru-Smith 2019); the two
+  differ by a fixed linear map and are
+  non-isomorphic curves (no Moebius map either
+  way; 15/15 j-invariants differ). Bracket roots
+  are the fixed points of the root-swapping
+  Moebius involutions 3/3; cross roots 0/3.
+  Rebuilding the first chain step with the
+  bracket dual yields a genuine Richelot map:
+  translation pinning (900 rows, rank 6, null_dim
+  4) gives 4 candidates with exactly 1 winner
+  (t = ((58917,0),(36071,0),(1540,0)), 14/14
+  nodes, Kummer 0/15, duplication 0/15; re-test
+  at n = 30: 0/30, 0/30). The reverse map
+  composes correctly (reverse(forward(D)) ~ [2](D):
+  15/15). So the Round 158 selection failure was
+  caused by the wrong dual, not the selection
+  equations. Two bugs found and fixed during the
+  reverse check (target root reordering in
+  _push_pair; translation matrices re-keyed
+  through the permutation). Open: the full 8-step
+  chain still uses the cross-product dual at every
+  step; rebuilding the whole chain with the
+  bracket dual is untested. Demo 93.1 s.
+- **`csidh_order_nine.py`** — Exhaustive order-9
+  proof at the SeaSign prime (Round 159, F1): all
+  1,885,365 reduced primitive forms of discriminant
+  -4p (p = 775917001859) tested directly (at most
+  4 compositions per form): 0 elements of order 9.
+  Independent cross-check in the same pass:
+  elements of order 3 recounted exhaustively -> 8,
+  exactly the Round 158 count, which forces
+  Sylow-3 to be C3 x C3 (C9 would have exactly 2)
+  — a purely group-theoretic proof that no
+  order-9 element can exist. Round 158's structure
+  claim (C3 x C628455) stands uncorrected. The
+  full scan took 423.6 s in one clean run
+  (checkpointed every 5000 b' values; an
+  interrupted run's partial checkpoint was resumed
+  and completed correctly). The completed
+  checkpoint ships as
+  `csidh_order_nine_checkpoint.json`; the demo
+  loads it and re-verifies a 100-form reservoir
+  sample live (0.1 s).
+- **`csidh_seasign_larger.py`** — SeaSign scaled to
+  a 5^12 challenge space (Round 159, F1): fresh
+  prime p = 922565315211539 (50 bits, 1189x the
+  Round 158 prime), p+1 =
+  4·3·5·7·11·13·17·19·23·29·37·41·47 (the ten
+  Round 158 primes kept, new primes 29 and 41).
+  Challenge space 5^12 = 244,140,625 (25x Round
+  158, 4135x Round 157). Rejection sampling
+  re-derived (R = 13, accept iff z in [-9, 9]^12):
+  expected acceptance (19/27)^12, about 0.0147;
+  measured 0.0156 over 45 signatures (2881
+  trials). All 45 signatures verify; key exchange
+  agrees (shared j = 198190397292092). Leak before
+  rejection sampling: TV 0.6395; after: synthetic
+  TV 0.0081 at 5000 accepted signatures per secret
+  (real-signature TV 0.1444 is sampling noise at
+  n = 180). Tamper tests all rejected. Class
+  number and ideal orders at the new prime are not
+  recomputed (disclosed). Staged artifacts ship as
+  `csidh_seasign_larger_*.json`; the demo loads
+  them and runs a small live sign/verify set
+  (148.8 s under load, 41.1 s quiet). Demo runtime
+  is tail-sensitive (max sign 354 trials staged).
 
 ## Round 28 audit log — number-consistency check
 

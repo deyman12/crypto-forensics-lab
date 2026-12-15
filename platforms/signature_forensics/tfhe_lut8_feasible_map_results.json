@@ -1,0 +1,1878 @@
+{
+ "boundary_n2048": {
+  "12": {
+   "first_infeasible_radius": 1,
+   "max_feasible_radius": null
+  },
+  "16": {
+   "first_infeasible_radius": 1,
+   "max_feasible_radius": null
+  },
+  "24": {
+   "first_infeasible_radius": 1,
+   "max_feasible_radius": null
+  },
+  "32": {
+   "first_infeasible_radius": 1,
+   "max_feasible_radius": null
+  },
+  "4": {
+   "first_infeasible_radius": 4,
+   "max_feasible_radius": 3
+  },
+  "8": {
+   "first_infeasible_radius": null,
+   "max_feasible_radius": 7
+  }
+ },
+ "boundary_n4096": {
+  "12,4": true,
+  "32,1": false,
+  "4,4": false
+ },
+ "dim": 64,
+ "geometry_note": "per-trial predicted_read / mode and the per-point geometry block are re-derived with the corrected geometry (negacyclic sign flip included); the N = 2048 spacing-12 stage ran with geometry v1, which missed the flip - its stage JSON keeps the as-recorded values. Live got / want / correct counts are identical in both.",
+ "geometry_version": 2,
+ "grid_n2048": {
+  "12": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "16": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "24": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ],
+  "32": [
+   1,
+   2
+  ],
+  "4": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "8": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   6,
+   7
+  ]
+ },
+ "grid_n4096": [
+  [
+   4,
+   4
+  ],
+  [
+   12,
+   4
+  ],
+  [
+   32,
+   1
+  ]
+ ],
+ "key_seed_n2048": 20261220,
+ "key_seed_n4096": 20261221,
+ "lut": "square mod 256",
+ "out_scale": 8388608,
+ "points": {
+  "2048:12:1": {
+   "correct": 5,
+   "failures": [
+    {
+     "centre": 1006,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 1006,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 42.0,
+     "want": 4
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 43.0,
+     "want": 1
+    },
+    {
+     "centre": 814,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 814,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 41.0,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 176
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 334.1,
+   "spacing": 12,
+   "trials": 8
+  },
+  "2048:12:2": {
+   "correct": 5,
+   "failures": [
+    {
+     "centre": 1006,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 1006,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 43.5,
+     "want": 4
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 42.2,
+     "want": 1
+    },
+    {
+     "centre": 814,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 814,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.6,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 176
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 329.7,
+   "spacing": 12,
+   "trials": 8
+  },
+  "2048:12:3": {
+   "correct": 5,
+   "failures": [
+    {
+     "centre": 1006,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 1006,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.5,
+     "want": 4
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.8,
+     "want": 1
+    },
+    {
+     "centre": 814,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 814,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 40.9,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 176
+   },
+   "radius": 3,
+   "ring_degree": 2048,
+   "seconds_total": 328.2,
+   "spacing": 12,
+   "trials": 8
+  },
+  "2048:12:4": {
+   "correct": 3,
+   "failures": [
+    {
+     "centre": 6,
+     "correct": false,
+     "got": 57,
+     "input": 0,
+     "landed": 6,
+     "mode": "geometric",
+     "predicted_read": 57,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 0
+    },
+    {
+     "centre": 18,
+     "correct": false,
+     "got": 144,
+     "input": 1,
+     "landed": 18,
+     "mode": "geometric",
+     "predicted_read": 144,
+     "rotation_error": -0.0,
+     "seconds": 41.3,
+     "want": 1
+    },
+    {
+     "centre": 1006,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 1006,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 40.3,
+     "want": 4
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 40.4,
+     "want": 1
+    },
+    {
+     "centre": 814,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 814,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 41.2,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 91
+   },
+   "radius": 4,
+   "ring_degree": 2048,
+   "seconds_total": 326.2,
+   "spacing": 12,
+   "trials": 8
+  },
+  "2048:12:5": {
+   "correct": 3,
+   "failures": [
+    {
+     "centre": 6,
+     "correct": false,
+     "got": 57,
+     "input": 0,
+     "landed": 6,
+     "mode": "geometric",
+     "predicted_read": 57,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 0
+    },
+    {
+     "centre": 18,
+     "correct": false,
+     "got": 144,
+     "input": 1,
+     "landed": 18,
+     "mode": "geometric",
+     "predicted_read": 144,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 1
+    },
+    {
+     "centre": 1006,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 1006,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 41.1,
+     "want": 4
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 41.3,
+     "want": 1
+    },
+    {
+     "centre": 814,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 814,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 91
+   },
+   "radius": 5,
+   "ring_degree": 2048,
+   "seconds_total": 329.1,
+   "spacing": 12,
+   "trials": 8
+  },
+  "2048:16:1": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.3,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.4,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 40.1,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.5,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 322.7,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:2": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 39.3,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.8,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.5,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.6,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 319.8,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:3": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 42.3,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 41.1,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 42.3,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 3,
+   "ring_degree": 2048,
+   "seconds_total": 330.4,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:4": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 39.6,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 40.8,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 41.6,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 40.0,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 4,
+   "ring_degree": 2048,
+   "seconds_total": 322.2,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:5": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 39.9,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.2,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 40.7,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 39.8,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 5,
+   "ring_degree": 2048,
+   "seconds_total": 322.5,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:6": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.5,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.1,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 39.5,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 40.1,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 6,
+   "ring_degree": 2048,
+   "seconds_total": 320.8,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:16:7": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 2024,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2024,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 39.6,
+     "want": 4
+    },
+    {
+     "centre": 2040,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2040,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.7,
+     "want": 1
+    },
+    {
+     "centre": 40,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 40,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 40.3,
+     "want": 4
+    },
+    {
+     "centre": 1768,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1768,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 39.6,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 16,
+    "predicted_correct": 136
+   },
+   "radius": 7,
+   "ring_degree": 2048,
+   "seconds_total": 320.4,
+   "spacing": 16,
+   "trials": 8
+  },
+  "2048:24:1": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.2,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 38.9,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 312.3,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:2": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 38.8,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 39.7,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 314.9,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:3": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 39.5,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 38.8,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 3,
+   "ring_degree": 2048,
+   "seconds_total": 315.1,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:4": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 39.3,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.0,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 4,
+   "ring_degree": 2048,
+   "seconds_total": 317.2,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:5": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.1,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 39.7,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 5,
+   "ring_degree": 2048,
+   "seconds_total": 318.1,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:6": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 39.7,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 38.9,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 6,
+   "ring_degree": 2048,
+   "seconds_total": 317.9,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:24:7": {
+   "correct": 6,
+   "failures": [
+    {
+     "centre": 1012,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 1012,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.1,
+     "want": 1
+    },
+    {
+     "centre": 1084,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 1084,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 39.4,
+     "want": 4
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 175
+   },
+   "radius": 7,
+   "ring_degree": 2048,
+   "seconds_total": 314.1,
+   "spacing": 24,
+   "trials": 8
+  },
+  "2048:32:1": {
+   "correct": 3,
+   "failures": [
+    {
+     "centre": 48,
+     "correct": false,
+     "got": 129,
+     "input": 1,
+     "landed": 48,
+     "mode": "geometric",
+     "predicted_read": 129,
+     "rotation_error": -0.0,
+     "seconds": 40.1,
+     "want": 1
+    },
+    {
+     "centre": 2032,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 2032,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 39.7,
+     "want": 1
+    },
+    {
+     "centre": 2000,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2000,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.3,
+     "want": 4
+    },
+    {
+     "centre": 2032,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2032,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 41.3,
+     "want": 1
+    },
+    {
+     "centre": 1488,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1488,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.6,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 64,
+    "min_centre_distance": 32,
+    "predicted_correct": 72
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 322.3,
+   "spacing": 32,
+   "trials": 8
+  },
+  "2048:32:2": {
+   "correct": 3,
+   "failures": [
+    {
+     "centre": 48,
+     "correct": false,
+     "got": 129,
+     "input": 1,
+     "landed": 48,
+     "mode": "geometric",
+     "predicted_read": 129,
+     "rotation_error": 0.0,
+     "seconds": 41.5,
+     "want": 1
+    },
+    {
+     "centre": 2032,
+     "correct": false,
+     "got": -1,
+     "input": 127,
+     "landed": 2032,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": -0.0,
+     "seconds": 40.4,
+     "want": 1
+    },
+    {
+     "centre": 2000,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 2000,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": 0.0,
+     "seconds": 40.9,
+     "want": 4
+    },
+    {
+     "centre": 2032,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 2032,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 40.5,
+     "want": 1
+    },
+    {
+     "centre": 1488,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 1488,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": 0.0,
+     "seconds": 40.4,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 64,
+    "min_centre_distance": 32,
+    "predicted_correct": 72
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 325.2,
+   "spacing": 32,
+   "trials": 8
+  },
+  "2048:4:1": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 256
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 903.1,
+   "spacing": 4,
+   "trials": 8
+  },
+  "2048:4:2": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 256
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 406.9,
+   "spacing": 4,
+   "trials": 8
+  },
+  "2048:4:3": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 256
+   },
+   "radius": 3,
+   "ring_degree": 2048,
+   "seconds_total": 401.3,
+   "spacing": 4,
+   "trials": 8
+  },
+  "2048:4:4": {
+   "correct": 1,
+   "failures": [
+    {
+     "centre": 2,
+     "correct": false,
+     "got": 1,
+     "input": 0,
+     "landed": 2,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": 0.0,
+     "seconds": 48.9,
+     "want": 0
+    },
+    {
+     "centre": 6,
+     "correct": false,
+     "got": 4,
+     "input": 1,
+     "landed": 6,
+     "mode": "geometric",
+     "predicted_read": 4,
+     "rotation_error": -0.0,
+     "seconds": 49.6,
+     "want": 1
+    },
+    {
+     "centre": 510,
+     "correct": false,
+     "got": 0,
+     "input": 127,
+     "landed": 510,
+     "mode": "geometric",
+     "predicted_read": 0,
+     "rotation_error": -0.0,
+     "seconds": 49.1,
+     "want": 1
+    },
+    {
+     "centre": 514,
+     "correct": false,
+     "got": 1,
+     "input": 128,
+     "landed": 514,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": -0.0,
+     "seconds": 49.1,
+     "want": 0
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": 1,
+     "input": 254,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": -0.0,
+     "seconds": 49.9,
+     "want": 4
+    },
+    {
+     "centre": 522,
+     "correct": false,
+     "got": 9,
+     "input": 130,
+     "landed": 522,
+     "mode": "geometric",
+     "predicted_read": 9,
+     "rotation_error": 0.0,
+     "seconds": 49.1,
+     "want": 4
+    },
+    {
+     "centre": 954,
+     "correct": false,
+     "got": 33,
+     "input": 238,
+     "landed": 954,
+     "mode": "geometric",
+     "predicted_read": 33,
+     "rotation_error": -0.0,
+     "seconds": 51.3,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 1
+   },
+   "radius": 4,
+   "ring_degree": 2048,
+   "seconds_total": 395.7,
+   "spacing": 4,
+   "trials": 8
+  },
+  "2048:4:5": {
+   "correct": 1,
+   "failures": [
+    {
+     "centre": 2,
+     "correct": false,
+     "got": 1,
+     "input": 0,
+     "landed": 2,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": 0.0,
+     "seconds": 49.6,
+     "want": 0
+    },
+    {
+     "centre": 6,
+     "correct": false,
+     "got": 4,
+     "input": 1,
+     "landed": 6,
+     "mode": "geometric",
+     "predicted_read": 4,
+     "rotation_error": 0.0,
+     "seconds": 49.4,
+     "want": 1
+    },
+    {
+     "centre": 510,
+     "correct": false,
+     "got": 0,
+     "input": 127,
+     "landed": 510,
+     "mode": "geometric",
+     "predicted_read": 0,
+     "rotation_error": 0.0,
+     "seconds": 49.7,
+     "want": 1
+    },
+    {
+     "centre": 514,
+     "correct": false,
+     "got": 1,
+     "input": 128,
+     "landed": 514,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": 0.0,
+     "seconds": 51.1,
+     "want": 0
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": 1,
+     "input": 254,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": 0.0,
+     "seconds": 49.9,
+     "want": 4
+    },
+    {
+     "centre": 522,
+     "correct": false,
+     "got": 9,
+     "input": 130,
+     "landed": 522,
+     "mode": "geometric",
+     "predicted_read": 9,
+     "rotation_error": -0.0,
+     "seconds": 50.2,
+     "want": 4
+    },
+    {
+     "centre": 954,
+     "correct": false,
+     "got": 33,
+     "input": 238,
+     "landed": 954,
+     "mode": "geometric",
+     "predicted_read": 33,
+     "rotation_error": 0.0,
+     "seconds": 49.8,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 1
+   },
+   "radius": 5,
+   "ring_degree": 2048,
+   "seconds_total": 400.9,
+   "spacing": 4,
+   "trials": 8
+  },
+  "2048:8:1": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 1,
+   "ring_degree": 2048,
+   "seconds_total": 331.7,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:2": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 2,
+   "ring_degree": 2048,
+   "seconds_total": 324.7,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:3": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 3,
+   "ring_degree": 2048,
+   "seconds_total": 326.1,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:4": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 4,
+   "ring_degree": 2048,
+   "seconds_total": 325.2,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:5": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 5,
+   "ring_degree": 2048,
+   "seconds_total": 323.0,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:6": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 6,
+   "ring_degree": 2048,
+   "seconds_total": 329.5,
+   "spacing": 8,
+   "trials": 8
+  },
+  "2048:8:7": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 8,
+    "predicted_correct": 256
+   },
+   "radius": 7,
+   "ring_degree": 2048,
+   "seconds_total": 328.1,
+   "spacing": 8,
+   "trials": 8
+  },
+  "4096:12:4": {
+   "correct": 8,
+   "failures": [],
+   "feasible": true,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 12,
+    "predicted_correct": 256
+   },
+   "radius": 4,
+   "ring_degree": 4096,
+   "seconds_total": 712.0,
+   "spacing": 12,
+   "trials": 8
+  },
+  "4096:32:1": {
+   "correct": 4,
+   "failures": [
+    {
+     "centre": 4048,
+     "correct": false,
+     "got": -4,
+     "input": 254,
+     "landed": 4048,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 88.7,
+     "want": 4
+    },
+    {
+     "centre": 4080,
+     "correct": false,
+     "got": -1,
+     "input": 255,
+     "landed": 4080,
+     "mode": "geometric",
+     "predicted_read": -1,
+     "rotation_error": 0.0,
+     "seconds": 90.4,
+     "want": 1
+    },
+    {
+     "centre": 80,
+     "correct": false,
+     "got": -4,
+     "input": 130,
+     "landed": 80,
+     "mode": "geometric",
+     "predicted_read": -4,
+     "rotation_error": -0.0,
+     "seconds": 89.2,
+     "want": 4
+    },
+    {
+     "centre": 3536,
+     "correct": false,
+     "got": -68,
+     "input": 238,
+     "landed": 3536,
+     "mode": "geometric",
+     "predicted_read": -68,
+     "rotation_error": -0.0,
+     "seconds": 88.9,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": true,
+    "distinct_centres": 128,
+    "min_centre_distance": 32,
+    "predicted_correct": 136
+   },
+   "radius": 1,
+   "ring_degree": 4096,
+   "seconds_total": 717.4,
+   "spacing": 32,
+   "trials": 8
+  },
+  "4096:4:4": {
+   "correct": 1,
+   "failures": [
+    {
+     "centre": 2,
+     "correct": false,
+     "got": 1,
+     "input": 0,
+     "landed": 2,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": -0.0,
+     "seconds": 89.6,
+     "want": 0
+    },
+    {
+     "centre": 6,
+     "correct": false,
+     "got": 4,
+     "input": 1,
+     "landed": 6,
+     "mode": "geometric",
+     "predicted_read": 4,
+     "rotation_error": -0.0,
+     "seconds": 88.3,
+     "want": 1
+    },
+    {
+     "centre": 510,
+     "correct": false,
+     "got": 0,
+     "input": 127,
+     "landed": 510,
+     "mode": "geometric",
+     "predicted_read": 0,
+     "rotation_error": -0.0,
+     "seconds": 89.7,
+     "want": 1
+    },
+    {
+     "centre": 514,
+     "correct": false,
+     "got": 1,
+     "input": 128,
+     "landed": 514,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": -0.0,
+     "seconds": 88.9,
+     "want": 0
+    },
+    {
+     "centre": 1018,
+     "correct": false,
+     "got": 1,
+     "input": 254,
+     "landed": 1018,
+     "mode": "geometric",
+     "predicted_read": 1,
+     "rotation_error": 0.0,
+     "seconds": 88.1,
+     "want": 4
+    },
+    {
+     "centre": 522,
+     "correct": false,
+     "got": 9,
+     "input": 130,
+     "landed": 522,
+     "mode": "geometric",
+     "predicted_read": 9,
+     "rotation_error": 0.0,
+     "seconds": 81.5,
+     "want": 4
+    },
+    {
+     "centre": 954,
+     "correct": false,
+     "got": 33,
+     "input": 238,
+     "landed": 954,
+     "mode": "geometric",
+     "predicted_read": 33,
+     "rotation_error": -0.0,
+     "seconds": 63.7,
+     "want": 68
+    }
+   ],
+   "feasible": false,
+   "geometry": {
+    "centre_collision": false,
+    "distinct_centres": 256,
+    "min_centre_distance": 4,
+    "predicted_correct": 1
+   },
+   "radius": 4,
+   "ring_degree": 4096,
+   "seconds_total": 677.6,
+   "spacing": 4,
+   "trials": 8
+  }
+ },
+ "probe_inputs": [
+  0,
+  1,
+  127,
+  128,
+  254,
+  255,
+  130,
+  238
+ ],
+ "probe_seed": 20261222,
+ "stages": [
+  "stage_n2048_s04.json",
+  "stage_n2048_s08.json",
+  "stage_n2048_s12.json",
+  "stage_n2048_s16.json",
+  "stage_n2048_s24.json",
+  "stage_n2048_s32.json",
+  "stage_n4096_points.json"
+ ],
+ "total_bootstraps": 288,
+ "total_sweep_seconds": 14365.5
+}

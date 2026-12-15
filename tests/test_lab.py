@@ -3977,6 +3977,189 @@ def test_flagship_round158():
     assert ss["tamper_response_rejected"]
     assert ss["tamper_pubkey_rejected"]
 
+def test_flagship_round159():
+    # Track A1: full 8-bit circuit from verified LUT8s.
+    from platforms.signature_forensics.tfhe_lut8_circuit import (
+        tfhe_lut8_circuit_demo)
+    ci = tfhe_lut8_circuit_demo()
+    assert ci["lut8_circuit_sbox_correct"] == 256
+    assert ci["lut8_circuit_sbox_trials"] == 256
+    assert ci["lut8_circuit_sbox_feasible"]
+    assert ci["lut8_circuit_sbox_failed_inputs"] == []
+    assert ci["lut8_circuit_sbox_geometry_correct"] == 256
+    assert ci["lut8_circuit_sbox_geometry_trials"] == 256
+    assert ci["lut8_circuit_live_control_correct"] == 8
+    assert ci["lut8_circuit_live_control_trials"] == 8
+    assert ci["lut8_circuit_adder_correct"] == 8
+    assert ci["lut8_circuit_adder_trials"] == 8
+    assert ci["lut8_circuit_adder_feasible"]
+    assert ci["lut8_circuit_adder_pairs"] == [
+        [0, 0], [255, 1], [255, 255], [127, 128],
+        [45, 48], [148, 198], [150, 115], [181, 7]]
+    assert ci["lut8_circuit_adder_failed_pairs"] == []
+    assert ci["lut8_circuit_sbox_sweep_stages"] == 32
+    assert ci["lut8_circuit_sbox_bootstraps"] == 256
+    assert ci["lut8_circuit_adder_sweep_stages"] == 8
+    assert ci["lut8_circuit_adder_bootstraps"] == 64
+    assert ci["lut8_circuit_bootstraps_total"] == 320
+    assert ci["lut8_circuit_sbox_sweep_seconds_total"] > 1000.0
+    # Timing is an observation, not a correctness property:
+    # the local demo measured 275.6 s, so the window is
+    # several times the local measurement (Round 157 lesson).
+    assert ci["lut8_circuit_seconds"] < 900.0
+    # Track A2: LUT8 feasible-region map.
+    from platforms.signature_forensics.tfhe_lut8_feasible_map import (
+        tfhe_lut8_feasible_map_demo)
+    fm = tfhe_lut8_feasible_map_demo()
+    assert fm["lut8_map_feasible_point"] == "8:3"
+    assert fm["lut8_map_feasible_live_correct"] == 2
+    assert fm["lut8_map_feasible_live_trials"] == 2
+    assert fm["lut8_map_infeasible_point"] == "32:1"
+    assert fm["lut8_map_infeasible_live_correct"] == 1
+    assert fm["lut8_map_infeasible_live_trials"] == 2
+    assert len(fm["lut8_map_infeasible_live_failures"]) == 1
+    fail = fm["lut8_map_infeasible_live_failures"][0]
+    assert fail["input"] == 1
+    assert fail["mode"] == "geometric"
+    assert fm["lut8_map_boundary_n2048"] == {
+        "4": {"max_feasible_radius": 3,
+              "first_infeasible_radius": 4},
+        "8": {"max_feasible_radius": 7,
+              "first_infeasible_radius": None},
+        "12": {"max_feasible_radius": None,
+               "first_infeasible_radius": 1},
+        "16": {"max_feasible_radius": None,
+               "first_infeasible_radius": 1},
+        "24": {"max_feasible_radius": None,
+               "first_infeasible_radius": 1},
+        "32": {"max_feasible_radius": None,
+               "first_infeasible_radius": 1},
+    }
+    assert fm["lut8_map_boundary_n4096"] == {
+        "4,4": False, "12,4": True, "32,1": False}
+    assert fm["lut8_map_points"] == 36
+    assert fm["lut8_map_total_bootstraps"] == 288
+    assert fm["lut8_map_total_sweep_seconds"] > 1000.0
+    # Local demo measured 223.0 s; the window is several
+    # times that (Round 157 lesson).
+    assert fm["lut8_map_demo_seconds"] < 1200.0
+    # Track A3: CKKS cascade respecting the noise floor.
+    from platforms.signature_forensics.ckks_noise_floor_cascade import (
+        ckks_noise_floor_cascade_demo)
+    ck = ckks_noise_floor_cascade_demo()
+    assert ck["seed"] == 151
+    ctrl = ck["control_stage1_round157_reproduction"]
+    assert ctrl["stage1_x4_error"] < 0.1
+    assert ctrl["stage1_x8_error"] < 0.01
+    assert ctrl["stage1_wrap_range"] == [-4.0, 12.0]
+    v = ck["verdicts"]
+    assert v["a2_x2"]["survives_error_clearly_below_signal"]
+    assert not v["a2_x2"]["usable_error_below_0.01"]
+    assert not v["a1_identity_x4"]["survives_error_clearly_below_signal"]
+    assert not v["a3_x3"]["survives_error_clearly_below_signal"]
+    assert not v["b1_narrow_evalmod_x4"]["survives_error_clearly_below_signal"]
+    assert not v["b2_rescale_s4_x4"]["survives_error_clearly_below_signal"]
+    assert not v["b3_rescale_s16_x4"]["survives_error_clearly_below_signal"]
+    assert v["c1_fresh_scale_s4_before_first_bootstrap"]["survives_error_clearly_below_signal"]
+    assert v["c1_fresh_scale_s4_before_first_bootstrap"]["usable_error_below_0.01"]
+    assert ck["surviving_attempts"] == [
+        "a2_x2", "c1_fresh_scale_s4_before_first_bootstrap"]
+    floor_min, floor_max = ck["measured_second_bootstrap_floor_band"]
+    assert 0.02 < floor_min < 0.05
+    assert 0.05 < floor_max < 0.1
+    assert ck["c1_fresh_scale_result"]["x4_error_after_first_bootstrap_scaled_back"] < 0.01
+    # Track B1: Richelot dual question.
+    from platforms.signature_forensics.sidh_richelot_dual import (
+        sidh_richelot_dual_demo)
+    rd = sidh_richelot_dual_demo()
+    assert rd["cross_product_dual_is_classical"] is False
+    assert rd["richelot_map_obtained"]
+    dc = rd["dual_comparison"]
+    assert dc["roots_dst_is_cross_dual"]
+    assert dc["j_differing"] == 15
+    assert not dc["j_multiset_equal"]
+    assert not dc["mobius_bracket_to_cross"]
+    assert not dc["mobius_cross_to_bracket"]
+    assert dc["bracket_fixed_point_matches"] == 3
+    assert dc["cross_fixed_point_matches"] == 0
+    br = rd["bracket_rebuild"]
+    assert br["translation_system_rows"] == 900
+    assert br["translation_system_rank"] == 6
+    assert br["translation_system_null_dim"] == 4
+    assert len(br["candidates"]) == 4
+    assert rd["winning_t"] == [(58917, 0), (36071, 0), (1540, 0)]
+    wr = rd["bracket_rebuild"]["winner_retest_n30"]
+    assert wr["nodes"] == 14
+    assert wr["kummer_bad"] == 0
+    assert wr["duplication_bad"] == 0
+    comp = rd["dual_composition"]
+    assert comp["attempted"]
+    assert comp["composition_trials"] == 15
+    assert comp["composition_passed"] == 15
+    # Local demo measured 93.1 s (worst ~240 s); the window
+    # is several times that.
+    assert rd["total_seconds"] < 600.0
+    # Track B2: exhaustive order-9 proof.
+    from platforms.signature_forensics.csidh_order_nine import (
+        csidh_order_nine_demo)
+    on = csidh_order_nine_demo()
+    assert on["prime"] == 775917001859
+    assert on["prime_is_prime"]
+    assert on["forms_checked"] == 1885365
+    assert on["forms_checked_exhaustive"]
+    assert on["order_9_element_exists"] is False
+    assert on["order_9_elements"] == []
+    assert on["order_3_elements_count"] == 8
+    assert on["sylow_3_structure"] == "C3 x C3"
+    assert on["class_group_structure"] == (
+        "C3 x C628455 (Sylow-3 C3 x C3; no element of order 9)")
+    assert on["spot_verification"]["sample_forms_retested"] == 100
+    assert on["spot_verification"]["order_9_in_sample"] == 0
+    assert on["spot_verification"]["order_3_forms_reverified"] == 8
+    assert on["scan_mode"].startswith("loaded completed checkpoint")
+    # The demo loads the shipped checkpoint (0.1 s); the
+    # bound also covers the full-live-scan fallback (~424 s).
+    assert on["total_seconds"] < 600.0
+    # Track B3: SeaSign scaled to 5^12.
+    from platforms.signature_forensics.csidh_seasign_larger import (
+        csidh_seasign_larger_demo)
+    sg = csidh_seasign_larger_demo()
+    assert sg["prime"] == 922565315211539
+    assert sg["prime_bits"] == 50
+    assert sg["primes"] == [3, 5, 7, 11, 13, 17, 19, 23, 29, 37, 41, 47]
+    assert sg["challenge_space"] == 5 ** 12
+    assert sg["challenge_base"] == 5
+    assert sg["challenge_positions"] == 12
+    assert sg["challenge_space_growth_vs_round_158"] == 25
+    assert 1100 < sg["prime_growth_vs_round_158"] < 1200  # 1189.0
+    assert 0.01 < sg["expected_acceptance_rate"] < 0.02
+    assert sg["total_signatures"] == 45
+    assert sg["total_trials"] == 2881
+    assert 0.005 < sg["acceptance_rate"] < 0.05
+    assert sg["verify_ok"] == 45
+    assert sg["verify_all_ok"] is True  # boolean, not a count
+    assert sg["key_exchange_match"]
+    assert sg["key_exchange_shared_j"] == 198190397292092
+    assert sg["before_total_variation_minus2_vs_plus2"] > 0.5
+    assert sg["after_total_variation_minus2_vs_plus2_synthetic"] < 0.05
+    assert sg["after_leak_closed"]
+    assert sg["tamper_rejected"]
+    assert sg["tamper_message_rejected"]
+    assert sg["tamper_response_rejected"]
+    assert sg["tamper_challenge_rejected"]
+    assert sg["tamper_pubkey_rejected"]
+    assert sg["live_verify_ok"] == 2
+    # Staged re-verification returns one record per
+    # re-verified signature, not a count.
+    assert len(sg["staged_signatures_reverified_live"]) == 2
+    assert all(s["verified"]
+               for s in sg["staged_signatures_reverified_live"])
+    # Local demo measured 148.8 s under load (41.1 s quiet);
+    # the live sign set is tail-sensitive, so the window is
+    # several times that.
+    assert sg["total_seconds"] < 1200.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4141,4 +4324,6 @@ if __name__ == "__main__":
     test_flagship_round155()
     test_flagship_round156()
     test_flagship_round157()
+    test_flagship_round158()
+    test_flagship_round159()
     print("all lab tests passed")

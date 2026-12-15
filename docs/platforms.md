@@ -3439,3 +3439,118 @@ to ~0.03 at fixed R = 13; raising R (e.g. R =
 17, expected acceptance ~0.0746) would restore
 Round 157-level acceptance and is left open.
 Demo 351.9 s.
+
+## Round 159 — Full 8-bit circuits from verified single-table LUTs, LUT8 feasible-region map, noise-floor-respecting CKKS cascade, Richelot dual settled with the map obtained, exhaustive order-9 proof, SeaSign scaled to a 5^12 challenge space
+
+**Full 8-bit circuits from verified single-table
+LUTs** (F1, `tfhe_lut8_circuit.py`): the AES
+S-box through one corrected bootstrap per input
+(N = 2048, spacing 8, radius 3, seed 20261220):
+256/256 correct, feasible; exact plaintext
+window-geometry check 256/256; live control 8/8.
+The sweep ran in 32 restart-safe stages of 8
+inputs (14041.1 s, about 3.9 hours; a machine
+restart killed the driver mid-stage-6 during
+keygen and the stage was re-run from scratch).
+The 8-bit adder with carry propagation (one LUT8
+bootstrap per bit stage; the carry is in
+plaintext between stages, disclosed): 8/8 pairs
+correct. Total 320 bootstraps. The N = 4096
+variant is left open: at N = 4096 a bootstrap
+costs ~88 s, so 8 live-control bootstraps alone
+would take ~12 min and break the demo budget.
+Demo 275.6 s.
+
+**LUT8 feasible-region map** (F1,
+`tfhe_lut8_feasible_map.py`): 36 points, 288
+bootstraps (14365.5 s, about 4.0 hours; a machine
+restart killed stage 2 and it was re-run from
+scratch). At N = 2048 the only fully feasible
+spacing is 8 (max feasible radius 7); spacing 4
+breaks at radius 4; spacings 12, 16, 24, 32 are
+infeasible at every probed radius. Two breakage
+mechanisms, both exact: centre overwrite (window
+overlap) and a negacyclic sign flip (the blind
+rotation applies X^(-centre) with X^N = -1, so
+the read is negated exactly when
+(centre mod 2N) >= N). The corrected geometry
+predicts every probed input's outcome with zero
+mismatches across all 36 points. At N = 4096 the
+boundary moves for spacing 12 only ((12,4)
+feasible 8/8, was 3/8 at N = 2048). Demo 223.0 s.
+
+**Noise-floor-respecting CKKS cascade** (F1,
+`ckks_noise_floor_cascade.py`): stage 1
+reproduces Round 157 exactly (x^4 error 0.03557,
+x^8 after one square 0.003291, wraps [-4, 12] at
+q_in = 2^22). Through a second bootstrap: x^2
+survives relatively (0.03413, ratio 0.14 of its
+0.25 signal) but is not usable; x^4 identity
+0.05157 and x^3 0.06940 do not survive. Narrow
+EvalMod and rescale-up S = 4 / S = 16 give no
+floor improvement — the floor is absolute and
+carried through (a bootstrap adds only
+~0.012-0.032 of new error). Next lever, probed
+once and working: scaling a fresh x^4 up by 4
+before its first bootstrap gives a scaled-back
+error of 0.00726, below the 0.01 usable bar —
+the first realistic path to a surviving second
+bootstrap on x^4. The 10 bootstraps were
+precomputed once (947.1 s) and shipped; the demo
+loads them and re-runs the cheap plaintext
+analyses live (0.1 s).
+
+**Richelot dual settled, map obtained** (F1,
+`sidh_richelot_dual.py`): the cross-product dual
+(Castryck-Decru convention) used by the chain is
+NOT the classical Richelot dual — the classical
+dual is the bracket dual, confirmed against the
+literature (Bending 1999 sec. 3;
+Castryck-Decru-Smith 2019). The two are
+non-isomorphic curves (no Moebius map either
+way; 15/15 j-invariants differ); bracket roots
+are the fixed points of the root-swapping
+Moebius involutions 3/3, cross roots 0/3.
+Rebuilding the first chain step with the bracket
+dual yields a genuine Richelot map (translation
+pinning: 900 rows, rank 6, null_dim 4; 4
+candidates, exactly 1 winner: 14/14 nodes,
+Kummer 0/15, duplication 0/15; re-test at n = 30:
+0/30, 0/30), and the reverse map composes
+correctly (15/15). So the Round 158 selection
+failure was caused by the wrong dual, not the
+selection equations. Open: the full 8-step chain
+still uses the cross-product dual at every step;
+rebuilding the whole chain with the bracket dual
+is untested. Demo 93.1 s.
+
+**Exhaustive order-9 proof** (F1,
+`csidh_order_nine.py`): all 1,885,365 reduced
+primitive forms of discriminant -4p
+(p = 775917001859) tested directly: 0 elements
+of order 9. The same pass recounted the elements
+of order 3 exhaustively: 8, exactly the Round
+158 count, which forces Sylow-3 to be C3 x C3 —
+a purely group-theoretic proof that no order-9
+element can exist. Round 158's structure claim
+(C3 x C628455) stands uncorrected. The full scan
+took 423.6 s in one clean run. The demo loads
+the shipped checkpoint and re-verifies a 100-form
+reservoir sample live (0.1 s).
+
+**SeaSign scaled to 5^12** (F1,
+`csidh_seasign_larger.py`): fresh prime
+p = 922565315211539 (50 bits, 1189x the Round
+158 prime), p+1 =
+4·3·5·7·11·13·17·19·23·29·37·41·47. Challenge
+space 5^12 = 244,140,625 (25x Round 158). Expected
+acceptance (19/27)^12, about 0.0147; measured
+0.0156 over 45 signatures (2881 trials). All 45
+signatures verify; key exchange agrees (shared
+j = 198190397292092). Leak before rejection
+sampling: TV 0.6395; after: synthetic TV 0.0081
+(real-signature TV 0.1444 is sampling noise at
+n = 180). Tamper tests all rejected. Class number
+and ideal orders at the new prime are not
+recomputed (disclosed). Demo 148.8 s under load
+(41.1 s quiet); runtime is tail-sensitive.

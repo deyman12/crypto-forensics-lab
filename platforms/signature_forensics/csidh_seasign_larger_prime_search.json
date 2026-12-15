@@ -1,0 +1,46 @@
+{
+  "stage": "stage0_prime_search",
+  "command": "stage0_prime_search.py prime_search.json",
+  "seed": null,
+  "input_size": "300 candidate pairs from 25 primes",
+  "start_time": "2026-12-14 23:18:33 UTC",
+  "time_box_seconds": 600,
+  "pairs_tried": 2,
+  "tried": [
+    {
+      "l1": 29,
+      "l2": 31,
+      "p": 697549384672139,
+      "prime": false,
+      "p_bits": 50
+    },
+    {
+      "l1": 29,
+      "l2": 41,
+      "p": 922565315211539,
+      "prime": true,
+      "p_bits": 50
+    }
+  ],
+  "found": {
+    "l1": 29,
+    "l2": 41,
+    "p": 922565315211539,
+    "p_bits": 50,
+    "p_plus_1_factors": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      37,
+      47,
+      29,
+      41
+    ]
+  },
+  "elapsed_seconds": 0.0
+}
