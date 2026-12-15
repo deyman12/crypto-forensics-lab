@@ -2784,6 +2784,145 @@ saved share from 13.9% to 50.4%. Full write-up:
   and `csidh_seasign_raise_r_stage5_tamper.json`;
   the demo loads them and runs a small live check
   (11.1-13.8 s).
+- **`ckks_second_bootstrap_modulus.py`** — Second
+  CKKS bootstrap with a larger bootstrap modulus
+  and a different DELTA (Round 161, F1): the
+  Round 160 next lever, tested end to end. Seed
+  151, x = [0.5, -0.25, 0.4, 0.1], fresh x4 scaled
+  x4, standard EvalMod [-16, 16]/deg-141. Four
+  configurations: e1 (larger modulus 2^5000,
+  DELTA 2^20, 626 limbs): control x4 0.0634673;
+  first scaled-back 0.0247856; second x4
+  **0.0675178**, x8 0.0122359, increment
+  +0.0427412 — fails both bars, worse than Round
+  160 d1 (0.0440) at every stage. e2 (DELTA 2^21,
+  modulus 2^3570, 447 limbs): control 0.0318984;
+  first 0.00739631; second x4 **0.0279422**, x8
+  0.00286772, increment +0.0205386 — relative bar
+  met (margin 0.00331), usable missed. e3 (DELTA
+  2^22, modulus 2^3740, 468 limbs): control
+  0.0122825; first 0.00262328; second x4
+  **0.0123005**, x8 0.000914425, increment
+  +0.00967812 — relative bar met (margin 0.01895),
+  usable missed by 0.00230; its x8 survives the
+  relative bar (ratio 0.23), the first x8 survival
+  through a second bootstrap. e4 (DELTA 2^21 plus
+  larger modulus 2^4200, 526 limbs): control
+  0.0260735; first 0.00951253; second x4
+  **0.0328243**, x8 0.00488472, increment
+  +0.0233107 — fails the relative bar by 0.00157.
+  Findings: no second bootstrap meets the 0.01
+  usable bar (closest is e3 at 0.0123); the larger
+  modulus is a closed lever (+53% on the second
+  bootstrap at DELTA 2^20, +17% at DELTA 2^21,
+  through more key-switch limbs, not exhaustion);
+  the 1/DELTA model over-promises (predicted e2/e3
+  controls 0.0178/0.00889, landed 0.0319/0.0123).
+  Next lever: DELTA 2^23 (modulus 2^3910, q_in
+  2^25), increment predicted ~+0.005, total
+  ~0.006 — a test, not a guarantee. Results
+  shipped as `ckks_second_bootstrap_modulus_staged.json`
+  (12 bootstraps, 496.1 s staged); the demo loads
+  it and runs in 0.06 s.
+- **`sidh_richelot_composed.py`** — Composed
+  8-step Richelot map checked against [2^8] on
+  Kummer coordinates (Round 161, F1): the Round
+  160 open item, closed. Verdict **YES** — in the
+  well-typed round-trip sense (the forward map
+  cannot literally equal [2^8]: different
+  codomains). For every partial length j = 1..8,
+  both round trips pass on fresh general divisors:
+  15/15 per direction at j = 1..7, 30/30 per
+  direction at j = 8, zero surface failures, zero
+  skipped trials. The staging rebuild (173.2 s)
+  mirrors the Round 160 demo exactly (same setup,
+  same bracket-dual chain search, 47 nodes, same
+  winners at every step). A negative control
+  (swapping the first two quadratic forms of
+  staged Q_fwd_3) makes j <= 3 pass 15/15 and
+  j >= 4 fail 0/15, so a real failure would
+  localise to the exact step. Two corrections to
+  the Round 160 open item: the degree is not 16
+  (forward composition degree 256, round trip
+  65536 — the same as [2^8] by iterated quartic
+  duplication); all maps are evaluated pointwise,
+  nothing expanded symbolically. Results shipped
+  as `sidh_richelot_composed_staged.json` (9
+  curves, 8 steps); the demo loads it and runs in
+  1.2 s.
+- **`sidh_richelot_endpoint.py`** — Endpoint
+  product decomposition and the endpoint-to-generator
+  step re-run on the bracket-dual endpoint (Round
+  161, F1): the other Round 160 open item, closed.
+  Verdict **YES**. The chain reproduces Round 160
+  exactly (8 partitions, 47 search nodes, split
+  endpoint [44786, 45629, 6681, 452, 26574,
+  22331]). Chain inversion obtained (bracket
+  involution holds 8/8, initial gluing roots
+  recovered as a set). Product decomposition
+  obtained: 10 splits, all nonsingular, and no
+  factor is a SIDH curve (no factor j matches
+  j(E0), j(EA) or j(EB); no factor Fp point count
+  equals #E0(Fp) = 62208). 2-torsion survival: 0
+  of 15 pair-sums survive the full chain. The
+  endpoint-to-generator step is reached: subgroup
+  resolution finds exactly one match (2-part
+  128*(PA+QA): 1); the generator has order 256,
+  recombines, and the recovered secret (1, 127)
+  reproduces the public j, the torsion images and
+  the shared j (4241, 18468). Scalar c = 173, i.e.
+  the recovered secret is 173*(37, 91) mod 256, as
+  in Round 155. Honest scope note, stated in the
+  module: the subgroup resolution is
+  endpoint-independent in the toy model (it works
+  only from the initial torsion data recovered by
+  the inversion), so its numbers reproduce Round
+  155 by construction once inversion succeeds; the
+  endpoint-dependent findings are the inversion,
+  the decomposition, and the 2-torsion survival.
+  Exact scalars remain recovered only up to the
+  odd scalar c = 173. The demo runs live in
+  5.5-7.8 s; no staged JSON is needed.
+- **`csidh_seasign_larger_challenge.py`** — SeaSign
+  at a 5^14 challenge space on a fresh 62-bit prime
+  chosen with the Round 160 class number in mind
+  (Round 161, F1): fresh prime p =
+  2982653664078908819 (62 bits), p+1 = 4*3*5*7*11*
+  13*17*19*23*29*37*41*47*53*61 (3233x the Round
+  159 prime), found after 2 candidate pairs;
+  primality by thirteen-base Miller-Rabin 2-41
+  (carries the claim; the seven-base set also
+  passes but its deterministic bound is far below
+  this prime); p = 3 mod 8. Class-number criterion
+  (explicit, estimate-based): estimated acting-group
+  order h = sqrt(p)/pi = 549,732,662; challenge
+  space / estimate = 11.1x; response box 35^14 /
+  estimate = 7.5 x 10^12. Challenge space 5^14 =
+  6,103,515,625 (~32.51 bits), 25x Rounds 159/160,
+  625x Round 158. At R = 21, A = 17: expected
+  acceptance 0.0560 (~17.9 trials per signature);
+  **measured 0.049 over 919 trials / 45
+  signatures** (15 per secret). Verify **45/45**
+  staged, 2/2 live, 2/2 staged re-verified live;
+  key exchange shared j = 2171295847877283613.
+  Leak TV before 0.6423 -> synthetic after
+  **0.0104** (5000 accepted signatures per secret;
+  real-signature TV 0.2429 is noise-dominated at
+  n = 210, as in earlier rounds). Tamper tests 4/4
+  rejected. The exact class number and the fourteen
+  prime-ideal orders at the new prime are NOT
+  computed (enumeration would take hours; disclosed
+  as the explicit follow-up, not a claim). Staged
+  artifacts ship as
+  `csidh_seasign_larger_challenge_prime_search.json`,
+  `csidh_seasign_larger_challenge_stage1_kex.json`,
+  `csidh_seasign_larger_challenge_stage2_before.json`,
+  `csidh_seasign_larger_challenge_stage3_signatures.json`,
+  `csidh_seasign_larger_challenge_stage4_after_synth.json`,
+  and
+  `csidh_seasign_larger_challenge_stage5_tamper.json`;
+  the demo loads them and runs in 8.8 s (staged
+  stage-3 run 395.8 s).
 
 ## Round 28 audit log — number-consistency check
 

@@ -1,0 +1,56 @@
+{
+  "stage": "stage0_prime_search",
+  "command": "stage0_prime_search.py prime_search.json",
+  "seed": null,
+  "input_size": "210 candidate pairs from 21 primes",
+  "start_time": "2026-12-15 15:19:38 UTC",
+  "time_box_seconds": 600,
+  "pairs_tried": 2,
+  "tried": [
+    {
+      "l1": 53,
+      "l2": 59,
+      "p": 2884861740666485579,
+      "prime": false,
+      "prime_bases7": false,
+      "prime_bases13": false,
+      "p_bits": 62
+    },
+    {
+      "l1": 53,
+      "l2": 61,
+      "p": 2982653664078908819,
+      "prime": true,
+      "prime_bases7": true,
+      "prime_bases13": true,
+      "p_bits": 62
+    }
+  ],
+  "found": {
+    "l1": 53,
+    "l2": 61,
+    "p": 2982653664078908819,
+    "p_bits": 62,
+    "p_plus_1_factors": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      37,
+      41,
+      47,
+      53,
+      61
+    ],
+    "estimated_class_number": 549732662,
+    "challenge_space_vs_estimated_class_number": 11.1,
+    "response_box_vs_estimated_class_number": 7530105828729.9,
+    "class_number_criterion": "(a) p+1 = 4 x product of 14 distinct small odd primes, p = 3 mod 8; (b) smallest such prime in ascending-product order; (c) estimated acting-group order h ~= sqrt(p)/pi must satisfy (2A+1)^14 >> h and 5^14 > h; (d) primality by the thirteen-base Miller-Rabin set"
+  },
+  "elapsed_seconds": 0.0
+}

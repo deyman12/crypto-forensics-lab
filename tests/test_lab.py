@@ -4277,6 +4277,145 @@ def test_flagship_round160():
     assert rr["total_seconds"] < 1200.0
 
 
+def test_flagship_round161():
+    # Track A1: second CKKS bootstrap with a larger
+    # bootstrap modulus and/or a different DELTA.
+    # Headline is negative: no second bootstrap meets
+    # the 0.01 usable bar; closest is e3 (DELTA 2^22)
+    # at 0.01230. Larger modulus is a closed lever
+    # (worse at both DELTA 2^20 and 2^21).
+    from platforms.signature_forensics.ckks_second_bootstrap_modulus import (
+        ckks_second_bootstrap_modulus_demo)
+    ck = ckks_second_bootstrap_modulus_demo()
+    assert ck["seed"] == 151
+    att = ck["attempts"]
+    assert abs(att["e1_larger_modulus"]["x4_error_after_second_bootstrap"]
+               - 0.06751778174548417) < 1e-9
+    assert abs(att["e2_delta21"]["x4_error_after_second_bootstrap"]
+               - 0.027942186506167112) < 1e-9
+    assert abs(att["e3_delta22"]["x4_error_after_second_bootstrap"]
+               - 0.012300517959650788) < 1e-9
+    assert abs(att["e4_delta21_larger_modulus"]["x4_error_after_second_bootstrap"]
+               - 0.03282426276166319) < 1e-9
+    assert abs(att["e3_delta22"]["x8_error_after_second_bootstrap"]
+               - 0.0009144253153442904) < 1e-9
+    assert abs(att["e1_larger_modulus"]["second_bootstrap_added_error"]
+               - 0.042741175448135535) < 1e-9
+    assert abs(att["e2_delta21"]["second_bootstrap_added_error"]
+               - 0.020538636842846725) < 1e-9
+    assert abs(att["e3_delta22"]["second_bootstrap_added_error"]
+               - 0.009678118297346008) < 1e-9
+    assert abs(att["e4_delta21_larger_modulus"]["second_bootstrap_added_error"]
+               - 0.02331066351873042) < 1e-9
+    # No second-bootstrap attempt is usable; e2 and e3
+    # survive only the relative bar. The usable entries
+    # are the three first bootstraps after fresh scaling.
+    assert not any("second_bootstrap" in k
+                   for k in ck["usable_attempts"])
+    assert sorted(ck["usable_attempts"]) == sorted([
+        "e2_delta21_first_bootstrap_scaled_back",
+        "e3_delta22_first_bootstrap_scaled_back",
+        "e4_delta21_larger_modulus_first_bootstrap_scaled_back"])
+    assert sorted(ck["surviving_attempts"]) == sorted([
+        "e1_larger_modulus_first_bootstrap_scaled_back",
+        "e2_delta21_second_bootstrap_x4",
+        "e2_delta21_first_bootstrap_scaled_back",
+        "e3_delta22_second_bootstrap_x4",
+        "e3_delta22_second_bootstrap_x8",
+        "e3_delta22_first_bootstrap_scaled_back",
+        "e4_delta21_larger_modulus_first_bootstrap_scaled_back"])
+    assert ck["total_seconds"] < 120.0
+    # Track B1: composed 8-step Richelot map checked
+    # against [2^8] on Kummer coordinates, in the
+    # well-typed round-trip sense (the forward map
+    # cannot literally equal [2^8]: different codomains).
+    from platforms.signature_forensics.sidh_richelot_composed import (
+        sidh_richelot_composed_demo)
+    rc = sidh_richelot_composed_demo()
+    assert rc["composed_equals_dup_power"] is True
+    assert rc["staged_checks"] == {
+        "chain_matches_round160": True,
+        "step0_winner_matches": True,
+        "endpoint_matches_round160": True}
+    assert rc["composed_check"]["all_ok"] is True
+    assert rc["composed_check"]["n_partial"] == 15
+    assert rc["composed_check"]["n_full"] == 30
+    for entry in rc["composed_check"]["results"]:
+        assert entry["passed"] == entry["trials"]
+        assert entry["surface_bad_trials"] == 0
+        assert entry["skipped_zero_image"] == 0
+        assert entry["first_failure"] is None
+    assert rc["degrees"] == {
+        "forward_composition": 256,
+        "round_trip": 65536,
+        "dup_power_2_8_by_quartic_iteration": 65536}
+    assert rc["chain_differs_from_cross_count"] == 7
+    assert rc["verdict"].startswith("YES")
+    assert rc["total_seconds"] < 120.0
+    # Track B2: endpoint product decomposition and the
+    # endpoint-to-generator step re-run on the
+    # bracket-dual endpoint (Round 155's method).
+    from platforms.signature_forensics.sidh_richelot_endpoint import (
+        sidh_richelot_endpoint_demo)
+    ep = sidh_richelot_endpoint_demo()
+    assert ep["verdict"].startswith("YES")
+    assert ep["chain_reproduces_round_160"] is True
+    assert ep["chain_search_nodes"] == 47
+    assert ep["endpoint_matches_round_160"] is True
+    assert ep["endpoint_split"] is True
+    assert ep["endpoint_fp_roots"] == [44786, 45629, 6681, 452, 26574, 22331]
+    assert ep["bracket_involution_all_ok"] is True
+    assert ep["inversion_ok"] is True
+    assert ep["product_decomposition_obtained"] is True
+    assert ep["endpoint_product_splits"] == 10
+    assert ep["endpoint_product_all_nonsingular"] is True
+    assert ep["endpoint_product_contains_sidh_curve"] is False
+    assert ep["two_torsion_divisors_surviving"] == 0
+    assert ep["generator_step_reached"] is True
+    assert ep["endpoint_generator_order"] == 256
+    assert ep["endpoint_generator_order_ok"] is True
+    assert ep["endpoint_generator_recombines"] is True
+    assert ep["endpoint_generator_scalar_c"] == 173
+    assert ep["endpoint_generator_two_part"] == "128*(PA+QA)"
+    assert (ep["recovered_m"], ep["recovered_n"]) == (1, 127)
+    assert ep["recovered_public_j_match"] is True
+    assert ep["recovered_shared_j_match"] is True
+    assert ep["recovered_torsion_images_match"] is True
+    assert ep["recovered_secret_is_scalar_multiple"] is True
+    assert ep["total_seconds"] < 600.0
+    # Track B3: SeaSign at a 5^14 challenge space, fresh
+    # prime chosen with the Round 160 class number in
+    # mind, R = 21.
+    from platforms.signature_forensics.csidh_seasign_larger_challenge import (
+        csidh_seasign_larger_challenge_demo)
+    lc = csidh_seasign_larger_challenge_demo()
+    assert lc["prime"] == 2982653664078908819
+    assert lc["prime_bits"] == 62
+    assert lc["challenge_space"] == 6103515625
+    assert lc["challenge_positions"] == 14
+    assert lc["primes"] == [3, 5, 7, 11, 13, 17, 19, 23, 29, 37,
+                            41, 47, 53, 61]
+    assert lc["randomness_bound"] == 21
+    assert lc["acceptance_bound"] == 17
+    assert abs(lc["expected_acceptance_rate"] - 0.056) < 1e-9
+    assert abs(lc["acceptance_rate"] - 0.049) < 1e-9
+    assert lc["total_signatures"] == 45
+    assert lc["total_trials"] == 919
+    assert lc["verify_ok"] == 45
+    assert lc["verify_all_ok"] is True
+    assert lc["before_total_variation_minus2_vs_plus2"] > 0.4
+    assert (lc["after_total_variation_minus2_vs_plus2_synthetic"]
+            < 0.05)
+    assert lc["tamper_rejected"] is True
+    assert lc["class_number"] is None
+    assert lc["class_number_estimate"] == 549732662
+    assert (lc["class_number_criterion"]
+            ["challenge_space_vs_estimated_class_number"] == 11.1)
+    assert lc["primality_bases_extended"] == [
+        2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41]
+    assert lc["total_seconds"] < 1200.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4444,4 +4583,5 @@ if __name__ == "__main__":
     test_flagship_round158()
     test_flagship_round159()
     test_flagship_round160()
+    test_flagship_round161()
     print("all lab tests passed")

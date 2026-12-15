@@ -1,0 +1,125 @@
+{
+  "stage": "stage2_before",
+  "command": "stage2_before.py",
+  "seed": {
+    "synthetic": 1612,
+    "real": 1613
+  },
+  "input_size": "20000 synthetic samples per secret, 3 real baseline signatures per secret",
+  "start_time": "2026-12-15 15:19:38 UTC",
+  "n_before": 20000,
+  "before_response_stats": {
+    "all_minus2": {
+      "n": 280000,
+      "mean": 2.0059,
+      "min": -2,
+      "max": 6,
+      "hist_min_count": 0,
+      "hist_max_count": 55848,
+      "chi2_vs_uniform": 215163.74,
+      "p_lo": 0.0,
+      "p_hi": 0.0397,
+      "expected_mean": 2.0
+    },
+    "all_plus2": {
+      "n": 280000,
+      "mean": -2.0029,
+      "min": -6,
+      "max": 2,
+      "hist_min_count": 0,
+      "hist_max_count": 55889,
+      "chi2_vs_uniform": 215530.42,
+      "p_lo": 0.0406,
+      "p_hi": 0.0,
+      "expected_mean": -2.0
+    },
+    "mixed": {
+      "n": 280000,
+      "mean": -0.1466,
+      "min": -6,
+      "max": 6,
+      "hist_min_count": 1540,
+      "hist_max_count": 41467,
+      "chi2_vs_uniform": 123603.25,
+      "p_lo": 0.0112,
+      "p_hi": 0.0055,
+      "expected_mean": -0.14285714285714285
+    }
+  },
+  "before_counts": {
+    "all_minus2": {
+      "-6": 0,
+      "-5": 0,
+      "-4": 0,
+      "-3": 0,
+      "-2": 11080,
+      "-1": 22486,
+      "0": 33314,
+      "1": 44720,
+      "2": 55848,
+      "3": 45132,
+      "4": 33753,
+      "5": 22538,
+      "6": 11129
+    },
+    "all_plus2": {
+      "-6": 11360,
+      "-5": 22199,
+      "-4": 33529,
+      "-3": 45079,
+      "-2": 55889,
+      "-1": 44824,
+      "0": 33853,
+      "1": 22231,
+      "2": 11036,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0
+    },
+    "mixed": {
+      "-6": 3130,
+      "-5": 8043,
+      "-4": 14424,
+      "-3": 24302,
+      "-2": 34979,
+      "-1": 40099,
+      "0": 41467,
+      "1": 40124,
+      "2": 31912,
+      "3": 20840,
+      "4": 12790,
+      "5": 6350,
+      "6": 1540
+    }
+  },
+  "before_total_variation": 0.6423,
+  "before_real_signatures_per_secret": 3,
+  "before_real": {
+    "all_minus2": {
+      "n": 42,
+      "mean": 2.2619,
+      "min": -2,
+      "max": 6,
+      "predicted_min": -2,
+      "predicted_max": 6
+    },
+    "all_plus2": {
+      "n": 42,
+      "mean": -2.0476,
+      "min": -6,
+      "max": 2,
+      "predicted_min": -6,
+      "predicted_max": 2
+    },
+    "mixed": {
+      "n": 42,
+      "mean": 0.0238,
+      "min": -6,
+      "max": 5,
+      "predicted_min": -6,
+      "predicted_max": 6
+    }
+  },
+  "elapsed_seconds": 2.3
+}
