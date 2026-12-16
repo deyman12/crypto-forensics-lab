@@ -4886,6 +4886,226 @@ def test_flagship_round165():
     assert ss["total_seconds"] < 600.0
 
 
+def test_flagship_round166():
+    # All float comparisons in this test use a 1e-9 tolerance,
+    # never exact == on a computed float: Python 3.12's
+    # builtin sum() uses Neumaier summation while 3.10/3.11
+    # use naive summation, so a least-squares fit differs by
+    # ~1 ULP (2e-19) across versions. Round 164's CI failed
+    # on 3.10/3.11 over exactly this; 1e-9 covers it.
+    # Track A1: third bootstrap at DELTA 2^26 (Round 165's
+    # stated next lever). Headline is POSITIVE: the third
+    # bootstrap x4 error is 0.00095904, increment +0.000236
+    # (fell 58.7% vs the second), and it meets both bars
+    # on x4. On x8 the error is 0.00011948 against its own
+    # relative bar 0.001953125 (0.5 x 0.00390625 signal
+    # max), using only 6.1% of the bar - comfortable, not
+    # thin. (An earlier draft compared the x8 ratio 0.0306
+    # against the x^4 absolute bar 0.03125 and wrongly
+    # called x^8 thin; the ratio's bar is 0.5.)
+    from platforms.signature_forensics.ckks_third_bootstrap_delta26 import (
+        ckks_third_bootstrap_delta26_demo)
+    tb = ckks_third_bootstrap_delta26_demo()
+    assert tb["seed"] == 151
+    assert tb["delta_bits"] == 26
+    assert tb["bootstrap_modulus_limbs"] == 553
+    assert tb["reproduction_vs_round165_e8"][
+        "reproduces_round165_e8_within_tolerance"] is True
+    assert abs(tb["reproduction_vs_round165_e8"][
+        "second_bootstrap_x4_delta_vs_round165_e8"]) < 1e-9
+    _ta = tb["third_bootstrap_analysis"]
+    assert abs(_ta["third_bootstrap_x4_error"]
+               - 0.0009590419498019656) < 1e-9
+    assert abs(_ta["third_bootstrap_x8_error"]
+               - 0.00011948460124220867) < 1e-9
+    assert abs(_ta["third_bootstrap_added_error"]
+               - 0.00023599748701568326) < 1e-9
+    assert abs(_ta["second_bootstrap_added_error"]
+               - 0.0005717067549115826) < 1e-9
+    assert abs(_ta["third_increment_ratio_vs_second_increment"]
+               - 0.4127946451361791) < 1e-9
+    assert abs(_ta["carried_error_share_of_third_total"]
+               - 0.7539237078582278) < 1e-9
+    assert abs(_ta["x4_error_over_signal_max"]
+               - 0.01534467119683145) < 1e-9
+    assert abs(_ta["x8_error_over_signal_max"]
+               - 0.03058805791800542) < 1e-9
+    assert abs(_ta["x8_relative_margin_fraction_of_bar"]
+               - 0.9388238841639892) < 1e-9
+    assert _ta["meets_usable_bar_x4"] is True
+    assert _ta["meets_relative_bar_x4"] is True
+    assert _ta["meets_relative_bar_x8"] is True
+    assert "e8_third_bootstrap_x4" in tb["usable_attempts"]
+    assert tb["total_seconds"] < 600.0
+    # Track A2: EvalMod degree/range sweep and multi-seed
+    # spread at DELTA 2^26 (Round 165's stated next
+    # levers). Headline is NEGATIVE on the sweep: the
+    # standard [-16,16]/deg-141 is not beaten
+    # meaningfully - the best same-instance setting
+    # (deg-151, increment +0.00044123) sits above the
+    # low end of the multi-seed standard range
+    # (+0.00043847), and every tighter/cheaper setting
+    # is worse. One live lead: deg-161 on the bigger
+    # modulus (2^4940) is 4.1x better than the standard
+    # there, clearing the 1.8x seed spread. The
+    # multi-seed spread SETTLES Round 165's single-seed
+    # question: the 1.24x interaction term was one draw
+    # (range 0.65-1.31x across seeds), and the split
+    # itself survives on every seed.
+    from platforms.signature_forensics.ckks_second_bootstrap_evalmod_sweep import (
+        ckks_second_bootstrap_evalmod_sweep_demo)
+    sw = ckks_second_bootstrap_evalmod_sweep_demo()
+    assert sw["seed"] == 151
+    assert sw["delta_bits"] == 26
+    assert sw["reproduction_vs_round165_e8"][
+        "reproduces_round165_e8_within_tolerance"] is True
+    _sw = sw["sweep"]
+    assert abs(_sw["sweep_std"]["x4_error_after_second_bootstrap"]
+               - 0.0007231562235647124) < 1e-9
+    assert abs(_sw["sweep_std"]["second_bootstrap_added_error"]
+               - 0.0005717067549115826) < 1e-9
+    assert abs(_sw["sweep_d151"]["x4_error_after_second_bootstrap"]
+               - 0.0005926774700627357) < 1e-9
+    assert abs(_sw["sweep_d151"]["second_bootstrap_added_error"]
+               - 0.0004412280014096059) < 1e-9
+    assert abs(_sw["sweep_d101"]["x4_error_after_second_bootstrap"]
+               - 0.09120502904289207) < 1e-9
+    assert _sw["sweep_d101"]["x4_error_after_second_bootstrap"] > 0.01
+    assert abs(_sw["sweep_d121"]["x4_error_after_second_bootstrap"]
+               - 0.0010358593789601654) < 1e-9
+    assert abs(_sw["sweep_r8d71"]["x4_error_after_second_bootstrap"]
+               - 0.0009487364076200052) < 1e-9
+    assert abs(sw["big"]["big_std"]["x4_error_after_second_bootstrap"]
+               - 0.0018521513527875334) < 1e-9
+    assert abs(sw["big"]["big_std"]["second_bootstrap_added_error"]
+               - 0.0015460747412953837) < 1e-9
+    assert abs(sw["big"]["big_d161"]["x4_error_after_second_bootstrap"]
+               - 0.0006842526484910429) < 1e-9
+    assert abs(sw["big"]["big_d161"]["second_bootstrap_added_error"]
+               - 0.00037817603699889324) < 1e-9
+    assert sw["meaningful_margin_verdict"][
+        "best_same_instance_beats_standard_meaningfully"] is False
+    _ms = sw["multiseed_delta26"]
+    assert _ms["seeds"] == [151, 152, 153, 154]
+    assert abs(_ms["second_bootstrap_increment_by_seed"][151]
+               - 0.0005717067549115826) < 1e-9
+    assert abs(_ms["second_bootstrap_increment_by_seed"][152]
+               - 0.0007775877979910296) < 1e-9
+    assert abs(_ms["second_bootstrap_increment_by_seed"][153]
+               - 0.0004384717000675988) < 1e-9
+    assert abs(_ms["second_bootstrap_increment_by_seed"][154]
+               - 0.00075562242461718) < 1e-9
+    assert abs(_ms["second_bootstrap_increment_mean"]
+               - 0.0006358471693968478) < 1e-9
+    assert abs(_ms["second_bootstrap_increment_max_over_min"]
+               - 1.7734047553608354) < 1e-9
+    assert _ms["usable_bar_met_on_all_seeds"] is True
+    assert sw["interaction_term_verdict"][
+        "interaction_is_seed_noise"] is True
+    assert sw["interaction_term_verdict"]["split_survives"] is True
+    assert abs(sw["interaction_term_verdict"][
+        "multi_seed_interaction_mean"] - 1.1263936326039552) < 1e-9
+    assert sw["total_seconds"] < 600.0
+    # Track B1: Fp4 Kummer-Mumford recovery and lift
+    # tests (Round 165's open limitation). Headline is
+    # SPLIT: the a=5 chains now complete to j=3 (9/9
+    # rows match the adjunction prediction, 8 of 18
+    # divisors genuinely needed Fp4), but both Fp4
+    # tests are NEGATIVE and decisive in scope - no
+    # isogeny over Fp4 between J(C8) and any of the 10
+    # split products (0 of 10 Fp4 point counts match),
+    # and no Mobius involution over Fp4 (0 of 7200
+    # candidates).
+    from platforms.signature_forensics.sidh_richelot_fp4_lift import (
+        sidh_richelot_fp4_lift_demo)
+    fp = sidh_richelot_fp4_lift_demo()
+    assert fp["regression"]["t1"] == [-40, 40, 40, 40, 40,
+                                      -40, -40, -40, 40]
+    assert fp["regression"]["flips"] == [0, 4, 7]
+    assert sorted(set(fp["regression"]["orders"])) == [3867301504,
+                                                      3872278144]
+    assert fp["regression"]["t2"] == [78974]
+    assert fp["regression"]["nodes"] == 47
+    assert fp["regression"]["annihilation_mismatches"] == [0] * 9
+    assert fp["fp4"]["construction"] == "Fp4 = Fp2[j]/(j^2 - (1,2))"
+    assert fp["fp4"]["D"] == [1, 2]
+    assert fp["fp4"]["D_is_nonsquare"] is True
+    assert fp["fp4"]["field_axiom_mismatches_live"] == 0
+    assert fp["miller_fp4_validation"]["e2"]["mismatches"] == 0
+    assert fp["miller_fp4_validation"]["e2"]["checks"] == 256
+    assert fp["miller_fp4_validation"]["e2"]["failures"] == 0
+    for _k in ("2", "3", "4"):
+        _h = fp["miller_fp4_validation"]["higher"][_k]
+        assert _h["bilinearity_mismatches"] == 0
+        assert _h["alternation_mismatches"] == 0
+        assert _h["root_of_unity_mismatches"] == 0
+        assert _h["descent_to_e2_mismatches"] == 0
+        assert _h["cross_check_fp2_mismatches"] == 0
+    _cc = fp["chain_completion"]
+    assert _cc["rows_total"] == 9
+    assert _cc["all_match_up_to_inverse"] is True
+    assert _cc["nontrivial_rows"] == 9
+    assert _cc["recovery_failures"] == 0
+    assert _cc["divisors_needing_fp4"] == 8
+    assert _cc["divisors_recovered"] == 18
+    assert fp["chain_live_row_j2"]["measured"] == [0, 1]
+    assert fp["chain_live_row_j2"]["predicted"] == [0, 1]
+    assert fp["chain_live_row_j2"]["measured_order"] == 4
+    assert fp["chain_live_row_j2"]["needs_fp4"] is True
+    assert fp["chain_live_row_j2"]["match_up_to_inverse"] is True
+    assert fp["fp4_point_count"]["jacobian_order_fp4_c8"] == \
+        224240503704080827604529679038815666176
+    assert fp["fp4_point_count"]["distinct_split_fp4_products"] == 10
+    assert fp["fp4_point_count"]["any_split_fp4_match"] is False
+    assert fp["involutions_fp4"] == []
+    assert "no isogeny over Fp4" in fp["fp4_conclusion"]
+    assert fp["seconds"] < 600.0
+    # Track B2: SeaSign with the 11-ary challenge
+    # alphabet at the 62-bit prime, using the exact
+    # class-group data (Round 165's stated next lever).
+    # Headline is POSITIVE: 11^14 is viable -
+    # acceptance measured 0.0532 vs 0.0602 expected,
+    # 45/45 verify, leak TV 0.3662 -> 0.0157
+    # synthetic, tamper 4/4.
+    from platforms.signature_forensics.csidh_seasign_62bit_11alphabet import (
+        csidh_seasign_62bit_11alphabet_demo)
+    ss = csidh_seasign_62bit_11alphabet_demo()
+    assert ss["prime"] == 2982653664078908819
+    assert ss["challenge_base"] == 11
+    assert ss["challenge_positions"] == 14
+    assert ss["challenge_space"] == 379749833583241
+    assert ss["randomness_bound"] == 38
+    assert ss["acceptance_bound"] == 31
+    assert ss["secret_bound"] == 2
+    assert abs(ss["challenge_space_growth_vs_round_165"] - 16.6) < 1e-9
+    assert abs(ss["challenge_space_growth_vs_round_161"]
+               - 62218.2) < 1e-9
+    assert abs(ss["expected_acceptance_rate"] - 0.0602) < 1e-9
+    assert abs(ss["acceptance_rate"] - 0.0532) < 1e-9
+    assert ss["total_signatures"] == 45
+    assert ss["total_trials"] == 846
+    assert ss["verify_ok"] == 45
+    assert ss["live_verify_ok"] == 2
+    assert ss["key_exchange_shared_j"] == 2171295847877283613
+    assert ss["key_exchange_match"] is True
+    assert abs(ss["before_total_variation_minus2_vs_plus2"]
+               - 0.3662) < 1e-9
+    assert abs(ss["after_total_variation_minus2_vs_plus2_synthetic"]
+               - 0.0157) < 1e-9
+    assert abs(ss["after_total_variation_minus2_vs_plus2"]
+               - 0.2286) < 1e-9
+    assert ss["tamper_rejected"] is True
+    assert ss["tamper_message_rejected"] is True
+    assert ss["tamper_response_rejected"] is True
+    assert ss["tamper_challenge_rejected"] is True
+    assert ss["tamper_pubkey_rejected"] is True
+    assert ss["class_number"]["acting_group_order_floor"] == 3614993613
+    assert ss["class_number"]["max_order"] == 1204997871
+    assert ss["prime_ideal_orders"]["floor"]["47"] == 36515087
+    assert ss["prime_ideal_orders"]["full_order_count_floor"] == 9
+    assert ss["total_seconds"] < 600.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -5058,4 +5278,5 @@ if __name__ == "__main__":
     test_flagship_round163()
     test_flagship_round164()
     test_flagship_round165()
+    test_flagship_round166()
     print("all lab tests passed")

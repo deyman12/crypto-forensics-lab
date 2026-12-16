@@ -4298,3 +4298,158 @@ prime-ideal order 36,515,087. Results shipped as
 six per-stage JSONs (prime_search, stage1_kex
 through stage5_tamper); the demo loads them and
 runs in 8.6 s.
+
+## Round 166 — Third CKKS bootstrap at DELTA 2^26, EvalMod sweep and multi-seed spread, Fp4 Kummer-Mumford recovery and lift tests, SeaSign at the 62-bit prime with the 11-ary challenge alphabet
+
+**Third CKKS bootstrap at DELTA 2^26** (F1,
+`ckks_third_bootstrap_delta26.py`): the Round 165
+next lever, tested end to end. Seed 151, x =
+[0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+standard EvalMod [-16, 16]/deg-141, DELTA 2^26
+(modulus 2^4420, 553 limbs, q_in 2^28). The
+Round 165 e8 config reproduces exactly on all
+six numbers (every delta 0.0 within the 1e-9
+tolerance), so the machinery did not drift.
+Third bootstrap x4 **0.000959042**, x8
+0.000119485, increment **+0.000235997** —
+MEETS the 0.01 usable bar (margin 0.00904) and
+the relative bar on x4; on x8 the error
+0.000119485 sits against its own relative bar
+0.001953125 (0.5 x 0.00390625 signal max),
+using only 6.1% of the bar (margin 0.001834,
+93.9% left) — comfortable, not thin. The third
+increment FELL 58.7% vs the second (+0.000572
+-> +0.000236, ratio 0.413) even though the
+carried error into bootstrap 3 (0.00072304) was
+~4.8x the carried error into bootstrap 2
+(0.00015145); carried error is now 75.4% of the
+third total. The third increment is 51.1% of
+bootstrap-2's own fresh noise (0.000461).
+Caveat: one seed (151) — the multi-seed spread
+must settle the third increment before a fourth
+bootstrap is trusted. Correction: an earlier
+draft compared the x8 ratio 0.0306 against the
+x^4 absolute bar 0.03125 and wrongly called x^8
+thin; the ratio's bar is 0.5. Results shipped
+as `ckks_third_bootstrap_delta26_staged.json`
+(4 bootstraps precomputed once, 391.5 s); the
+demo loads it and runs in 0.2 s.
+
+**EvalMod degree/range sweep and multi-seed
+spread at DELTA 2^26** (F1,
+`ckks_second_bootstrap_evalmod_sweep.py`): 8
+sweep settings plus a bigger modulus plus seeds
+151-154, 26 bootstraps precomputed. Sweep (seed
+151, same instance, pre-b2 error 0.000151449):
+standard [-16, 16]/141: 0.000723156
+(+0.000571707); deg-101: 0.091205 (+0.091054,
+catastrophic, fit error 4.7e18, the only setting
+failing the 0.01 bar); deg-121: 0.00103586
+(+0.00088441); deg-131: 0.00105247
+(+0.00090102); deg-151: 0.000592677
+(+0.000441228, best same-instance, 18% below
+the standard total); [-8, 8]/71: 0.000948736
+(+0.00079729); [-8, 8]/81: 0.00110806
+(+0.00095661); [-12, 12]/111: 0.000988923
+(+0.00083747). Verdict: the standard is NOT
+beaten meaningfully — the best same-instance
+increment (+0.00044123) sits above the low end
+of the multi-seed standard increment range
+(+0.00043847), and every tighter/cheaper
+setting is worse; plaintext fit error does not
+predict encrypted error. Bigger modulus
+(2^4940): standard 0.00185215 (+0.00154607,
+2.56x worse than sweep_std); deg-161:
+**0.000684253 (+0.00037818, 4.1x better than
+big_std on the increment)**, clearing the 1.8x
+seed spread — the live lead (leading
+hypothesis: late-stage limb-count noise).
+Multi-seed (seeds 151-154, standard EvalMod):
+increments +0.00057171, +0.00077759,
++0.00043847, +0.00075562 (range 1.8x, mean
++0.00063585); totals all meet the 0.01 bar;
+chained-over-fresh interaction 1.24x, 1.31x,
+0.65x, 1.30x (mean 1.13x) — Round 165's 1.24x
+interaction term was one draw, no systematic
+~24% interaction; the split survives on every
+seed (own noise beats carried error
+3.05-4.43x). Skipped by design: [-24, 24]
+(floor degree 201) and degree 181. Results
+shipped as
+`ckks_second_bootstrap_evalmod_sweep_staged.json`
+(26 bootstraps, staged ~2900 s across two
+processes after a VM restart); the demo loads
+it and runs in 0.1 s.
+
+**Fp4 Kummer-Mumford recovery and lift tests**
+(F1, `sidh_richelot_fp4_lift.py`): the Round
+165 open limitation, tested end to end. Fp4 =
+Fp2[j]/(j^2 - (1,2)), D = (1,2) verified a
+non-square in Fp2 (norm 5, Legendre -1).
+Regression vs Round 165: no drift (t1, flips,
+orders, t2, 47 nodes, annihilation 0/36). Fp4
+Miller validated against the verified Fp2
+Miller: e2 0/256 mismatches, higher m = 4, 8,
+16 all 0 mismatches, m = 32 cross-check 0
+mismatches. Chain completion (a = 5, 3 samples,
+j = 1, 2, 3): **9/9 rows match** the adjunction
+prediction e(Phi_j(P), Phi_j(Q)) = e(P, [2^j]Q)
+up to inverse, all 9 non-trivial (measured
+orders 8 -> 4 -> 2), 0 recovery failures; 8 of
+18 recovered divisors genuinely needed Fp4
+(44%, matching Round 165's ~50% failure rate).
+Fp4 point-count test: #J(C8)(Fp4) =
+224,240,503,704,080,827,604,529,679,038,815,666,176,
+cross-checked by the twist product; all 10
+split products distinct, **0 match** — no
+isogeny over Fp4 between J(C8) and any split
+product (decisive for those products). Mobius
+involution search over Fp4: 10 splits x 720
+permutations = 7,200 candidates, **0 found**
+(exhaustive; the endpoint roots are Fp-rational,
+so Fp4 adds no new candidates). Results shipped
+as `sidh_richelot_fp4_lift_staged.json`; the
+demo loads it plus the Round 165 / twist /
+composed staged JSONs and runs in 7.8 s.
+
+**SeaSign with the 11-ary challenge alphabet**
+(F1, `csidh_seasign_62bit_11alphabet.py`): the
+Round 165 next lever, tested end to end. Prime
+p = 2982653664078908819 reused, exact class
+data from Round 163 (acting group 3,614,993,613
+cyclic, max order 1,204,997,871, conductor
+ratio 3x). Challenge space 11^14 =
+379,749,833,583,241 (~48.43 bits), digits in
+{-5..5}, (R, A) = (38, 31), R - A = 7, so the
+accepted response stays exactly uniform over
+[-31, 31]^14. Challenge-space growth: 16.6x vs
+Round 165, 559.9x vs Round 164, 62,218.2x vs
+Round 161; exceeds true h_floor by 105,048.5x.
+Measured: expected acceptance 0.0602 (~16.6
+trials/sig); **measured 0.0532 over 45
+signatures / 846 trials** (18.8 trials/sig,
+0.85 sd below expected); **45/45 verify**
+staged, 2/2 live, 2/2 staged re-verified live;
+key exchange shared j = 2171295847877283613
+(identical to Rounds 164/165); leak TV before
+**0.3662** -> synthetic after **0.0157** (real
+0.2286 = sampling noise at n=210); tamper 4/4
+rejected. Ideal orders re-derived live:
+minimum [l_47] = 36,515,087 = h_floor/99; nine
+ideals have full order h_floor, so the fourteen
+ideals generate the class group. Corrections
+found during demo testing: the tv_before > 0.4
+assert inherited from Rounds 164/165 would have
+failed at 11-ary (the two extreme-secret
+supports overlap on [-5, 5], so the theoretical
+TV is 0.3636, not Round 165's 0.4454) — bound
+lowered to 0.3; a staged signatures
+message-label bug caught by the demo (first
+stage-3 run signed under the wrong label,
+acceptance 0.0755, discarded) — fixed and
+re-run. Next lever: 13-ary at (R, A) = (44, 36),
+expected acceptance ~0.0624. Results shipped
+as `csidh_seasign_62bit_11alphabet_staged.json`
+plus six per-stage JSONs (prime_search,
+stage1_kex through stage5_tamper); the demo
+loads them and runs in 5.7 s.

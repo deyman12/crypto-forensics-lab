@@ -1,0 +1,143 @@
+{
+  "stage": "stage2_before",
+  "command": "stage2_before.py",
+  "seed": {
+    "synthetic": 1662,
+    "real": 1663
+  },
+  "input_size": "20000 synthetic samples per secret, 3 real baseline signatures per secret",
+  "start_time": "2026-12-16 19:34:49 UTC",
+  "n_before": 20000,
+  "before_response_stats": {
+    "all_minus2": {
+      "n": 280000,
+      "mean": 2.0101,
+      "min": -5,
+      "max": 9,
+      "hist_min_count": 0,
+      "hist_max_count": 25792,
+      "chi2_vs_uniform": 133026.06,
+      "p_lo": 0.0,
+      "p_hi": 0.0186,
+      "expected_mean": 2.0
+    },
+    "all_plus2": {
+      "n": 280000,
+      "mean": -1.9959,
+      "min": -9,
+      "max": 5,
+      "hist_min_count": 0,
+      "hist_max_count": 25645,
+      "chi2_vs_uniform": 133664.82,
+      "p_lo": 0.0184,
+      "p_hi": 0.0,
+      "expected_mean": -2.0
+    },
+    "mixed": {
+      "n": 280000,
+      "mean": -0.141,
+      "min": -9,
+      "max": 9,
+      "hist_min_count": 730,
+      "hist_max_count": 25609,
+      "chi2_vs_uniform": 102345.46,
+      "p_lo": 0.0053,
+      "p_hi": 0.0026,
+      "expected_mean": -0.14285714285714285
+    }
+  },
+  "before_counts": {
+    "all_minus2": {
+      "-9": 0,
+      "-8": 0,
+      "-7": 0,
+      "-6": 0,
+      "-5": 5161,
+      "-4": 10249,
+      "-3": 15125,
+      "-2": 20233,
+      "-1": 25264,
+      "0": 25289,
+      "1": 25204,
+      "2": 25696,
+      "3": 25583,
+      "4": 25792,
+      "5": 25596,
+      "6": 20098,
+      "7": 15237,
+      "8": 10274,
+      "9": 5199
+    },
+    "all_plus2": {
+      "-9": 5139,
+      "-8": 10090,
+      "-7": 15198,
+      "-6": 20334,
+      "-5": 25435,
+      "-4": 25272,
+      "-3": 25476,
+      "-2": 25608,
+      "-1": 25469,
+      "0": 25645,
+      "1": 25387,
+      "2": 20480,
+      "3": 15340,
+      "4": 10117,
+      "5": 5010,
+      "6": 0,
+      "7": 0,
+      "8": 0,
+      "9": 0
+    },
+    "mixed": {
+      "-9": 1498,
+      "-8": 3572,
+      "-7": 6574,
+      "-6": 10980,
+      "-5": 15840,
+      "-4": 19825,
+      "-3": 22497,
+      "-2": 24515,
+      "-1": 25328,
+      "0": 25609,
+      "1": 25530,
+      "2": 23936,
+      "3": 21886,
+      "4": 18955,
+      "5": 14610,
+      "6": 9360,
+      "7": 5877,
+      "8": 2878,
+      "9": 730
+    }
+  },
+  "before_total_variation": 0.3662,
+  "before_real_signatures_per_secret": 3,
+  "before_real": {
+    "all_minus2": {
+      "n": 42,
+      "mean": 2.5238,
+      "min": -4,
+      "max": 9,
+      "predicted_min": -5,
+      "predicted_max": 9
+    },
+    "all_plus2": {
+      "n": 42,
+      "mean": -1.5,
+      "min": -7,
+      "max": 5,
+      "predicted_min": -9,
+      "predicted_max": 5
+    },
+    "mixed": {
+      "n": 42,
+      "mean": -0.1905,
+      "min": -7,
+      "max": 5,
+      "predicted_min": -9,
+      "predicted_max": 9
+    }
+  },
+  "elapsed_seconds": 10.6
+}
