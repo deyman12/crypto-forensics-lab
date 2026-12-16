@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 07 — Kangaroo Benchmark
+title: Experiment 07, Kangaroo Benchmark
 ---
 
-# Experiment 07 — Kangaroo Benchmark
+# Experiment 07, Kangaroo Benchmark
 
 ## Purpose
 

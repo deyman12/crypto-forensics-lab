@@ -10,7 +10,7 @@ third-party wallets.
 
 Do not open a public issue with keys, seeds, or a working target
 list. Contact the affected wallet's vendor or the owner directly,
-give them time to move funds, and follow coordinated disclosure —
+give them time to move funds, and follow coordinated disclosure,
 the Randstorm disclosure (22 months of private notification before
 publication) is the model this project cites.
 

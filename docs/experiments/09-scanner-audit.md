@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Experiment 09 — Scanner Audit
+title: Experiment 09, Scanner Audit
 ---
 
-# Experiment 09 — Scanner Audit
+# Experiment 09, Scanner Audit
 
 ## Purpose
 
 An auditor's discipline, encoded: given an address's
-signatures, decide what is *provable*. Three cases — true nonce
+signatures, decide what is *provable*. Three cases, true nonce
 reuse, high-S signatures only, and a clean signer.
 
 ## How it works
@@ -28,7 +28,7 @@ python3 main.py run 09
 
 | Case | Content | Verdict |
 |---|---|---|
-| A | nonce reuse | **CRITICAL** — key recovered and verified |
+| A | nonce reuse | **CRITICAL**, key recovered and verified |
 | B | 3 forced high-S signatures | INFO only |
 | C | clean signatures | OK |
 

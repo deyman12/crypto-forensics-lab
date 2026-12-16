@@ -10,7 +10,7 @@ the bound it settled on.
 Measured behaviour, both directions instructive: rungs
 *below* the true bound always fail (the lattice assumption
 is simply false there), and recovery settles on the first
-rung *above* the truth — at 9 signatures with a true bound
+rung *above* the truth, at 9 signatures with a true bound
 of 2^200, the ladder settles at 2^208 in ~15 s. A coarser
 32-bit ladder failed outright on the same instances: the
 overshoot rung (2^224) weakened the geometry past what 7

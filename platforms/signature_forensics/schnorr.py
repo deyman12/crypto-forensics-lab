@@ -4,7 +4,7 @@ scheme).
 Everything else in this platform is ECDSA. Schnorr
 signatures (BIP340 in Bitcoin) fail differently in one way
 and identically in another: nonce reuse is just as fatal,
-but the algebra is linear — s1 - s2 = (e1 - e2) * d, so the
+but the algebra is linear, s1 - s2 = (e1 - e2) * d, so the
 key falls out of one modular inverse, no lattice required.
 
 This is a lab variant of BIP340: the challenge is

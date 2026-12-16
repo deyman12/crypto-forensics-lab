@@ -12,7 +12,7 @@ test vectors (both match byte-exactly). Per-call speedups
 are real but modest (BIP84 93 ms -> 49 ms, BIP86 156 ms ->
 29 ms on first call); in bulk search the seed cache and
 prefix sharing matter more than the per-call delta, and
-even those are bounded by per-leaf point multiplication —
+even those are bounded by per-leaf point multiplication,
 see multipath2.py for the measured bottom line.
 """
 import hashlib
@@ -130,7 +130,7 @@ def derive_all_leaves_batched(words):
 def derive_all_leaves(words):
     """All 24 search leaves for one phrase, sharing derivation
     prefixes: per (purpose, account) the hardened chain is
-    derived once, per change node once — the point
+    derived once, per change node once, the point
     multiplications that dominate pure-Python BIP32 are paid
     per node, not per leaf. Returns {(format, a, c, i): addr}.
     """

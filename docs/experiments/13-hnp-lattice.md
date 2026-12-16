@@ -1,15 +1,15 @@
 ---
 layout: default
-title: Experiment 13 — HNP Lattice
+title: Experiment 13, HNP Lattice
 ---
 
-# Experiment 13 — HNP Lattice
+# Experiment 13, HNP Lattice
 
 ## Purpose
 
 The Hidden Number Problem: if every ECDSA nonce is merely
 *small* (or otherwise biased), no single signature leaks
-anything — but six of them together leak everything, via
+anything, but six of them together leak everything, via
 lattice reduction.
 
 ## How it works
@@ -17,7 +17,7 @@ lattice reduction.
 With k_i = t_i·d + u_i (mod n), the nonces form an
 approximately-orthogonal lattice problem. The lab builds the
 standard embedding lattice and reduces it with a from-scratch
-exact LLL (Fractions; naive full Gram–Schmidt recomputation —
+exact LLL (Fractions; naive full Gram–Schmidt recomputation,
 kept deliberately, see Limits). Extraction verifies candidate
 keys against all signatures and rejects near-miss rows.
 

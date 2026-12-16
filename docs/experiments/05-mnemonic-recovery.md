@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 05 — Own-Mnemonic Recovery (+ 05b Two-Word Timing)
+title: Experiment 05, Own-Mnemonic Recovery (+ 05b Two-Word Timing)
 ---
 
-# Experiment 05 — Own-Mnemonic Recovery (+ 05b Two-Word Timing)
+# Experiment 05, Own-Mnemonic Recovery (+ 05b Two-Word Timing)
 
 ## Purpose
 
@@ -33,9 +33,9 @@ python3 main.py run 05b -- --full  # complete Stage B (long)
 | Case | Candidates | Checksum survivors | Result |
 |---|---|---|---|
 | 1 missing word | 2,048 | 114 | found after 110 derivations, ~3.5 s |
-| 2 missing words — Stage A | 4,194,304 pairs | 261,955 | 10.6 s (reference) / 3.9 s (fast, Flagship 4) |
-| 2 missing words — Stage B | 261,955 derivations | — | **executed in full: pair found at survivor #244,427 in 1,768.3 s (~29.5 min) parallel** (~40 ms each reference; ~10 ms fast) |
-| 3 missing words | 8.6×10^9 | ~5.4×10^8 | impractical — see Flagship 4's framework |
+| 2 missing words, Stage A | 4,194,304 pairs | 261,955 | 10.6 s (reference) / 3.9 s (fast, Flagship 4) |
+| 2 missing words, Stage B | 261,955 derivations | - | **executed in full: pair found at survivor #244,427 in 1,768.3 s (~29.5 min) parallel** (~40 ms each reference; ~10 ms fast) |
+| 3 missing words | 8.6×10^9 | ~5.4×10^8 | impractical, see Flagship 4's framework |
 
 ## What it proves
 
@@ -46,7 +46,7 @@ completion); three are a different profession.
 
 ## Limits
 
-Owner's own wallet only — that is the scope and the point.
+Owner's own wallet only, that is the scope and the point.
 PBKDF2 makes every Stage B candidate pay full price; there is
 no shortcut around the seed derivation.
 

@@ -1,4 +1,4 @@
-"""Kangaroo with the negation map — a measured failure, kept.
+"""Kangaroo with the negation map, a measured failure, kept.
 
 The theory is famous: quotient the walk by P ~ -P (canonical
 representative: y even) and both herds search a space half the
@@ -7,7 +7,7 @@ hazard is equally real and less often printed: with jumps
 selected by the canonical point's x-coordinate, the quotient
 walk falls into short cycles. Measured here at width 2^18:
 the tame herd visits only ~110 distinct canonical points in
-3,113 steps — it is orbiting, not searching. A +G perturbation
+3,113 steps, it is orbiting, not searching. A +G perturbation
 on revisits (the standard first aid) does not rescue it at
 2^22 in this implementation.
 
@@ -72,7 +72,7 @@ def cycle_diagnostic(bits: int = 18) -> dict:
 
 def compare_negation(bits: int = 22, instances: int = 2) -> list:
     """The full solver attempt (with +G cycle perturbation):
-    currently does not solve at 2^22 — reported, not hidden."""
+    currently does not solve at 2^22, reported, not hidden."""
     rows = []
     for i in range(instances):
         secret, pub, lo, hi = make_lab_puzzle(

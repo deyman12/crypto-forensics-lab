@@ -16,8 +16,8 @@ now wires all 25 registered entries into one terminal tool.
   build step, or port to manage.
 - A registry-based launcher is easier to verify than a separate
   GUI state layer: one ID always maps to one script.
-- Rich provides the polished interface — panels, tables,
-  prompts, status colors, and summaries — while a plain-text
+- Rich provides the polished interface, panels, tables,
+  prompts, status colors, and summaries, while a plain-text
   fallback keeps the tool usable with no optional dependency.
 
 ## Install

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 02 — Nonce-Reuse Auditor
+title: Experiment 02, Nonce-Reuse Auditor
 ---
 
-# Experiment 02 — Nonce-Reuse Auditor
+# Experiment 02, Nonce-Reuse Auditor
 
 ## Purpose
 
@@ -34,7 +34,7 @@ python3 main.py run 02
 
 ## What it proves
 
-Nonce reuse is not a statistical attack — it is deterministic
+Nonce reuse is not a statistical attack, it is deterministic
 and instant. This is why Android's 2013 SecureRandom failure
 (nonce collisions) drained real wallets, and why deterministic
 nonces (RFC 6979) and Schnorr signatures exist.

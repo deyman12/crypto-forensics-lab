@@ -114,7 +114,7 @@ def ckks_second_bootstrap_scaled_demo() -> dict:
         raise RuntimeError(
             "staged results not found at %s; regenerate "
             "them with run_staged.py (Round 160 goal "
-            "workspace, ckks_second/) — one bootstrap "
+            "workspace, ckks_second/), one bootstrap "
             "takes ~28-67 s quiet and ~80-120 s under "
             "Round contention, so the 6 bootstraps are "
             "precomputed, not run live" % STAGED_PATH)

@@ -8,7 +8,7 @@ version derives all 24 leaves per survivor through
 fastsegwit.derive_all_leaves, which shares derivation
 prefixes across paths. Measured honestly: the demo improves
 only ~45 s -> ~39 s, because prefix sharing removes the
-cheap part — per-leaf point multiplications (every leaf's
+cheap part, per-leaf point multiplications (every leaf's
 own CKD step and address encoding) dominate pure-Python
 BIP32, and no tree restructuring removes those. Another
 implementation-bound result, kept with its numbers.

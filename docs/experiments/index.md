@@ -44,13 +44,13 @@ it, the measured results, what it proves, and its limits.
 
 ## Companions
 
-- **03b — MWC1616 entropy audit** (inside the
+- **03b, MWC1616 entropy audit** (inside the
   [Experiment 03](03-randstorm-mini.md) page): the generator's
   output distribution and seed-identification power.
-- **05b — Two-word BIP39 timing** (inside the
+- **05b, Two-word BIP39 timing** (inside the
   [Experiment 05](05-mnemonic-recovery.md) page): the
   two-stage pipeline that Flagship 4 later industrializes.
-- **14b — Hunter tournament** (inside the
+- **14b, Hunter tournament** (inside the
   [Experiment 14](14-dormant-reality-check.md) page): four
   hunting strategies, each recovering exactly its own slice.
 

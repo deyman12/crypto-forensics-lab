@@ -1,4 +1,4 @@
-# Experiment 13 — Hidden Number Problem: biased nonces meet a lattice
+# Experiment 13, Hidden Number Problem: biased nonces meet a lattice
 
 Run:
 
@@ -10,7 +10,7 @@ The deepest attack in this lab, and the executable form of
 report section 10.3:
 
 - The lab signer never reuses a nonce (Experiment 02's algebra
-  does not apply) — but every nonce is **small**: drawn below
+  does not apply), but every nonce is **small**: drawn below
   2^128, so the top half of every nonce is always zero.
 - Each signature gives `k = t·d + u (mod n)` with `t`, `u`
   computable from public data and the unknown `k` known to be
@@ -21,7 +21,7 @@ report section 10.3:
   implementation (Fraction arithmetic, written for this lab, no
   dependencies) reduces the basis in ~30 seconds; the key is
   extracted from a reduced row and **verified against every
-  signature** — near-miss short vectors fail verification, the
+  signature**, near-miss short vectors fail verification, the
   true row is self-certifying. The recovered key re-derives the
   signer's address exactly.
 

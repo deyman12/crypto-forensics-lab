@@ -13,5 +13,5 @@ File and section:
 
 ## Primary source that settles it
 
-Link to a disclosure, CVE, paper, or on-chain record — not a
+Link to a disclosure, CVE, paper, or on-chain record, not a
 screenshot or a social-media post.

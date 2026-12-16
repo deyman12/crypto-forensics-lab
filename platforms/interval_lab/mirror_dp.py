@@ -10,8 +10,8 @@ and tries both exponent signs on a hit. Compared against
 dp_kangaroo on identical instances with both step metrics
 reported (wild-only and total), because the two solvers'
 native counters differ. Measured at 2^22: total steps are
-comparable, but the mirror's *wild* phase — the part that
-must wait for the tame table — is several times shorter,
+comparable, but the mirror's *wild* phase, the part that
+must wait for the tame table, is several times shorter,
 and it stores slightly fewer points (530 vs 587) for the
 same DP density, since canonical entries cover two points
 each.

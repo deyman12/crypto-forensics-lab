@@ -10,13 +10,13 @@ make MT devastating as a key generator:
    registry's replay families).
 2. MT is not cryptographically secure even with a good
    seed: 624 consecutive outputs determine the full state
-   by *untempering* — every tempering step is a bijection
+   by *untempering*, every tempering step is a bijection
    on 32-bit words and can be inverted exactly. After
    cloning, all future outputs are known.
 
 This module implements MT19937 from the reference
 algorithm, inverts the tempering, clones the state from
-624 outputs, and predicts the continuation — verified
+624 outputs, and predicts the continuation, verified
 against the generator itself.
 """
 

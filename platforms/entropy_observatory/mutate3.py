@@ -4,8 +4,8 @@ The counter family derives key = SHA256(str(i)) or, in its
 salted variant, SHA256(salt || str(i)) / SHA256(str(i) ||
 salt) depending on the implementation. A salted victim is
 invisible to every unsalted plan. This module mutates the
-salt through a small dictionary of plausible salts — the
-kind of strings that appear in real toy generators — in
+salt through a small dictionary of plausible salts, the
+kind of strings that appear in real toy generators, in
 both concatenation orders.
 """
 import hashlib

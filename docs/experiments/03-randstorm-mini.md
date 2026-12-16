@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 03 — Randstorm Mini (+ 03b Entropy Audit)
+title: Experiment 03, Randstorm Mini (+ 03b Entropy Audit)
 ---
 
-# Experiment 03 — Randstorm Mini (+ 03b Entropy Audit)
+# Experiment 03, Randstorm Mini (+ 03b Entropy Audit)
 
 ## Purpose
 
@@ -45,7 +45,7 @@ python3 main.py run 03b
 
 Two lessons. First, timestamp seeding collapses 2^256 to the
 number of seconds in the plausible window. Second (03b), the
-generator's output is *suspiciously uniform* — statistical tests
+generator's output is *suspiciously uniform*, statistical tests
 on outputs alone would never have caught this bug class. The flaw
 is in the seeding, not the stream.
 

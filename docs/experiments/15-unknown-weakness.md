@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 15 — Unknown-Weakness Discovery
+title: Experiment 15, Unknown-Weakness Discovery
 ---
 
-# Experiment 15 — Unknown-Weakness Discovery
+# Experiment 15, Unknown-Weakness Discovery
 
 ## Purpose
 
@@ -30,15 +30,15 @@ python3 main.py run 15
 
 | Phase | Candidates | Result |
 |---|---|---|
-| 1 — known playbook | 6,864 across 5 hypotheses | no match (56 s) |
-| 2 — new hypothesis (UID ⊕ timer) | match at candidate 641 | class identified |
-| 3 — exploitation | — | **12 of 12 flawed recovered; 0 of 800 strong** (38 s) |
+| 1, known playbook | 6,864 across 5 hypotheses | no match (56 s) |
+| 2, new hypothesis (UID ⊕ timer) | match at candidate 641 | class identified |
+| 3, exploitation | - | **12 of 12 flawed recovered; 0 of 800 strong** (38 s) |
 
 ## What it proves
 
 Discovery is slow, hypothesis-driven, and mostly failure;
 exploitation, once the class is named, is a short script. That
-asymmetry is the real economics of wallet security research —
+asymmetry is the real economics of wallet security research,
 and of its disclosure, which is Experiment 16.
 
 ## Limits

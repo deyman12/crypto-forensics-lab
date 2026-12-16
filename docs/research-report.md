@@ -1,12 +1,12 @@
 ---
 layout: default
-title: Weak-Wallet Hunting — A Technical Reference
+title: Weak-Wallet Hunting, A Technical Reference
 ---
 
 # Weak-Wallet Hunting: A Technical Reference
 
 - Scope: a technical reference on the class of tools that claim to
-  "find" Bitcoin wallets — how they work, which of their claims are
+  "find" Bitcoin wallets, how they work, which of their claims are
   real, and which are mathematically impossible.
 - Method: public disclosures, CVEs, papers, specifications, and
   on-chain records only.
@@ -60,7 +60,7 @@ title: Weak-Wallet Hunting — A Technical Reference
   - keys leaked by broken ECDSA signatures (nonce reuse and
     partially leaked nonces),
   - partially damaged key material that can be completed
-    (a few missing WIF characters or mnemonic words — legitimate
+    (a few missing WIF characters or mnemonic words, legitimate
     when the wallet is your own).
 - Every technique above is real as a research field. The open-source
   tools are real, the communities are real, and historical victims
@@ -78,8 +78,8 @@ title: Weak-Wallet Hunting — A Technical Reference
     long-known weak keys.
 - Legally: building and studying such tools for research and for
   recovering your own wallet is generally lawful. Using them to
-  take the contents of someone else's wallet — including old or
-  dormant wallets — is theft and unauthorized access, and an
+  take the contents of someone else's wallet, including old or
+  dormant wallets, is theft and unauthorized access, and an
   "educational purposes only" disclaimer changes nothing.
 - The one "hunting" arena in this document that is open by design
   is the Bitcoin Puzzle, whose creator deliberately placed funds
@@ -149,7 +149,7 @@ title: Weak-Wallet Hunting — A Technical Reference
   key, derive P2PKH compressed, P2PKH uncompressed, P2SH-P2WPKH,
   and P2WPKH (Bech32), then ask a public blockchain API for each
   balance. Batch tools in this class commonly check dozens of
-  candidates per request — for example 75 candidates × 4 formats =
+  candidates per request, for example 75 candidates × 4 formats =
   300 addresses per request.
 - This is standard practice for every scanner, not a special
   capability.
@@ -164,7 +164,7 @@ title: Weak-Wallet Hunting — A Technical Reference
   128 keys and the first key of page `p` is `(p − 1) × 128`. Page 10
   starts at key 1152 and ends at key 1279.
 - "Go to page", "random page", "lucky draw", "auto start", "custom
-  range scan", "start/end page" — all of these are navigation on
+  range scan", "start/end page", all of these are navigation on
   the number line.
 
 ### 3.2 Why literal storage is impossible
@@ -196,7 +196,7 @@ title: Weak-Wallet Hunting — A Technical Reference
   Collider.
 - After scanning trillions of keys over years, its finds were
   dominated by puzzle addresses and keys already suspected of weak
-  generation — not by normal random wallets. It is the largest
+  generation, not by normal random wallets. It is the largest
   public empirical demonstration that blind scanning finds almost
   nothing except collapsed-entropy targets.
 
@@ -216,7 +216,7 @@ Numbers to hold onto whenever any "hunter" claim appears:
   the full space still takes ~10^58 years. Pool speeds only matter
   because puzzle ranges were narrowed by their creator.
 - Conclusion: **every real find in history came from a narrowed
-  space** — narrowed by a creator (Puzzle), by human passphrase
+  space**, narrowed by a creator (Puzzle), by human passphrase
   habits (brainwallets), by a PRNG bug (Randstorm, Milk Sad,
   Android SecureRandom 2013, Profanity 2022), by signature leakage
   (nonce reuse / bias), or by the owner supplying recovery hints.
@@ -230,8 +230,8 @@ November 2023, to a set of bugs that made BitcoinJS-based browser
 wallets created around 2011–2015 produce far more predictable
 private keys than intended. The root cause: BitcoinJS used the
 `SecureRandom()` function of the JSBN library, which on the
-browsers of that era filled its entropy pool from `Math.random()` —
-in Chrome/V8 at the time a weak MWC1616 generator — and mixed it in
+browsers of that era filled its entropy pool from `Math.random()`,
+in Chrome/V8 at the time a weak MWC1616 generator, and mixed it in
 ways that discarded most of the entropy. Keys already created with
 that weakness stay weak forever, until the funds are moved.
 
@@ -260,25 +260,25 @@ that weakness stay weak forever, until the funds are moved.
 
 ### 5.3 Mechanism, layer by layer
 
-- Layer 1 — requirement: key generation needs cryptographic random
+- Layer 1, requirement: key generation needs cryptographic random
   bytes. Modern browsers provide Web Crypto
   `crypto.getRandomValues()`; in the early 2010s that API was
   unavailable or unused on the code path these libraries took.
-- Layer 2 — JSBN `SecureRandom()`: maintains a byte pool, fills it
+- Layer 2. JSBN `SecureRandom()`: maintains a byte pool, fills it
   from available sources, then stirs it through an RC4/Arcfour
   stage to produce output bytes.
-- Layer 3 — pool filling: under the browser conditions of the time,
+- Layer 3, pool filling: under the browser conditions of the time,
   pool filling depended heavily on `Math.random()`.
-- Layer 4 — V8 `Math.random()` of that era (MWC1616): a
+- Layer 4. V8 `Math.random()` of that era (MWC1616): a
   multiply-with-carry generator whose effective internal state is
   small (two 16-bit-ish states; seed on the order of 32 bits) and
   which was never designed for cryptography. Its output sequence
   is far easier to reconstruct than assumed.
-- Layer 5 — additional loss: the way the pool was partially filled,
+- Layer 5, additional loss: the way the pool was partially filled,
   stirred, and consumed cut effective entropy further. Some
   secondary analyses put effective entropy for certain outputs as
   low as ~48 bits. Read that as "tens of bits, not 256", not as a
-  universal constant — it varies by browser, version, creation
+  universal constant, it varies by browser, version, creation
   time, and extra entropy sources (some generators of the era added
   mouse/keyboard entropy).
 - Result: a private key that *looks* like a random 256-bit number
@@ -353,7 +353,7 @@ that weakness stay weak forever, until the funds are moved.
   addresses.
 - 2019: the creator spent 1,000 satoshis from the every-fifth
   addresses (#65, #70, …, #160). Those spends **revealed the
-  public keys** of those addresses — which changes the attack
+  public keys** of those addresses, which changes the attack
   strategy for them (section 6.3).
 - 16 April 2023: prizes on unsolved addresses were raised roughly
   tenfold again. Trackers put the series total at 988.498 BTC
@@ -421,7 +421,7 @@ that weakness stay weak forever, until the funds are moved.
     shown on the site: 95% to contributors including a 2.5% + 2.5%
     finder bonus, 5% pool fee).
   - A *test pool* for Puzzle #38 lets newcomers run the whole
-    flow and find a key within minutes — the sanctioned way to
+    flow and find a key within minutes, the sanctioned way to
     learn.
 - Forum: Bitcointalk topic 1306983 is the main archive since 2015;
   topic 5454194 covers the solo pool.
@@ -441,7 +441,7 @@ that weakness stay weak forever, until the funds are moved.
 
 ### 7.1 Definition
 
-- Classic brainwallet: private key = `SHA256(passphrase)` — one
+- Classic brainwallet: private key = `SHA256(passphrase)`, one
   hash round over a human-memorized phrase. No salt, no key
   stretching, no RNG.
 - Variants hash repeatedly or feed the result into BIP32, but the
@@ -485,7 +485,7 @@ that weakness stay weak forever, until the funds are moved.
 ### 7.4 Phrases that historically always lose
 
 - Any single dictionary word.
-- Famous lyrics, verses, or quotes — all present in attacker
+- Famous lyrics, verses, or quotes, all present in attacker
   wordlists in many languages.
 - Any phrase that appears in any published work.
 - Any password reused from another service that later leaked.
@@ -494,7 +494,7 @@ that weakness stay weak forever, until the funds are moved.
 
 - The security community considers the classic brainwallet **dead
   and unusable**. Modern wallets use 128–256 bits of machine
-  entropy encoded as a BIP39 mnemonic — a 12/24-word phrase is
+  entropy encoded as a BIP39 mnemonic, a 12/24-word phrase is
   *not* a brainwallet, because the words are chosen by the machine
   from strong entropy, not invented by a human.
 
@@ -503,7 +503,7 @@ that weakness stay weak forever, until the funds are moved.
 The same pattern repeats through history. Four documented cases
 everyone in this field should know:
 
-### 8.1 Milk Sad — Libbitcoin Explorer `bx seed` (CVE-2023-39910)
+### 8.1 Milk Sad, Libbitcoin Explorer `bx seed` (CVE-2023-39910)
 
 - Libbitcoin Explorer (`bx`) versions 3.0.0–3.6.0 shipped a
   `bx seed` command for generating entropy.
@@ -538,11 +538,11 @@ everyone in this field should know:
 - A bug in Android's SecureRandom caused ECDSA nonce (`k`)
   collisions across signatures in Android wallet apps of the era.
 - The result was a wave of thefts via nonce reuse (section 10)
-  and emergency fixes across the ecosystem — the earliest proof
+  and emergency fixes across the ecosystem, the earliest proof
   that RNG failure, not curve failure, is what actually kills
   wallets.
 
-### 8.4 Profanity — an Ethereum vanity generator (2022)
+### 8.4 Profanity, an Ethereum vanity generator (2022)
 
 - The popular "Profanity" tool generated patterned Ethereum
   addresses.
@@ -563,9 +563,9 @@ everyone in this field should know:
   defect on 30 July 2026, shipped fixed firmware on 31 July, and
   published a full postmortem on 24 November 2026.
 - Root cause: from the first affected signed firmware (v4.0.1,
-  29 March 2021), a configuration error — a macro set to zero
+  29 March 2021), a configuration error, a macro set to zero
   (`MICROPY_HW_ENABLE_RNG`) combined with a guard that tested
-  whether the macro was *defined* rather than *enabled* — caused
+  whether the macro was *defined* rather than *enabled*, caused
   seed generation to resolve to MicroPython's Yasmarang software
   PRNG instead of the STM32 hardware RNG. The intended hardware
   path existed in the firmware; it was simply never reached.
@@ -585,7 +585,7 @@ everyone in this field should know:
   Users who supplied their own entropy (sufficient dice rolls, or
   a strong BIP39 passphrase) were not exposed in the same way.
 - This incident also resolves, in substance, a claim that
-  circulated in social-media discussions of weak-wallet hunting —
+  circulated in social-media discussions of weak-wallet hunting,
   a hardware-wallet "leak" described in garbled terms (see
   section 25). The real event is this one: a documented vendor
   postmortem, not a rumor. The specific "leaps of one million"
@@ -598,7 +598,7 @@ everyone in this field should know:
 - All four are **entropy bottlenecks at creation time**: 256 bits
   on paper, 32 bits (or a few dozen) in fact.
 - A scanner "hunting" this class is replaying the broken
-  generator over its small seed space and matching addresses —
+  generator over its small seed space and matching addresses,
   which is why timestamps and seeds are the primary parameters of
   such scanners.
 
@@ -614,7 +614,7 @@ everyone in this field should know:
   - A non-standard derivation path (anything other than the
     standard BIP44 `m/44'/0'/0'`, BIP49 `m/49'/0'/0'`, BIP84
     `m/84'/0'/0'`, BIP86 paths) indeed evades scanners that only
-    check standard paths. That is security through obscurity —
+    check standard paths. That is security through obscurity,
     fragile, not cryptographic.
   - Everything still rests on the master seed's entropy. A
     patterned seed (repeating hex blocks such as `1111aaaaaa…`) has
@@ -643,7 +643,7 @@ everyone in this field should know:
 - One signature is one equation in two secrets (`k` and `d`). It
   is safe while `k` is secret, unique, and unbiased.
 
-### 10.2 The same k twice — the key falls to school algebra
+### 10.2 The same k twice, the key falls to school algebra
 
 - Two signatures made with the same `k` carry the same `r`,
   because `r` depends only on `k`. The repetition is visible to
@@ -652,7 +652,7 @@ everyone in this field should know:
   - `s1 = k⁻¹(z1 + r·d)` and `s2 = k⁻¹(z2 + r·d)` (mod n)
   - subtract: `k = (z1 − z2) · (s1 − s2)⁻¹ mod n`
   - substitute back: `d = (s1·k − z1) · r⁻¹ mod n`
-- No search, no brute force — two modular inversions, microseconds.
+- No search, no brute force, two modular inversions, microseconds.
 - This is the entire function of "reused R calculators" and "RSZK
   calculators" in hunter tool suites, and of the loudest alarms in
   their vulnerability scanners.
@@ -660,13 +660,13 @@ everyone in this field should know:
   key (2010) fell because a static `k` was used. Inside Bitcoin:
   the Android wave of 2013 (section 8.3).
 
-### 10.3 Partially leaked or biased k — Hidden Number Problem, lattices
+### 10.3 Partially leaked or biased k, Hidden Number Problem, lattices
 
 - If many signatures leak that `k` was always small, or that some
   top bits were always zero, or that nonces are linearly related,
   each signature gives a partial hint about `d`.
 - Collected, those hints form the Hidden Number Problem
-  (Boneh–Venkatesan), solved with lattice reduction (LLL/BKZ) —
+  (Boneh–Venkatesan), solved with lattice reduction (LLL/BKZ),
   the meaning of scanner labels like "Short Nonce (Lattice)" and
   "Polynonce (Linear)".
 - Real research exists here (nonce-bias analyses of specific
@@ -676,7 +676,7 @@ everyone in this field should know:
   one-shot "POSSIBLE LEAK" label from scanning an address does not
   prove a key is recoverable.
 
-### 10.4 High-S and malleability — the overstated finding
+### 10.4 High-S and malleability, the overstated finding
 
 - For any signature `(r, s)`, the pair `(r, n − s)` is also
   mathematically valid. That property once let third parties
@@ -703,7 +703,7 @@ everyone in this field should know:
 - Modern wallets use RFC6979, or BIP340 Schnorr (Taproot) with
   carefully constructed nonces.
 - The population of addresses with exploitable nonce reuse is
-  therefore mostly old addresses from old software — once again,
+  therefore mostly old addresses from old software, once again,
   the target is a history of bad implementation, not present-day
   Bitcoin.
 
@@ -717,10 +717,10 @@ everyone in this field should know:
   alphabet:
   - 1 missing character: 58 candidates.
   - 2 missing: 58² = 3,364.
-  - 3 missing: 58³ = 195,112 — seconds at the ~17,000/second CPU
+  - 3 missing: 58³ = 195,112, seconds at the ~17,000/second CPU
     rates typical of desktop recovery tools.
-  - 6 missing: 58⁶ ≈ 3.8 × 10¹⁰ — days to years at those rates.
-  - 12 missing: 58¹² ≈ 1.6 × 10²¹ — at 17,000/second, roughly
+  - 6 missing: 58⁶ ≈ 3.8 × 10¹⁰, days to years at those rates.
+  - 12 missing: 58¹² ≈ 1.6 × 10²¹, at 17,000/second, roughly
     3 × 10⁹ years. Tools may *display* a 12-character attempt;
     success at that size is not credible, and "500 BTC recovery"
     claims built on completing a dozen WIF characters with such a
@@ -739,7 +739,7 @@ everyone in this field should know:
   checksum; 24 words encode 256 bits + 8 bits. Words come from
   the official 2048-word list.
 - The BIP32 seed is derived from the mnemonic (plus an optional
-  passphrase) via PBKDF2-HMAC-SHA512 with 2048 rounds —
+  passphrase) via PBKDF2-HMAC-SHA512 with 2048 rounds,
   deliberately slower than a brainwallet hash, but no rescue for
   a phrase whose entropy was small to begin with.
 
@@ -748,11 +748,11 @@ everyone in this field should know:
 - You hold almost all of **your own** phrase:
   - 1 word missing of 12: at most 2048 candidates, and the
     checksum discards ~15/16 of them, leaving ~128 valid ones to
-    check across standard derivation paths. Very doable — this is
+    check across standard derivation paths. Very doable, this is
     BTCRecover's core function, reproduced in this repository's
     Experiment 05.
   - 2 words missing: ~4 million raw combinations before
-    checksum/path filtering — GPU territory, still feasible.
+    checksum/path filtering, GPU territory, still feasible.
   - Known positions with uncertain spelling, or transposed order:
     small, structured spaces that BTCRecover is designed for
     (typos, similar words, swapped order).
@@ -808,7 +808,7 @@ everyone in this field should know:
 - "Real-time mining winners" lists in such tools are public block
   data from explorers, not results of the client itself.
 - Real solo mining uses ASIC hardware and Stratum software (for
-  example solo pools) — still a lottery, but with tickets that are
+  example solo pools), still a lottery, but with tickets that are
   actually printed.
 
 ### 13.4 The "500 BTC" claim
@@ -834,11 +834,11 @@ A scanner of this class, given an address, typically:
 - parses each outgoing transaction's signature, extracts `r` and
   `s`, and computes `z`,
 - checks whether the same `r` repeats for the same key (nonce
-  reuse — fatal, section 10.2), whether `s` is in the upper half
-  (high-S — historical/cosmetic, section 10.4), whether `r` values
-  suggest very small or patterned nonces (lattice candidates —
+  reuse, fatal, section 10.2), whether `s` is in the upper half
+  (high-S, historical/cosmetic, section 10.4), whether `r` values
+  suggest very small or patterned nonces (lattice candidates,
   needs follow-up analysis), and whether nonces appear linearly
-  related (polynonce claims — the most speculative label).
+  related (polynonce claims, the most speculative label).
 
 Reading a typical result critically:
 
@@ -871,7 +871,7 @@ chain. Context of use determines its character.
 - The weakness classes searched stay identical: weak creation
   entropy, human passphrases, partially missing seeds belonging
   to the owner.
-- The real cross-chain cases — Milk Sad and Trust Wallet — hit
+- The real cross-chain cases. Milk Sad and Trust Wallet, hit
   many chains at once because they attacked the *shared entropy*
   before per-chain derivation. That is why per-chain finder lists
   always look long while the engine behind them is one.
@@ -883,94 +883,94 @@ or a private key you own into any website.
 
 ### 16.1 Private-key directories
 
-- **keys.lol** — by Sjors Ottjes (a Bitcoin Core contributor).
+- **keys.lol**, by Sjors Ottjes (a Bitcoin Core contributor).
   128 keys per page, first key of page `p` = `(p−1)×128`, with
   balance/history markers per address (compressed and
   uncompressed). Inspired by the now-defunct Directory.io.
   Educational in intent.
-- **privatekeys.pw** — a similar directory for Bitcoin and
+- **privatekeys.pw**, a similar directory for Bitcoin and
   Ethereum, plus the Bitcoin Puzzle tracker that the press cites
   when a number is solved, and statistics pages.
-- **Numerous clone directories** — copycat sites with advertising
+- **Numerous clone directories**, copycat sites with advertising
   or invite models. Quality and honesty vary; some simply re-skin
   the directory concept and add dramatic pop-ups.
 
 ### 16.2 Puzzle trackers and pools
 
-- **btcpuzzle.info** — solo pool (#71; queue #72/#73) and shared
+- **btcpuzzle.info**, solo pool (#71; queue #72/#73) and shared
   Kangaroo pool (#140), per-range progress tracking, FAQ, and a
   Puzzle #38 test pool for practice. Its pool client is open
   source (bitcrackrandomiser).
-- **privatekeys.pw puzzle pages** — per-number status: hex range,
+- **privatekeys.pw puzzle pages**, per-number status: hex range,
   address, prize, solved status, claiming transaction.
-- **writteninbitcoin.com** — an archive/chronicle of the puzzle
+- **writteninbitcoin.com**, an archive/chronicle of the puzzle
   and other on-chain artifacts, with a fact page per number.
-- **cryptographyserver.online** — a chronicle page for the
+- **cryptographyserver.online**, a chronicle page for the
   "~1000 BTC challenge" summarizing the creator's transactions
   (2015, 2017, 2019, 2023) and the solved list.
 
 ### 16.3 Explorers and balance APIs (the engine behind every "real-time checker")
 
-- **mempool.space** — explorer and public API; also associated
+- **mempool.space**, explorer and public API; also associated
   with private transaction submission to miners, which puzzle
   solvers use to avoid mempool hijacking.
-- **blockstream.info** — explorer and Esplora API.
-- **blockchain.com/explorer** (formerly blockchain.info) — the
+- **blockstream.info**, explorer and Esplora API.
+- **blockchain.com/explorer** (formerly blockchain.info), the
   explorer of the provider whose historical web wallet is central
   to the Randstorm story.
-- **blockchair.com** — multi-chain explorer with API and bulk
+- **blockchair.com**, multi-chain explorer with API and bulk
   lookup.
-- **Etherscan / Solana explorers / Tronscan** — the counterparts
+- **Etherscan / Solana explorers / Tronscan**, the counterparts
   used by multi-chain finders.
 
 ### 16.4 Vulnerability checkers for wallet owners
 
-- **keybleed.com** — provided alongside the Randstorm disclosure
+- **keybleed.com**, provided alongside the Randstorm disclosure
   so owners of 2011–2015-era wallets can check their own wallets
   (public-address based).
-- **milksad.info** — the official Milk Sad disclosure site:
+- **milksad.info**, the official Milk Sad disclosure site:
   CVE-2023-39910 summary, technical write-up, migration FAQ, and
   affected-version list.
-- **BTCRecover documentation** — not a checker site, but the most
+- **BTCRecover documentation**, not a checker site, but the most
   complete documentation of legitimate own-wallet recovery.
 
 ## 17. Directory: wallet generators
 
 ### 17.1 Historical generators tied to vulnerabilities
 
-- **bitaddress.org** — browser paper-wallet generator, extremely
+- **bitaddress.org**, browser paper-wallet generator, extremely
   popular in 2011–2015. Historical versions used the JavaScript
   stack discussed under Randstorm; later versions added
   mouse/keyboard entropy and Web Crypto. Named in Unciphered's
   notification list.
-- **BrainWallet.org (defunct)** — the classic brainwallet
+- **BrainWallet.org (defunct)**, the classic brainwallet
   generator that popularized SHA256(passphrase). Gone; its name
   survives as a warning.
-- **Blockchain.info web wallet (2011–2015 era)** — the largest web
+- **Blockchain.info web wallet (2011–2015 era)**, the largest web
   wallet of its time; in-browser key generation with BitcoinJS is
   the main Randstorm context. Its modern successor is a different
   generation of product.
-- **Coinpunk, QuickCoin, and BitcoinJS contemporaries** — named in
+- **Coinpunk, QuickCoin, and BitcoinJS contemporaries**, named in
   Randstorm coverage as fellow users of the affected library;
   most are defunct.
-- **Libbitcoin Explorer `bx`** — a developer command-line tool;
+- **Libbitcoin Explorer `bx`**, a developer command-line tool;
   its `bx seed` command is the Milk Sad subject (section 8.1).
   Not an end-user generator, but used by some to create wallets.
 
 ### 17.2 Modern reference points for mitigation
 
-- **Bitcoin Core** — the reference implementation; keys generated
+- **Bitcoin Core**, the reference implementation; keys generated
   with operating-system randomness.
-- **Electrum** — long-maintained desktop wallet; seeds generated
+- **Electrum**, long-maintained desktop wallet; seeds generated
   locally from system entropy.
-- **Sparrow Wallet, BlueWallet, Blockstream Green** — maintained
+- **Sparrow Wallet, BlueWallet, Blockstream Green**, maintained
   modern wallets.
-- **Hardware wallets (Ledger, Trezor, Coldcard, and others)** —
+- **Hardware wallets (Ledger, Trezor, Coldcard, and others)**,
   keys generated and kept on-device. Not automatically safe: the
   2026 Coldcard incident (section 8.5) shows a hardware wallet is
   only as strong as the firmware path that actually generates
   its seeds.
-- **Ian Coleman's BIP39 tool** — a well-known derivation education
+- **Ian Coleman's BIP39 tool**, a well-known derivation education
   tool; safe only offline and for learning. Never type a funded
   seed into its online form.
 
@@ -982,81 +982,81 @@ which is why this document stresses authorization context.
 
 ### 18.1 Own-wallet recovery
 
-- **BTCRecover** — the open-source standard: wallet passwords
+- **BTCRecover**, the open-source standard: wallet passwords
   (Bitcoin Core, Electrum, many formats) and BIP39 seeds with
   missing / mistyped / transposed words, and partially forgotten
   BIP39 passphrases. GPU acceleration supported.
-- **hashcat** — generic hash cracker; wallet-hash modes are used
+- **hashcat**, generic hash cracker; wallet-hash modes are used
   by owners to test their own wallet-password candidates.
-- **John the Ripper (jumbo)** — the counterpart for many formats,
+- **John the Ripper (jumbo)**, the counterpart for many formats,
   including Bitcoin wallet hash extraction scripts.
 
 ### 18.2 Brainwallet / low-entropy research
 
-- **Brainflayer** — the DEF CON 23 brainwallet cracker by Ryan
+- **Brainflayer**, the DEF CON 23 brainwallet cracker by Ryan
   Castellucci, using a bloom filter of target addresses for fast
   offline testing. The basis of "Bitcoin Brain Drain" research.
 
 ### 18.3 Range and puzzle search (GPU)
 
-- **BitCrack** — GPU key search (CUDA/OpenCL) for target addresses
+- **BitCrack**, GPU key search (CUDA/OpenCL) for target addresses
   in a chosen range; many forks exist, including pool forks.
-- **VanitySearch** — GPU search usable for vanity patterns and for
+- **VanitySearch**, GPU search usable for vanity patterns and for
   targeted range search; the basis of several puzzle solvers.
-- **KeyHunt** — CPU/GPU search with brute-force, BSGS
+- **KeyHunt**. CPU/GPU search with brute-force, BSGS
   (baby-step giant-step), and puzzle modes.
-- **Kangaroo** (Jean-Luc Pons) — Pollard's Kangaroo for interval
+- **Kangaroo** (Jean-Luc Pons). Pollard's Kangaroo for interval
   ECDLP; the main weapon for puzzle numbers whose public keys are
   exposed.
-- **RCKangaroo** (RetiredCoder) — a faster GPU Kangaroo
+- **RCKangaroo** (RetiredCoder), a faster GPU Kangaroo
   implementation (pool literature cites on the order of 8 billion
   operations/second on an RTX 4090), used for the recent
   high-number solutions.
-- **bitcrackrandomiser** — the btcpuzzle.info pool client, which
+- **bitcrackrandomiser**, the btcpuzzle.info pool client, which
   partitions and randomizes range assignments.
 
 ### 18.4 Signature and curve analysis
 
-- **CryptoDeepTools** — a script collection for blockchain
+- **CryptoDeepTools**, a script collection for blockchain
   cryptanalysis: RSZ extraction, pubkey-to-address conversion,
   Kangaroo, secp256k1 endomorphism work, brainwallet analysis,
   and ECDSA attack modules known from the literature.
-- **albertobsd's ecctools / BSGS utilities** — curve tools for
+- **albertobsd's ecctools / BSGS utilities**, curve tools for
   interval-ECDLP research.
-- **SageMath / PARI-GP with lattice libraries (fplll)** — what
+- **SageMath / PARI-GP with lattice libraries (fplll)**, what
   real Hidden Number Problem / lattice-reduction work uses; a
   long way from "one click".
 
 ### 18.5 Vanity generators
 
-- **VanitySearch** (above), **oclvanitygen**, and successors —
+- **VanitySearch** (above), **oclvanitygen**, and successors,
   contrasted with **Profanity** (section 8.4), now the canonical
   anti-pattern.
 
 ## 19. Directory: communities, pools, and researchers
 
-- **Bitcointalk — Bitcoin Puzzle thread (topic 1306983)** — the
+- **Bitcointalk, Bitcoin Puzzle thread (topic 1306983)**, the
   main discussion archive since December 2015; where the creator
   (`saatoshi_rising`) appeared in 2017 and where solvers announce
   and debate results. Tens of thousands of replies.
-- **Bitcointalk — solo pool thread (topic 5454194)** — the
+- **Bitcointalk, solo pool thread (topic 5454194)**, the
   btcpuzzle.info announcement and Q&A for #66/#67/#68.
-- **btcpuzzle.info community** — pool operator `ilkerccom`;
+- **btcpuzzle.info community**, pool operator `ilkerccom`;
   workers contribute GPU hashrate and receive range assignments.
-- **Unciphered** — the commercial recovery firm that found and
+- **Unciphered**, the commercial recovery firm that found and
   responsibly disclosed Randstorm; also operates Keybleed.
-- **The Milk Sad team** — independent researchers who documented
+- **The Milk Sad team**, independent researchers who documented
   CVE-2023-39910 at milksad.info with coordinated disclosure.
-- **Ledger Donjon** — Ledger's hardware security team; authors of
+- **Ledger Donjon**. Ledger's hardware security team; authors of
   the Trust Wallet analysis and other entropy-generator analyses.
-- **Ryan Castellucci** — brainwallet researcher (Brainflayer,
+- **Ryan Castellucci**, brainwallet researcher (Brainflayer,
   DEF CON 23).
-- **Jean-Luc Pons** — developer of VanitySearch and Kangaroo, the
+- **Jean-Luc Pons**, developer of VanitySearch and Kangaroo, the
   backbone tooling of the puzzle community.
-- **RetiredCoder** — developer of RCKangaroo; credited in tracker
+- **RetiredCoder**, developer of RCKangaroo; credited in tracker
   chronicles with high-number solutions, including #135 per 2026
   reporting.
-- **Large Bitcoin Collider (LBC)** — the distributed scanning
+- **Large Bitcoin Collider (LBC)**, the distributed scanning
   community (section 3.4).
 
 ## 20. Sweeper bots
@@ -1074,7 +1074,7 @@ which is why this document stresses authorization context.
     address that is already empty and has been contested for
     years.
   - Weak addresses that still hold funds usually hold dust that
-    people deliberately send or leave there — a known spectacle
+    people deliberately send or leave there, a known spectacle
     in this scene.
   - Any puzzle claim or sweep broadcast to the public mempool
     risks front-running (section 6.4).
@@ -1129,7 +1129,7 @@ Note: a general summary, not legal advice.
   blockchain doctrine of "ownerless wallet" that transfers title
   to whoever finds a private key. The Bitcoin Puzzle is different
   precisely because its creator *deliberately and publicly*
-  offered the funds as a solving prize — that offer is the
+  offered the funds as a solving prize, that offer is the
   authorization.
 - **A seller's disclaimer does not bind the law.** "For legitimate
   recovery only; misuse is not our responsibility" protects
@@ -1155,7 +1155,7 @@ Note: a general summary, not legal advice.
   Taproot (`bc1p…`) addresses.
 - **BIP32:** hierarchical deterministic (HD) wallet derivation
   from one master seed.
-- **BIP39:** the mnemonic standard — 12/18/24 words from a
+- **BIP39:** the mnemonic standard, 12/18/24 words from a
   2048-word list, plus checksum, plus PBKDF2 seed derivation.
 - **BIP44 / 49 / 84 / 86:** standard derivation paths for Legacy /
   Nested SegWit / Native SegWit / Taproot.
@@ -1210,7 +1210,7 @@ Note: a general summary, not legal advice.
   Pay-to-Public-Key-Hash, Pay-to-Script-Hash,
   Pay-to-Witness-Public-Key-Hash, Pay-to-Taproot.
 - **Passphrase (BIP39 passphrase):** an optional extra password on
-  top of a mnemonic — entirely different from a brainwallet,
+  top of a mnemonic, entirely different from a brainwallet,
   because the mnemonic itself carries strong entropy.
 - **Pollard's Rho:** a family of collision algorithms for discrete
   logarithm / factorization problems.
@@ -1223,7 +1223,7 @@ Note: a general summary, not legal advice.
 - **Public key:** the curve point `P = k·G`, coordinates (X, Y).
 - **Puzzle (Bitcoin Puzzle):** the 2015 public challenge with
   deliberately reduced-range keys per number.
-- **R / S / Z:** signature components — `r` from the nonce, `s`
+- **R / S / Z:** signature components, `r` from the nonce, `s`
   the signature value, `z` the hash of the signed message.
 - **Randstorm:** the 2011–2015 BitcoinJS/JSBN/browser entropy bug
   collection (section 5).
@@ -1251,35 +1251,35 @@ Note: a general summary, not legal advice.
 Primary and secondary sources behind this document (accessed
 December 2026):
 
-- Unciphered — the Randstorm disclosure publication (Nov 2023)
+- Unciphered, the Randstorm disclosure publication (Nov 2023)
   and its FAQ; coverage of the same disclosure by Kaspersky Daily,
   Dark Reading, TechTarget, and The Hacker News.
-- The Milk Sad disclosure site — milksad.info (CVE-2023-39910
+- The Milk Sad disclosure site, milksad.info (CVE-2023-39910
   summary, technical explanation, FAQ); the CVE-2023-39910 entries
   at Tenable / OSV / VulnDB; Zellic's analysis of CSPRNGs and
   Milk Sad.
-- Bitcoin Puzzle chronicles — privatekeys.pw (per-number tracker),
+- Bitcoin Puzzle chronicles, privatekeys.pw (per-number tracker),
   btcpuzzle.info (pool status and range progress),
   writteninbitcoin.com (per-number pages), CoinTribune ("The hunt
   for keys since 2015"), cryptographyserver.online (creator
   transaction history).
-- Bitcointalk threads — topic 1306983 (the Puzzle), topic 5454194
+- Bitcointalk threads, topic 1306983 (the Puzzle), topic 5454194
   (the solo pool), topic 5147514 (keys.lol and the Large Bitcoin
   Collider).
-- Directory analyses — drwx.zip, "The Database of All Bitcoin
+- Directory analyses, drwx.zip, "The Database of All Bitcoin
   Private Keys Is a Magic Trick"; CryptoNews on keys.lol; Arnaud
   Brousseau's notes on keys.lol; CryptoSlate on keys.lol and the
   LBC.
-- Brainwallet research — Ryan Castellucci's DEF CON 23
+- Brainwallet research. Ryan Castellucci's DEF CON 23
   presentation (Brainflayer); "The Bitcoin Brain Drain" (Vasek et
   al.); Fast Company coverage; the Spark and Nuri glossaries.
-- ECDSA nonce material — ecdsa.com's nonce-reuse explanation; the
+- ECDSA nonce material, ecdsa.com's nonce-reuse explanation; the
   Universitas Scholarium essay "The Number Used Once"; Hidden
   Number Problem algorithm references.
-- Tool documentation — the GitHub repositories of BTCRecover,
+- Tool documentation, the GitHub repositories of BTCRecover,
   Brainflayer, BitCrack, VanitySearch, Kangaroo, KeyHunt,
   CryptoDeepTools, and bitcrackrandomiser.
-- Coldcard incident — Coinkite's post-incident review
+- Coldcard incident. Coinkite's post-incident review
   (24 November 2026) as republished in full by GCSA's Daily
   Security Insights (25 November 2026), the independent Keylabs
   review referenced therein, and coverage by ETHNews and other

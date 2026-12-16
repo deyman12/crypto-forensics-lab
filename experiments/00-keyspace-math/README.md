@@ -1,4 +1,4 @@
-# Experiment 00 — Keyspace math
+# Experiment 00, Keyspace math
 
 Run:
 

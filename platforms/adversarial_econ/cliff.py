@@ -3,7 +3,7 @@
 Round 22 showed a day-90 intervention at 50% coverage saves
 40.4% of the passive segment and a day-150 intervention
 saves 2.7%. This module sweeps the day between them to find
-where the value collapses — the cliff edge a disclosure
+where the value collapses, the cliff edge a disclosure
 planner actually needs.
 """
 from .passive import run_passive_intervention

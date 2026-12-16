@@ -15,7 +15,7 @@ mechanics **defensively**. Its scope is fixed:
   range keys as a public challenge with the funds as the prize.
 - Responsible disclosure of vulnerabilities to owners and vendors.
 
-## Out of scope — will not be built here
+## Out of scope, will not be built here
 
 - Scanners that enumerate mainnet keys or passphrases in order to
   find and take funds from third-party wallets.
@@ -35,5 +35,5 @@ design.
 ## If you find a real vulnerability
 
 Tell the owner or the vendor first, give them time to move funds,
-and publish the research — not the keys. That is the difference
+and publish the research, not the keys. That is the difference
 between Unciphered's Randstorm disclosure and a hunting tool.

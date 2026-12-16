@@ -1,7 +1,7 @@
 # Contributing
 
 This is a defensive research lab. Contributions are welcome when
-they teach how wallet compromise works — and stay inside the lines
+they teach how wallet compromise works, and stay inside the lines
 in [ETHICS.md](ETHICS.md).
 
 ## Ground rules

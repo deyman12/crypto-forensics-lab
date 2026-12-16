@@ -4,7 +4,7 @@ A BIP39 passphrase changes the seed entirely: the same 12
 words with a different passphrase are a different wallet.
 Owners forget passphrases more often than words. This
 module tries a candidate list against a known target
-address from the owner's records — the passphrase analogue
+address from the owner's records, the passphrase analogue
 of the one-word search, with PBKDF2 as the per-candidate
 cost.
 """

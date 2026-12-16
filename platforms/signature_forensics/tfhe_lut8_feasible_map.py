@@ -691,7 +691,7 @@ def tfhe_lut8_feasible_map_demo() -> dict:
     total_seconds = time.time() - t0
     # Timing is an observation, not a correctness property:
     # the local run measured 223.0 s, but CI runners are
-    # slower and shared (the Round 157 lesson — a 20-45 s
+    # slower and shared (the Round 157 lesson, a 20-45 s
     # bound that passed locally failed on CI), so the bound
     # is several times the local measurement.
     assert total_seconds < 1200.0, (

@@ -1,56 +1,56 @@
-# Flagship 2 — Weak Entropy Observatory
+# Flagship 2, Weak Entropy Observatory
 
 Run: `python3 -m platforms.entropy_observatory.run` or
 `python3 main.py run F2`.
 
 Modules:
 
-- `families.py` — budgeted candidate spaces per generator family
-- `population.py` — configurable synthetic populations with
+- `families.py`, budgeted candidate spaces per generator family
+- `population.py`, configurable synthetic populations with
   planted weak slices and ground-truth labels
-- `discovery.py` — hypothesis testing against victim pubkeys;
+- `discovery.py`, hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
-- `decoys.py` — mixed-family victim sets: single-hit
+- `decoys.py`, mixed-family victim sets: single-hit
   discovery misattributes, confirmed discovery
   attributes per family with an unexplained count
-- `mutate4.py` — mutation for MWC multiplier pairs: a
+- `mutate4.py`, mutation for MWC multiplier pairs: a
   variant-pair victim identified after 1,501 candidates;
   documents the dead-second-limb trap for small seeds
-- `calendar_prior.py` — search orderings: calendar eras
+- `calendar_prior.py`, search orderings: calendar eras
   by deployment plausibility, human secrets by Zipf
   frequency; ordering is free budget
-- `mtclone.py` — MT19937 state cloning by untempering:
+- `mtclone.py`. MT19937 state cloning by untempering:
   624 outputs determine the state, the continuation is
   predicted exactly (the Milk Sad family, demonstrated)
-- `mutate3.py` — mutation for salted counter-hash: salt
+- `mutate3.py`, mutation for salted counter-hash: salt
   dictionary in both concatenation orders finds victims
   invisible to unsalted plans
-- `mutate2.py` — mutation for the affine-hash family:
+- `mutate2.py`, mutation for the affine-hash family:
   small human-chosen coefficient pairs (31,17), (33,7), ...
-- `mutate.py` — learned templates: LCG constant mutation
+- `mutate.py`, learned templates: LCG constant mutation
   through the historically deployed table (glibc, MSVC,
   Borland, ...) finds victims no fixed template lists
-- `hybrid.py` — phase-2 discovery: when every registered
+- `hybrid.py`, phase-2 discovery: when every registered
   family fails, DSL template specs are compiled and tested
-- `sequential.py` — iterative-deepening discovery: persistent
+- `sequential.py`, iterative-deepening discovery: persistent
   iterators, posterior re-ranking after failed rounds
-- `adaptive.py` — posterior-sized discovery plans; finds
+- `adaptive.py`, posterior-sized discovery plans; finds
   victims the fixed plan's budgets cannot reach
-- `distributed.py` — simulated distributed discovery across
+- `distributed.py`, simulated distributed discovery across
   families, with wall-step vs. total-candidate accounting
-- `batch.py` — batch-inversion census, with its measured
+- `batch.py`, batch-inversion census, with its measured
   negative result documented
-- `bayes.py` — naive-Bayes hypothesis ranking with stated
+- `bayes.py`, naive-Bayes hypothesis ranking with stated
   priors and likelihoods, comparable across cases
-- `dsl.py` — generator families defined as data and compiled;
+- `dsl.py`, generator families defined as data and compiled;
   new classes need no new code
-- `prioritize.py` — evidence-based hypothesis ranking with
+- `prioritize.py`, evidence-based hypothesis ranking with
   transparent, named scoring rules
-- `trials.py` — randomized-flaw trials: the planted family is
+- `trials.py`, randomized-flaw trials: the planted family is
   chosen by a seeded RNG, plus a false-discovery control on a
   strong victim (never matched)
-- `run.py` — family registry, population census, and a discovery
+- `run.py`, family registry, population census, and a discovery
   run that finds an LCG32 victim after the earlier families fail
 
 Unifies Experiments 01, 03, 06, 10, and 15. Generator families

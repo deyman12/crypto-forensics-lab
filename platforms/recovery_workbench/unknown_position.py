@@ -2,7 +2,7 @@
 
 Every recovery so far knew *which* word was missing. An
 owner with a damaged backup often knows only that one word
-is illegible-ish — or has a phrase with one word they are
+is illegible-ish, or has a phrase with one word they are
 unsure of. This module searches all 12 positions: for each
 position, every wordlist word is tried, checksum survivors
 are derived, and the target address decides. The cost is

@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 01 — Weak-Wallet Simulator
+title: Experiment 01, Weak-Wallet Simulator
 ---
 
-# Experiment 01 — Weak-Wallet Simulator
+# Experiment 01, Weak-Wallet Simulator
 
 ## Purpose
 
@@ -16,7 +16,7 @@ toy seed sweep.
 Four brainwallets are derived from passphrases in a tiny lab
 dictionary (key = SHA256 of the phrase), and one wallet from a
 toy 32-bit-seeded PRNG. The "attacker" knows only the public
-addresses — and the *classes* of weakness, never the secrets.
+addresses, and the *classes* of weakness, never the secrets.
 
 ## Run it
 
@@ -34,7 +34,7 @@ python3 main.py run 01
 
 ## What it proves
 
-Recovery is not about the key — it is about the *generator*.
+Recovery is not about the key, it is about the *generator*.
 When generation collapses the space to a dictionary or a seed
 range, the 2^256 wall from Experiment 00 is simply not there.
 

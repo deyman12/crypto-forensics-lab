@@ -3,11 +3,11 @@
 The mirror Kangaroo runs one tame and one wild herd. This
 module adds a second wild herd starting half an interval
 ahead (its exponent bookkeeping carries the offset), with
-all herds advancing round-robin in one process — a model of
+all herds advancing round-robin in one process, a model of
 parallel execution. The accounting separates the two
 currencies: total steps (sum across herds, what energy
 costs) and wall steps (the longest herd's walk, what time
-costs). Expectation: wall steps fall, total steps rise —
+costs). Expectation: wall steps fall, total steps rise,
 parallelism trades work for time, it does not create
 efficiency. Measured on shared instances.
 """

@@ -1,7 +1,7 @@
 """Exact class-group structure of the Round 155 CSIDH prime plus the
 explicit Richelot isogeny on general Mumford divisors (Round 157).
 
-PART (a) — EXACT CLASS-GROUP STRUCTURE. Round 155 cited the class
+PART (a). EXACT CLASS-GROUP STRUCTURE. Round 155 cited the class
 number h = 18625 = 5^3 * 149 for the discriminant D = -p of the
 CSIDH prime p = 911770859 and left the exact group structure
 undetermined (cyclic C18625, C5 x C3725, C25 x C745, or C125 x
@@ -35,13 +35,13 @@ and corrects a Round 155 claim in the process.
   orders agree exactly: (3, -1) has order 3725 in cl(O_K)
   and its lift (3, -2) has order 11175 in cl(Z[sqrt(-p)]).
 
-PART (b) — RICHELOT ON GENERAL MUMFORD DIVISORS. Round 156
+PART (b). RICHELOT ON GENERAL MUMFORD DIVISORS. Round 156
 implemented the Richelot push-forward on the 2-torsion in
 Mumford coordinates and disclosed the remaining gap: the
 explicit Richelot isogeny on general (non-2-torsion) Mumford
 divisors was not implemented. This module builds the full
 Kummer-surface machinery for that map and measures exactly
-how far the selection problem gets — and where it stops.
+how far the selection problem gets, and where it stops.
 
 - KUMMER MACHINERY (verified). On the sextic model y^2 =
   f(x) the Kummer coordinates kappa = (1, x1+x2, x1x2,
@@ -75,7 +75,7 @@ how far the selection problem gets — and where it stops.
   the zero map (exact node equation Q(kappa(T0)) = kt0 at
   a non-kernel node) gives a combined system of rank 52
   and null_dim 4 whose nullspace forces the constant
-  monomial component to 0 — so the system as built admits
+  monomial component to 0, so the system as built admits
   no monomial-vector solution at all: the true map does
   not satisfy the selection equations as constructed. The
   row construction itself was verified faithful (0/5

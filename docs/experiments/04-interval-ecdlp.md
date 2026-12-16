@@ -1,14 +1,14 @@
 ---
 layout: default
-title: Experiment 04 — Interval ECDLP
+title: Experiment 04, Interval ECDLP
 ---
 
-# Experiment 04 — Interval ECDLP
+# Experiment 04, Interval ECDLP
 
 ## Purpose
 
-When a key is known to lie in a small interval [2^(n−1), 2^n) —
-the Bitcoin Puzzle's design — generic square-root algorithms
+When a key is known to lie in a small interval [2^(n−1), 2^n),
+the Bitcoin Puzzle's design, generic square-root algorithms
 apply. This experiment builds both classic solvers.
 
 ## How it works
@@ -29,16 +29,16 @@ python3 main.py run 04
 
 | Puzzle width | BSGS | Kangaroo |
 |---|---|---|
-| 2^24 | 3,968 ops, 0.11 s | — |
-| 2^30 | 31,743 ops, 0.86 s (vs ~268M brute-force average) | — |
-| 2^22 | — | 4,332 steps, 0.28 s |
+| 2^24 | 3,968 ops, 0.11 s | - |
+| 2^30 | 31,743 ops, 0.86 s (vs ~268M brute-force average) | - |
+| 2^22 | - | 4,332 steps, 0.28 s |
 
 ## What it proves
 
 Interval knowledge changes the problem class: cost grows as
 the *square root* of the width. That is why the Puzzle's low
 numbers fell and why its high numbers (width 2^70 with no public
-key) remain a wall — square root of astronomical is still
+key) remain a wall, square root of astronomical is still
 astronomical. Flagship 3 industrializes these solvers.
 
 ## Limits

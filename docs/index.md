@@ -5,7 +5,7 @@ title: Crypto Forensics Lab
 
 # Crypto Forensics Lab
 
-How Bitcoin wallets actually get compromised — and why normal
+How Bitcoin wallets actually get compromised, and why normal
 wallets do not.
 
 Nobody breaks Bitcoin's cryptography. Every real-world "found
@@ -13,7 +13,7 @@ wallet" came from a **collapsed search space**: a deliberately
 tiny puzzle key, a human-chosen brainwallet passphrase, a
 broken random number generator, or a leaked signing nonce.
 Never from guessing a normal 256-bit key. This lab proves
-that claim by rebuilding every one of those failure modes —
+that claim by rebuilding every one of those failure modes,
 synthetically, offline, and with measured numbers.
 
 > **New here?** Start with the [Usage Guide](usage.md). It is
@@ -25,7 +25,7 @@ synthetically, offline, and with measured numbers.
 <div class="cards">
   <a class="card" href="usage.html">
     <span class="card-title">Usage Guide</span>
-    <span class="card-desc">Install, run, test — the complete operator's manual for the lab.</span>
+    <span class="card-desc">Install, run, test, the complete operator's manual for the lab.</span>
   </a>
   <a class="card" href="architecture.html">
     <span class="card-title">Architecture</span>

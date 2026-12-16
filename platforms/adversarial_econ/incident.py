@@ -12,7 +12,7 @@ never published exactly.
 The calibration is therefore stylized and says so: assume
 10,000 vulnerable wallets; the documented outcome implies
 ~86% were eventually swept. Disclosure/fix lands on day 2
-(unusually fast — the vendor confirmed within a day of the
+(unusually fast, the vendor confirmed within a day of the
 first thefts). The question the model answers: what
 sweeper capacity and owner response are consistent with
 86% swept despite a day-2 fix? The answer quantifies how

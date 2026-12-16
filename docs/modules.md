@@ -12,16 +12,16 @@ where a behaviour lives, without grepping the tree.
 
 ## Totals
 
-- **Unified CLI** — `main.py`, 7 subcommands, 25 registered
+- **Unified CLI**, `main.py`, 7 subcommands, 25 registered
   entries (17 experiments + 3 companions + 5 flagship
   platforms)
-- **`labcore/`** — 9 modules + `__init__.py` and `README.md`, plus one C source (`fastc.c`, Round 29)
-- **`tools/`** — 3 scripts
-- **`experiments/`** — 17 experiments + 3 companions =
+- **`labcore/`**, 9 modules + `__init__.py` and `README.md`, plus one C source (`fastc.c`, Round 29)
+- **`tools/`**, 3 scripts
+- **`experiments/`**, 17 experiments + 3 companions =
   20 runnable scripts
-- **`platforms/`** — 5 packages, 248 modules + 6 `__init__.py`
+- **`platforms/`**, 5 packages, 248 modules + 6 `__init__.py`
   files (254 Python files in total)
-- **Grand total — 280 code modules** plus `main.py` and the
+- **Grand total, 280 code modules** plus `main.py` and the
   test suite (`tests/test_lab.py`, 106 test functions)
 
 Timings below are measured on the lab's development machine
@@ -30,80 +30,80 @@ page records what Round 28 re-measured on a second machine
 and where the two disagree. Counts (candidates, survivors,
 steps, signatures) are deterministic and machine-independent.
 
-## The unified CLI — `main.py`
+## The unified CLI, `main.py`
 
 The single entry point. It never reimplements an experiment:
 it launches the same scripts listed below, streams their
 output live, and reports status and elapsed time.
 
-- **7 subcommands** — `menu`, `list`, `info`, `run`,
+- **7 subcommands**, `menu`, `list`, `info`, `run`,
   `search`, `suite`, `doctor`
-- **25 registered entries** — verified by
+- **25 registered entries**, verified by
   `python3 main.py doctor` (25/25 present and parsing)
-- **3 suites** — `quick` (00, 01, 02, 04, 09, 12, 16;
+- **3 suites**, `quick` (00, 01, 02, 04, 09, 12, 16;
   ~5 seconds), `core` (quick + 03, 05, 07, 08, 10, 11;
   ~1 minute), `all` (every entry; ~10 minutes)
-- **Documented in** — [Usage Guide](usage.md),
+- **Documented in**. [Usage Guide](usage.md),
   [Unified CLI](cli.md)
 
-## `labcore/` — the shared foundation
+## `labcore/`, the shared foundation
 
 Dependencies point down: platforms import from `labcore`,
 experiments import from `tools/`, and `labcore` imports from
 nobody in this repository except the verified primitives it
 re-exports.
 
-- **`bench.py`** — Timing helpers that record what a run
+- **`bench.py`**. Timing helpers that record what a run
   actually cost. Used by every platform `run.py` for its
   printed timings.
-- **`bip.py`** — BIP39/BIP32 helpers, re-exported from
+- **`bip.py`**. BIP39/BIP32 helpers, re-exported from
   Experiment 05. The wordlist, checksum filtering, and seed
   derivation every recovery module builds on.
-- **`crypto.py`** — secp256k1 primitives re-exported from
+- **`crypto.py`**, secp256k1 primitives re-exported from
   the verified lab tools, plus `address_of` and `pub_of`.
   Verified against the canonical test vectors (private key
   `1` → `1BgGZ9tcN4rm9KBzDn7KprQz87SZ26SAMH`).
-- **`evidence.py`** — Run manifests: parameters, results,
+- **`evidence.py`**. Run manifests: parameters, results,
   environment, input hashes. A run that cannot show its
   inputs is not evidence.
-- **`fastpub.py`** — Jacobian-coordinate public-key
+- **`fastpub.py`**. Jacobian-coordinate public-key
   derivation, ~4x faster than the affine reference on
   full-size scalars (re-benchmarked in the Flagship 2 run:
   2.7 ms vs 9.9 ms per candidate conversion). Powers the
   fast paths in Flagships 2 and 4.
-- **`populations.py`** — Deterministic labelled synthetic
+- **`populations.py`**. Deterministic labelled synthetic
   populations (strong / weak slices) for the hunting and
   disclosure experiments.
-- **`openssl_ec.py`** — OpenSSL EC bridge via ctypes
+- **`openssl_ec.py`**. OpenSSL EC bridge via ctypes
   (Round 29): correct against the pure-Python path, but
   measured *slower* per operation (1,376 vs 2,011
   pubkeys/s) - the boundary crossing costs more than the
   C arithmetic saves.
-- **`fastc.c`** — The compiled counterpart (Round 29): the
+- **`fastc.c`**. The compiled counterpart (Round 29): the
   whole Stage B pipeline (PBKDF2 + CKD + pubkey) and a
   Kangaroo walk segment as single C calls over OpenSSL;
   built on demand by the platform wrappers, never required.
-- **`rng.py`** — Registry of weak-generator families
+- **`rng.py`**. Registry of weak-generator families
   (brainwallet, MWC1616, LCG32, counter-hash) with their
   historical cases. Flagship 2's `families.py` builds its
   candidate spaces from this registry.
-- **`stats.py`** — Mean, standard deviation, approximate
+- **`stats.py`**. Mean, standard deviation, approximate
   95% intervals for repeated runs and Monte Carlo output.
 
-## `tools/` — verified primitives
+## `tools/`, verified primitives
 
-- **`secp256k1_lab.py`** — The cryptographic ground truth:
+- **`secp256k1_lab.py`**. The cryptographic ground truth:
   point arithmetic, keys, hash160, Base58Check, P2PKH
   addresses, WIF, ECDSA signing with caller-chosen nonce,
   algebraic key recovery from nonce reuse. Verified against
   canonical test vectors; deliberately does not normalize
   `s` to low-S (the policy lives in callers).
-- **`keyspace_calculator.py`** — Experiment 00's calculator:
+- **`keyspace_calculator.py`**. Experiment 00's calculator:
   2^256 ≈ 1.16 × 10^77 keys; ~1.8 × 10^66 years at
   2,000 keys/s, ~2.4 × 10^58 years at 150 billion keys/s;
   2^32 in 28.6 ms, 2^48 in ~31 minutes, 2^66 in ~15.6 years
   at the industrial rate.
-- **`flake_hunt.py`** — CI flake hunt: 36 executions across
+- **`flake_hunt.py`**. CI flake hunt: 36 executions across
   11 probabilistic test functions, zero local failures; the
   ladder tests it hardened use bounded retries.
 
@@ -115,36 +115,36 @@ question, with its own README and its own page under
 
 ### Foundations
 
-- **00 — Keyspace Math** (`tools/keyspace_calculator.py`)
-  — The arithmetic of exhausting 2^256. 2^32 in ~24 days at
+- **00, Keyspace Math** (`tools/keyspace_calculator.py`).
+ The arithmetic of exhausting 2^256. 2^32 in ~24 days at
   browser rate; 2^256 in ~1.8 × 10^66 years. Page:
   [00](experiments/00-keyspace-math.md).
-- **01 — Weak-Wallet Simulator**
-  (`experiments/01-weak-wallet-simulator/simulator.py`) —
+- **01, Weak-Wallet Simulator**
+  (`experiments/01-weak-wallet-simulator/simulator.py`),
   5 of 5 synthetic weak wallets recovered in ~2.7 s
   (4 brainwallets by dictionary, 1 toy-PRNG wallet by seed
   sweep 1000–1999). Page:
   [01](experiments/01-weak-wallet-simulator.md).
-- **02 — Nonce-Reuse Auditor**
-  (`experiments/02-nonce-reuse-auditor/auditor.py`) — Two
+- **02, Nonce-Reuse Auditor**
+  (`experiments/02-nonce-reuse-auditor/auditor.py`). Two
   signatures with nonce 987654321 surrender the key exactly;
   recovered key verifies against
   `1HPKDBChKN4p66ppDoaFurWnwqWssqgKjv`. Page:
   [02](experiments/02-nonce-reuse.md).
-- **03 — Randstorm Mini**
-  (`experiments/03-randstorm-mini/randstorm_mini.py`) — A
+- **03, Randstorm Mini**
+  (`experiments/03-randstorm-mini/randstorm_mini.py`). A
   timestamp-seeded MWC1616 wallet replayed: secret timestamp
   1325376777 found after 1,778 candidates (~18 s). Page:
   [03](experiments/03-randstorm-mini.md).
-- **03b — MWC1616 Entropy Audit**
-  (`experiments/03-randstorm-mini/entropy_audit.py`) —
+- **03b, MWC1616 Entropy Audit**
+  (`experiments/03-randstorm-mini/entropy_audit.py`).
   Top-byte chi-square over 65,536 seeds ≈ 0.0 (counts
   255–257, expected 256); 15 of 1,000,000 seeds match the
   top 16 bits of one output (theory ≈ 16); the full first
   output identifies the seed uniquely. Page: inside
   [03](experiments/03-randstorm-mini.md).
-- **04 — Interval ECDLP**
-  (`experiments/04-interval-ecdlp/interval_solver.py`) —
+- **04, Interval ECDLP**
+  (`experiments/04-interval-ecdlp/interval_solver.py`).
   BSGS solves 2^24 in 3,968 ops (0.11 s) and 2^30 in
   31,743 ops (0.86 s, vs ~268M brute-force average);
   Kangaroo solves 2^22 in 4,332 steps (0.28 s). Page:
@@ -152,40 +152,40 @@ question, with its own README and its own page under
 
 ### Recovery and generation failures
 
-- **05 — Own-Mnemonic Recovery**
-  (`experiments/05-own-mnemonic-recovery/recover_mnemonic.py`)
-  — One missing word: 2,048 candidates, 114 checksum
+- **05, Own-Mnemonic Recovery**
+  (`experiments/05-own-mnemonic-recovery/recover_mnemonic.py`).
+ One missing word: 2,048 candidates, 114 checksum
   survivors, found after 110 derivations in ~3.5 s. Page:
   [05](experiments/05-mnemonic-recovery.md).
-- **05b — Two-Word Mnemonic Timing**
-  (`experiments/05-own-mnemonic-recovery/two_word_timing.py`)
-  — Stage A: 4,194,304 pairs → 261,955 survivors, 10.6 s
+- **05b, Two-Word Mnemonic Timing**
+  (`experiments/05-own-mnemonic-recovery/two_word_timing.py`),
+ Stage A: 4,194,304 pairs → 261,955 survivors, 10.6 s
   reference / 3.9 s fast; Stage B executed in full:
   pair found at survivor #244,427 in 1,768.3 s (~29.5 min)
   parallel; 3 missing words → ~5.4 × 10^8 survivors,
   impractical. Page: inside
   [05](experiments/05-mnemonic-recovery.md).
-- **06 — Deterministic Seed Fallback**
-  (`experiments/06-deterministic-seed-fallback/yasmarang_model.py`)
-  — Yasmarang ported exactly: hard-coded stream
+- **06, Deterministic Seed Fallback**
+  (`experiments/06-deterministic-seed-fallback/yasmarang_model.py`).
+ Yasmarang ported exactly: hard-coded stream
   byte-identical on every simulated device; SysTick-seeded
   regime replayed over 0–2999, secret value 1234 found
   exactly (~45 s); lab device address
   `1KSe3i2ZpejjTRBwasRH6WFeRuTxFvrC9u`. Page:
   [06](experiments/06-deterministic-seed-fallback.md).
-- **10 — Brain Drain**
-  (`experiments/10-brain-drain/brain_drain.py`) — Single
+- **10, Brain Drain**
+  (`experiments/10-brain-drain/brain_drain.py`). Single
   word `galaxy` at candidate 760 (7.7 s); famous quote
   `to be or not to be` at candidate 1; word pair
   `arrive comic` at candidate 2,038 of 40,000 (20.2 s).
   Page: [10](experiments/10-brain-drain.md).
-- **11 — Vanity Cost**
-  (`experiments/11-vanity-cost/vanity_lab.py`) — Prefix
+- **11, Vanity Cost**
+  (`experiments/11-vanity-cost/vanity_lab.py`). Prefix
   `B` in 26 tries, `Bi` in 1,059 tries at ~100 keys/s;
   ×58 cost per additional character. Page:
   [11](experiments/11-vanity-cost.md).
-- **12 — Burn Address**
-  (`experiments/12-burn-address/burn_maker.py`) —
+- **12, Burn Address**
+  (`experiments/12-burn-address/burn_maker.py`),
   `17KrNWL7xYasQpwoiA6VgMwYxrPy6nSn5Y` built from the ASCII
   payload `EaterAddressDontSend`; Base58Check round trip
   verified; no private key exists. Page:
@@ -193,62 +193,62 @@ question, with its own README and its own page under
 
 ### Search and seizure dynamics
 
-- **07 — Kangaroo Benchmark**
-  (`experiments/07-kangaroo-benchmark/benchmark.py`) — Per
+- **07, Kangaroo Benchmark**
+  (`experiments/07-kangaroo-benchmark/benchmark.py`). Per
   +4 bits: brute force ×16, BSGS operations ×4 exactly.
   BSGS 992 / 3,968 / 15,872 ops at 2^20 / 2^24 / 2^28;
   Kangaroo 3,120 / 5,016 / 20,911 ops. Page:
   [07](experiments/07-kangaroo-benchmark.md).
-- **08 — Mempool Sweeper Simulation**
-  (`experiments/08-mempool-sweeper-sim/mempool_sim.py`) —
+- **08, Mempool Sweeper Simulation**
+  (`experiments/08-mempool-sweeper-sim/mempool_sim.py`).
   Bots at t+2 s and t+9 s beat the owner (t+1800 s) to a
   known weak address; claim race: bot solves the 2^22 model
   interval in 0.32 s inside one block window and outbids.
   Page: [08](experiments/08-mempool-sweeper.md).
-- **09 — Scanner Audit**
-  (`experiments/09-scanner-audit/scanner_audit.py`) — Case
+- **09, Scanner Audit**
+  (`experiments/09-scanner-audit/scanner_audit.py`). Case
   A (nonce reuse) CRITICAL with verified key; case B
   (3 forced high-S signatures) INFO only; case C (clean)
   OK. Page: [09](experiments/09-scanner-audit.md).
-- **13 — HNP Lattice**
-  (`experiments/13-hnp-lattice/hnp_lattice.py`) — Exact
+- **13, HNP Lattice**
+  (`experiments/13-hnp-lattice/hnp_lattice.py`). Exact
   pure-Python LLL recovers the key from 6 signatures with
   nonces < 2^128 in 29.0 s (CI config: < 2^160, 5
   signatures, 13.5 s). The naive LLL is kept deliberately
   as the historical record; Flagship 1's fast LLL solves
   the 2^160 case in 0.4 s. Page:
   [13](experiments/13-hnp-lattice.md).
-- **14 — Dormant Reality Check**
-  (`experiments/14-dormant-reality-check/dormant_reality.py`)
-  — 0 hits in 4,000 random keys against 2,000 funded
+- **14, Dormant Reality Check**
+  (`experiments/14-dormant-reality-check/dormant_reality.py`),
+ 0 hits in 4,000 random keys against 2,000 funded
   addresses (42 s); phrase hunt finds 10 of 10 planted
   weak wallets in 0.2 s and 0 strong ones; real-world
   expectation at 150B keys/s: ~5.3 × 10^21 years for one
   random hit. Page:
   [14](experiments/14-dormant-reality-check.md).
-- **14b — Hunter Tournament**
-  (`experiments/14-dormant-reality-check/hunter_tournament.py`)
-  — Four strategies against a labelled population of 1,530:
+- **14b, Hunter Tournament**
+  (`experiments/14-dormant-reality-check/hunter_tournament.py`).
+ Four strategies against a labelled population of 1,530:
   random 0, phrases 15, seeds 10, interval 5 found; 0 of
   1,500 strong wallets taken by any strategy. Page: inside
   [14](experiments/14-dormant-reality-check.md).
-- **15 — Unknown-Weakness Discovery**
-  (`experiments/15-unknown-weakness-discovery/discovery_sim.py`)
-  — 812 wallets hide 12 from a secret flawed-device class.
+- **15, Unknown-Weakness Discovery**
+  (`experiments/15-unknown-weakness-discovery/discovery_sim.py`),
+ 812 wallets hide 12 from a secret flawed-device class.
   Phase 1 (known playbook): 6,864 candidates, no match
   (56 s). Phase 2 (new hypothesis, UID ⊕ timer): match at
   candidate 641. Phase 3: 12 of 12 flawed recovered, 0 of
   800 strong (38 s). Page:
   [15](experiments/15-unknown-weakness.md).
-- **16 — Disclosure Race**
-  (`experiments/16-disclosure-race/disclosure_race.py`) —
+- **16, Disclosure Race**
+  (`experiments/16-disclosure-race/disclosure_race.py`),
   10,000 vulnerable wallets, 365 days, 12 runs per
   scenario. Saved share: A (coordinated, patch day 90)
   39.7%; B (patch 30 days late) 16.0%; C (leak day 60)
   35.1%; D (silence) 0.0% saved, 47.5% still at risk.
   Page: [16](experiments/16-disclosure-race.md).
 
-## F1 — Signature Forensics (`platforms/signature_forensics/`)
+## F1, Signature Forensics (`platforms/signature_forensics/`)
 
 Evidence-based ECDSA auditing: a case is CRITICAL only when
 a key is recovered and verified against its address.
@@ -256,61 +256,61 @@ Headline: detector v4 precision/recall **1.00** on a
 20-case corpus (TP 12, FP 0, FN 0, TN 8). Full write-up:
 [Flagship Platforms](platforms.md).
 
-- **`corpus.py`** — Synthetic ECDSA signature corpus with
+- **`corpus.py`**. Synthetic ECDSA signature corpus with
   ground-truth labels: reuse, high-S, small-nonce,
   leaked-MSB, clean; 4 cases per kind, 20 total.
-- **`detector.py`** — Evidence-based signature analysis
+- **`detector.py`**. Evidence-based signature analysis
   (v4: v3 stages + unknown-bound ladder). Flags a case
   CRITICAL only on a recovered, address-verified key.
-- **`evaluator.py`** — Precision/recall of CRITICAL
+- **`evaluator.py`**. Precision/recall of CRITICAL
   findings against recoverable-in-principle ground truth.
   Measured: 1.00 / 1.00 on the 20-case corpus.
-- **`hnp.py`** — HNP recovery stage (Experiment 13 as a
+- **`hnp.py`**. HNP recovery stage (Experiment 13 as a
   platform module). 5 signatures with nonces < 2^160
   recover the key.
-- **`fastlattice.py`** — Incremental exact LLL (Cohen GTM
+- **`fastlattice.py`**. Incremental exact LLL (Cohen GTM
   138, Algorithm 2.6.3). ~33x the naive version: the
   2^160 case in **0.4 s** (naive: ~13–18 s); reaches
   (2^208, 7) in 0.9 s, (2^224, 9) in 1.7 s, (2^232, 12)
   in 3.4 s.
-- **`leak.py`** — Partial-nonce-leakage (known-MSB)
+- **`leak.py`**. Partial-nonce-leakage (known-MSB)
   variant: full-size nonces, top 96 bits leaked, unknown
   part 160 bits, 5 signatures → key recovered.
-- **`curve.py`** — HNP success curve across (bound,
+- **`curve.py`**. HNP success curve across (bound,
   signature count). Naive LLL: (2^160, 4) 6.2 s,
   (2^144, 5) 19.0 s, (2^160, 5) 18.4 s, (2^128, 6) 34.9 s
-  per attempt — the record of the naive implementation's
+  per attempt, the record of the naive implementation's
   scaling, kept as a warning.
-- **`frontier.py`** — The feasibility frontier, measured.
+- **`frontier.py`**. The feasibility frontier, measured.
   (2^232, 12): LLL 2/2. (2^240, 17) with 272 leaked bits:
   plain LLL 1/2 in the sampled run; across sampled
   instances the full ladder recovers roughly three
   quarters vs roughly one third for plain LLL alone.
   (2^240, 12) with 192 leaked bits is impossible in
   principle.
-- **`multistart.py`** — Multi-start LLL with randomized
+- **`multistart.py`**. Multi-start LLL with randomized
   unimodular preconditioning. A fresh (2^240, 17)
-  instance recovered via re-basing in 13.6 s — each
+  instance recovered via re-basing in 13.6 s, each
   re-basing is a new lottery ticket at full price.
-- **`bkz.py`** — BKZ with projected-block enumeration
+- **`bkz.py`**. BKZ with projected-block enumeration
   (teaching-scale, beta ≤ 8), composed with the rescue
   in the recovery ladder.
-- **`bkz_progressive.py`** — Progressive BKZ: widening
+- **`bkz_progressive.py`**. Progressive BKZ: widening
   block sizes, shrinking radius; cheap rungs first.
   A fresh (2^240, 17) instance recovered via combo rescue
   in 8.7 s.
-- **`bkz_wide.py`** — Wider BKZ ladder to beta 16:
+- **`bkz_wide.py`**. Wider BKZ ladder to beta 16:
   measured on 4 frontier instances, plain LLL 0/4,
-  widened ladder rescued 1/4 at ~57 s per attempt —
+  widened ladder rescued 1/4 at ~57 s per attempt,
   past beta 12, block size is not the binding constraint
   in this implementation.
-- **`hnp_many.py`** — Many signatures, tiny bias: the
+- **`hnp_many.py`**. Many signatures, tiny bias: the
   scaling wall. Dimension 12 (32-bit bias, 10 sigs)
   recovers in ~16 s; dimension 22 exceeds a 110 s window;
   dimension 36 (8-bit bias, 34 sigs) runs 341 s on the
-  development machine and does NOT recover — the
+  development machine and does NOT recover, the
   exact-arithmetic wall sits between dimension ~20 and 36.
-- **`phase_map.py`** — The HNP phase map: smallest
+- **`phase_map.py`**. The HNP phase map: smallest
   recovering signature count vs the information floor
   ceil(256 / bias bits). Measured: 64-bit bias 5 vs floor
   4; 32-bit bias 9 vs floor 8; 16-bit bias 18 vs floor 16
@@ -318,7 +318,7 @@ Headline: detector v4 precision/recall **1.00** on a
   printed row reports 20). The boundary sits one
   signature above the floor at 64- and 32-bit bias, two
   above at 16-bit bias.
-- **`tiny_bias.py`** — Tiny-bias HNP, the
+- **`tiny_bias.py`**. Tiny-bias HNP, the
   Breitner–Heninger regime. 8-bit bias recovers at 44
   signatures (352 leaked bits, dimension 46, ~40 s) and
   fails at 40; 4-bit bias fails at 68, 76, and 84
@@ -331,126 +331,126 @@ Headline: detector v4 precision/recall **1.00** on a
   vectors bit-for-bit on the control at ~6x the speed;
   the double-precision float LLL is a measured dead end
   (shortest vector 2^688 vs 2^496 on the control).
-- **`bkz_fpylll.py`** — The production reducer (Round 29):
+- **`bkz_fpylll.py`**. The production reducer (Round 29):
   fpylll LLL recovers the 8-bit/44 control in 0.3 s (lab
   Decimal LLL: 14.9 s), but 4-bit bias at dimensions
   86-98 resists LLL and BKZ-30 - the lab's B*N embedding
   leaves the target only ~2^4 below the Gaussian
   heuristic there. Optional dependency; degrades cleanly.
-- **`centered.py`** — The centered embedding (Round 30):
+- **`centered.py`**. The centered embedding (Round 30):
   building the HNP lattice for k'_i = k_i - B/2 cuts the
   target coordinates' RMS from B/sqrt(3) to B/sqrt(12) -
   one free bit of gap at every dimension. Control
   recovers under the lab's Decimal LLL; the 4-bit
   frontier measurements are in the module and in
   docs/platforms.md.
-- **`sieving.py`** — Sieving-class reduction (Round 31):
+- **`sieving.py`**. Sieving-class reduction (Round 31):
   G6K pump-and-jump tours on the centered instances.
   Dimension 72 finishes in 13.6 s (~15x faster than
   BKZ-40), still no recovery; dimension 86 crashes
   numerically ("infinite number in GSO") under all three
   pre-reduction configurations. Heavy optional build;
   degrades cleanly.
-- **`bip340.py`** — BIP340 Schnorr to the specification
+- **`bip340.py`**. BIP340 Schnorr to the specification
   (Round 33): tagged hashes, even-Y, x-only keys.
   Byte-exact against the official test vectors (19/19
   verification results, 8/8 signing vectors); nonce-reuse
   extraction against real BIP340 signatures.
-- **`bip32_leak.py`** — The BIP32 non-hardened leak
+- **`bip32_leak.py`**. The BIP32 non-hardened leak
   (Round 33): parent xpub + one child private key
   recovers the parent key by subtraction; the demo
   climbs two levels from a single leaf key.
-- **`musig2.py`** — MuSig2 (BIP327) key aggregation and
+- **`musig2.py`**. MuSig2 (BIP327) key aggregation and
   two-round signing (Round 35), byte-exact against the
   official vectors (key aggregation, nonce generation,
   sign, signature aggregation). The two-nonce defense
   measured: a secnonce reused in two sessions is
   underdetermined, reused in a third it surrenders the
   secret key to a 3x3 linear solve.
-- **`schnorr_bias.py`** — Biased-nonce BIP340 (Round 36):
+- **`schnorr_bias.py`**. Biased-nonce BIP340 (Round 36):
   128-bit effective nonces surrender the key to the
   ECDSA HNP lattice from 4 signatures.
-- **`quantum.py`** — Quantum resource model (Round 36):
+- **`quantum.py`**. Quantum resource model (Round 36):
   Roetteler et al. logical-qubit/Toffoli estimates,
   physical-qubit and runtime floors, exposure table.
-- **`ed25519.py`** — Ed25519 (Round 39): RFC 8032
+- **`ed25519.py`**. Ed25519 (Round 39): RFC 8032
   sign/verify byte-exact vs vector 1; deterministic
   nonces make ECDSA reuse algebra recover nothing;
   S-malleability and small-order checks.
-- **`eip712.py`** — EIP-712 typed signatures (Round 40):
+- **`eip712.py`**. EIP-712 typed signatures (Round 40):
   domain separator + ERC-2612 Permit struct hash,
   ecrecover, cross-chain replay boundary.
-- **`ring_signature.py`** — LSAG ring signatures (Round 41):
+- **`ring_signature.py`**. LSAG ring signatures (Round 41):
   sign as one of many, key-image linkability as
   double-spend evidence without identity.
-- **`threshold.py`** — threshold Schnorr (Round 43):
+- **`threshold.py`**, threshold Schnorr (Round 43):
   Shamir shares, Feldman VSS verification, Lagrange
   partial-signature combination.
-- **`adaptor.py`** — adaptor signatures (Round 44):
+- **`adaptor.py`**, adaptor signatures (Round 44):
   Schnorr pre-signatures, completion, secret extraction,
   atomic swap without hash locks.
-- **`der_encoding.py`** — ECDSA encodings (Round 45):
+- **`der_encoding.py`**. ECDSA encodings (Round 45):
   strict BIP66 DER, high-S malleation, low-R grinding.
-- **`pedersen.py`** — Pedersen commitments (Round 51):
+- **`pedersen.py`**. Pedersen commitments (Round 51):
   homomorphic addition, Schnorr opening proofs.
-- **`vrf.py`** — verifiable random functions (Round 51):
+- **`vrf.py`**, verifiable random functions (Round 51):
   ECVRF-shape prove/verify, Chaum-Pedersen equality proof.
-- **`range_proof.py`** — range proofs (Round 52):
+- **`range_proof.py`**, range proofs (Round 52):
   bit decomposition, OR-proof per bit, weighted sum check.
-- **`blind_signature.py`** — blind signatures (Round 53):
+- **`blind_signature.py`**, blind signatures (Round 53):
   Chaum RSA blinding, Schnorr blind signing.
-- **`dlc.py`** — discreet log contracts (Round 54):
+- **`dlc.py`**, discreet log contracts (Round 54):
   oracle announcement, CET adaptor signatures, attestation.
-- **`frost_dkg.py`** — FROST DKG (Round 56):
+- **`frost_dkg.py`**. FROST DKG (Round 56):
   dealerless key generation, Feldman commitments.
-- **`double_ratchet.py`** — Signal double ratchet (Round 57):
+- **`double_ratchet.py`**. Signal double ratchet (Round 57):
   DH + symmetric ratchets, forward secrecy, healing.
-- **`hash_signatures.py`** — Lamport/Winternitz (Round 59):
+- **`hash_signatures.py`**. Lamport/Winternitz (Round 59):
   hash-only one-time signatures.
-- **`merkle_signatures.py`** — Merkle signatures (Round 59):
+- **`merkle_signatures.py`**. Merkle signatures (Round 59):
   many-time keys from one-time leaves.
-- **`zk_proofs.py`** — zero knowledge (Round 61):
+- **`zk_proofs.py`**, zero knowledge (Round 61):
   Schnorr identification, simulator, Fiat-Shamir.
-- **`oblivious_transfer.py`** — oblivious transfer (Round 62):
+- **`oblivious_transfer.py`**, oblivious transfer (Round 62):
   1-of-2 OT, hidden choice.
-- **`pairings.py`** — bilinear pairings (Round 68):
+- **`pairings.py`**, bilinear pairings (Round 68):
   exponent-model algebra.
-- **`bls_aggregation.py`** — BLS signatures (Round 68):
+- **`bls_aggregation.py`**. BLS signatures (Round 68):
   aggregation into one point.
-- **`identity_based.py`** — IBE (Round 69):
+- **`identity_based.py`**. IBE (Round 69):
   Boneh-Franklin, identity as public key.
-- **`three_party_dh.py`** — Joux DH (Round 69):
+- **`three_party_dh.py`**. Joux DH (Round 69):
   one-round tripartite agreement.
-- **`r1cs.py`** — R1CS arithmetization (Round 70):
+- **`r1cs.py`**. R1CS arithmetization (Round 70):
   constraints and witnesses.
-- **`kzg_commitments.py`** — KZG commitments (Round 70):
+- **`kzg_commitments.py`**. KZG commitments (Round 70):
   constant-size polynomial openings.
-- **`stark_trace.py`** — STARK traces (Round 71):
+- **`stark_trace.py`**. STARK traces (Round 71):
   transition constraints.
-- **`fri_folding.py`** — FRI folding (Round 71):
+- **`fri_folding.py`**. FRI folding (Round 71):
   low-degree proximity testing.
-- **`uov_signatures.py`** — UOV signatures (Round 72):
+- **`uov_signatures.py`**. UOV signatures (Round 72):
   oil-and-vinegar central map.
-- **`rsa_fault.py`** — RSA fault attack (Round 76):
+- **`rsa_fault.py`**. RSA fault attack (Round 76):
   Bellcore CRT glitch factoring.
-- **`polynonce.py`** — Polynomial-nonce ECDSA (Round 35):
+- **`polynonce.py`**. Polynomial-nonce ECDSA (Round 35):
   nonces in arithmetic progression surrender the key
   from 3 signatures, quadratic from 4, no lattice;
   screening verifies against the public key, so hashed
   nonces screen clean.
-- **`unknown_bound.py`** — HNP recovery when the nonce
+- **`unknown_bound.py`**. HNP recovery when the nonce
   bound is not known. The 16-bit ladder settles above the
   true bound (2^208 vs true 2^200) with a verified key.
-- **`schnorr.py`** — Schnorr signature forensics, the
+- **`schnorr.py`**. Schnorr signature forensics, the
   detector's second scheme. Signatures verify; nonce
-  reuse surrenders the key through one modular inverse —
+  reuse surrenders the key through one modular inverse,
   the failure is scheme-independent.
-- **`run.py`** — Flagship 1 runner: corpus → detector
+- **`run.py`**. Flagship 1 runner: corpus → detector
   evaluation → HNP stage → frontier → BKZ ladders →
   phase map → tiny-bias dive. Long run (~2–3 min on the
   development machine).
 
-## F2 — Weak Entropy Observatory (`platforms/entropy_observatory/`)
+## F2, Weak Entropy Observatory (`platforms/entropy_observatory/`)
 
 Hypothesis-driven weak-generator discovery over synthetic
 populations. Headline: discovery loop finds an unknown-family
@@ -458,120 +458,120 @@ victim in **4.4 s** over 1,628 candidates; randomized blind
 trials find 4/4 planted families with zero false discoveries.
 Full write-up: [Flagship Platforms](platforms.md).
 
-- **`families.py`** — Candidate spaces for each registered
+- **`families.py`**. Candidate spaces for each registered
   generator family, built from `labcore.rng`.
-- **`population.py`** — Configurable synthetic populations:
+- **`population.py`**. Configurable synthetic populations:
   200 strong + planted weak slices per run.
-- **`discovery.py`** — Hypothesis testing against victim
+- **`discovery.py`**. Hypothesis testing against victim
   public keys. Reference conversion ~12 ms per candidate;
   fast Jacobian path ~3 ms (re-benchmarked in the F2 run:
   affine 9.9 ms vs Jacobian 2.7 ms). The 1,628-candidate
   loop runs in 4.4 s on the fast path.
-- **`prioritize.py`** — Evidence-based hypothesis
+- **`prioritize.py`**. Evidence-based hypothesis
   prioritization with transparent point scores.
-- **`bayes.py`** — Naive-Bayes posterior ranking with
+- **`bayes.py`**. Naive-Bayes posterior ranking with
   stated priors (e.g. device-model + creation-window
   evidence → device-prng 50%, mwc1616-timestamp 25%,
   lcg32 21%).
-- **`dsl.py`** — Generator families defined as data (a
+- **`dsl.py`**. Generator families defined as data (a
   small DSL), compiled at runtime; families that never
   existed in code can still be tested.
-- **`adaptive.py`** — Adaptive budget allocation from the
+- **`adaptive.py`**. Adaptive budget allocation from the
   Bayes posterior. On an MWC victim 900 s into the window
   the fixed plan misses; the posterior-sized plan finds
   it after 901 candidates.
-- **`sequential.py`** — Sequential adaptive discovery
+- **`sequential.py`**. Sequential adaptive discovery
   (iterative deepening with posterior re-ranking): finds
   an LCG victim the fixed plan misses, after 4,201
   candidates.
-- **`distributed.py`** — Simulated distributed discovery,
+- **`distributed.py`**. Simulated distributed discovery,
   one worker per family: found by lcg32 at wall-step
   1,550 with 2,351 total candidates.
-- **`trials.py`** — Randomized-flaw discovery trials with
+- **`trials.py`**. Randomized-flaw discovery trials with
   false-discovery control: 4/4 planted families correctly
   identified; false discovery on a strong victim: none.
-- **`batch.py`** — Batch census with Montgomery batch
-  inversion: a documented negative result — 0.99x on the
+- **`batch.py`**. Batch census with Montgomery batch
+  inversion: a documented negative result, 0.99x on the
   development machine (1.01x on re-run), i.e. no speedup;
   after Jacobian arithmetic, inversion is no longer the
   bottleneck.
-- **`hybrid.py`** — Phase-2 discovery: when the registered
+- **`hybrid.py`**. Phase-2 discovery: when the registered
   families all fail, the DSL phase finds an affine-hash
   victim in 3,123 total candidates.
-- **`mutate.py`** — Learned templates: mutating the
+- **`mutate.py`**. Learned templates: mutating the
   families that failed. An MSVC-constants LCG victim is
   found by the constants table after 13,334 candidates.
-- **`mutate2.py`** — Mutation, second family: affine-hash
+- **`mutate2.py`**. Mutation, second family: affine-hash
   coefficients. The a=31, b=17 victim is found after 445
   candidates.
-- **`mutate3.py`** — Mutation, third family: counter-hash
+- **`mutate3.py`**. Mutation, third family: counter-hash
   salts. A victim salted with `'x1'` is found by salt
   mutation after 7,000 candidates.
-- **`mutate4.py`** — Mutation for MWC generators: the
+- **`mutate4.py`**. Mutation for MWC generators: the
   multiplier table. The variant pair (18273, 31727) is
   identified after 1,501 candidates; seeds below 2^16
   leave the second limb dead (a documented modelling
   trap).
-- **`mtclone.py`** — Mersenne Twister state cloning by
+- **`mtclone.py`**. Mersenne Twister state cloning by
   untempering: 624 observed outputs rebuild the full
   MT19937 state; the next 8 outputs are predicted
   exactly.
-- **`java_random.py`** — The java.util.Random family
+- **`java_random.py`**. The java.util.Random family
   (Round 33): a 48-bit LCG cloned from two observed
   nextInt() outputs (65,536 candidates for the 16 hidden
   bits); the demo predicts a victim's key exactly.
   Fingerprint check: seed 42's first output is the
   canonical -1170105035.
-- **`generators2.py`** — Generators II (Round 36):
+- **`generators2.py`**. Generators II (Round 36):
   SplitMix64 and xorshift64* cloned from one output;
   PCG32 seed replay; Profanity 32-bit-seed model
   (~356 seeds/s measured, full space ~3,300 Python
   core-hours, hours on a GPU).
-- **`android_securerandom.py`** — Android SecureRandom
+- **`android_securerandom.py`**. Android SecureRandom
   model (Round 37): unseeded PRNG state repeats signing
   nonces across process lifetimes; key recovered by reuse
   algebra; low-entropy seed replayed in 1,235 tries.
-- **`lwe_encryption.py`** — LWE encryption (Round 66):
+- **`lwe_encryption.py`**. LWE encryption (Round 66):
   Regev scheme, noise budget.
-- **`lattice_basics.py`** — lattice reduction (Round 66):
+- **`lattice_basics.py`**, lattice reduction (Round 66):
   Gram-Schmidt, LLL, good vs bad bases.
-- **`error_correcting_codes.py`** — Hamming codes (Round 67):
+- **`error_correcting_codes.py`**. Hamming codes (Round 67):
   syndrome decoding.
-- **`mceliece.py`** — McEliece encryption (Round 67):
+- **`mceliece.py`**. McEliece encryption (Round 67):
   scrambled generator, hidden decodable code.
-- **`isogeny_graph.py`** — isogeny graphs (Round 72):
+- **`isogeny_graph.py`**, isogeny graphs (Round 72):
   non-backtracking walks, CGL hashing shape.
-- **`gsw_fhe.py`** — GSW FHE (Round 73):
+- **`gsw_fhe.py`**. GSW FHE (Round 73):
   matrix ciphertexts, homomorphic addition.
-- **`ckks_approx.py`** — CKKS encoding (Round 73):
+- **`ckks_approx.py`**. CKKS encoding (Round 73):
   approximate real arithmetic.
-- **`bb84_qkd.py`** — BB84 QKD (Round 74):
+- **`bb84_qkd.py`**. BB84 QKD (Round 74):
   eavesdropper error injection.
-- **`quantum_teleportation.py`** — teleportation (Round 74):
+- **`quantum_teleportation.py`**, teleportation (Round 74):
   Bell measurement corrections.
-- **`grover_search.py`** — Grover search (Round 75):
+- **`grover_search.py`**. Grover search (Round 75):
   amplitude amplification.
-- **`shor_period.py`** — Shor reduction (Round 75):
+- **`shor_period.py`**. Shor reduction (Round 75):
   period finding to factors.
-- **`cache_timing.py`** — cache side channels (Round 76):
+- **`cache_timing.py`**, cache side channels (Round 76):
   timing recovery, constant-time defense.
-- **`power_analysis.py`** — DPA (Round 77):
+- **`power_analysis.py`**. DPA (Round 77):
   correlation attack, masking defense.
-- **`spectre_model.py`** — Spectre (Round 77):
+- **`spectre_model.py`**. Spectre (Round 77):
   speculative cache footprint.
-- **`calendar_prior.py`** — Calendar priors and
+- **`calendar_prior.py`**. Calendar priors and
   frequency-ordered candidates: timestamp-era order
   [2012, 2013, 2014, 2011, 2015]; Zipf ordering for
   human-chosen secrets.
-- **`decoys.py`** — Decoy sets: single-hit discovery stops
+- **`decoys.py`**. Decoy sets: single-hit discovery stops
   at `'decoy-lcg'` and misattributes the set; confirmed
   discovery attributes per family (`decoy-lcg` 777,
   `decoy-counter` 2222) with 0 unexplained.
-- **`run.py`** — Flagship 2 runner: population census +
+- **`run.py`**. Flagship 2 runner: population census +
   discovery loop + trials + mutation demos. ~50 s on the
   development machine.
 
-## F3 — Interval Solver Laboratory (`platforms/interval_lab/`)
+## F3, Interval Solver Laboratory (`platforms/interval_lab/`)
 
 BSGS and Pollard's Kangaroo, measured rather than asserted.
 Headline: empirical scaling exponents BSGS **0.475**,
@@ -579,181 +579,181 @@ Kangaroo **0.46** (theory 0.5; re-fit on a second machine:
 0.473 / 0.458). Full write-up:
 [Flagship Platforms](platforms.md).
 
-- **`solvers.py`** — Interval solvers, re-exported from
+- **`solvers.py`**. Interval solvers, re-exported from
   Experiment 04 (BSGS + teaching Kangaroo).
-- **`benchmark.py`** — Repeatable solver benchmark with
+- **`benchmark.py`**. Repeatable solver benchmark with
   per-width summaries; the data `scaling_fit.py` fits.
-- **`tradeoff.py`** — Tuned BSGS: the baby-step size m
+- **`tradeoff.py`**. Tuned BSGS: the baby-step size m
   trades memory against time. At width 2^22: m=512 →
   2,027 ops; m=2048 → 2,426 ops; m=8192 → 8,286 ops.
-- **`scaling_fit.py`** — Empirical scaling fit of
+- **`scaling_fit.py`**. Empirical scaling fit of
   log2(time) vs bits: BSGS slope 0.475, Kangaroo 0.46
   (re-fit 0.473 / 0.458) vs theory 0.5.
-- **`model.py`** — Keyspace pricing model, re-exported
+- **`model.py`**. Keyspace pricing model, re-exported
   from Experiment 00 (28.6 ms at 2^32, 15.6 years at
   2^66, 2.446 × 10^58 years at 2^256, at 150B keys/s).
-- **`dp_kangaroo.py`** — Distinguished-points Kangaroo
+- **`dp_kangaroo.py`**. Distinguished-points Kangaroo
   (both herds): width 2^22 solved in 13,871 steps with
   only 587 points stored.
-- **`cwalk.py`** — Kangaroo walk segments in compiled C
+- **`cwalk.py`**. Kangaroo walk segments in compiled C
   (Round 29): raw throughput 45,707 vs 40,501 steps/s -
   a 1.13x margin that end-to-end noise eats; OpenSSL's
   generic EC arithmetic is affine and inversion-bound,
   like the lab's own path. The bridge route is measured
   and closed.
-- **`utreexo.py`** — Utreexo accumulator (Round 52):
+- **`utreexo.py`**. Utreexo accumulator (Round 52):
   merkle forest add/prove/delete model.
-- **`rsa_accumulator.py`** — RSA accumulators (Round 60):
+- **`rsa_accumulator.py`**. RSA accumulators (Round 60):
   set commitment, membership witnesses.
-- **`vdf.py`** — verifiable delay functions (Round 60):
+- **`vdf.py`**, verifiable delay functions (Round 60):
   repeated squaring, Wesolowski proofs.
-- **`ct_log.py`** — certificate transparency (Round 78):
+- **`ct_log.py`**, certificate transparency (Round 78):
   Merkle inclusion proofs.
-- **`dp_sweep.py`** — Distinguished-point parameter sweep:
+- **`dp_sweep.py`**. Distinguished-point parameter sweep:
   dp_bits 2 → 2,354 stored; 4 → 587; 6 → 147; 8 → 45,
   steps flat at ~13,871 throughout.
-- **`dp_tuning.py`** — Distinguished-point tuning:
+- **`dp_tuning.py`**. Distinguished-point tuning:
   storage collapses at flat step cost until dp_bits=10,
   where steps jump to 17,549 and only 9 points are
   stored.
-- **`adaptive.py`** — Kangaroo jump-table comparison: the
+- **`adaptive.py`**. Kangaroo jump-table comparison: the
   shaped (powers-of-two) table wins some instances and
-  loses others at lab scale — no reliable edge.
-- **`parallel.py`** — Simulated parallel Kangaroo over
+  loses others at lab scale, no reliable edge.
+- **`parallel.py`**. Simulated parallel Kangaroo over
   partitioned intervals: width 2^20 over 4 workers,
   wall-clock 590 steps.
-- **`multiproc.py`** — Real multi-process Kangaroo over
+- **`multiproc.py`**. Real multi-process Kangaroo over
   interval partitions: 2 workers, sequential 0.97 s vs
-  parallel 0.43 s — speedup 2.24x on the development
+  parallel 0.43 s, speedup 2.24x on the development
   machine, 2.47x on re-run.
-- **`dp_server.py`** — Distinguished-point Kangaroo with a
+- **`dp_server.py`**. Distinguished-point Kangaroo with a
   shared DP server (van Oorschot–Wiener): herd processes
   feed one server; solved with 100 tame DPs stored at
   collision.
-- **`dp_server_mirror.py`** — The van Oorschot–Wiener
+- **`dp_server_mirror.py`**. The van Oorschot–Wiener
   server with canonical tame storage: solved in 236 wild
   steps against 400 stored points.
-- **`mirror_dp.py`** — Mirror storage for the
+- **`mirror_dp.py`**. Mirror storage for the
   distinguished-points Kangaroo: total steps 14,220 →
   11,190 and 13,663 → 10,643 across two instances, stored
   points 587 → 530 (~20% fewer total steps).
-- **`herds.py`** — Three herds: a second wild herd buys
+- **`herds.py`**. Three herds: a second wild herd buys
   wall-clock time. Wall steps vs the classic single wild
-  herd: 2,361 → 1,539, 1,759 → 977, 3,501 → 769 — down
+  herd: 2,361 → 1,539, 1,759 → 977, 3,501 → 769, down
   ~35–78% at higher total work.
-- **`negation.py`** — Kangaroo with the negation map: a
-  measured failure, kept. The quotient walk cycles — the
+- **`negation.py`**. Kangaroo with the negation map: a
+  measured failure, kept. The quotient walk cycles, the
   tame herd visits 110 distinct points in 3,113 steps at
   2^18 (ratio 0.035).
-- **`negation2.py`** — Negation map, second construction
-  (walk full, store canonical — the mirror trail): solves
+- **`negation2.py`**. Negation map, second construction
+  (walk full, store canonical, the mirror trail): solves
   reliably (classic 2,361/1,759/3,501 wild steps vs mirror
   2,930/2,383/1,827) but the sqrt(2) step advantage does
   not materialize at lab scale.
-- **`multitarget.py`** — Multi-target BSGS: 4 targets
-  share one baby-step table — 1,013 ops per target vs
+- **`multitarget.py`**. Multi-target BSGS: 4 targets
+  share one baby-step table, 1,013 ops per target vs
   2,100 solved independently, ~2x per-target amortization.
-- **`modular.py`** — Kangaroo with partial key
+- **`modular.py`**. Kangaroo with partial key
   information: with the key known modulo 7, the
   residue-class Kangaroo solves in 3,344 total ops vs
-  4,332 classic — the sqrt(m) gain, minus tame-herd
+  4,332 classic, the sqrt(m) gain, minus tame-herd
   overhead, nets ~23%.
-- **`run.py`** — Flagship 3 runner: solver scaling +
+- **`run.py`**. Flagship 3 runner: solver scaling +
   keyspace pricing. ~10 s on the development machine.
 
-## F4 — Own-Wallet Recovery Workbench (`platforms/recovery_workbench/`)
+## F4, Own-Wallet Recovery Workbench (`platforms/recovery_workbench/`)
 
 Owner-side BIP39 recovery, scoped strictly to wallets the
 operator owns. Headline: the two-word pipeline is fully
-measured end to end — Stage A 10.6 s → 3.9 s, full Stage B
+measured end to end, Stage A 10.6 s → 3.9 s, full Stage B
 executed to completion (261,955 survivors, pair at
 #244,427 in 1,768.3 s). Full write-up:
 [Flagship Platforms](platforms.md).
 
-- **`estimator.py`** — Feasibility estimation before any
+- **`estimator.py`**. Feasibility estimation before any
   recovery search: 1 missing word → 2,048 candidates,
   ~128 survivors, practical; 2 words → 4,194,304
   candidates, ~262,144 survivors, ~2.91 h of derivations;
   3 words → 8,589,934,592 candidates, ~536,870,912
-  survivors, ~5,965 h — impractical.
-- **`mnemonic.py`** — Missing-word recovery for the
+  survivors, ~5,965 h, impractical.
+- **`mnemonic.py`**. Missing-word recovery for the
   operator's own lab mnemonic (checksum filtering +
   one-word recovery). Demo: word #6 blanked, 123 checksum
   survivors, recovered `'pill'` after 77 derivations in
   3.7 s.
-- **`paths.py`** — Derivation-path exploration: 12 BIP44
+- **`paths.py`**. Derivation-path exploration: 12 BIP44
   paths mapped for a lab phrase.
-- **`stagea.py`** — Fast Stage A: integer-domain checksum
+- **`stagea.py`**. Fast Stage A: integer-domain checksum
   filtering. 10.6 s reference → 3.9 s fast on the
   development machine (14.8 s / 5.5 s on re-run hardware);
   survivor set asserted identical to the reference
   filter's: 261,955.
-- **`fastderive.py`** — Fast BIP44 derivation: Jacobian
+- **`fastderive.py`**. Fast BIP44 derivation: Jacobian
   CKD, 33 ms → 9 ms per derivation (three affine scalar
   multiplications at ~11 ms each → ~3 ms each; re-benchmark
   on re-run hardware: 48 ms vs 9 ms). Addresses asserted
   identical to the reference.
-- **`fastc.py`** — Stage B through the compiled pipeline
+- **`fastc.py`**, Stage B through the compiled pipeline
   (Round 29): ~275 vs ~126 derivations/s (2.2x), addresses
   byte-identical; PBKDF2-HMAC-SHA512 is the floor in both
   implementations. Wraps `labcore/fastc.c`.
-- **`stageb_parallel.py`** — Parallel Stage B across
+- **`stageb_parallel.py`**. Parallel Stage B across
   worker processes. Throughput demo: ~175 derivations/s
   parallel on the development machine (114.2/s on re-run
   hardware); the full executed sweep averaged ~138/s
   (244,427 survivors in 1,768.3 s).
-- **`full_stageb.py`** — The complete two-word Stage B,
+- **`full_stageb.py`**. The complete two-word Stage B,
   executed to completion as a background job: all 261,955
   survivors derived, missing words `uphold` + `wasp`
   found at survivor #244,427 in 1,768.3 s (~29.5 min).
   Status recorded in `full_stageb_status.json`.
-- **`two_word.py`** — Two-missing-word pipeline: exact
+- **`two_word.py`**. Two-missing-word pipeline: exact
   Stage A enumeration plus a measured Stage B sample.
-- **`three_word.py`** — Three missing words: an honest
+- **`three_word.py`**. Three missing words: an honest
   framework, not a fake run. Measured slices extrapolate
   to ~537,878,528 Stage B survivors and ~3.0 h of Stage A
   over 2,048 slices; the module returns a verdict instead
   of a fantasy.
-- **`segwit.py`** — SegWit (BIP84) and Taproot (BIP86)
+- **`segwit.py`**. SegWit (BIP84) and Taproot (BIP86)
   address templates, verified byte-exact against the
   public test vectors.
-- **`fastsegwit.py`** — Fast BIP84/BIP86 derivation:
+- **`fastsegwit.py`**. Fast BIP84/BIP86 derivation:
   Jacobian CKD for SegWit and Taproot (BIP84 93 ms →
   49 ms, BIP86 156 ms → 29 ms on first call; seed cache
   dominates in bulk search).
-- **`taptree.py`** — Taproot script path (BIP341
+- **`taptree.py`**. Taproot script path (BIP341
   taptree): two-leaf address with verifying control
   blocks for both leaves.
-- **`multipath.py`** — Multi-path recovery: the owner does
+- **`multipath.py`**. Multi-path recovery: the owner does
   not know where the funds sit; searches across
   derivation paths.
-- **`multipath2.py`** — Multi-format recovery: BIP44 +
+- **`multipath2.py`**. Multi-format recovery: BIP44 +
   BIP84 + BIP86 in one search; demo finds the planted
   BIP84 address.
-- **`passphrase.py`** — BIP39 passphrase (the "25th
+- **`passphrase.py`**. BIP39 passphrase (the "25th
   word") recovery for the owner: a dictionary problem,
   found at try 6 of 20.
-- **`unknown_position.py`** — One missing word at an
+- **`unknown_position.py`**. One missing word at an
   unknown position (mis-transcribed word): 1,046
   derivations to find it.
-- **`words24.py`** — 24-word mnemonics: Stage A measured
+- **`words24.py`**, 24-word mnemonics: Stage A measured
   at 16,232 two-word survivors (vs 261,955 at 12 words);
   one missing word recovered (`'increase'`) after 6
   derivations.
-- **`stageb24.py`** — Two-word multi-format Stage B over
+- **`stageb24.py`**. Two-word multi-format Stage B over
   the 24-word survivor set: full quick-mode run completed,
   pair `erase` + `age` recovered at survivor 4,891 of
   16,232 in 413.7 s against a BIP84 target. Status in
   `stageb24_status.json`.
-- **`audit.py`** — Own-signature audit: exact nonce-reuse
+- **`audit.py`**. Own-signature audit: exact nonce-reuse
   detection only, same evidence rule as Flagship 1.
-- **`bip85.py`** — BIP85 deterministic child secrets
+- **`bip85.py`**. BIP85 deterministic child secrets
   (Round 34): hardened derivation plus the
   HMAC-SHA512 "bip-entropy-from-k" one-way step;
   applications 0' (raw), 39' (child mnemonics, 12/18/24
   words) and 2' (hex). The specification's test vectors
   reproduce exactly.
-- **`silent_payments.py`** — BIP352 silent payments
+- **`silent_payments.py`**. BIP352 silent payments
   (Round 34): sp1 address encode/decode, sender output
   creation across P2PKH (including malleated scriptSigs),
   P2WPKH, P2SH-P2WPKH and P2TR inputs (taproot sign
@@ -761,123 +761,123 @@ executed to completion (261,955 survivors, pair at
   scanning with labels. Verified against the official
   vectors: 31/31 sending cases, 32/32 receiving cases,
   including the K_max = 2323 per-group limit.
-- **`slip39.py`** — SLIP39 mnemonic shares (Round 34):
+- **`slip39.py`**. SLIP39 mnemonic shares (Round 34):
   two-level Shamir sharing over GF(256) with digest-share
   integrity, the 4-round Feistel master-secret cipher,
   and RS1024 checksums; wordlist in
   `slip39_wordlist.txt`. Passes all 45 official test
   vectors.
-- **`electrum.py`** — Electrum seeds (Round 36):
+- **`electrum.py`**. Electrum seeds (Round 36):
   version-prefix grinding, the "electrum" salt, and
   the same-phrase-different-wallet trap.
-- **`multisig.py`** — Multisig recovery (Round 36):
+- **`multisig.py`**. Multisig recovery (Round 36):
   2-of-3 P2WSH spends with one key lost;
   CHECKMULTISIG ordering/duplication semantics;
   descriptor loss is unrecoverable from the address.
-- **`lost_wallet.py`** — Lost-wallet search (Round 37):
+- **`lost_wallet.py`**. Lost-wallet search (Round 37):
   correct seed, empty wallet - searches seed system
   (BIP39/Electrum) x passphrase x purpose x account x
   index, then BIP85 children, against a known address.
-- **`multichain.py`** — Multi-chain derivation (Round 38):
+- **`multichain.py`**. Multi-chain derivation (Round 38):
   one seed to ETH/EVM (Keccak-256 from the permutation,
   EIP-55), Litecoin (ltc1 + legacy), Tron, and Solana
   (ed25519 SLIP-0010); cross-chain address attribution.
-- **`solana_wallet.py`** — Solana wallet mechanics
+- **`solana_wallet.py`**. Solana wallet mechanics
   (Round 39): keypair formats, derivation-path variants
   (one mnemonic, four addresses), program-derived
   addresses (off-curve by construction), vanity grinding.
-- **`ethereum.py`** — Ethereum accounts (Round 40):
+- **`ethereum.py`**. Ethereum accounts (Round 40):
   CREATE/CREATE2 address derivation, counterfactual
   smart-account addresses, CREATE2 salt vanity mining.
-- **`keystore.py`** — Web3 Secret Storage (Round 40):
+- **`keystore.py`**. Web3 Secret Storage (Round 40):
   scrypt/PBKDF2 + AES-128-CTR keystore decryption from
   spec (AES verified vs FIPS-197), MAC-checked.
-- **`monero.py`** — Monero dual keys (Round 41):
+- **`monero.py`**. Monero dual keys (Round 41):
   block-Base58 addresses, stealth one-time payments,
   view-key scanning, subaddresses.
-- **`lightning_keys.py`** — BOLT 3 key derivation
+- **`lightning_keys.py`**. BOLT 3 key derivation
   (Round 42): revocation/delayed/HTLC keys from
   basepoints and per-commitment points.
-- **`bolt11.py`** — BOLT 11 invoices (Round 42):
+- **`bolt11.py`**. BOLT 11 invoices (Round 42):
   bech32 payment requests, multiplier amounts in
   millisatoshis, tagged fields.
-- **`passkey.py`** — passkeys (Round 43): P-256 ECDSA
+- **`passkey.py`**, passkeys (Round 43): P-256 ECDSA
   from curve parameters, WebAuthn assertion structure
   and full verification checks.
-- **`cosmos.py`** — Cosmos addresses (Round 44):
+- **`cosmos.py`**. Cosmos addresses (Round 44):
   bech32 account/valoper/osmo names over hash160,
   Tendermint ed25519 validator addresses.
-- **`bip322.py`** — BIP322 signed messages (Round 45):
+- **`bip322.py`**. BIP322 signed messages (Round 45):
   to_spend/to_sign construction, BIP143 sighash, P2WPKH
   ownership proofs.
-- **`zcash.py`** — Zcash (Round 46): transparent
+- **`zcash.py`**. Zcash (Round 46): transparent
   t1/t3 addresses exact, Sapling viewing-key hierarchy
   structural model.
-- **`xrp.py`** — XRP Ledger (Round 47): ripple-alphabet
+- **`xrp.py`**. XRP Ledger (Round 47): ripple-alphabet
   Base58Check, classic addresses, family seeds.
-- **`htlc.py`** — hash time-locked contracts
+- **`htlc.py`**, hash time-locked contracts
   (Round 47): redeem script construction, claim/refund
   path evaluation.
-- **`cardano.py`** — Cardano addresses (Round 48):
+- **`cardano.py`**. Cardano addresses (Round 48):
   payment + stake credentials, base/enterprise/reward
   bech32 forms.
-- **`psbt_roles.py`** — PSBT roles (Round 48):
+- **`psbt_roles.py`**. PSBT roles (Round 48):
   creator/updater/signer/combiner/finalizer workflow
   model.
-- **`descriptors.py`** — output descriptors
+- **`descriptors.py`**, output descriptors
   (Round 49): BIP380 BCH checksum create/check against
   spec vectors.
-- **`covenant_ctv.py`** — CTV covenants (Round 49):
+- **`covenant_ctv.py`**. CTV covenants (Round 49):
   BIP119 template-hash model and spend matching.
-- **`taproot_tree.py`** — Taproot script trees
+- **`taproot_tree.py`**. Taproot script trees
   (Round 50): tapleaf/tapbranch tagged hashes, merkle
   proofs.
-- **`miniscript.py`** — Miniscript policies
+- **`miniscript.py`**. Miniscript policies
   (Round 50): policy compiler and satisfaction-path
   enumeration.
-- **`statechain.py`** — statechains (Round 54):
+- **`statechain.py`**, statechains (Round 54):
   off-chain UTXO ownership transfer, decreasing
   timelock backups, collusion break.
-- **`ark.py`** — Ark VTXOs (Round 55): round tree,
+- **`ark.py`**. Ark VTXOs (Round 55): round tree,
   connector-linked forfeits, unilateral exit proofs.
-- **`x25519_noise.py`** — X25519 and Noise
+- **`x25519_noise.py`**. X25519 and Noise
   (Round 56): Montgomery ladder, RFC 7748 vector,
   ee/es/se handshake key schedule.
-- **`chacha_poly.py`** — ChaCha20-Poly1305
+- **`chacha_poly.py`**. ChaCha20-Poly1305
   (Round 57): RFC 8439 AEAD from the spec.
-- **`onion_address.py`** — Tor onion v3 (Round 58):
+- **`onion_address.py`**. Tor onion v3 (Round 58):
   self-authenticating ed25519 addresses, checksum.
-- **`ipfs_cid.py`** — IPFS CIDs (Round 58): multihash,
+- **`ipfs_cid.py`**. IPFS CIDs (Round 58): multihash,
   CIDv0/CIDv1 content addressing.
-- **`paillier.py`** — Paillier encryption
+- **`paillier.py`**. Paillier encryption
   (Round 61): homomorphic addition, encrypted tally.
-- **`inner_product_fe.py`** — functional encryption
+- **`inner_product_fe.py`**, functional encryption
   (Round 64): decrypt only the dot product.
-- **`timelock.py`** — timelock encryption (Round 64):
+- **`timelock.py`**, timelock encryption (Round 64):
   RSW repeated-squaring puzzles.
-- **`searchable_encryption.py`** — searchable
+- **`searchable_encryption.py`**, searchable
   encryption (Round 65): encrypted inverted index.
-- **`broadcast_encryption.py`** — broadcast
+- **`broadcast_encryption.py`**, broadcast
   encryption (Round 65): subtree-cover revocation.
-- **`tls_key_schedule.py`** — TLS 1.3 keys (Round 78):
+- **`tls_key_schedule.py`**. TLS 1.3 keys (Round 78):
   HKDF label derivation.
-- **`dnssec.py`** — DNSSEC chain (Round 79):
+- **`dnssec.py`**. DNSSEC chain (Round 79):
   DS/DNSKEY validation.
-- **`account_abstraction.py`** — ERC-4337 (Round 84):
+- **`account_abstraction.py`**. ERC-4337 (Round 84):
   UserOperation validation model.
-- **`paymaster.py`** — paymaster (Round 84):
+- **`paymaster.py`**, paymaster (Round 84):
   gas sponsorship policies.
-- **`wif_recovery.py`** — Partial-WIF recovery (Round 35):
+- **`wif_recovery.py`**. Partial-WIF recovery (Round 35):
   enumeration of unknown characters with incremental
   base58 arithmetic, checksum pruning, and address
   verification (~420k candidates/s measured). The
   feasibility cliff quantified: 6 unknown characters
   ~a day on one core, 8 ~a decade, 12+ fiction.
-- **`run.py`** — Flagship 4 runner: estimator + one-word
+- **`run.py`**. Flagship 4 runner: estimator + one-word
   recovery demo + re-benchmarks. ~25 s on the development
   machine.
 
-## F5 — Adversarial Economics (`platforms/adversarial_econ/`)
+## F5, Adversarial Economics (`platforms/adversarial_econ/`)
 
 What happens *after* a weakness exists: sweepers, owners,
 disclosure timing, and communication. Headline: a late patch
@@ -885,633 +885,633 @@ is the costliest failure; owner word-of-mouth moves the
 saved share from 13.9% to 50.4%. Full write-up:
 [Flagship Platforms](platforms.md).
 
-- **`tournament.py`** — Strategy tournament on synthetic
+- **`tournament.py`**. Strategy tournament on synthetic
   dormant populations (Experiment 14b at platform scale):
   133 wallets; phrases find 6 brainwallets, seed-replay 4,
   interval 3, random nothing.
-- **`scenarios.py`** — Disclosure-race scenarios
+- **`scenarios.py`**. Disclosure-race scenarios
   (Experiment 16) with run summaries. Saved share:
   A 39.7%, B 16.0%, C 35.1%, D 0.0% (47.5% still at
   risk). Monte Carlo intervals: A 39.7% [39.1, 40.4].
-- **`agents.py`** — Agent-based disclosure race: 2,000
-  individual owners, finite sweeper capacity — saved
+- **`agents.py`**. Agent-based disclosure race: 2,000
+  individual owners, finite sweeper capacity, saved
   13.9%, swept 86.0%. The level disagrees with the
   aggregate model by design; the invariants agree.
-- **`network.py`** — Owner-network effects: each migration
-  notifies 3 peers — saved 50.4% vs the isolated-agent
+- **`network.py`**. Owner-network effects: each migration
+  notifies 3 peers, saved 50.4% vs the isolated-agent
   13.9%.
-- **`topology.py`** — Owner-network topology: scale-free
+- **`topology.py`**. Owner-network topology: scale-free
   saves 50.3%, random contacts 47.1% at the same average
-  degree — hubs help, modestly.
-- **`hub_defense.py`** — Hub-first intervention: top 1%
-  (15 owners) migrated at patch day — saved 52.1% vs
+  degree, hubs help, modestly.
+- **`hub_defense.py`**. Hub-first intervention: top 1%
+  (15 owners) migrated at patch day, saved 52.1% vs
   50.3% for the plain scale-free race.
-- **`sweep.py`** — Sensitivity over dormant fraction ×
+- **`sweep.py`**. Sensitivity over dormant fraction ×
   patch delay: dormant 20% / delay 0 → 53.1% saved;
   dormant 40% / delay 30 → 16.0%; dormant 60% /
   delay 60 → 4.0%.
-- **`calibrate.py`** — Agent model fitted to the aggregate
+- **`calibrate.py`**. Agent model fitted to the aggregate
   target (scenario A, 39.7%): best fit at sweeper capacity
   35/day and mean owner delay 7 d → saved 36.8% (error
-  2.9 points); nearby grid cells fit almost as well —
+  2.9 points); nearby grid cells fit almost as well,
   parameters are not separately identifiable from one
   outcome.
-- **`recheck.py`** — Reproducibility audit of every
+- **`recheck.py`**. Reproducibility audit of every
   headline number (tolerances ±3–4 points): scenario A
   39.7%, B 15.8–16.0%, sweep corners 53.1% / 4.0%, agent
-  model 13.9% — all re-derive within tolerance.
-- **`bootstrap.py`** — Monte Carlo intervals for the
+  model 13.9%, all re-derive within tolerance.
+- **`bootstrap.py`**. Monte Carlo intervals for the
   headline numbers (e.g. agent model at 1,000 wallets:
   mean 8.5% [7.3, 10.4]).
-- **`competition.py`** — Sweeper competition: one group at
+- **`competition.py`**. Sweeper competition: one group at
   90/day saves 46.1%; the same total capacity split across
   two groups starting together saves the same; staggered
   starts (second group day 120) save 51.0%.
-- **`segments.py`** — Segmented disclosure: uniform
+- **`segments.py`**. Segmented disclosure: uniform
   outreach saves 32.6%; segment-targeted outreach saves
   55.6% (exchange-custodied 719 → 945 saved; passive
   holders barely move in both worlds).
-- **`passive.py`** — The passive segment: 50% coverage
+- **`passive.py`**. The passive segment: 50% coverage
   saves 40.4% on day 90, 8.4% on day 110, 2.7% on day
-  120 and later — timing dominates coverage.
-- **`cliff.py`** — The intervention cliff: passive saved
-  share by day at 50% coverage — day 90: 40.4%,
-  day 100: 28.4%, day 110: 8.4%, day 120: 2.7% — the
+  120 and later, timing dominates coverage.
+- **`cliff.py`**. The intervention cliff: passive saved
+  share by day at 50% coverage, day 90: 40.4%,
+  day 100: 28.4%, day 110: 8.4%, day 120: 2.7%, the
   value collapses between day 100 and day 120.
-- **`incident.py`** — Calibration to a documented
+- **`incident.py`**. Calibration to a documented
   hardware-wallet incident (stylized): matching ~86%
   swept despite a day-2 fix requires a dormant share near
   70% at capacity 240/day (simulated 87.6% swept).
-- **`adaptive.py`** — Adaptive adversaries and panicking
+- **`adaptive.py`**. Adaptive adversaries and panicking
   owners: static world saves 32.6%; with sweeper capacity
   tripling over 30 days, saved falls to 27.9%.
-- **`triage.py`** — Value-based triage: a sweeper draining
+- **`triage.py`**. Value-based triage: a sweeper draining
   in random order leaves owners 19.9% of the value; the
-  same sweeper triaging by wallet value leaves 8.7% —
+  same sweeper triaging by wallet value leaves 8.7%,
   while the saved count barely moves (20.0% vs 19.3%).
-- **`overlap.py`** — Overlapping disclosures: one
+- **`overlap.py`**. Overlapping disclosures: one
   disclosure saves 43.9% at capacity 30/day; a second
   disclosure 30 days later with owner fatigue saves
-  42.7% — fatigue costs ~1.2 points when the pool
+  42.7%, fatigue costs ~1.2 points when the pool
   survives long enough to feel it.
-- **`puzzle_econ.py`** — Puzzle economics (Round 36):
+- **`puzzle_econ.py`**, Puzzle economics (Round 36):
   December 2026 snapshot; Puzzle 71 expected scan cost
   ~$12.4M vs ~$360k reward, EV ~-$0.73 per range,
   break-even BTC ~$3.5M.
-- **`recoverability.py`** — Dormant recoverability matrix
+- **`recoverability.py`**. Dormant recoverability matrix
   (Round 37): thirteen weakness classes at a 1 core-hour
   budget with measured per-candidate rates; algebraic
   classes fall 100%, correctly generated keys 0%.
-- **`solo_mining.py`** — Solo-mining economics (Round 38):
+- **`solo_mining.py`**. Solo-mining economics (Round 38):
   browser/GPU/ASIC expected years per block and revenue vs
   electricity; a browser tab expects one block per
   ~1.4 billion years.
-- **`lightning_penalty.py`** — Lightning penalty economics
+- **`lightning_penalty.py`**. Lightning penalty economics
   (Round 42): old-state broadcast EV vs detection
   probability, delay window, and stake.
-- **`fee_market.py`** — fee market (Round 46):
+- **`fee_market.py`**, fee market (Round 46):
   BIP125 RBF replacement rules, CPFP package
   feerate economics.
-- **`coinjoin.py`** — CoinJoin and PayJoin (Round 53):
+- **`coinjoin.py`**. CoinJoin and PayJoin (Round 53):
   anonymity-set math, subset-sum fingerprinting.
-- **`bitvm.py`** — BitVM (Round 55): trace commitment,
+- **`bitvm.py`**. BitVM (Round 55): trace commitment,
   bisection challenge game, fraud proof isolation.
-- **`garbled_circuit.py`** — Yao garbled circuits (Round 62):
+- **`garbled_circuit.py`**. Yao garbled circuits (Round 62):
   label-encrypted truth tables.
-- **`private_set_intersection.py`** — PSI (Round 63):
+- **`private_set_intersection.py`**. PSI (Round 63):
   Diffie-Hellman private set intersection.
-- **`differential_privacy.py`** — differential privacy (Round 63):
+- **`differential_privacy.py`**, differential privacy (Round 63):
   Laplace mechanism, epsilon tradeoff.
-- **`rpki.py`** — RPKI validation (Round 79):
+- **`rpki.py`**. RPKI validation (Round 79):
   ROA origin states.
-- **`difficulty_adjustment.py`** — retargeting (Round 80):
+- **`difficulty_adjustment.py`**, retargeting (Round 80):
   hashrate shock response.
-- **`selfish_mining.py`** — selfish mining (Round 80):
+- **`selfish_mining.py`**, selfish mining (Round 80):
   revenue threshold simulation.
-- **`pos_slashing.py`** — PoS slashing (Round 81):
+- **`pos_slashing.py`**. PoS slashing (Round 81):
   double/surround vote conditions.
-- **`casper_finality.py`** — Casper FFG (Round 81):
+- **`casper_finality.py`**. Casper FFG (Round 81):
   justify/finalize gadget.
-- **`mev_ordering.py`** — MEV sandwich (Round 82):
+- **`mev_ordering.py`**. MEV sandwich (Round 82):
   AMM ordering extraction.
-- **`pbs_auction.py`** — PBS auction (Round 82):
+- **`pbs_auction.py`**. PBS auction (Round 82):
   builder competition model.
-- **`fraud_proofs.py`** — fraud proofs (Round 83):
+- **`fraud_proofs.py`**, fraud proofs (Round 83):
   bisection dispute game.
-- **`data_availability.py`** — DA sampling (Round 83):
+- **`data_availability.py`**. DA sampling (Round 83):
   erasure-coded light verification.
-- **`restaking.py`** — restaking (Round 85):
+- **`restaking.py`**, restaking (Round 85):
   correlated slashing exposure.
-- **`liquid_staking.py`** — liquid staking (Round 85):
+- **`liquid_staking.py`**, liquid staking (Round 85):
   exchange rate and depeg model.
-- **`intent_auction.py`** — intent auction (Round 86):
+- **`intent_auction.py`**, intent auction (Round 86):
   solver surplus competition.
-- **`cross_chain_intent.py`** — cross-chain intent (Round 86):
+- **`cross_chain_intent.py`**, cross-chain intent (Round 86):
   escrow/fill/settle flow.
-- **`proof_aggregation.py`** — proof aggregation (Round 87):
+- **`proof_aggregation.py`**, proof aggregation (Round 87):
   recursive validity proofs.
-- **`proof_market.py`** — proof market (Round 87):
+- **`proof_market.py`**, proof market (Round 87):
   prover auction economics.
-- **`threshold_decryption.py`** — threshold decryption (Round 88):
+- **`threshold_decryption.py`**, threshold decryption (Round 88):
   partial decryptions.
-- **`proactive_sharing.py`** — proactive sharing (Round 88):
+- **`proactive_sharing.py`**, proactive sharing (Round 88):
   share refresh epochs.
-- **`anonymous_credentials.py`** — anonymous credentials (Round 89):
+- **`anonymous_credentials.py`**, anonymous credentials (Round 89):
   selective disclosure.
-- **`nullifiers.py`** — nullifiers (Round 89):
+- **`nullifiers.py`**, nullifiers (Round 89):
   double-spend prevention.
-- **`semaphore.py`** — Semaphore (Round 90):
+- **`semaphore.py`**. Semaphore (Round 90):
   group membership signaling.
-- **`rate_limit_nullifier.py`** — RLN (Round 90):
+- **`rate_limit_nullifier.py`**. RLN (Round 90):
   anonymous rate limiting.
-- **`quadratic_funding.py`** — quadratic funding (Round 91):
+- **`quadratic_funding.py`**, quadratic funding (Round 91):
   matching formula, sybil sensitivity.
-- **`conviction_voting.py`** — conviction voting (Round 91):
+- **`conviction_voting.py`**, conviction voting (Round 91):
   stake-time accumulation.
-- **`lmsr_market.py`** — LMSR (Round 92):
+- **`lmsr_market.py`**. LMSR (Round 92):
   prediction market maker.
-- **`futarchy.py`** — futarchy (Round 92):
+- **`futarchy.py`**, futarchy (Round 92):
   conditional market governance.
-- **`optimistic_oracle.py`** — optimistic oracle (Round 93):
+- **`optimistic_oracle.py`**, optimistic oracle (Round 93):
   bonded assertions.
-- **`schelling_oracle.py`** — Schelling oracle (Round 93):
+- **`schelling_oracle.py`**. Schelling oracle (Round 93):
   focal-point voting.
-- **`bridge_trust.py`** — bridge trust (Round 94):
+- **`bridge_trust.py`**, bridge trust (Round 94):
   corruption cost comparison.
-- **`light_client.py`** — light client (Round 94):
+- **`light_client.py`**, light client (Round 94):
   header verification model.
-- **`verkle_witness.py`** — Verkle witness (Round 95):
+- **`verkle_witness.py`**. Verkle witness (Round 95):
   stateless verification sizes.
-- **`state_expiry.py`** — state expiry (Round 95):
+- **`state_expiry.py`**, state expiry (Round 95):
   resurrection witnesses.
-- **`inclusion_lists.py`** — inclusion lists (Round 96):
+- **`inclusion_lists.py`**, inclusion lists (Round 96):
   anti-censorship enforcement.
-- **`encrypted_mempool.py`** — encrypted mempool (Round 96):
+- **`encrypted_mempool.py`**, encrypted mempool (Round 96):
   order-then-decrypt model.
-- **`based_rollup.py`** — based rollup (Round 97):
+- **`based_rollup.py`**, based rollup (Round 97):
   L1 sequencing tradeoffs.
-- **`preconfs.py`** — preconfirmations (Round 97):
+- **`preconfs.py`**, preconfirmations (Round 97):
   bonded inclusion promises.
-- **`blob_fees.py`** — blob fees (Round 98):
+- **`blob_fees.py`**, blob fees (Round 98):
   EIP-4844 fee market.
-- **`peerdas.py`** — PeerDAS (Round 98):
+- **`peerdas.py`**. PeerDAS (Round 98):
   column sampling custody.
-- **`single_slot_finality.py`** — SSF (Round 99):
+- **`single_slot_finality.py`**. SSF (Round 99):
   validator load tradeoffs.
-- **`attestation_aggregation.py`** — attestation aggregation (Round 99):
+- **`attestation_aggregation.py`**, attestation aggregation (Round 99):
   BLS committee aggregates.
-- **`zkvm_cycles.py`** — zkVM cycles (Round 100):
+- **`zkvm_cycles.py`**, zkVM cycles (Round 100):
   proving cost model.
-- **`realtime_proving.py`** — real-time proving (Round 100):
+- **`realtime_proving.py`**, real-time proving (Round 100):
   slot-deadline economics.
-- **`bls12_381.py`** — BLS12-381 (Round 101): real Fp/Fp2
+- **`bls12_381.py`**. BLS12-381 (Round 101): real Fp/Fp2
   arithmetic, G1/G2, Fp12 tower, Miller loop, Tate pairing.
-- **`bulletproofs.py`** — Bulletproofs (Round 101):
+- **`bulletproofs.py`**. Bulletproofs (Round 101):
   inner-product argument and logarithmic range proof.
-- **`groth16.py`** — Groth16 (Round 102): trusted setup,
+- **`groth16.py`**. Groth16 (Round 102): trusted setup,
   QAP, prove and pairing verification over BLS12-381.
-- **`wesolowski_vdf.py`** — Wesolowski VDF (Round 102):
+- **`wesolowski_vdf.py`**. Wesolowski VDF (Round 102):
   sequential squarings in an RSA group, fast proof.
-- **`ml_kem.py`** — ML-KEM-768 (Round 103): FIPS 203
+- **`ml_kem.py`**. ML-KEM-768 (Round 103): FIPS 203
   lattice key encapsulation with implicit rejection.
-- **`ml_dsa.py`** — ML-DSA-65 (Round 103): FIPS 204
+- **`ml_dsa.py`**. ML-DSA-65 (Round 103): FIPS 204
   lattice signatures, Fiat-Shamir with aborts.
-- **`slh_dsa.py`** — SLH-DSA-SHAKE-128s (Round 104):
+- **`slh_dsa.py`**. SLH-DSA-SHAKE-128s (Round 104):
   FIPS 205 hash-based signatures, WOTS+/XMSS/FORS.
-- **`pq_bitcoin_migration.py`** — PQ migration (Round 104):
+- **`pq_bitcoin_migration.py`**. PQ migration (Round 104):
   exposed output classes, block-capacity model, phases.
-- **`bbs_signatures.py`** — BBS signatures (Round 105):
+- **`bbs_signatures.py`**. BBS signatures (Round 105):
   multi-message signing, unlinkable selective disclosure.
-- **`sd_jwt.py`** — SD-JWT (Round 105): salted-hash claim
+- **`sd_jwt.py`**. SD-JWT (Round 105): salted-hash claim
   disclosures over ES256, subset presentation.
-- **`threshold_ecdsa.py`** — threshold ECDSA (Round 106):
+- **`threshold_ecdsa.py`**, threshold ECDSA (Round 106):
   2-of-2 GG18-style MtA over Paillier.
-- **`opaque_pake.py`** — OPAQUE (Round 106): OPRF-blinded
+- **`opaque_pake.py`**. OPAQUE (Round 106): OPRF-blinded
   password login, envelope, 3DH session key.
-- **`mls_treekem.py`** — MLS TreeKEM (Round 107): binary
+- **`mls_treekem.py`**. MLS TreeKEM (Round 107): binary
   ratchet tree, path updates, member removal.
-- **`pqxdh.py`** — PQXDH (Round 107): X3DH plus ML-KEM
+- **`pqxdh.py`**. PQXDH (Round 107): X3DH plus ML-KEM
   shared secret in the session key.
-- **`zk_email.py`** — ZK Email (Round 108): DKIM RSA
+- **`zk_email.py`**. ZK Email (Round 108): DKIM RSA
   signatures with Guillou-Quisquater claim proofs.
-- **`tls_notary.py`** — TLSNotary (Round 108): shared MAC
+- **`tls_notary.py`**. TLSNotary (Round 108): shared MAC
   key, Merkle-committed transcript, redacted disclosure.
-- **`sphinx_mixnet.py`** — Sphinx (Round 108): layered
+- **`sphinx_mixnet.py`**. Sphinx (Round 108): layered
   mix routing, per-hop integrity, replay tags.
-- **`drand_beacon.py`** — drand beacon (Round 108):
+- **`drand_beacon.py`**, drand beacon (Round 108):
   threshold BLS partial signatures, Lagrange combine.
-- **`ctv_covenants.py`** — CTV/CSFS (Round 109): template
+- **`ctv_covenants.py`**. CTV/CSFS (Round 109): template
   hash covenants, congestion trees, oracle signatures.
-- **`vault_design.py`** — vaults (Round 109): trigger,
+- **`vault_design.py`**, vaults (Round 109): trigger,
   delay, recovery race model.
-- **`bolt12_offers.py`** — BOLT12 (Round 109): reusable
+- **`bolt12_offers.py`**. BOLT12 (Round 109): reusable
   offers, invoice requests, payer proof.
-- **`lightning_splicing.py`** — splicing (Round 109):
+- **`lightning_splicing.py`**, splicing (Round 109):
   channel resize with in-flight HTLC constraints.
-- **`spdz_mpc.py`** — SPDZ (Round 110): authenticated
+- **`spdz_mpc.py`**. SPDZ (Round 110): authenticated
   shares, Beaver triples, MAC-checked opening.
-- **`voprf.py`** — VOPRF (Round 110): blinded evaluation
+- **`voprf.py`**. VOPRF (Round 110): blinded evaluation
   with Chaum-Pedersen DLEQ proof.
-- **`fhe_bootstrapping.py`** — FHE (Round 110): LWE noise
+- **`fhe_bootstrapping.py`**. FHE (Round 110): LWE noise
   budget exhaustion and refresh.
-- **`io_obfuscation.py`** — iO (Round 110): lockable
+- **`io_obfuscation.py`**, iO (Round 110): lockable
   obfuscation, candidate history and status.
-- **`witness_encryption.py`** — witness encryption
+- **`witness_encryption.py`**, witness encryption
   (Round 111): encrypt to a factoring statement.
-- **`quantum_money.py`** — quantum money (Round 111):
+- **`quantum_money.py`**, quantum money (Round 111):
   Wiesner BB84 banknotes, forgery bound simulation.
-- **`abe_functional.py`** — CP-ABE (Round 111): LSSS
+- **`abe_functional.py`**. CP-ABE (Round 111): LSSS
   policy encryption over BLS12-381 pairings.
-- **`garbled_ram.py`** — garbled RAM (Round 111): Path
+- **`garbled_ram.py`**, garbled RAM (Round 111): Path
   ORAM plus free-XOR garbled AND gate.
-- **`snark_folding.py`** — folding (Round 112): Nova-style
+- **`snark_folding.py`**, folding (Round 112): Nova-style
   relaxed R1CS folding for IVC.
-- **`mpc_in_head.py`** — MPC-in-the-head (Round 112):
+- **`mpc_in_head.py`**. MPC-in-the-head (Round 112):
   ZKBoo-style view commitments and opening.
-- **`pir.py`** — PIR (Round 112): two-server XOR PIR and
+- **`pir.py`**. PIR (Round 112): two-server XOR PIR and
   single-server Paillier PIR.
-- **`anonymous_routing.py`** — anonymous routing
+- **`anonymous_routing.py`**, anonymous routing
   (Round 112): Tor-style layered circuit encryption.
-- **`lattice_signature.py`** — lattice signature
+- **`lattice_signature.py`**, lattice signature
   (Round 113): module-lattice Fiat-Shamir with aborts.
-- **`code_based_kem.py`** — code-based KEM (Round 113):
+- **`code_based_kem.py`**, code-based KEM (Round 113):
   QC-MDPC key exchange with bit-flipping decoding.
-- **`isogeny_kem.py`** — CSIDH (Round 113): commutative
+- **`isogeny_kem.py`**. CSIDH (Round 113): commutative
   isogeny group action at toy size.
-- **`xmss_signatures.py`** — XMSS (Round 113): stateful
+- **`xmss_signatures.py`**. XMSS (Round 113): stateful
   hash-based Merkle signatures, reuse danger.
-- **`blind_pq_signature.py`** — blind signatures
+- **`blind_pq_signature.py`**, blind signatures
   (Round 114): commitment-based blind issuance with a
   lattice signature, PQ status.
-- **`ring_anonymity.py`** — ring anonymity (Round 114):
+- **`ring_anonymity.py`**, ring anonymity (Round 114):
   decoy selection and effective anonymity entropy.
-- **`group_signature.py`** — group signatures
+- **`group_signature.py`**, group signatures
   (Round 114): OR-proof anonymity plus opener tracing.
-- **`aggregate_rogue_key.py`** — aggregate signatures
+- **`aggregate_rogue_key.py`**, aggregate signatures
   (Round 114): BLS aggregation, rogue-key attack, PoP.
-- **`threshold_pq_decryption.py`** — threshold PQ
+- **`threshold_pq_decryption.py`**, threshold PQ
   (Round 115): Shamir-shared LWE secret, partial
   decryptions combined by Lagrange weights.
-- **`proactive_refresh.py`** — proactive sharing
+- **`proactive_refresh.py`**, proactive sharing
   (Round 115): epoch share refresh against mobile
   adversaries.
-- **`pedersen_dkg.py`** — DKG (Round 115): joint
+- **`pedersen_dkg.py`**. DKG (Round 115): joint
   Feldman dealing with complaints and disqualification.
-- **`pedersen_vss.py`** — VSS (Round 115): Pedersen
+- **`pedersen_vss.py`**. VSS (Round 115): Pedersen
   hiding commitments, share verification.
-- **`confidential_tx.py`** — confidential transactions
+- **`confidential_tx.py`**, confidential transactions
   (Round 116): Pedersen amounts, homomorphic balance,
   bit-decomposition range proofs.
-- **`mimblewimble.py`** — Mimblewimble (Round 116):
+- **`mimblewimble.py`**. Mimblewimble (Round 116):
   kernel excess signatures and block cut-through.
-- **`shielded_pool.py`** — shielded pool (Round 116):
+- **`shielded_pool.py`**, shielded pool (Round 116):
   note commitments, nullifiers, Merkle membership.
-- **`stealth_payments.py`** — stealth addresses
+- **`stealth_payments.py`**, stealth addresses
   (Round 116): dual-key one-time addresses, view tags.
-- **`threshold_eddsa.py`** — threshold EdDSA
+- **`threshold_eddsa.py`**, threshold EdDSA
   (Round 117): 2-of-3 Ed25519 with per-party nonces.
-- **`frost_signing.py`** — FROST (Round 117): two-round
+- **`frost_signing.py`**. FROST (Round 117): two-round
   threshold Schnorr with binding factors.
-- **`adaptor_pq.py`** — adaptor signatures PQ
+- **`adaptor_pq.py`**, adaptor signatures PQ
   (Round 117): lattice pre-signature, witness reveal.
-- **`key_rotation.py`** — key rotation (Round 117):
+- **`key_rotation.py`**, key rotation (Round 117):
   resharing to a new committee, same public key.
-- **`zk_login.py`** — ZK login (Round 118): JWT-based
+- **`zk_login.py`**. ZK login (Round 118): JWT-based
   identity, salted address derivation, proof binding.
-- **`passkey_recovery.py`** — passkey recovery
+- **`passkey_recovery.py`**, passkey recovery
   (Round 118): WebAuthn PRF-encrypted seed backup.
-- **`social_recovery.py`** — social recovery
+- **`social_recovery.py`**, social recovery
   (Round 118): guardian threshold, delay, owner veto.
-- **`hw_attestation.py`** — hardware attestation
+- **`hw_attestation.py`**, hardware attestation
   (Round 118): manufacturer cert chain, firmware
   policy, monotonic counter.
-- **`account_abstraction.py`** — account abstraction
+- **`account_abstraction.py`**, account abstraction
   (Round 119): ERC-4337 UserOperations, EntryPoint,
   paymaster sponsorship.
-- **`session_keys.py`** — session keys (Round 119):
+- **`session_keys.py`**, session keys (Round 119):
   scoped, capped, expiring, revocable authority.
-- **`spending_limits.py`** — spending limits
+- **`spending_limits.py`**, spending limits
   (Round 119): rolling daily windows, delayed
   increases.
-- **`intent_swaps.py`** — intent swaps (Round 119):
+- **`intent_swaps.py`**, intent swaps (Round 119):
   solver auction, minimum-output settlement.
-- **`cross_chain_messaging.py`** — cross-chain
+- **`cross_chain_messaging.py`**, cross-chain
   messaging (Round 120, F5): dual-verifier endpoint,
   replay protection.
-- **`bridge_security.py`** — bridge security
+- **`bridge_security.py`**, bridge security
   (Round 120, F5): validator quorum, rate limits,
   circuit breaker.
-- **`light_client.py`** — light clients (Round 120,
+- **`light_client.py`**, light clients (Round 120,
   F5): SPV headers, Merkle inclusion, fraud detection.
-- **`finality_gadget.py`** — finality gadgets
+- **`finality_gadget.py`**, finality gadgets
   (Round 120, F5): Casper FFG justification and
   finalization, slashing.
-- **`restaking_economics.py`** — restaking economics
+- **`restaking_economics.py`**, restaking economics
   (Round 121, F5): leverage, slashing cascades, yield.
-- **`mev_auctions.py`** — MEV auctions (Round 121,
+- **`mev_auctions.py`**. MEV auctions (Round 121,
   F5): builder competition, proposer revenue, censoring.
-- **`pbs_design.py`** — PBS (Round 121, F5):
+- **`pbs_design.py`**. PBS (Round 121, F5):
   proposer-builder separation, relay failure modes.
-- **`based_rollups.py`** — based rollups (Round 121,
+- **`based_rollups.py`**, based rollups (Round 121,
   F5): L1 sequencing, preconfirmations, revenue.
-- **`data_availability_sampling.py`** — DAS (Round 122,
+- **`data_availability_sampling.py`**. DAS (Round 122,
   F5): erasure-coded sampling, custody coverage.
-- **`danksharding.py`** — danksharding (Round 122, F5):
+- **`danksharding.py`**, danksharding (Round 122, F5):
   blob gas market, throughput ladder.
-- **`stateless_clients.py`** — stateless clients
+- **`stateless_clients.py`**, stateless clients
   (Round 122, F5): witness size comparison MPT vs
   Verkle.
-- **`verkle_trees.py`** — Verkle trees (Round 122, F5):
+- **`verkle_trees.py`**. Verkle trees (Round 122, F5):
   polynomial-commitment tree, opening proofs.
-- **`enshrined_pbs.py`** — enshrined PBS (Round 123,
+- **`enshrined_pbs.py`**, enshrined PBS (Round 123,
   F5): payload timeliness committee, enforced payment.
-- **`inclusion_lists.py`** — inclusion lists (Round
+- **`inclusion_lists.py`**, inclusion lists (Round
   96, deepened Round 123, F5): censorship delay bound.
-- **`encrypted_mempool.py`** — encrypted mempool
+- **`encrypted_mempool.py`**, encrypted mempool
   (Round 123, F5): threshold decryption after ordering.
-- **`mev_burn.py`** — MEV burn (Round 123, F5):
+- **`mev_burn.py`**. MEV burn (Round 123, F5):
   burning builder bids, proposer income variance.
-- **`single_slot_finality.py`** — single-slot
+- **`single_slot_finality.py`**, single-slot
   finality (Round 99, deepened Round 124, F5):
   latency and attestation load of one-slot finality.
-- **`proposer_timing_games.py`** — proposer timing
+- **`proposer_timing_games.py`**, proposer timing
   games (Round 124, F5): delay vs orphan equilibrium.
-- **`attestation_aggregation.py`** — attestation
+- **`attestation_aggregation.py`**, attestation
   aggregation (Round 124, F5): BLS compression ratios.
-- **`validator_economics.py`** — validator economics
+- **`validator_economics.py`**, validator economics
   (Round 124, F5): issuance curve, APR, solo
   break-even.
-- **`orbit_committees.py`** — orbit committees
+- **`orbit_committees.py`**, orbit committees
   (Round 125, F5): SSF subset sampling, failure
   probabilities.
-- **`rainbow_staking.py`** — rainbow staking
+- **`rainbow_staking.py`**, rainbow staking
   (Round 125, F5): heavy/light tiers, Nakamoto
   coefficients.
-- **`issuance_curve_reform.py`** — issuance curve
+- **`issuance_curve_reform.py`**, issuance curve
   reform (Round 125, F5): current vs capped vs
   declining curves.
-- **`epbs_fork_choice.py`** — ePBS fork choice
+- **`epbs_fork_choice.py`**, ePBS fork choice
   (Round 125, F5): PTC timeliness, reorg of late
   payloads.
-- **`execution_tickets.py`** — execution tickets
+- **`execution_tickets.py`**, execution tickets
   (Round 126, F5): ticket price discovery, protocol
   revenue smoothing.
-- **`mev_smoothing_pools.py`** — MEV smoothing pools
+- **`mev_smoothing_pools.py`**. MEV smoothing pools
   (Round 126, F5): pooled vs solo income variance.
-- **`validator_set_caps.py`** — validator set caps
+- **`validator_set_caps.py`**, validator set caps
   (Round 126, F5): churn queue, consolidation factor.
-- **`solo_staking_ux.py`** — solo staking UX
+- **`solo_staking_ux.py`**, solo staking UX
   (Round 126, F5): setup burden, downtime, DVT.
-- **`peerdas.py`** — PeerDAS (Round 127, F5): custody,
+- **`peerdas.py`**. PeerDAS (Round 127, F5): custody,
   sampling bandwidth, reconstruction.
-- **`full_danksharding.py`** — full danksharding
+- **`full_danksharding.py`**, full danksharding
   (Round 127, F5): 64 blobs, throughput, node load.
-- **`blob_gas_economics.py`** — blob gas economics
+- **`blob_gas_economics.py`**, blob gas economics
   (Round 127, F5): blob vs calldata cost per tx.
-- **`data_availability_committees.py`** — data
+- **`data_availability_committees.py`**, data
   availability committees (Round 127, F5): DAC
   collusion vs DAS, hybrid.
-- **`zkevm_proving.py`** — zkEVM proving (Round 128,
+- **`zkevm_proving.py`**, zkEVM proving (Round 128,
   F5): circuit types, proving time and cost.
-- **`validity_rollups.py`** — validity rollups
+- **`validity_rollups.py`**, validity rollups
   (Round 128, F5): finality and cost vs optimistic.
-- **`shared_sequencing.py`** — shared sequencing
+- **`shared_sequencing.py`**, shared sequencing
   (Round 128, F5): one sequencer, many rollups.
-- **`cross_rollup_atomicity.py`** — cross-rollup
+- **`cross_rollup_atomicity.py`**, cross-rollup
   atomicity (Round 128, F5): HTLC vs shared
   sequencer vs conditional settlement.
-- **`rollup_economics.py`** — rollup economics
+- **`rollup_economics.py`**, rollup economics
   (Round 129, F5): revenue, costs, break-even TPS.
-- **`sequencer_decentralization.py`** — sequencer
+- **`sequencer_decentralization.py`**, sequencer
   decentralization (Round 129, F5): rotation, BFT
   committee, forced inclusion.
-- **`l2_fees.py`** — L2 fees (Round 129, F5):
+- **`l2_fees.py`**. L2 fees (Round 129, F5):
   congestion pricing, L1 comparison.
-- **`intent_centric_rollups.py`** — intent-centric
+- **`intent_centric_rollups.py`**, intent-centric
   rollups (Round 129, F5): solver competition, user
   outcomes.
-- **`account_abstraction_v2.py`** — account
+- **`account_abstraction_v2.py`**, account
   abstraction v2 (Round 130, F4): EIP-7702 delegation,
   EIP-7579 modules, batching.
-- **`paymaster_economics.py`** — paymaster economics
+- **`paymaster_economics.py`**, paymaster economics
   (Round 130, F4): sponsorship break-even, abuse
   bound.
-- **`session_key_delegation.py`** — session key
+- **`session_key_delegation.py`**, session key
   delegation (Round 130, F4): narrowing scope,
   revocation propagation.
-- **`social_recovery_v2.py`** — social recovery v2
+- **`social_recovery_v2.py`**, social recovery v2
   (Round 130, F4): weighted guardians, timelock,
   veto.
-- **`p256.py`** — P-256 ECDSA (Round 131, F4):
+- **`p256.py`**. P-256 ECDSA (Round 131, F4):
   secp256r1 arithmetic and verification for passkeys.
-- **`passkey_wallets.py`** — passkey wallets
+- **`passkey_wallets.py`**, passkey wallets
   (Round 131, F4): WebAuthn P-256 registration and
   assertions.
-- **`webauthn_recovery.py`** — WebAuthn recovery
+- **`webauthn_recovery.py`**. WebAuthn recovery
   (Round 131, F4): backup authenticator recovery.
-- **`biometric_signing.py`** — biometric signing
+- **`biometric_signing.py`**, biometric signing
   (Round 131, F4): per-tx vs session policies.
-- **`device_bound_keys.py`** — device-bound keys
+- **`device_bound_keys.py`**, device-bound keys
   (Round 131, F4): non-exportable keys, attestation.
-- **`threshold_passkeys.py`** — threshold passkeys
+- **`threshold_passkeys.py`**, threshold passkeys
   (Round 132, F4): 2-of-3 Shamir-shared P-256 key.
-- **`mpc_wallets.py`** — MPC wallets (Round 132, F4):
+- **`mpc_wallets.py`**. MPC wallets (Round 132, F4):
   two-party ECDSA, key never assembled.
-- **`key_rotation_ux.py`** — key rotation UX
+- **`key_rotation_ux.py`**, key rotation UX
   (Round 132, F4): staged rotation, grace period.
-- **`inheritance_planning.py`** — inheritance
+- **`inheritance_planning.py`**, inheritance
   planning (Round 132, F4): dead-man switch, veto
   window.
-- **`stealth_address_ux.py`** — stealth address UX
+- **`stealth_address_ux.py`**, stealth address UX
   (Round 133, F4): EIP-5564 one-time addresses,
   view-tag scanning.
-- **`privacy_pools.py`** — privacy pools
+- **`privacy_pools.py`**, privacy pools
   (Round 133, F4): fixed denominations, Merkle
   membership, association sets.
-- **`coin_control.py`** — coin control (Round 133,
+- **`coin_control.py`**, coin control (Round 133,
   F4): UTXO selection strategies, label-aware.
-- **`fee_bumping_ux.py`** — fee bumping UX
+- **`fee_bumping_ux.py`**, fee bumping UX
   (Round 133, F4): RBF vs CPFP cost and ETA.
-- **`hardware_wallet_ux.py`** — hardware wallet UX
+- **`hardware_wallet_ux.py`**, hardware wallet UX
   (Round 134, F4): on-device verification, firmware.
-- **`airgapped_signing.py`** — air-gapped signing
+- **`airgapped_signing.py`**, air-gapped signing
   (Round 134, F4): QR transfer, offline signing.
-- **`psbt_workflows.py`** — PSBT workflows
+- **`psbt_workflows.py`**. PSBT workflows
   (Round 134, F4): BIP 174 roles, finalization.
-- **`multisig_coordination.py`** — multisig
+- **`multisig_coordination.py`**, multisig
   coordination (Round 134, F4): 2-of-3 quorum,
   untrusted coordinator.
-- **`seedless_onboarding.py`** — seedless onboarding
+- **`seedless_onboarding.py`**, seedless onboarding
   (Round 135, F4): enclave key, cloud + guardians.
-- **`social_login_wallets.py`** — social login
+- **`social_login_wallets.py`**, social login
   wallets (Round 135, F4): OIDC identity, stable
   address.
-- **`gasless_ux.py`** — gasless UX (Round 135, F4):
+- **`gasless_ux.py`**, gasless UX (Round 135, F4):
   paymaster sponsorship, token payment.
-- **`transaction_simulation.py`** — transaction
+- **`transaction_simulation.py`**, transaction
   simulation (Round 135, F4): pre-sign outcome
   preview, scam detection.
-- **`cross_chain_wallets.py`** — cross-chain wallets
+- **`cross_chain_wallets.py`**, cross-chain wallets
   (Round 136, F4): BIP44 multi-chain derivation.
-- **`bridging_ux.py`** — bridging UX (Round 136, F4):
+- **`bridging_ux.py`**, bridging UX (Round 136, F4):
   lock/mint fees, finality, refund path.
-- **`chain_abstraction.py`** — chain abstraction
+- **`chain_abstraction.py`**, chain abstraction
   (Round 136, F4): one intent, solver competition.
-- **`unified_balances.py`** — unified balances
+- **`unified_balances.py`**, unified balances
   (Round 136, F4): portfolio view, dust, pricing.
-- **`wallet_security_audits.py`** — wallet security
+- **`wallet_security_audits.py`**, wallet security
   audits (Round 137, F4): six-check hygiene score.
-- **`phishing_defense.py`** — phishing defense
+- **`phishing_defense.py`**, phishing defense
   (Round 137, F4): allowlist, similarity detection.
-- **`approval_hygiene.py`** — approval hygiene
+- **`approval_hygiene.py`**, approval hygiene
   (Round 137, F4): allowance inventory, revocation.
-- **`recovery_drills.py`** — recovery drills
+- **`recovery_drills.py`**, recovery drills
   (Round 137, F4): timed simulated recovery.
-- **`account_recovery_ux.py`** — account recovery UX
+- **`account_recovery_ux.py`**, account recovery UX
   (Round 138, F4): guided five-step flow.
-- **`guardian_incentives.py`** — guardian incentives
+- **`guardian_incentives.py`**, guardian incentives
   (Round 138, F4): fees, bonds, quorum.
-- **`deadman_switch_v2.py`** — dead-man switch v2
+- **`deadman_switch_v2.py`**, dead-man switch v2
   (Round 138, F4): staged escalation, split.
-- **`estate_planning.py`** — estate planning
+- **`estate_planning.py`**, estate planning
   (Round 138, F4): will, inventory, sealed
   instructions.
-- **`wallet_ux_research.py`** — wallet UX research
+- **`wallet_ux_research.py`**, wallet UX research
   (Round 139, F4): task success rates, SUS score.
-- **`onboarding_funnels.py`** — onboarding funnels
+- **`onboarding_funnels.py`**, onboarding funnels
   (Round 139, F4): step drop-off, seedless variant.
-- **`error_messages.py`** — error messages
+- **`error_messages.py`**, error messages
   (Round 139, F4): clarity, recovery rates.
-- **`wallet_accessibility.py`** — wallet
+- **`wallet_accessibility.py`**, wallet
   accessibility (Round 139, F4): WCAG checks,
   assistive-tech task success.
-- **`wallet_backup_ux.py`** — wallet backup UX
+- **`wallet_backup_ux.py`**, wallet backup UX
   (Round 140, F4): method completion rates.
-- **`cloud_backups.py`** — cloud backups
+- **`cloud_backups.py`**, cloud backups
   (Round 140, F4): encrypted cloud storage, KDF.
-- **`encrypted_backups.py`** — encrypted backups
+- **`encrypted_backups.py`**, encrypted backups
   (Round 140, F4): password guessing cost.
-- **`backup_verification.py`** — backup
+- **`backup_verification.py`**, backup
   verification (Round 140, F4): test restores,
   checksums.
-- **`seed_phrase_security.py`** — seed phrase
+- **`seed_phrase_security.py`**, seed phrase
   security (Round 141, F4): storage risks.
-- **`bip39_wordlist_ux.py`** — BIP39 wordlist UX
+- **`bip39_wordlist_ux.py`**. BIP39 wordlist UX
   (Round 141, F4): autocomplete, checksum.
-- **`passphrase_ux.py`** — passphrase UX
+- **`passphrase_ux.py`**, passphrase UX
   (Round 141, F4): 25th word, typo wallets.
-- **`hidden_wallets.py`** — hidden wallets
+- **`hidden_wallets.py`**, hidden wallets
   (Round 141, F4): decoy balances, duress PIN.
-- **`wallet_threat_modeling.py`** — wallet threat
+- **`wallet_threat_modeling.py`**, wallet threat
   modeling (Round 142, F4): STRIDE, risk scoring.
-- **`supply_chain_security.py`** — supply chain
+- **`supply_chain_security.py`**, supply chain
   security (Round 142, F4): pinning, SBOM, hashes.
-- **`firmware_verification.py`** — firmware
+- **`firmware_verification.py`**, firmware
   verification (Round 142, F4): signatures,
   downgrade protection.
-- **`reproducible_builds.py`** — reproducible builds
+- **`reproducible_builds.py`**, reproducible builds
   (Round 142, F4): deterministic hashes.
-- **`incident_response.py`** — incident response
+- **`incident_response.py`**, incident response
   (Round 143, F4): severity, detection, containment.
-- **`key_compromise_playbooks.py`** — key compromise
+- **`key_compromise_playbooks.py`**, key compromise
   playbooks (Round 143, F4): scenario steps, save
   rates.
-- **`fund_recovery.py`** — fund recovery (Round 143,
+- **`fund_recovery.py`**, fund recovery (Round 143,
   F4): tracing, freezes, recovery rates.
-- **`postmortems.py`** — post-mortems (Round 143,
+- **`postmortems.py`**, post-mortems (Round 143,
   F4): blameless review, action items.
-- **`wallet_insurance.py`** — wallet insurance
+- **`wallet_insurance.py`**, wallet insurance
   (Round 144, F4): premiums, claims, exclusions.
-- **`smart_contract_wallets_v2.py`** — smart
+- **`smart_contract_wallets_v2.py`**, smart
   contract wallets v2 (Round 144, F4): modules,
   timelocked upgrades, batching.
-- **`account_recovery_v2.py`** — account recovery v2
+- **`account_recovery_v2.py`**, account recovery v2
   (Round 144, F4): veto-weighted timelocks.
-- **`social_recovery_ux.py`** — social recovery UX
+- **`social_recovery_ux.py`**, social recovery UX
   (Round 144, F4): guardian selection, practice.
-- **`wallet_analytics.py`** — wallet analytics
+- **`wallet_analytics.py`**, wallet analytics
   (Round 145, F4): activity patterns, chains.
-- **`spending_insights.py`** — spending insights
+- **`spending_insights.py`**, spending insights
   (Round 145, F4): categories, budgets, trends.
-- **`tax_reporting.py`** — tax reporting
+- **`tax_reporting.py`**, tax reporting
   (Round 145, F4): FIFO/LIFO gains, swaps.
-- **`portfolio_rebalancing.py`** — portfolio
+- **`portfolio_rebalancing.py`**, portfolio
   rebalancing (Round 145, F4): drift, thresholds.
-- **`wallet_notifications.py`** — wallet
+- **`wallet_notifications.py`**, wallet
   notifications (Round 146, F4): channels, spam.
-- **`price_alerts.py`** — price alerts
+- **`price_alerts.py`**, price alerts
   (Round 146, F4): thresholds, fatigue.
-- **`gas_optimization.py`** — gas optimization
+- **`gas_optimization.py`**, gas optimization
   (Round 146, F4): EIP-1559, timing.
-- **`transaction_batching.py`** — transaction
+- **`transaction_batching.py`**, transaction
   batching (Round 146, F4): gas, atomicity.
-- **`address_poisoning.py`** — address poisoning
+- **`address_poisoning.py`**, address poisoning
   (Round 147, F4): lookalike history, defense.
-- **`clipboard_hijacking.py`** — clipboard
+- **`clipboard_hijacking.py`**, clipboard
   hijacking (Round 147, F4): paste swaps, screen.
-- **`fake_wallet_apps.py`** — fake wallet apps
+- **`fake_wallet_apps.py`**, fake wallet apps
   (Round 147, F4): store provenance, takedown.
-- **`dapp_connection_security.py`** — dApp
+- **`dapp_connection_security.py`**, dApp
   connection security (Round 147, F4): blind
   signing, Permit2.
-- **`rpc_network_privacy.py`** — RPC and network
+- **`rpc_network_privacy.py`**. RPC and network
   privacy (Round 147, F4): IP leaks, Tor.
-- **`stolen_fund_tracing.py`** — stolen-fund
+- **`stolen_fund_tracing.py`**, stolen-fund
   tracing (Round 147, F4): clustering, freeze.
-- **`hnp_3bit.py`** — HNP at 3 bits of bias
+- **`hnp_3bit.py`**. HNP at 3 bits of bias
   (Round 148, F1): gap analysis, bounded BKZ.
-- **`tfhe_bootstrapping.py`** — TFHE gate
+- **`tfhe_bootstrapping.py`**. TFHE gate
   bootstrapping (Round 148, F1): blind rotation,
   GGSW, NAND.
-- **`plonk_kzg.py`** — PLONK with KZG
+- **`plonk_kzg.py`**. PLONK with KZG
   commitments (Round 148, F1): gates, permutation
   argument, pairing verification.
-- **`differential_aes.py`** — differential
+- **`differential_aes.py`**, differential
   cryptanalysis of AES (Round 148, F1): Square
   attack on 4 rounds.
-- **`coppersmith_rsa.py`** — Coppersmith RSA
+- **`coppersmith_rsa.py`**. Coppersmith RSA
   (Round 149, F1): stereotyped-message attack
   recovers a 64-bit unknown suffix at e=3;
   partial-exposure lattice measured honestly
   (1.6-bit gap, no factor).
-- **`halo2_recursion.py`** — Halo2 recursion
+- **`halo2_recursion.py`**. Halo2 recursion
   (Round 149, F1): lookup by polynomial
   divisibility, batched KZG verification,
   Fiat-Shamir chain.
-- **`ckks_homomorphic.py`** — CKKS homomorphic
+- **`ckks_homomorphic.py`**. CKKS homomorphic
   encryption (Round 149, F1): encode, RLWE
   encrypt, multiply with relinearisation
   and rescale.
-- **`impossible_differential_aes.py`** —
+- **`impossible_differential_aes.py`**,
   impossible differential cryptanalysis of AES
   (Round 149, F1): Biham-Keller subspace trail
   plus Mini-AES key recovery.
-- **`bgv_bfv.py`** — BGV and BFV homomorphic
+- **`bgv_bfv.py`**. BGV and BFV homomorphic
   encryption (Round 150, F1): the two
   second-generation schemes on one shared RLWE
   core; BGV's evaluation-key noise must be
   scaled by t, BFV's multiply is lifted to
   q * Delta before the rescale; the modulus
   switch drops exactly 10 noise bits.
-- **`verkle_kzg.py`** — Verkle trees with KZG
+- **`verkle_kzg.py`**. Verkle trees with KZG
   multiproofs (Round 150, F1): arity-4,
   depth-2 tree over 64 values with real KZG
   commitments; twelve openings verified by one
   G1 equality, zero pairings, with tampering
   rejected.
-- **`sqisign.py`** — SQISign isogeny signatures
+- **`sqisign.py`**. SQISign isogeny signatures
   (Round 150, F1): secret 2-isogeny walk,
   commitment, hash challenge, response of
   prescribed degree over the 21-node
   supersingular graph at p = 239; KLPT replaced
   by explicit graph search (disclosed).
-- **`functional_bootstrapping.py`** — functional
+- **`functional_bootstrapping.py`**, functional
   bootstrapping (Round 150, F1): the TFHE
   bootstrap as a programmable 3-bit lookup
   table (AES S-box low bits, square mod 8,
   threshold); the ring secret must be the LWE
   secret zero-padded (measured, not assumed).
-- **`ckks_bootstrapping.py`** — CKKS bootstrapping
+- **`ckks_bootstrapping.py`**. CKKS bootstrapping
   (Round 151, F1): a real ModRaise, CoeffToSlot
   (rotations + Galois keys + Re/Im extraction),
   EvalMod (degree-11 polynomial fit to the
@@ -1519,7 +1519,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   and SlotToCoeff; a modulus-exhausted ciphertext
   (2^20) is refreshed to 2^221 bits, x^4 error
   0.028, post-bootstrap x^8 error 0.003.
-- **`tfhe_multiprecision.py`** — TFHE multi-precision
+- **`tfhe_multiprecision.py`**. TFHE multi-precision
   functional bootstrapping (Round 151, F1): a
   4-bit lookup table (square mod 16, all 16
   inputs), chained 3-bit bootstraps
@@ -1529,13 +1529,13 @@ saved share from 13.9% to 50.4%. Full write-up:
   correct. A 5-bit single table does not work
   with this blind rotation (radius-1 windows
   inside the rotation error, disclosed).
-- **`csidh_large.py`** — CSIDH at a larger prime
+- **`csidh_large.py`**. CSIDH at a larger prime
   (Round 151, F1): p = 12011 = 4 * 3 * 7 * 11 * 13
   - 1 (Round 113 used p = 419); isogenies by
   Velu averaging, negative direction via the
   quadratic twist; Alice and Bob arrive at the
   same shared j-invariant (8096).
-- **`sidh_attack.py`** — SIDH and the
+- **`sidh_attack.py`**. SIDH and the
   Castryck-Decru torsion-point attack
   (Round 151, F1): supersingular isogeny
   Diffie-Hellman over Fp2 at p = 863
@@ -1545,7 +1545,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   j-invariant alone, and exactly the 16
   generators of her true kernel once the
   published torsion images are checked.
-- **`ckks_bootstrapping_sine.py`** — CKKS
+- **`ckks_bootstrapping_sine.py`**. CKKS
   bootstrapping with a sine/Chebyshev EvalMod
   (Round 152, F1): the centred-mod function is
   evaluated as (1/2pi) arcsin(sin(2pi c)),
@@ -1561,7 +1561,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   [-4, 4], not just fitted clusters. Deeper
   circuit: x^16 and x^16 + 2x^8 + 1 after one
   bootstrap, errors 0.0 and 0.0042.
-- **`tfhe_gadget.py`** — TFHE with proper
+- **`tfhe_gadget.py`**. TFHE with proper
   gadget decomposition (Round 152, F1): the
   blind-rotation rounding error is measured
   (max 5 coefficients over 40 samples, mean
@@ -1588,14 +1588,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   overflows the 32-bit phase for F >= 16. A
   4-bit/5-bit table still needs a larger ring
   (N = 256), disclosed.
-- **`csidh_huge.py`** — CSIDH at an even larger
+- **`csidh_huge.py`**. CSIDH at an even larger
   prime (Round 152, F1): p = 1021019 =
   4 * 3 * 5 * 7 * 11 * 13 * 17 - 1, six small
   primes (Round 151 used p = 12011, four
   primes); the field is about 85x larger.
   Alice and Bob arrive at the same shared
   j-invariant (353462).
-- **`sidh_richelot.py`** — SIDH with the actual
+- **`sidh_richelot.py`**. SIDH with the actual
   Castryck-Decru (2,2)-isogeny/Richelot attack
   (Round 152, F1): supersingular isogeny
   Diffie-Hellman over Fp2 at p = 62207
@@ -1609,7 +1609,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   kernel. The split-case gluing is used; the
   general gluing of the paper is not
   reproduced, disclosed.
-- **`tfhe_n256.py`** — TFHE at a larger ring
+- **`tfhe_n256.py`**. TFHE at a larger ring
   (Round 153, F1): N = 256, DIM = 64 for the 4-bit
   and 8-bit tables, DIM = 32 for the 5-bit table
   (a smaller LWE dimension buys the error budget
@@ -1639,7 +1639,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   scale that still fits F (2^24) - the combined
   value plus noise also wraps mod 2^32
   (measured combined noise up to 4.3e9).
-- **`ckks_wide_evalmod.py`** — CKKS EvalMod
+- **`ckks_wide_evalmod.py`**. CKKS EvalMod
   over a wider wrap range (Round 153, F1):
   the sine/Chebyshev EvalMod of Round 152
   covered [-4, 4]; this round extends it to
@@ -1674,7 +1674,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   rescale pipeline at a large input modulus,
   root cause not yet identified. A real double
   bootstrap stays an open problem for this toy.
-- **`csidh_classgroup.py`** — CSIDH with
+- **`csidh_classgroup.py`**. CSIDH with
   explicit class-group structure (Round 153,
   F1): p = 19399379 = 4 * 3 * 5 * 7 * 11 * 13 *
   17 * 19 - 1 (verified prime), seven small
@@ -1691,7 +1691,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   the seven ideals generate the full group.
   Alice and Bob arrive at the same shared j
   (4014615).
-- **`sidh_secret_recovery.py`** — SIKE key
+- **`sidh_secret_recovery.py`**. SIKE key
   recovery from the kernel to the secret
   scalars (Round 153, F1): Round 152
   recovered Alice's SIDH kernel as a subgroup;
@@ -1712,7 +1712,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   images. The kernel generator is the Round
   152 attack's output; the new work is the
   scalar recovery from it.
-- **`tfhe_n512.py`** — TFHE at a larger ring
+- **`tfhe_n512.py`**. TFHE at a larger ring
   with NTT polynomial multiplication (Round 154,
   F1): N = 512, DIM = 64 for the 4/5/6-bit
   tables, DIM = 32 for the 6-bit table. The naive
@@ -1742,7 +1742,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   the predicted tail failure; the error budget,
   not the NTT or the window geometry, is the
   binding constraint at DIM = 64.
-- **`ckks_double_bootstrap_rootcause.py`** —
+- **`ckks_double_bootstrap_rootcause.py`**,
   the Round 153 double-bootstrap open problem,
   solved (Round 154, F1): the bootstrap is
   instrumented stage by stage (ModRaise,
@@ -1778,7 +1778,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   error 0.0381, and squaring to x^8 after it
   gives error 0.00214 at modulus 2^281. A
   real double bootstrap works.
-- **`sidh_general_gluing.py`** — general
+- **`sidh_general_gluing.py`**, general
   (non-split) gluing and a full (2,2)-isogeny
   chain for the Castryck-Decru attack (Round
   154, F1): the genus-2 sextic is built from
@@ -1813,7 +1813,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   only by all six sextic roots being
   Fp-rational, with no Igusa invariants or
   explicit product decomposition.
-- **`sidh_secret_recovery_large.py`** — SIKE
+- **`sidh_secret_recovery_large.py`**. SIKE
   key recovery at larger parameters (Round
   154, F1): p = 214990847 = 2^15 * 3^8 - 1
   (verified prime by self-contained
@@ -1844,7 +1844,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   Disclosed: the isogenies are single Velu
   averaging steps, not chains of small-degree
   isogenies, as in the prior rounds.
-- **`tfhe_n1024.py`** — TFHE at N = 1024 with
+- **`tfhe_n1024.py`**. TFHE at N = 1024 with
   NTT (Round 155, F1): the Round 154 CRT
   primes all clear the 2-adic bar for a
   2048-point NTT (v2(p - 1) = 23, 26, 25, all
@@ -1879,7 +1879,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   failures - the margin analysis holds
   (radius 1 < rotation error max 3), and the
   two-limb path stays the working 8-bit route.
-- **`ckks_triple_bootstrap.py`** — CKKS
+- **`ckks_triple_bootstrap.py`**. CKKS
   triple bootstrap (Round 155, F1): three
   bootstraps in sequence using the Round 154
   exhaustion fix (exhaust the modulus to
@@ -1913,7 +1913,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   third-bootstrap blow-up; extrapolating the
   per-bootstrap growth, a fourth bootstrap
   would likely exceed the 0.1 error line.
-- **`csidh_signatures.py`** — CSIDH at a
+- **`csidh_signatures.py`**. CSIDH at a
   larger prime with class-group action and a
   CSIDH-based signature (Round 155, F1): p =
   911770859 = 4 * 3 * 5 * 7 * 11 * 13 * 17 *
@@ -1946,7 +1946,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (range -5..5) leaks information about the
   secret key; real CSI-FiSh uses rejection
   sampling and larger bounds.
-- **`sidh_gluing_complete.py`** — general
+- **`sidh_gluing_complete.py`**, general
   gluing gaps closed (Round 155, F1): the
   two disclosed gaps from Round 154, on the
   same prime p = 62207 and SIDH setup.
@@ -1994,7 +1994,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   2^a-torsion push-forward + Weil pairing on
   the product factor (Mumford arithmetic),
   the remaining open gap, disclosed.
-- **`tfhe_gadget_error.py`** — TFHE error
+- **`tfhe_gadget_error.py`**. TFHE error
   budget, attacked from the gadget side
   (Round 156, F1): parameterised gadget
   versions of the N = 1024 machinery for
@@ -2031,7 +2031,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   s/bootstrap). A documented negative result
   on the headline, with the error-vs-gadget
   curve as the finding.
-- **`ckks_quadruple_bootstrap.py`** — CKKS
+- **`ckks_quadruple_bootstrap.py`**. CKKS
   quadruple bootstrap with EvalMod over
   [-16, 16] (Round 156, F1): four sequential
   bootstraps with the Round 154 exhaustion
@@ -2071,7 +2071,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   follow-up. The Round 155 caveat carries
   over: values far below 1 underflow the
   noise floor on repeated squaring.
-- **`sidh_exact_scalar.py`** — exact-scalar
+- **`sidh_exact_scalar.py`**, exact-scalar
   recovery for the gluing attack, via
   Mumford arithmetic (Round 156, F1): the
   module proves by measurement that exact
@@ -2121,7 +2121,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   the full 2^a-torsion - neither would change
   the conclusion, since the full push-forward
   would still only see public data.
-- **`csidh_seasign.py`** — SeaSign with
+- **`csidh_seasign.py`**. SeaSign with
   rejection sampling (Round 156, F1): fixes
   the Round 155 CSI-FiSh leak at the same
   prime p = 911770859 (8 small primes, class
@@ -2162,7 +2162,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   uniformity is proven here only for the
   response, which is what rejection sampling
   controls.
-- **`tfhe_n2048.py`** — TFHE at N = 2048,
+- **`tfhe_n2048.py`**. TFHE at N = 2048,
   attacking the rotation rounding itself
   (Round 157, F1): Round 156 proved the
   rotation error is gadget-independent, so
@@ -2217,7 +2217,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   corrected bootstrap that skipped
   zero-secret-bit CMUX steps (2.5x faster,
   a confound).
-- **`ckks_fine_levels.py`** — CKKS
+- **`ckks_fine_levels.py`**. CKKS
   finer-grained levels plus a five-bootstrap
   refresh budget (Round 157, F1): closes
   the Round 156 open follow-up. The band
@@ -2267,7 +2267,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   increments, plaintext-vs-encrypted
   EvalMod fit, timing contention with
   sibling jobs.
-- **`sidh_class_group_mumford.py`** — exact
+- **`sidh_class_group_mumford.py`**, exact
   class-group structure plus the full
   Richelot isogeny on general Mumford
   divisors (Round 157, F1). Part (a) SOLVED,
@@ -2331,7 +2331,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   = 173 * (37, 91) mod 256, secret_exact_match
   False, public j (23100, 1391) and shared j
   (4241, 18468) reproduced both sides.
-- **`csidh_seasign_large.py`** — SeaSign at
+- **`csidh_seasign_large.py`**. SeaSign at
   a larger prime with a non-toy challenge
   space (Round 157, F1): scales Round 156
   beyond the toy. Prime p = 775917001859 =
@@ -2376,10 +2376,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   reached its first 20,000-b checkpoint after
   ~7.5 minutes, so it was killed and the gap
   disclosed rather than blocking the demo).
-- **`run.py`** — Flagship 5 runner: mini tournament +
+- **`run.py`**. Flagship 5 runner: mini tournament +
   disclosure scenarios + all of the above, narrated. ~1
   min on the development machine.
-- **`tfhe_lut8_full256.py`** — Full 256-input
+- **`tfhe_lut8_full256.py`**. Full 256-input
   verification of the corrected single-table 8-bit
   LUT (Round 158, F1): closes the open item from
   Round 157, which verified only a 12-input subset.
@@ -2396,7 +2396,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   entries); the demo runs an 8-input live control
   only (274.4 s locally) and loads the shipped
   results.
-- **`tfhe_n4096.py`** — TFHE at N = 4096, the margin
+- **`tfhe_n4096.py`**. TFHE at N = 4096, the margin
   buy (Round 158, F1): the 8192-point NTT over the
   same three CRT primes (v2 = 23/26/25, all clear
   the 2^13 bar; CRT product 87 bits > 2^77 bound
@@ -2413,7 +2413,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   2/2. Six bootstraps, mean 107.91 s locally under
   heavy parallel load (last five averaged 88.4 s).
   Full demo 1155.0 s.
-- **`ckks_band_cascade.py`** — Deeper post-band-
+- **`ckks_band_cascade.py`**. Deeper post-band-
   bootstrap circuits at q_in = 2^22 (Round 158,
   F1): chains a second circuit stage after the
   working 20-bit band bootstrap of Round 157.
@@ -2432,7 +2432,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (max 1.5e-05) signals. The usable pattern
   remains Round 156's: bootstrap x^4 and square
   afterwards. Demo 400.6 s.
-- **`sidh_richelot_fix.py`** — Richelot selection
+- **`sidh_richelot_fix.py`**. Richelot selection
   fix attempt (Round 158, F1): the Round 157 open
   item stays OPEN - no Richelot map obtained.
   Veronese bases degree <= 4 (rank 23, null 12),
@@ -2456,7 +2456,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   the next round: whether the cross-product dual
   (Castryck-Decru convention) is the classical
   Richelot dual. Demo 33.0 s.
-- **`csidh_class_number_large.py`** — Class number
+- **`csidh_class_number_large.py`**. Class number
   at the SeaSign prime (Round 158, F1):
   p = 775917001859, verified prime with
   deterministic Miller-Rabin bases 2, 3, 5, 7,
@@ -2474,7 +2474,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   factored reduced-form enumeration, validated
   against the Round 157 answers 18625 / 55875
   exactly, with BSGS verification. Demo 222.4 s.
-- **`csidh_seasign_scaled.py`** — SeaSign at
+- **`csidh_seasign_scaled.py`**. SeaSign at
   challenge space 5^10 (Round 158, F1): scales
   Round 157's 3^10 = 59049 to 5^10 = 9765625 (10
   positions, 5-ary digits {-2, -1, 0, 1, 2}, same
@@ -2491,7 +2491,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   signatures per secret (real-signature TV 0.2
   is sampling noise). Tamper tests all rejected.
   Demo 351.9 s.
-- **`tfhe_lut8_circuit.py`** — Full 8-bit circuits
+- **`tfhe_lut8_circuit.py`**. Full 8-bit circuits
   from the verified corrected single-table LUT8
   (Round 159, F1): AES S-box evaluated with one
   corrected bootstrap per input (N = 2048, spacing
@@ -2503,7 +2503,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   the driver mid-stage-6 during keygen and the
   stage was re-run from scratch). 8-bit adder with
   carry propagation (one LUT8 bootstrap per bit
-  stage, carry in plaintext between stages —
+  stage, carry in plaintext between stages,
   disclosed): 8/8 pairs correct (64 bootstraps, 8
   stages of 8, 2656.2 s). Total 320 bootstraps.
   Results shipped as
@@ -2516,7 +2516,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   bootstrap costs ~88 s, so 8 live-control
   bootstraps alone would take ~12 min and break
   the demo budget.
-- **`tfhe_lut8_feasible_map.py`** — LUT8
+- **`tfhe_lut8_feasible_map.py`**. LUT8
   feasible-region map (Round 159, F1): 36 points,
   288 bootstraps (14365.5 s sweep seconds, about
   4.0 hours; a machine restart killed stage 2
@@ -2531,7 +2531,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   both exact: centre overwrite (window overlap)
   and a negacyclic sign flip (the blind rotation
   applies X^(-centre) with X^N = -1, so the read
-  is negated exactly when (centre mod 2N) >= N —
+  is negated exactly when (centre mod 2N) >= N,
   radius-independent, hits only high inputs). The
   corrected geometry predicts every probed input's
   outcome: zero geometry-vs-live mismatches across
@@ -2541,7 +2541,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `tfhe_lut8_feasible_map_results.json`; the demo
   runs a 4-bootstrap live control (223.0 s
   locally) and loads the shipped map.
-- **`ckks_noise_floor_cascade.py`** — CKKS cascade
+- **`ckks_noise_floor_cascade.py`**. CKKS cascade
   respecting the ~0.03 noise floor (Round 159, F1):
   stage 1 reproduces Round 157 exactly (x^4 error
   0.03557, x^8 after one square 0.003291, wraps
@@ -2560,14 +2560,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   once and working: scaling a fresh x^4 up by 4
   before its first bootstrap gives a scaled-back
   error of 0.00726 (about 5x better, below the
-  0.01 usable bar) — the first realistic path to
+  0.01 usable bar), the first realistic path to
   a surviving second bootstrap on x^4. The 10
   bootstraps were precomputed once (947.1 s) and
   shipped as
   `ckks_noise_floor_cascade_staged.json`; the demo
   loads them and re-runs the cheap plaintext
   analyses live (0.1 s).
-- **`sidh_richelot_dual.py`** — Richelot dual
+- **`sidh_richelot_dual.py`**. Richelot dual
   question settled (Round 159, F1): the
   cross-product dual (Castryck-Decru convention)
   used by the chain is NOT the classical Richelot
@@ -2596,7 +2596,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   chain still uses the cross-product dual at every
   step; rebuilding the whole chain with the
   bracket dual is untested. Demo 93.1 s.
-- **`csidh_order_nine.py`** — Exhaustive order-9
+- **`csidh_order_nine.py`**. Exhaustive order-9
   proof at the SeaSign prime (Round 159, F1): all
   1,885,365 reduced primitive forms of discriminant
   -4p (p = 775917001859) tested directly (at most
@@ -2604,8 +2604,8 @@ saved share from 13.9% to 50.4%. Full write-up:
   Independent cross-check in the same pass:
   elements of order 3 recounted exhaustively -> 8,
   exactly the Round 158 count, which forces
-  Sylow-3 to be C3 x C3 (C9 would have exactly 2)
-  — a purely group-theoretic proof that no
+  Sylow-3 to be C3 x C3 (C9 would have exactly 2),
+ a purely group-theoretic proof that no
   order-9 element can exist. Round 158's structure
   claim (C3 x C628455) stands uncorrected. The
   full scan took 423.6 s in one clean run
@@ -2616,7 +2616,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `csidh_order_nine_checkpoint.json`; the demo
   loads it and re-verifies a 100-form reservoir
   sample live (0.1 s).
-- **`csidh_seasign_larger.py`** — SeaSign scaled to
+- **`csidh_seasign_larger.py`**. SeaSign scaled to
   a 5^12 challenge space (Round 159, F1): fresh
   prime p = 922565315211539 (50 bits, 1189x the
   Round 158 prime), p+1 =
@@ -2639,7 +2639,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   them and runs a small live sign/verify set
   (148.8 s under load, 41.1 s quiet). Demo runtime
   is tail-sensitive (max sign 354 trials staged).
-- **`ckks_second_bootstrap_scaled.py`** — Second
+- **`ckks_second_bootstrap_scaled.py`**. Second
   CKKS bootstrap after fresh scaling (Round 160,
   F1): the Round 159 lever (scaling a fresh value
   x4 before its first bootstrap, scaled-back error
@@ -2651,24 +2651,24 @@ saved share from 13.9% to 50.4%. Full write-up:
   scaled-back error 0.00752 (Round 159 c1 measured
   0.00726; +3.6% shift from different RNG order in
   the shared instance); second bootstrap on x4:
-  **0.04399, vs the predicted ~0.022 — the
+  **0.04399, vs the predicted ~0.022, the
   prediction missed, and the attempt fails both
   bars** (relative bar 0.03125, usable bar 0.01);
   x8 after bootstrap 2: 0.00290 (74% of its
-  0.00391 signal — destroyed). Variant d2 (fresh
+  0.00391 signal, destroyed). Variant d2 (fresh
   x8, arcsin-safe): first scaled-back 0.00600
   (only 20% better than x4 for twice the scale);
-  second bootstrap on x4: 0.03097 — survives the
+  second bootstrap on x4: 0.03097, survives the
   relative bar by 0.00028 (0.9% margin, marginal,
   not robust) but fails 0.01; x8 0.00388 (99% of
-  signal — destroyed). Variant d3 (narrow EvalMod
+  signal, destroyed). Variant d3 (narrow EvalMod
   [-8, 8]/deg-71 second bootstrap on the x8
   output): x4 0.03464, worse than d2, fails both
   bars; x8 0.00398, above the signal max. The
   second bootstrap's own added error was +0.0365
   (d1), +0.0250 (d2), +0.0286 (d3), all larger
   than Round 159's typical +0.013-0.016
-  increments — the increment is noisy per seed,
+  increments, the increment is noisy per seed,
   not a stable constant. Conclusion recorded in
   the demo: the blocker is the second-bootstrap
   increment itself, not the carried error; the
@@ -2679,7 +2679,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `ckks_second_bootstrap_scaled_staged.json` (6
   bootstraps, 325.1 s staged); the demo loads it
   and runs in 0.1 s.
-- **`sidh_richelot_chain.py`** — Full 8-step
+- **`sidh_richelot_chain.py`**. Full 8-step
   bracket-dual Richelot chain rebuild (Round 160,
   F1): deterministic depth-first search with the
   bracket dual from the torsion-graph partition
@@ -2709,7 +2709,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   cross-product endpoint only). Demo 171.9-270.1 s
   across two runs, byte-identical results
   excluding timings.
-- **`csidh_class_number_newprime.py`** — Class
+- **`csidh_class_number_newprime.py`**. Class
   number and ideal orders at the new SeaSign prime
   p = 922565315211539 (Round 160, F1): maximal
   order cl(O_K), discriminant -p: h = 22,871,509
@@ -2752,7 +2752,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   chunk). Results shipped as
   `csidh_class_number_newprime_results.json`; the
   demo runs fast live checks only (109.2-153.6 s).
-- **`csidh_seasign_raise_r.py`** — Raising R to
+- **`csidh_seasign_raise_r.py`**. Raising R to
   restore SeaSign acceptance (Round 160, F1):
   same prime p = 922565315211539, same 5^12
   challenge space, same three secrets as Round
@@ -2784,7 +2784,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   and `csidh_seasign_raise_r_stage5_tamper.json`;
   the demo loads them and runs a small live check
   (11.1-13.8 s).
-- **`ckks_second_bootstrap_modulus.py`** — Second
+- **`ckks_second_bootstrap_modulus.py`**. Second
   CKKS bootstrap with a larger bootstrap modulus
   and a different DELTA (Round 161, F1): the
   Round 160 next lever, tested end to end. Seed
@@ -2794,23 +2794,23 @@ saved share from 13.9% to 50.4%. Full write-up:
   DELTA 2^20, 626 limbs): control x4 0.0634673;
   first scaled-back 0.0247856; second x4
   **0.0675178**, x8 0.0122359, increment
-  +0.0427412 — fails both bars, worse than Round
+  +0.0427412, fails both bars, worse than Round
   160 d1 (0.0440) at every stage. e2 (DELTA 2^21,
   modulus 2^3570, 447 limbs): control 0.0318984;
   first 0.00739631; second x4 **0.0279422**, x8
-  0.00286772, increment +0.0205386 — relative bar
+  0.00286772, increment +0.0205386, relative bar
   met (margin 0.00331), usable missed. e3 (DELTA
   2^22, modulus 2^3740, 468 limbs): control
   0.0122825; first 0.00262328; second x4
   **0.0123005**, x8 0.000914425, increment
-  +0.00967812 — relative bar met (margin 0.01895),
+  +0.00967812, relative bar met (margin 0.01895),
   usable missed by 0.00230; its x8 survives the
   relative bar (ratio 0.23), the first x8 survival
   through a second bootstrap. e4 (DELTA 2^21 plus
   larger modulus 2^4200, 526 limbs): control
   0.0260735; first 0.00951253; second x4
   **0.0328243**, x8 0.00488472, increment
-  +0.0233107 — fails the relative bar by 0.00157.
+  +0.0233107, fails the relative bar by 0.00157.
   Findings: no second bootstrap meets the 0.01
   usable bar (closest is e3 at 0.0123); the larger
   modulus is a closed lever (+53% on the second
@@ -2820,14 +2820,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   controls 0.0178/0.00889, landed 0.0319/0.0123).
   Next lever: DELTA 2^23 (modulus 2^3910, q_in
   2^25), increment predicted ~+0.005, total
-  ~0.006 — a test, not a guarantee. Results
+  ~0.006, a test, not a guarantee. Results
   shipped as `ckks_second_bootstrap_modulus_staged.json`
   (12 bootstraps, 496.1 s staged); the demo loads
   it and runs in 0.06 s.
-- **`sidh_richelot_composed.py`** — Composed
+- **`sidh_richelot_composed.py`**. Composed
   8-step Richelot map checked against [2^8] on
   Kummer coordinates (Round 161, F1): the Round
-  160 open item, closed. Verdict **YES** — in the
+  160 open item, closed. Verdict **YES**, in the
   well-typed round-trip sense (the forward map
   cannot literally equal [2^8]: different
   codomains). For every partial length j = 1..8,
@@ -2844,13 +2844,13 @@ saved share from 13.9% to 50.4%. Full write-up:
   localise to the exact step. Two corrections to
   the Round 160 open item: the degree is not 16
   (forward composition degree 256, round trip
-  65536 — the same as [2^8] by iterated quartic
+  65536, the same as [2^8] by iterated quartic
   duplication); all maps are evaluated pointwise,
   nothing expanded symbolically. Results shipped
   as `sidh_richelot_composed_staged.json` (9
   curves, 8 steps); the demo loads it and runs in
   1.2 s.
-- **`sidh_richelot_endpoint.py`** — Endpoint
+- **`sidh_richelot_endpoint.py`**. Endpoint
   product decomposition and the endpoint-to-generator
   step re-run on the bracket-dual endpoint (Round
   161, F1): the other Round 160 open item, closed.
@@ -2883,7 +2883,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   Exact scalars remain recovered only up to the
   odd scalar c = 173. The demo runs live in
   5.5-7.8 s; no staged JSON is needed.
-- **`csidh_seasign_larger_challenge.py`** — SeaSign
+- **`csidh_seasign_larger_challenge.py`**. SeaSign
   at a 5^14 challenge space on a fresh 62-bit prime
   chosen with the Round 160 class number in mind
   (Round 161, F1): fresh prime p =
@@ -2923,7 +2923,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `csidh_seasign_larger_challenge_stage5_tamper.json`;
   the demo loads them and runs in 8.8 s (staged
   stage-3 run 395.8 s).
-- **`ckks_second_bootstrap_delta23.py`** — Second
+- **`ckks_second_bootstrap_delta23.py`**. Second
   CKKS bootstrap at DELTA 2^23 (Round 162, F1):
   the Round 161 next lever, tested end to end.
   Seed 151, x = [0.5, -0.25, 0.4, 0.1], fresh x4
@@ -2932,12 +2932,12 @@ saved share from 13.9% to 50.4%. Full write-up:
   modulus 2^3740, 468 limbs): reproduces Round
   161 e3 exactly (control 0.0122825; first
   scaled-back 0.00262328; second x4 0.0123005,
-  x8 0.000914425, increment +0.00967812 — every
+  x8 0.000914425, increment +0.00967812, every
   delta 0.0), so the machinery did not drift.
   e5_delta23 (DELTA 2^23, modulus 2^3910, 489
   limbs): control 0.00680676; first 0.000812146;
   second x4 **0.00481625**, x8 0.000613779,
-  increment +0.00400434 — MEETS the 0.01 usable
+  increment +0.00400434. MEETS the 0.01 usable
   bar (margin 0.00518) and the relative bar
   (margin 0.02643), the first second bootstrap in
   the lab to meet the usable bar; its x8 survives
@@ -2952,17 +2952,17 @@ saved share from 13.9% to 50.4%. Full write-up:
   of the 0.00482 total, with only 0.00081
   carried). Next lever: DELTA 2^24 (modulus
   2^4080, q_in 2^26), increment predicted
-  ~+0.0020, total ~0.0024 — a test, not a
+  ~+0.0020, total ~0.0024, a test, not a
   guarantee (the model has now missed in both
   directions). Results shipped as
   `ckks_second_bootstrap_delta23_staged.json`
   (6 bootstraps, 173.9 s staged); the demo loads
   it and runs in 0.1 s.
-- **`sidh_richelot_scalar.py`** — Exact-scalar
+- **`sidh_richelot_scalar.py`**. Exact-scalar
   recovery via torsion push-forward and the
   product pairing (Round 162, F1): the Round
   161 B2 open item, closed as a negative with
-  the mechanism identified. Verdict **NO** — the
+  the mechanism identified. Verdict **NO**, the
   exact scalars are not recovered; the recovered
   secret stays (1, 127) = 173*(37, 91) mod 256.
   The bracket chain's t1 sequence is [-40, 40,
@@ -2996,7 +2996,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   implemented, and the exact Jacobian group order
   is not determined. The demo runs live in
   9.4 s; no staged JSON is needed.
-- **`ckks_second_bootstrap_delta24.py`** — Second
+- **`ckks_second_bootstrap_delta24.py`**. Second
   CKKS bootstrap at DELTA 2^24 plus multi-seed
   validation of the DELTA 2^23 result (Round
   163, F1): the Round 162 next levers, tested
@@ -3008,20 +3008,20 @@ saved share from 13.9% to 50.4%. Full write-up:
   (every delta 0.0), so the machinery did not
   drift. e6_delta24 (DELTA 2^24, modulus
   2^4080, q_in 2^26): second x4 **0.00436072**,
-  x8 0.000164003, increment +0.00351694 —
+  x8 0.000164003, increment +0.00351694.
   MEETS the 0.01 usable bar but only 9.5%
   below DELTA 2^23, so the DELTA lever is
   flattening on the chained path (increment
   +0.00352 vs +0.00400). Multi-seed DELTA
   2^23 (seeds 151-154): all four seeds meet
-  the usable bar, second x4 0.00428-0.00524 —
+  the usable bar, second x4 0.00428-0.00524.
   NOT a one-seed fluke. Next lever: DELTA
   2^25 (modulus 2^4250, q_in 2^27). Results
   shipped as
   `ckks_second_bootstrap_delta24_staged.json`
   (18 bootstraps, 633.9 s staged); the demo
   loads it and runs in 0.0 s.
-- **`csidh_class_number_62bit.py`** — Exact
+- **`csidh_class_number_62bit.py`**. Exact
   class number and 14 prime-ideal orders at
   the 62-bit SeaSign prime, plus the exact
   Jacobian group order (Round 163, F1): the
@@ -3059,7 +3059,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `csidh_class_number_62bit_staged.json`
   (BSGS 81.8 s, Jacobian stage 175.8 s); the
   demo loads it and runs in 22.0 s.
-- **`ckks_second_bootstrap_delta25.py`** — Second
+- **`ckks_second_bootstrap_delta25.py`**. Second
   CKKS bootstrap at DELTA 2^25 and
   increment-decay floor analysis (Round 164,
   F1): the Round 163 next lever, tested end to
@@ -3073,7 +3073,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (1/DELTA model predicted 0.00111167, 1.12x);
   first scaled-back 0.000450635; second x4
   **0.00223868**, x8 0.000282658, increment
-  +0.00178836 — MEETS the 0.01 usable bar
+  +0.00178836. MEETS the 0.01 usable bar
   (margin 0.00776) and the relative bar
   (margin 0.02901); total HALVED vs e6 (ratio
   0.513), increment fell 49% (ratio 0.508).
@@ -3084,12 +3084,12 @@ saved share from 13.9% to 50.4%. Full write-up:
   A * 2^(-k), least squares, computed live in
   the demo): all six points give floor
   0.000718, last three 0.001545, last four
-  0.000696 — **fitted floor range
+  0.000696, **fitted floor range
   0.00070-0.00154**, current increment only
   1.16-2.57x above it. Verdict: lever NOT
-  exhausted — the 2^24 stall was single-seed
+  exhausted, the 2^24 stall was single-seed
   noise (ratios 0.562, 0.472, 0.414, 0.878,
-  0.508) — but the floor is close, at most
+  0.508), but the floor is close, at most
   one or two useful doublings left. Next
   lever: DELTA 2^26 confirmation (modulus
   2^4420, q_in 2^28), then increment
@@ -3097,11 +3097,11 @@ saved share from 13.9% to 50.4%. Full write-up:
   `ckks_second_bootstrap_delta25_staged.json`
   (6 bootstraps, 223.5 s staged); the demo
   loads it and runs in 0.1 s.
-- **`sidh_richelot_scalar_twist.py`** — Exact-
+- **`sidh_richelot_scalar_twist.py`**. Exact-
   scalar recovery through the t1-flip twist
   obstruction (Round 164, F1): the Round 162
   open item, closed as a negative with the
-  mechanism fully measured. Verdict **NO** —
+  mechanism fully measured. Verdict **NO**,
   the exact scalars are not recovered; the
   recovered secret stays (1, 127) = 173*(37,
   91) mod 256. Exact Jacobian orders at all
@@ -3111,7 +3111,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   3,872,278,144 = 2^7 x 7 x 157 x 27527 at C0,
   C5, C6, C7 (t1 = -40) and 3,867,301,504 =
   2^7 x 11 x 2746663 at C1, C2, C3, C4, C8
-  (t1 = +40) — the two values are #J(C0) and
+  (t1 = +40), the two values are #J(C0) and
   its quadratic-twist order; t2 = 78,974 at
   every curve. The twist relation holds at
   every step: at flip maps 0, 4, 7 the
@@ -3120,7 +3120,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   non-flip steps the order is preserved
   exactly. The chain alternates between a
   Jacobian and its quadratic twist exactly at
-  the t1 flips — the flips are fully
+  the t1 flips, the flips are fully
   explained. Endpoint #J(C8)(Fp) =
   3,867,301,504; Fp products across the 10
   splits take 10 distinct values, Fp2
@@ -3152,13 +3152,13 @@ saved share from 13.9% to 50.4%. Full write-up:
   on all 9 curves) and runs in 6.7-7.9 s;
   results shipped as
   `sidh_richelot_scalar_twist_staged.json`.
-- **`csidh_seasign_62bit_exact.py`** — SeaSign
+- **`csidh_seasign_62bit_exact.py`**. SeaSign
   at the 62-bit prime using the exact
   class-group data (Round 164, F1): the
   Round 163 solved class number and ideal
   orders, used end to end. Prime
   p = 2982653664078908819 reused (no new
-  search — a fresh prime would need its
+  search, a fresh prime would need its
   class number re-derived). Exact class
   data loaded from the Round 163 shipped
   results and cross-checked live: acting
@@ -3197,7 +3197,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   at n=210); tamper tests 4/4 rejected.
   Correction found during demo testing: an
   early draft stated eleven ideals have
-  full order — the demo's assertion caught
+  full order, the demo's assertion caught
   it, only nine do ([l_3] and [l_5] are
   deficient at h_floor/3, alongside [l_19]
   = h/7, [l_23] = h/9, [l_47] = h/99);
@@ -3212,7 +3212,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `csidh_seasign_62bit_exact_stage5_tamper.json`
   (staged stage-3 run 308.8 s); the demo
   loads them and runs in 4.0-4.8 s.
-- **`ckks_second_bootstrap_delta26.py`** — Second
+- **`ckks_second_bootstrap_delta26.py`**. Second
   CKKS bootstrap at DELTA 2^26 and increment
   decomposition (Round 165, F1): the Round 164
   next levers, tested end to end. Seed 151, x =
@@ -3227,7 +3227,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (1/DELTA model predicted 0.00055584, 1.32x);
   first scaled-back 0.000151493; second x4
   **0.000723156**, x8 0.0000901563, increment
-  +0.000571707 — MEETS the 0.01 usable bar
+  +0.000571707. MEETS the 0.01 usable bar
   (margin 0.00928) and the relative bar
   (margin 0.03053); total FELL 68% vs e7
   (ratio 0.323), increment fell 68% (ratio
@@ -3239,7 +3239,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (0.52x the low end). Floor refit falsifies
   the Round 164 floor as a lower bound: all
   seven points give floor 0.000546, last
-  three **-0.000293 (negative — the floor
+  three **-0.000293 (negative, the floor
   model breaks)**, last four 0.000749; range
   -0.00029 to 0.00075; the three fits' 2^27
   predictions disagree widely (0.00083,
@@ -3253,10 +3253,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   carried sum to 0.00061288 against the
   chained total 0.00072316 (gap 0.00011027),
   so the chained increment is 1.24x
-  bootstrap-2's own noise — approximately
+  bootstrap-2's own noise, approximately
   additive with a ~24% interaction term.
   Verdict: **the floor is bootstrap-2's own
-  noise, not carried error** — and the fresh
+  noise, not carried error**, and the fresh
   own-noise measurement (0.000461) already
   sits below the Round 164 fitted floor's low
   end (0.00070), confirming that floor was an
@@ -3270,7 +3270,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `ckks_second_bootstrap_delta26_staged.json`
   (7 bootstraps, 332.1 s staged); the demo
   loads it and runs in 0.0 s.
-- **`sidh_richelot_direct_lift_miller.py`** —
+- **`sidh_richelot_direct_lift_miller.py`**.
   Direct lift to the product factor on general
   divisors and genus-2 Miller pairing (Round
   165, F1): Round 164's two open items.
@@ -3285,7 +3285,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   Jac[2] -> E_g[2] x E_h[2] (split 0,
   re-verified live: bijective, 0/256
   homomorphism mismatches, 0/256 pairing
-  mismatches) — it cannot be a (2,2)-isogeny
+  mismatches), it cannot be a (2,2)-isogeny
   push-forward, which has non-trivial kernel
   inside Jac[2]. Degree-9 route closed by the
   Fp2 point-count test (decisive): #J(C8)(Fp2)
@@ -3312,13 +3312,13 @@ saved share from 13.9% to 50.4%. Full write-up:
   10 rows with non-trivial measured values
   (orders 2, 4, 8). Correction found by the
   measurement: the adjunction exponent is
-  **[2^j], not [2^(2j)]** — for a genus-2
+  **[2^j], not [2^(2j)]**, for a genus-2
   (2,2)-isogeny phi-hat o phi = [2] (deg[2]
   = 2^4 = 16 = 4 x 4), so the j-step round
   trip is [2^j]; the original [2^(2j)]
   prediction was refuted by the data
   (measured orders are e_0 order / 2^j) and
-  the corrected prediction matches exactly —
+  the corrected prediction matches exactly,
   e.g. live demo row (a=4, j=1): measured =
   predicted = (0, 62206), order 4.
   Supporting numbers: Fp2 2-adic orders
@@ -3339,12 +3339,12 @@ saved share from 13.9% to 50.4%. Full write-up:
   Results shipped as
   `sidh_richelot_direct_lift_miller_staged.json`;
   the demo loads it and runs in 8.6 s.
-- **`csidh_seasign_62bit_9alphabet.py`** —
+- **`csidh_seasign_62bit_9alphabet.py`**.
   SeaSign at the 62-bit prime with the 9^14
   challenge alphabet (Round 165, F1): the
   Round 164 next lever. Prime
   p = 2982653664078908819 reused (no new
-  search — a fresh prime would need its
+  search, a fresh prime would need its
   class number re-derived). Exact class data
   loaded from the Round 163 shipped results
   and cross-checked live: acting group
@@ -3393,7 +3393,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   plus six per-stage JSONs (prime_search,
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 8.6 s.
-- **`ckks_third_bootstrap_delta26.py`** — Third
+- **`ckks_third_bootstrap_delta26.py`**. Third
   CKKS bootstrap at DELTA 2^26 (Round 166, F1):
   the Round 165 next lever, tested end to end.
   Seed 151, x = [0.5, -0.25, 0.4, 0.1], fresh x4
@@ -3404,12 +3404,12 @@ saved share from 13.9% to 50.4%. Full write-up:
   within the 1e-9 tolerance), so the machinery
   did not drift. Third bootstrap x4
   **0.000959042**, x8 0.000119485, increment
-  **+0.000235997** — MEETS the 0.01 usable bar
+  **+0.000235997**. MEETS the 0.01 usable bar
   (margin 0.00904) and the relative bar on x4;
   on x8 the error 0.000119485 sits against its
   own relative bar 0.001953125 (0.5 x 0.00390625
   signal max), using only 6.1% of the bar
-  (margin 0.001834, 93.9% left) — comfortable,
+  (margin 0.001834, 93.9% left), comfortable,
   not thin. The third increment FELL 58.7% vs
   the second (+0.000572 -> +0.000236, ratio
   0.413) even though the carried error into
@@ -3418,7 +3418,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   carried error is now 75.4% of the third total.
   The third increment is 51.1% of bootstrap-2's
   own fresh noise (0.000461). Caveat: one seed
-  (151) — the multi-seed spread must settle the
+  (151), the multi-seed spread must settle the
   third increment before a fourth bootstrap is
   trusted. Correction: an earlier draft compared
   the x8 ratio 0.0306 against the x^4 absolute
@@ -3427,7 +3427,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `ckks_third_bootstrap_delta26_staged.json` (4
   bootstraps precomputed once, 391.5 s); the
   demo loads it and runs in 0.2 s.
-- **`ckks_second_bootstrap_evalmod_sweep.py`** —
+- **`ckks_second_bootstrap_evalmod_sweep.py`**.
   EvalMod degree/range sweep and multi-seed
   spread at DELTA 2^26 (Round 166, F1): 8 sweep
   settings plus a bigger modulus plus seeds
@@ -3444,7 +3444,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (+0.00079729); [-8, 8]/81: 0.00110806
   (+0.00095661); [-12, 12]/111: 0.000988923
   (+0.00083747). Verdict: the standard is NOT
-  beaten meaningfully — the best same-instance
+  beaten meaningfully, the best same-instance
   increment (+0.00044123) sits above the low end
   of the multi-seed standard increment range
   (+0.00043847), and every tighter/cheaper
@@ -3454,14 +3454,14 @@ saved share from 13.9% to 50.4%. Full write-up:
   2.56x worse than sweep_std); deg-161:
   **0.000684253 (+0.00037818, 4.1x better than
   big_std on the increment)**, clearing the 1.8x
-  seed spread — the live lead (leading
+  seed spread, the live lead (leading
   hypothesis: late-stage limb-count noise).
   Multi-seed (seeds 151-154, standard EvalMod):
   increments +0.00057171, +0.00077759,
   +0.00043847, +0.00075562 (range 1.8x, mean
   +0.00063585); totals all meet the 0.01 bar;
   chained-over-fresh interaction 1.24x, 1.31x,
-  0.65x, 1.30x (mean 1.13x) — Round 165's 1.24x
+  0.65x, 1.30x (mean 1.13x), Round 165's 1.24x
   interaction term was one draw, no systematic
   ~24% interaction; the split survives on every
   seed (own noise beats carried error
@@ -3472,7 +3472,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   (26 bootstraps, staged ~2900 s across two
   processes after a VM restart); the demo loads
   it and runs in 0.1 s.
-- **`sidh_richelot_fp4_lift.py`** — Fp4
+- **`sidh_richelot_fp4_lift.py`**. Fp4
   Kummer-Mumford recovery and lift tests (Round
   166, F1): the Round 165 open limitation,
   tested end to end. Fp4 = Fp2[j]/(j^2 - (1,2)),
@@ -3493,7 +3493,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   rate). Fp4 point-count test: #J(C8)(Fp4) =
   224,240,503,704,080,827,604,529,679,038,815,666,176,
   cross-checked by the twist product; all 10
-  split products distinct, **0 match** — no
+  split products distinct, **0 match**, no
   isogeny over Fp4 between J(C8) and any split
   product (decisive for those products).
   Mobius involution search over Fp4: 10 splits x
@@ -3504,7 +3504,7 @@ saved share from 13.9% to 50.4%. Full write-up:
   `sidh_richelot_fp4_lift_staged.json`; the demo
   loads it plus the Round 165 / twist / composed
   staged JSONs and runs in 7.8 s.
-- **`csidh_seasign_62bit_11alphabet.py`** —
+- **`csidh_seasign_62bit_11alphabet.py`**.
   SeaSign with the 11-ary challenge alphabet
   (Round 166, F1): the Round 165 next lever,
   tested end to end. Prime p =
@@ -3537,10 +3537,10 @@ saved share from 13.9% to 50.4%. Full write-up:
   164/165 would have failed at 11-ary (the two
   extreme-secret supports overlap on [-5, 5], so
   the theoretical TV is 0.3636, not Round 165's
-  0.4454) — bound lowered to 0.3; a staged
+  0.4454), bound lowered to 0.3; a staged
   signatures message-label bug caught by the
   demo (first stage-3 run signed under the wrong
-  label, acceptance 0.0755, discarded) — fixed
+  label, acceptance 0.0755, discarded), fixed
   and re-run. Next lever: 13-ary at (R, A) =
   (44, 36), expected acceptance ~0.0624.
   Results shipped as
@@ -3549,7 +3549,152 @@ saved share from 13.9% to 50.4%. Full write-up:
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 5.7 s.
 
-## Round 28 audit log — number-consistency check
+- **`ckks_fourth_bootstrap_delta26.py`**. Fourth
+  CKKS bootstrap at DELTA 2^26 (Round 167, F1):
+  the Round 166 next lever, tested end to end.
+  Seed 151, x = [0.5, -0.25, 0.4, 0.1], fresh x4
+  scaled x4, standard EvalMod [-16, 16]/deg-141,
+  DELTA 2^26 (modulus 2^4420, 553 limbs, q_in
+  2^28). The Round 165 e8 config and the Round
+  166 third bootstrap reproduce exactly on all
+  numbers (every delta 0.0 within the 1e-9
+  tolerance), so the machinery did not drift.
+  Fourth bootstrap x4 **0.001513463**, x8
+  0.000188342, increment **+0.000554588**.
+  MEETS the 0.01 usable bar (margin 0.00849)
+  and the relative bar on x4; on x8 the error
+  0.000188342 sits against its own relative bar
+  0.001953125 (0.5 x 0.00390625 signal max),
+  using only 9.6% of the bar (margin 0.001765,
+  90.4% left). Surprise: the increment ROSE
+  135% vs the third (+0.000236 -> +0.000555,
+  ratio 2.350), landing back near the second
+  increment (ratio 0.970) and 20% above
+  bootstrap-2's own fresh noise (0.000461).
+  The third was the outlier low; no falling
+  trend can be projected. Carried error into
+  bootstrap 4 is 0.000958875 (63.4% of the
+  fourth total). Caveat: one seed (151), the
+  multi-seed spread must come before a
+  fifth-bootstrap total is trusted. Results
+  shipped as `ckks_fourth_bootstrap_delta26_staged.json`
+  (5 bootstraps precomputed once, 436.3 s); the
+  demo loads it and runs in 0.1 s.
+- **`ckks_second_bootstrap_evalmod_replicate.py`**.
+  Replication of the d141-vs-d161 EvalMod
+  contrast at seeds 152-154 on the bigger
+  modulus (2^4940), plus a multi-seed spread of
+  the third increment (Round 167, F1): both
+  Round 166 next levers, tested end to end.
+  Replication (second-bootstrap increment,
+  bigger modulus): seed 151 (Round 166): std
+  +0.00154607, d161 +0.00037818, contrast
+  4.09x; seed 152: std +0.00068292, d161
+  +0.00038548, contrast 1.77x; seed 153: std
+  +0.00113053, d161 +0.00074288, contrast
+  1.52x; seed 154: std +0.00061840, d161
+  +0.00063163, contrast 0.98x (d161 loses).
+  Verdict: the 4.1x lead does NOT replicate at
+  that size. Fresh-seed mean contrast 1.42x,
+  below the 1.77x seed-spread bar; d161 wins 3
+  of 4 seeds, but the honest edge is roughly
+  1.4x on fresh seeds, not 4.1x, and not
+  reliable per seed. Seed 151's big_std
+  increment was the worst standard draw by
+  1.37x over the next worst, so much of the
+  4.1x was a bad big_std draw. Third-increment
+  multi-seed spread: seed 151 +0.00023600,
+  seed 152 +0.00079126, seed 153 +0.00032730,
+  seed 154 +0.00045569 (range 3.35x, mean
+  +0.00045256). Seed 151's falling third
+  increment was the LOW end of the spread, not
+  the typical value; on seed 152 the third
+  increment did not fall at all (ratio 1.02 vs
+  the second). All four third totals meet the
+  0.01 usable bar. Next lever: a
+  fourth-bootstrap probe must be budgeted
+  against the settled mean +0.00045256 (high
+  end +0.00079126), not seed 151's +0.00023600.
+  Results shipped as
+  `ckks_second_bootstrap_evalmod_replicate_staged.json`
+  (24 bootstraps precomputed once, 1564.4 s);
+  the demo loads it and runs in 0.1 s.
+- **`csidh_seasign_62bit_13alphabet.py`**.
+  SeaSign with the 13-ary challenge alphabet
+  (Round 167, F1): the Round 166 next lever,
+  tested end to end. Prime p =
+  2982653664078908819 reused, exact class data
+  from Round 163 (acting group 3,614,993,613
+  cyclic, max order 1,204,997,871, conductor
+  ratio 3x). Challenge space 13^14 =
+  3,937,376,385,699,289 (~51.81 bits), digits in
+  {-6..6}, (R, A) = (44, 36), R - A = 8, so the
+  accepted response stays exactly uniform over
+  [-36, 36]^14. Challenge-space growth: 10.4x vs
+  Round 166, 172.1x vs Round 165,
+  1,089,179.3x vs the exact acting-group order.
+  Measured: expected acceptance 0.0624 (~16.0
+  trials/sig); **measured 0.0627 over 45
+  signatures / 718 trials**; **45/45 verify**
+  staged, 2/2 live, 2/2 staged re-verified
+  live; key exchange shared j =
+  2171295847877283613 (identical to Rounds
+  164-166); leak TV before **0.3078**
+  (theoretical 20/65 = 0.3077, exact match) ->
+  synthetic after **0.0188** (real 0.3381 =
+  sampling noise at n=210 over 73 bins,
+  expected ~0.33); tamper 4/4 rejected. Ideal
+  orders re-derived live: minimum [l_47] =
+  36,515,087 = h_floor/99; nine ideals have
+  full order h_floor, so the fourteen ideals
+  generate the class group. Results shipped as
+  `csidh_seasign_62bit_13alphabet_staged.json`
+  plus six per-stage JSONs (prime_search,
+  stage1_kex through stage5_tamper); the demo
+  loads them and runs in 44.5 s.
+- **`sidh_richelot_scalar_newidea.py`**. A new
+  idea for exact-scalar recovery: odd-torsion
+  push-forward with the genus-2 Miller pairing
+  e_7 (Round 167, F1). A (2,2)-isogeny has
+  degree 4, coprime to every odd prime, so it
+  is an isomorphism on l-torsion: odd torsion
+  survives the push-forward where 2-torsion
+  dies, and the adjunction prediction is
+  e(Phi_j(P), Phi_j(Q)) = e(P, [4^j] Q), where
+  [4^j] is a unit mod l. 7 is the only odd
+  prime dividing #J(C0)(Fp) = 3,872,278,144,
+  and 11 the only one dividing #J(C1)(Fp).
+  Exact-order-7 Fp-rational divisors via
+  cofactor [N/7], pushed through all 8 staged
+  maps with Fp4 Kummer-to-Mumford recovery,
+  e_7 measured at every step. Headline is
+  NEGATIVE: 7-torsion survives the whole chain
+  (24/24 steps, 3 samples x 8 steps, 0
+  divisors needing Fp4), but the pairing is
+  identically trivial, e_7 = 1 on C0 in all 3
+  samples, at all 24 pushed steps, and on all
+  12 Fp2-rational pairs. The obstruction has
+  two measured parts: v_7(#J(Fp2)) = 1, so
+  J[7](Fp2) is cyclic and an alternating
+  pairing on it is identically 1; a non-trivial
+  e_7 needs v_7 >= 2, first true at Fp6 (also
+  the first field containing mu_7, since the
+  order of p mod 7 is 6), outside the lab's
+  Fp4 pairing machinery. Even so, every
+  quantity is c-invariant, so the scalar stays
+  hidden: recovered secret (1, 127) =
+  173*(37, 91). Valuation table (Newton
+  identities on Frobenius eigenvalues,
+  recomputed live): v_7(#J(Fp^k)) = 1 for k =
+  1, 2, 3, 4, first 2 at k = 6; v_3 and v_5
+  first reach 2 at k = 8; v_11 = 1 at every k
+  from 1 to 48. Next candidate: Fp6 arithmetic
+  with an Fp6 Miller pairing e_7. Results
+  shipped as
+  `sidh_richelot_scalar_newidea_staged.json`;
+  the demo loads it and runs in 0.6 s.
+
+## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
 and re-derived the headline numbers in this page and across
@@ -3559,27 +3704,27 @@ Timings are machine-dependent; the development-machine
 figures stand, and re-run figures on slower hardware are
 noted where they differ. Corrections made in this round:
 
-- **`docs/experiments/00-keyspace-math.md`** — Files
+- **`docs/experiments/00-keyspace-math.md`**. Files
   section listed
   `experiments/00-keyspace-math/tools/keyspace_calculator.py`,
   which does not exist. Corrected to
   `tools/keyspace_calculator.py` (the script the CLI
   registry actually points to). All other experiment
   pages' file lists verified against the tree.
-- **`docs/platforms.md` (F4)** — Stage A was cited as
+- **`docs/platforms.md` (F4)**, Stage A was cited as
   "10.3 s → 3.9 s" here but "10.6 s" on the Experiment 05
   page. Harmonized to **10.6 s → 3.9 s** (the experiment
   page's figure; both are development-machine measurements
   of the same reference filter). Re-measured on second
   hardware: 14.8 s reference / 5.5 s fast, survivors
   exactly 261,955.
-- **`docs/platforms.md` (F4)** — Stage B parallel rate
+- **`docs/platforms.md` (F4)**, Stage B parallel rate
   cited as "~176 derivations/s"; harmonized to **~175/s**,
   matching `full_stageb.py`'s own docstring. The harder
   number is the full executed sweep: 244,427 survivors in
   1,768.3 s ≈ 138/s effective (114.2/s in the demo on
   re-run hardware).
-- **`docs/platforms.md` (F1)** — The phase map was
+- **`docs/platforms.md` (F1)**. The phase map was
   described as sitting "one signature above the
   information floor at 64/32/16-bit bias". Verified by
   direct probe: 64-bit 5 vs floor 4 (+1), 32-bit 9 vs
@@ -3589,34 +3734,34 @@ noted where they differ. Corrections made in this round:
   so its printed row reports 20; the `run.py` print text
   still says "one signature of margin" for the 16-bit row
   and is flagged for a follow-up fix.)
-- **`docs/platforms.md` (F2)** — Discovery was cited as
+- **`docs/platforms.md` (F2)**. Discovery was cited as
   "19.8 s → 4.4 s". The 4.4 s reproduced exactly on
   re-run (1,628 candidates, fast path). The 19.8 s was a
   Round 15 reference measurement (affine ~12 ms per
   candidate); the F2 run's own re-benchmark now measures
   affine 9.9 ms vs Jacobian 2.7 ms, i.e. **16.1 s → 4.4 s**
   for the same loop. Corrected to 16.1 s → 4.4 s.
-- **Three-herd wall steps (Flagship 3)** — The round-22
+- **Three-herd wall steps (Flagship 3)**. The round-22
   summary cited "~35–75%"; re-measured on two separate
   runs: 2,361 → 1,539 (34.8%), 1,759 → 977 (44.5%),
   3,501 → 769 (78.0%). Recorded as **~35–78%** in the
   `herds.py` entry of this index.
-- **`docs/platforms.md` (F3) and `docs/limitations.md`**
-  — Multi-process Kangaroo speedup cited as "2.24x best
+- **`docs/platforms.md` (F3) and `docs/limitations.md`**.
+ Multi-process Kangaroo speedup cited as "2.24x best
   case" / range "1.75–2.24x". Re-runs measured 2.24x and
   **2.47x** on the same hardware. Corrected to 2.47x best
   case measured, range 1.75–2.47x.
 - **`docs/index.md`, `docs/platforms.md`,
-  `docs/architecture.md`, `docs/_layouts/default.html`** —
+  `docs/architecture.md`, `docs/_layouts/default.html`**,
   linked from the new module index (sidebar Reference
   group, index card, platforms and architecture pages).
 
 Verified without change (re-run reproduced the cited
 figure or fell within stated tolerance):
 
-- Test suite: `python3 tests/test_lab.py` — all 31 test
+- Test suite: `python3 tests/test_lab.py`, all 31 test
   functions pass.
-- CLI registry: `python3 main.py doctor` — 25/25 present
+- CLI registry: `python3 main.py doctor`, 25/25 present
   and parsing; 17 experiments, 3 companions, 5 platforms.
 - Experiment 00 table: re-derived from
   `tools/keyspace_calculator.py` row by row.
@@ -3630,7 +3775,7 @@ figure or fell within stated tolerance):
   the docs exactly; three-word extrapolation
   ~537,878,528 survivors matches.
 - Experiment 16 / Flagship 5: re-runs give A 39.6–39.9%,
-  B 15.8–16.0%, C 35.1–35.2%, D 0.0% — within the ±3
+  B 15.8–16.0%, C 35.1–35.2%, D 0.0%, within the ±3
   point tolerance in `recheck.py`. All Flagship 5 module
   figures (segments 32.6% / 55.6%, hub 50.3% → 52.1%,
   passive cliff 40.4% → 8.4% → 2.7%, triage 19.9% →
@@ -3651,7 +3796,7 @@ figure or fell within stated tolerance):
   4,332; multi-target 1,013 vs 2,100 ops per target;
   scaling re-fit 0.473 / 0.458 vs documented 0.475 /
   0.46 (fit noise over random instances, no change).
-- Batch inversion: documented 0.99x, re-run 1.01x —
+- Batch inversion: documented 0.99x, re-run 1.01x,
   measurement noise around 1.0x; the conclusion (no
   speedup) is unchanged, so the recorded figure stands.
 - HNP many-signature grid: dimension-36 cell re-ran in

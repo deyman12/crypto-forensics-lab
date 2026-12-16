@@ -60,7 +60,7 @@ of its own early conclusions it has already had to correct.
   against its table; the production distinguished-point form
   is in Flagship 3.
 - Experiment 13's LLL is the naive textbook version **on
-  purpose** — see the correction below. Flagship 1 carries the
+  purpose**, see the correction below. Flagship 1 carries the
   fast implementation.
 - The HNP lattice assumes the bias structure is known (bound
   or leaked bits). Real-world cases require estimating the
@@ -75,19 +75,19 @@ of its own early conclusions it has already had to correct.
 Publishing corrections is part of the method. The standing
 list:
 
-- **"Lattice dimension dominates LLL cost" (Round 12) —
+- **"Lattice dimension dominates LLL cost" (Round 12),
   retracted.** It was an artifact of the naive implementation.
   The incremental LLL is ~33x faster at the same configuration
   and reaches 2^232 reliably.
-- **"The two disclosure models tell the same story" —
+- **"The two disclosure models tell the same story",
   retracted.** They agree on invariants (delay costs, dormant
   owners save nothing) and disagree on levels (13.9% vs 39.7%
   saved) because their sweeper mechanics differ. Calibration
   bridges them only with identifiability caveats.
-- **"Batch inversion speeds up conversion" — measured false
+- **"Batch inversion speeds up conversion", measured false
   here (0.99x).** After Jacobian arithmetic, inversion is no
   longer the bottleneck in this codebase.
-- **"Shaped jump tables improve Kangaroo" — not at lab
+- **"Shaped jump tables improve Kangaroo", not at lab
   scale.** Mean-matched powers-of-two tables win some
   instances and lose others.
 - **Fast-pub speedup** was initially described as "roughly an
@@ -103,5 +103,5 @@ list:
   temporally impractical with classical technology*, not
   logically impossible.
 - A new weak-generator disclosure would add a family to the
-  registry — that is the observatory's purpose — without
+  registry, that is the observatory's purpose, without
   changing the keyspace math for correctly generated wallets.

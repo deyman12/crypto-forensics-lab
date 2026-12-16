@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 08 — Mempool Sweeper Simulation
+title: Experiment 08, Mempool Sweeper Simulation
 ---
 
-# Experiment 08 — Mempool Sweeper Simulation
+# Experiment 08, Mempool Sweeper Simulation
 
 ## Purpose
 
@@ -38,7 +38,7 @@ python3 main.py run 08
 
 This is not hypothetical: a real Puzzle claim was hijacked
 from the mempool in September 2024, and later solvers submit
-directly to miners. The lesson generalizes — *publishing a
+directly to miners. The lesson generalizes, *publishing a
 solution is a race condition*.
 
 ## Limits

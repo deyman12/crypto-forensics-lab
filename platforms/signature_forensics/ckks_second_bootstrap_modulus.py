@@ -139,7 +139,7 @@ def ckks_second_bootstrap_modulus_demo() -> dict:
         raise RuntimeError(
             "staged results not found at %s; regenerate "
             "them with run_staged.py (Round 161 workspace, "
-            "ckks_modulus/) — one bootstrap takes ~24-41 s "
+            "ckks_modulus/), one bootstrap takes ~24-41 s "
             "quiet at the standard moduli and ~70-150 s at "
             "the 2**5000 modulus, so the 12 bootstraps are "
             "precomputed, not run live" % STAGED_PATH)

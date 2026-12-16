@@ -1,4 +1,4 @@
-# Experiment 01 — Weak wallet simulator
+# Experiment 01, Weak wallet simulator
 
 Run:
 
@@ -9,9 +9,9 @@ python3 simulator.py
 The lab creates its own weak wallets, offline, in two historical
 classes:
 
-- **Brainwallet** — private key = SHA256(passphrase), with passphrases
+- **Brainwallet**, private key = SHA256(passphrase), with passphrases
   taken from a tiny lab dictionary of famous phrases.
-- **32-bit seed** — a toy PRNG wallet seeded with a small integer,
+- **32-bit seed**, a toy PRNG wallet seeded with a small integer,
   standing in for the Milk Sad / `bx seed` class (CVE-2023-39910),
   where a Mersenne Twister seeded from 32-bit system time capped the
   real entropy at 2^32 no matter how long the output looked.

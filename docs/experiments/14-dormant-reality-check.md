@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 14 — Dormant Reality Check (+ 14b Hunter Tournament)
+title: Experiment 14, Dormant Reality Check (+ 14b Hunter Tournament)
 ---
 
-# Experiment 14 — Dormant Reality Check (+ 14b Hunter Tournament)
+# Experiment 14, Dormant Reality Check (+ 14b Hunter Tournament)
 
 ## Purpose
 
@@ -17,8 +17,8 @@ Part 1 throws 4,000 uniform random keys at 2,000 synthetic
 funded addresses. Part 2 plants 10 weak wallets among 1,990
 strong ones and hunts with a phrase dictionary. Part 3 does the
 real-world arithmetic (~58M funded addresses in a 2^160 address
-space). The tournament (14b) pits four strategies — random
-guessing, phrase dictionary, seed replay, interval walk —
+space). The tournament (14b) pits four strategies, random
+guessing, phrase dictionary, seed replay, interval walk,
 against a labelled population of 1,530.
 
 ## Run it
@@ -35,7 +35,7 @@ python3 main.py run 14b
 | Random keys vs funded set | **0 hits** in 4,000 tries (42 s) |
 | Phrase hunt on planted population | 10 of 10 weak found in 0.2 s; **0 strong** |
 | Real-world expectation at 150B keys/s | ~5.3×10^21 years for one random hit |
-| Tournament: random / phrases / seeds / interval | 0 / 15 / 10 / 5 found — each strategy recovers *exactly its own slice* |
+| Tournament: random / phrases / seeds / interval | 0 / 15 / 10 / 5 found, each strategy recovers *exactly its own slice* |
 | Strong wallets taken by any strategy | **0 of 1,500** |
 
 ## What it proves

@@ -1,4 +1,4 @@
-# Experiment 08 — Sweeper bots and mempool front-running (model)
+# Experiment 08, Sweeper bots and mempool front-running (model)
 
 Run:
 
@@ -7,7 +7,7 @@ python3 mempool_sim.py
 ```
 
 A discrete-event model of the two races from report sections 6.4
-and 20 — no real node, no real chain:
+and 20, no real node, no real chain:
 
 - **Race 1, the deposit race.** Funds land on an address whose key
   class is public knowledge. Sweeper bots react in seconds; the
@@ -19,7 +19,7 @@ and 20 — no real node, no real chain:
   real Kangaroo solver (Experiment 04) on a 22-bit model interval
   after the claim broadcast reveals the public key, and wins if
   it solves before the next block and outbids the fee. Deciding
-  variable: solver time vs. block interval — which is why real
+  variable: solver time vs. block interval, which is why real
   solvers submit claims directly to miners, revealing the public
   key only inside a confirmed block.
 

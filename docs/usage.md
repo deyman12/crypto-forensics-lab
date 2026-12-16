@@ -30,7 +30,7 @@ running the test suite, and the conventions every run follows.
 ## Requirements
 
 - **Python 3.10 or newer** (CI tests 3.10, 3.11, and 3.12).
-- **No dependencies** for the experiments themselves — the
+- **No dependencies** for the experiments themselves, the
   standard library only.
 - **Optional:** the `rich` package for the pretty CLI. Without
   it, the same CLI falls back to clean plain text.
@@ -59,7 +59,7 @@ OK   Verification tests present: tests/test_lab.py
 
 ```bash
 python3 main.py list                 # everything in the lab, with runtimes
-python3 main.py run 00               # keyspace math — instant, start here
+python3 main.py run 00               # keyspace math - instant, start here
 python3 main.py run 01               # crack 5 synthetic weak wallets in ~3 s
 python3 main.py suite quick          # 7 fast experiments end to end
 ```
@@ -71,7 +71,7 @@ instantly, and the math says normal ones do not.
 ## The unified CLI
 
 `main.py` is the single entry point. It never reimplements an
-experiment — it launches the same scripts you could run
+experiment, it launches the same scripts you could run
 directly, streams their output live, and reports status and
 elapsed time.
 
@@ -101,10 +101,10 @@ doctor check.
 Ids are forgiving: `3`, `03`, `14-b`, `14B`, and `05b` all
 resolve. The registry has three families of ids:
 
-- **Experiments** — `00` to `16`
-- **Companions** — `03b` (entropy audit), `05b` (two-word
+- **Experiments**, `00` to `16`
+- **Companions**, `03b` (entropy audit), `05b` (two-word
   timing), `14b` (hunter tournament)
-- **Flagship platforms** — `F1` to `F5`
+- **Flagship platforms**. `F1` to `F5`
 
 ### Passing arguments to an experiment
 
@@ -149,7 +149,7 @@ python3 -m platforms.signature_forensics.run
 # The shared-library demos live inside each platform's run.py
 ```
 
-Direct runs behave identically to CLI runs — the CLI streams
+Direct runs behave identically to CLI runs, the CLI streams
 the same output.
 
 ## Suites
@@ -173,7 +173,7 @@ python3 tests/test_lab.py
 The suite covers the cryptographic primitives against public
 test vectors (SegWit and Taproot addresses byte-exact), every
 experiment's headline claim, and every flagship platform's
-current behaviour — including the negative results (batch
+current behaviour, including the negative results (batch
 inversion's 0.99x, the shaped jump table's non-advantage), so
 a regression that "improves" a number dishonestly fails CI.
 
@@ -183,7 +183,7 @@ is busy.
 ## How long things take
 
 Runtimes below are measured on the lab's development machine
-(pure Python — your numbers will differ, the ratios are the
+(pure Python, your numbers will differ, the ratios are the
 point).
 
 | Entry | Label | Measured |
@@ -203,30 +203,30 @@ point).
 
 ## Troubleshooting
 
-- **`ModuleNotFoundError: No module named 'labcore'`** — run
+- **`ModuleNotFoundError: No module named 'labcore'`**, run
   from the repository root, or through `main.py`, which sets
   the paths up for you.
-- **The CLI looks plain** — `rich` is not installed. Install
+- **The CLI looks plain**, `rich` is not installed. Install
   it, or accept the plain-text fallback; behaviour is
   identical.
-- **A long run was refused in a script** — add `--yes`.
-- **Experiment 13 seems slow** — it is: it keeps the naive,
+- **A long run was refused in a script**, add `--yes`.
+- **Experiment 13 seems slow**, it is: it keeps the naive,
   textbook LLL on purpose as a historical record. The fast
   incremental LLL lives in Flagship 1 (`fastlattice.py`) and
   solves the same instance ~33x faster.
-- **Numbers differ slightly between runs** — Monte Carlo
+- **Numbers differ slightly between runs**. Monte Carlo
   experiments (08, 14b, 16, F5) use seeded randomness for
   their headline figures; unseeded demos vary within the
   intervals published in Flagship 5's `bootstrap.py`.
 
 ## Where to go next
 
-- [Architecture](architecture.md) — how `labcore`, the
+- [Architecture](architecture.md), how `labcore`, the
   experiments, and the platforms fit together.
-- [Experiments index](experiments/index.md) — every
+- [Experiments index](experiments/index.md), every
   experiment, what it proves, and its measured results.
-- [Flagship platforms](platforms.md) — the five deep platforms
+- [Flagship platforms](platforms.md), the five deep platforms
   built on the shared core.
-- [Limitations & scope](limitations.md) — what this lab
+- [Limitations & scope](limitations.md), what this lab
   deliberately does not do, and where its numbers stop being
   meaningful.

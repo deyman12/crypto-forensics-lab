@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 06 — Deterministic Seed Fallback
+title: Experiment 06, Deterministic Seed Fallback
 ---
 
-# Experiment 06 — Deterministic Seed Fallback
+# Experiment 06, Deterministic Seed Fallback
 
 ## Purpose
 
@@ -18,7 +18,7 @@ guessable device state.
 Yasmarang is ported exactly (public-domain algorithm, as in
 MicroPython's `extmod/modrandom.c`). Two seeding regimes are
 shown: the hard-coded support-library stream
-(pad 0x0a8ce26f, n 69, d 233 — byte-identical on every simulated
+(pad 0x0a8ce26f, n 69, d 233, byte-identical on every simulated
 device) and the SysTick-seeded regime, replayed over counter
 values 0–2999.
 
@@ -43,7 +43,7 @@ The terrifying property of fallback bugs is silence: output
 passes statistical tests, the device behaves normally, and the
 entropy is ~40 bits on some models instead of 128. Fifteen
 security reviews missed the real instance. Statistical testing
-cannot certify a generator — only construction review can.
+cannot certify a generator, only construction review can.
 
 ## Limits
 

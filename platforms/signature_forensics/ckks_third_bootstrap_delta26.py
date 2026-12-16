@@ -205,7 +205,7 @@ def ckks_third_bootstrap_delta26_demo() -> dict:
         raise RuntimeError(
             "staged results not found at %s; regenerate "
             "them with run_staged.py (Round 166 workspace, "
-            "ckks_delta26_third/) — one bootstrap takes "
+            "ckks_delta26_third/), one bootstrap takes "
             "~37-120 s at these moduli, so the 4 bootstraps "
             "are precomputed, not run live" % STAGED_PATH)
     with open(STAGED_PATH) as f:

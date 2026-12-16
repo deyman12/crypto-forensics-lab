@@ -1,7 +1,7 @@
 """Wider BKZ: extending the progressive ladder to beta 16.
 
 Round 19's ladder stopped at beta 12 and rescued every
-sampled failure it was shown — but the sample was three.
+sampled failure it was shown, but the sample was three.
 This module widens the ladder (8, 10, 12, 14, 16) and
 measures the rescue rate and the price on a larger batch of
 plain-LLL failures at the (2^240, 17) frontier. Enumeration
@@ -11,7 +11,7 @@ rate-versus-time table, not a promise.
 Measured (4 instances, first batch): plain LLL solved 0/4;
 the widened ladder rescued 1/4 at a mean of ~57 s per
 attempt and failed 3 outright. Widening beta past 12 buys
-little at this frontier in this implementation — block
+little at this frontier in this implementation, block
 size is not the binding constraint here. Kept as measured.
 """
 import secrets

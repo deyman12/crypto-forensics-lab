@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 16 — Disclosure Race
+title: Experiment 16, Disclosure Race
 ---
 
-# Experiment 16 — Disclosure Race
+# Experiment 16, Disclosure Race
 
 ## Purpose
 
@@ -28,10 +28,10 @@ python3 main.py run 16
 
 | Scenario | Swept | Saved | Still at risk |
 |---|---|---|---|
-| A — coordinated disclosure, patch day 90 | 60.3% | **39.7%** | 0.0% |
-| B — patch 30 days late | 84.0% | 16.0% | 0.0% |
-| C — leak day 60, disclosure day 90 | 64.9% | 35.1% | 0.0% |
-| D — silence, quiet rediscovery day 180 | 52.5% | 0.0% | 47.5% |
+| A, coordinated disclosure, patch day 90 | 60.3% | **39.7%** | 0.0% |
+| B, patch 30 days late | 84.0% | 16.0% | 0.0% |
+| C, leak day 60, disclosure day 90 | 64.9% | 35.1% | 0.0% |
+| D, silence, quiet rediscovery day 180 | 52.5% | 0.0% | 47.5% |
 
 ## What it proves
 

@@ -2,8 +2,8 @@
 
 Round 21's mutation table covered LCG constants. The same
 idea applies to the affine-hash family (key = SHA256(a*i + b)):
-mutate (a, b) through small, human-chosen coefficient pairs
-— the kind of constants a developer actually types. The demo
+mutate (a, b) through small, human-chosen coefficient pairs,
+the kind of constants a developer actually types. The demo
 victim uses a=31, b=17: absent from the registry, absent
 from the phase-2 templates (which carry a=7919, b=104729),
 present in the mutation table.

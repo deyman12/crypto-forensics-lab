@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 11 — Vanity Cost
+title: Experiment 11, Vanity Cost
 ---
 
-# Experiment 11 — Vanity Cost
+# Experiment 11, Vanity Cost
 
 ## Purpose
 
@@ -29,11 +29,11 @@ python3 main.py run 11
 |---|---|---|
 | `B` | 26 | ~100 keys/s |
 | `Bi` | 1,059 | ~100 keys/s |
-| lengths 3–8 | extrapolated under the ×58 law | — |
+| lengths 3–8 | extrapolated under the ×58 law | - |
 
 ## What it proves
 
-Vanity is safe exactly as long as the generator is honest —
+Vanity is safe exactly as long as the generator is honest,
 the 2022 Profanity incident (~$160M) was a vanity generator
 with a 32-bit seed. The prefix was never the problem; the
 entropy behind it was.

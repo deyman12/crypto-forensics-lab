@@ -1,9 +1,9 @@
 ---
 layout: default
-title: Experiment 10 — Brain Drain
+title: Experiment 10, Brain Drain
 ---
 
-# Experiment 10 — Brain Drain
+# Experiment 10, Brain Drain
 
 ## Purpose
 
@@ -15,7 +15,7 @@ tries them.
 
 Tier 1: single common words. Tier 2: famous quotes. Tier 3:
 pairs of common words. Keys are SHA256(phrase); the search is
-pure dictionary order — no cleverness, which is the point.
+pure dictionary order, no cleverness, which is the point.
 
 ## Run it
 
@@ -27,15 +27,15 @@ python3 main.py run 10
 
 | Tier | Target | Found at |
 |---|---|---|
-| 1 — single word | `galaxy` | candidate 760, 7.7 s |
-| 2 — famous quote | `to be or not to be` | candidate **1** |
-| 3 — word pair | `arrive comic` | candidate 2,038 of 40,000, 20.2 s |
+| 1, single word | `galaxy` | candidate 760, 7.7 s |
+| 2, famous quote | `to be or not to be` | candidate **1** |
+| 3, word pair | `arrive comic` | candidate 2,038 of 40,000, 20.2 s |
 
 ## What it proves
 
 Human "random" choices are a ranked list, and the attacker
 has the same list. Historical scans found nearly every funded
-brainwallet already drained — the tier-2 result (candidate #1)
+brainwallet already drained, the tier-2 result (candidate #1)
 is why.
 
 ## Limits
