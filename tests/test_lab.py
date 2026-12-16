@@ -4608,6 +4608,121 @@ def test_flagship_round163():
     assert cl["total_seconds"] < 300.0
 
 
+def test_flagship_round164():
+    # Track A: CKKS second bootstrap at DELTA 2^25 and
+    # increment-decay floor analysis (Round 163's stated
+    # next lever). Headline is POSITIVE: DELTA 2^25 meets
+    # the 0.01 usable bar at 0.00223868 - total halved vs
+    # DELTA 2^24 - and the increment resumed halving
+    # (ratio 0.508) after the 2^24 stall, so the stall
+    # was single-seed noise. The fitted floor is
+    # 0.00070-0.00154, so the lever is NOT exhausted but
+    # has at most one or two useful doublings left.
+    from platforms.signature_forensics.ckks_second_bootstrap_delta25 import (
+        ckks_second_bootstrap_delta25_demo)
+    ck = ckks_second_bootstrap_delta25_demo()
+    assert ck["seed"] == 151
+    att = ck["attempts"]
+    assert abs(att["e6_delta24_reproduction"]["x4_error_after_second_bootstrap"]
+               - 0.0043607236426389615) < 1e-9
+    assert abs(att["e6_delta24_reproduction"]["x8_error_after_second_bootstrap"]
+               - 0.0001640031022141274) < 1e-9
+    assert abs(att["e6_delta24_reproduction"]["second_bootstrap_added_error"]
+               - 0.003516942190055238) < 1e-9
+    assert abs(att["e7_delta25"]["x4_error_after_second_bootstrap"]
+               - 0.0022386833714638406) < 1e-9
+    assert abs(att["e7_delta25"]["x8_error_after_second_bootstrap"]
+               - 0.0002826579058659751) < 1e-9
+    assert abs(att["e7_delta25"]["second_bootstrap_added_error"]
+               - 0.0017883595587988577) < 1e-9
+    assert abs(att["e7_delta25"]["x4_error_before_second_bootstrap"]
+               - 0.00045032381266498303) < 1e-9
+    assert ck["reproduction_vs_round163_e6"][
+        "reproduces_round163_e6_exactly"] is True
+    assert "e7_delta25_second_bootstrap_x4" in ck["usable_attempts"]
+    assert ck["increment_decay_floor_analysis"]["lever_exhausted"] is False
+    assert ck["increment_decay_floor_analysis"]["fitted_floor_range"] == [
+        0.0006955765763332795, 0.0015446615114968895]
+    assert ck["total_seconds"] < 600.0
+    # Track B1: exact-scalar recovery through the t1-flip
+    # twist obstruction (Round 162's open item). Headline
+    # is NEGATIVE with the mechanism fully measured: the
+    # exact scalars are NOT recovered (still (1, 127) up
+    # to c = 173) because every measured chain quantity
+    # is c-invariant. The twist relation holds at every
+    # step, exact Jacobian orders are now known at all
+    # nine chain curves, and the higher-torsion
+    # push-forward death steps are 1, 4, 7, 8.
+    from platforms.signature_forensics.sidh_richelot_scalar_twist import (
+        sidh_richelot_scalar_twist_demo)
+    sc = sidh_richelot_scalar_twist_demo()
+    assert sc["exact_scalars_recovered"] is False
+    assert sc["recovered_secret"] == (1, 127)
+    assert sc["true_secret"] == (37, 91)
+    assert sc["scalar_c"] == 173
+    assert sc["twist_holds_at_every_step"] is True
+    assert sc["t1_flip_steps"] == [0, 4, 7]
+    assert sc["t1_bracket_chain"] == [-40, 40, 40, 40, 40,
+                                       -40, -40, -40, 40]
+    assert sc["t2_value"] == 78974
+    assert sc["t2_equal_on_all_curves"] is True
+    assert sorted(sc["distinct_jacobian_orders"]) == [3867301504,
+                                                      3872278144]
+    assert sc["endpoint_jacobian_order_fp"] == 3867301504
+    assert sc["endpoint_splits"] == 10
+    assert sc["endpoint_fp_products_distinct"] == 10
+    assert sc["endpoint_fp2_products_distinct"] == 10
+    assert sc["endpoint_twist_combo_matches"] == 0
+    assert sc["pushforward_higher_torsion_death_steps"] == {
+        1: [1, 1, 1], 2: [4, 4, 4], 3: [7, 7, 7], 4: [8, 8, 8]}
+    assert all(v == 4 for v in
+               sc["annihilation_out_of_4"].values())
+    assert sc["c_invariance"]["roots_match"] is True
+    assert sc["c_invariance"]["chain_match"] is True
+    assert sc["c_invariance"]["endpoint_match"] is True
+    assert sc["c_invariance"]["t1_matches"] is True
+    assert sc["total_seconds"] < 600.0
+    # Track B2: SeaSign at the 62-bit prime using the
+    # exact class-group data (Round 163's solved class
+    # number and ideal orders). Headline is POSITIVE:
+    # the challenge space is widened to 7^14 =
+    # 678,223,072,849 (111x Round 161's 5^14, 187.6x the
+    # true acting-group order), acceptance measured
+    # 0.0591 vs 0.0535 expected, 45/45 verify, leak
+    # TV 0.5437 -> 0.0133 synthetic, tamper 4/4.
+    from platforms.signature_forensics.csidh_seasign_62bit_exact import (
+        csidh_seasign_62bit_exact_demo)
+    ss = csidh_seasign_62bit_exact_demo()
+    assert ss["prime"] == 2982653664078908819
+    assert ss["challenge_base"] == 7
+    assert ss["challenge_positions"] == 14
+    assert ss["challenge_space"] == 678223072849
+    assert ss["randomness_bound"] == 26
+    assert ss["secret_bound"] == 2
+    assert abs(ss["expected_acceptance_rate"] - 0.0535) < 1e-9
+    assert abs(ss["acceptance_rate"] - 0.0591) < 1e-9
+    assert ss["total_signatures"] == 45
+    assert ss["total_trials"] == 762
+    assert ss["verify_ok"] == 45
+    assert ss["live_verify_ok"] == 2
+    assert ss["key_exchange_shared_j"] == 2171295847877283613
+    assert ss["key_exchange_match"] is True
+    assert abs(ss["before_total_variation_minus2_vs_plus2"]
+               - 0.5437) < 1e-9
+    assert abs(ss["after_total_variation_minus2_vs_plus2_synthetic"]
+               - 0.0133) < 1e-9
+    assert ss["tamper_rejected"] is True
+    assert ss["tamper_message_rejected"] is True
+    assert ss["tamper_response_rejected"] is True
+    assert ss["tamper_challenge_rejected"] is True
+    assert ss["tamper_pubkey_rejected"] is True
+    assert ss["class_number"]["acting_group_order_floor"] == 3614993613
+    assert ss["class_number"]["max_order"] == 1204997871
+    assert ss["prime_ideal_orders"]["floor"]["47"] == 36515087
+    assert ss["prime_ideal_orders"]["full_order_count_floor"] == 9
+    assert ss["total_seconds"] < 600.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4778,4 +4893,5 @@ if __name__ == "__main__":
     test_flagship_round161()
     test_flagship_round162()
     test_flagship_round163()
+    test_flagship_round164()
     print("all lab tests passed")

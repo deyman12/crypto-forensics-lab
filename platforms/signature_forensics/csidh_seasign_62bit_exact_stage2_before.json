@@ -1,0 +1,131 @@
+{
+  "stage": "stage2_before",
+  "command": "stage2_before.py",
+  "seed": {
+    "synthetic": 1642,
+    "real": 1643
+  },
+  "input_size": "20000 synthetic samples per secret, 3 real baseline signatures per secret",
+  "start_time": "2026-12-16 10:44:31 UTC",
+  "n_before": 20000,
+  "before_response_stats": {
+    "all_minus2": {
+      "n": 280000,
+      "mean": 1.9996,
+      "min": -3,
+      "max": 7,
+      "hist_min_count": 0,
+      "hist_max_count": 40150,
+      "chi2_vs_uniform": 183360.13,
+      "p_lo": 0.0,
+      "p_hi": 0.0279,
+      "expected_mean": 2.0
+    },
+    "all_plus2": {
+      "n": 280000,
+      "mean": -1.9999,
+      "min": -7,
+      "max": 3,
+      "hist_min_count": 0,
+      "hist_max_count": 40167,
+      "chi2_vs_uniform": 183350.97,
+      "p_lo": 0.0285,
+      "p_hi": 0.0,
+      "expected_mean": -2.0
+    },
+    "mixed": {
+      "n": 280000,
+      "mean": -0.1423,
+      "min": -7,
+      "max": 7,
+      "hist_min_count": 1096,
+      "hist_max_count": 36775,
+      "chi2_vs_uniform": 123348.95,
+      "p_lo": 0.0083,
+      "p_hi": 0.0039,
+      "expected_mean": -0.14285714285714285
+    }
+  },
+  "before_counts": {
+    "all_minus2": {
+      "-7": 0,
+      "-6": 0,
+      "-5": 0,
+      "-4": 0,
+      "-3": 8062,
+      "-2": 15924,
+      "-1": 24005,
+      "0": 31946,
+      "1": 39784,
+      "2": 40142,
+      "3": 40150,
+      "4": 32146,
+      "5": 24046,
+      "6": 15971,
+      "7": 7824
+    },
+    "all_plus2": {
+      "-7": 7994,
+      "-6": 15911,
+      "-5": 24039,
+      "-4": 31906,
+      "-3": 40167,
+      "-2": 39985,
+      "-1": 40099,
+      "0": 32075,
+      "1": 23783,
+      "2": 16067,
+      "3": 7974,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0
+    },
+    "mixed": {
+      "-7": 2326,
+      "-6": 5602,
+      "-5": 10276,
+      "-4": 17103,
+      "-3": 25436,
+      "-2": 30603,
+      "-1": 35199,
+      "0": 36775,
+      "1": 34633,
+      "2": 29610,
+      "3": 22785,
+      "4": 14639,
+      "5": 9375,
+      "6": 4542,
+      "7": 1096
+    }
+  },
+  "before_total_variation": 0.5437,
+  "before_real_signatures_per_secret": 3,
+  "before_real": {
+    "all_minus2": {
+      "n": 42,
+      "mean": 2.0,
+      "min": -3,
+      "max": 7,
+      "predicted_min": -3,
+      "predicted_max": 7
+    },
+    "all_plus2": {
+      "n": 42,
+      "mean": -2.0,
+      "min": -6,
+      "max": 3,
+      "predicted_min": -7,
+      "predicted_max": 3
+    },
+    "mixed": {
+      "n": 42,
+      "mean": -0.5952,
+      "min": -7,
+      "max": 4,
+      "predicted_min": -7,
+      "predicted_max": 7
+    }
+  },
+  "elapsed_seconds": 3.5
+}

@@ -2996,6 +2996,222 @@ saved share from 13.9% to 50.4%. Full write-up:
   implemented, and the exact Jacobian group order
   is not determined. The demo runs live in
   9.4 s; no staged JSON is needed.
+- **`ckks_second_bootstrap_delta24.py`** — Second
+  CKKS bootstrap at DELTA 2^24 plus multi-seed
+  validation of the DELTA 2^23 result (Round
+  163, F1): the Round 162 next levers, tested
+  end to end. Seed 151, x = [0.5, -0.25, 0.4,
+  0.1], fresh x4 scaled x4, standard EvalMod
+  [-16, 16]/deg-141. e3_reproduction (DELTA
+  2^22) and e5_delta23_reproduction (DELTA
+  2^23) both reproduce Rounds 161/162 exactly
+  (every delta 0.0), so the machinery did not
+  drift. e6_delta24 (DELTA 2^24, modulus
+  2^4080, q_in 2^26): second x4 **0.00436072**,
+  x8 0.000164003, increment +0.00351694 —
+  MEETS the 0.01 usable bar but only 9.5%
+  below DELTA 2^23, so the DELTA lever is
+  flattening on the chained path (increment
+  +0.00352 vs +0.00400). Multi-seed DELTA
+  2^23 (seeds 151-154): all four seeds meet
+  the usable bar, second x4 0.00428-0.00524 —
+  NOT a one-seed fluke. Next lever: DELTA
+  2^25 (modulus 2^4250, q_in 2^27). Results
+  shipped as
+  `ckks_second_bootstrap_delta24_staged.json`
+  (18 bootstraps, 633.9 s staged); the demo
+  loads it and runs in 0.0 s.
+- **`csidh_class_number_62bit.py`** — Exact
+  class number and 14 prime-ideal orders at
+  the 62-bit SeaSign prime, plus the exact
+  Jacobian group order (Round 163, F1): the
+  Round 161 open item (exact class number)
+  and the Round 162 open item (exact
+  Jacobian order), both closed. Prime
+  p = 2982653664078908819 (62 bits). Solved
+  by BSGS (not exhaustive enumeration: the
+  bound B ~ 1e9 would take days): cl(O_K) =
+  **1,204,997,871 = 3 x 7 x 11 x 71 x 73471**,
+  cyclic, generator (388557, 271831,
+  1919058039085); acting group cl(Z[sqrt(-p)])
+  = **3,614,993,613 = 3^2 x 7 x 11 x 71 x
+  73471**, cyclic, generator (14196, -4370,
+  210105217250189); conductor ratio exactly
+  3x. All fourteen prime-ideal orders:
+  [l_3] = [l_5] = 1,204,997,871, [l_7] =
+  [l_11] = [l_13] = [l_17] = [l_29] = [l_37]
+  = [l_41] = [l_53] = [l_61] =
+  3,614,993,613, [l_19] = 516,427,659, [l_23]
+  = 401,665,957, [l_47] = 36,515,087
+  (h_max/33, the smallest). Validation: the
+  same code path re-derives the Round 160
+  numbers at p = 922565315211539 exactly
+  (22,871,509 / 68,614,527) and the Round 158
+  numbers at p = 775917001859 exactly
+  (628,455 / 1,885,365). Exact Jacobian group
+  order: #J(C0)(Fp) = **3,872,278,144 =
+  2^7 x 7 x 157 x 27527**, t2 = 78,974;
+  twist order 3,867,301,504; #J(C0)(Fp^2) =
+  14,975,267,090,197,528,576; neither
+  split-product candidate (3,901,219,200)
+  nor twist-product candidate (3,838,513,536)
+  matches. Results shipped as
+  `csidh_class_number_62bit_staged.json`
+  (BSGS 81.8 s, Jacobian stage 175.8 s); the
+  demo loads it and runs in 22.0 s.
+- **`ckks_second_bootstrap_delta25.py`** — Second
+  CKKS bootstrap at DELTA 2^25 and
+  increment-decay floor analysis (Round 164,
+  F1): the Round 163 next lever, tested end to
+  end. Seed 151, x = [0.5, -0.25, 0.4, 0.1],
+  fresh x4 scaled x4, standard EvalMod [-16,
+  16]/deg-141. e6_delta24_reproduction (DELTA
+  2^24) reproduces Round 163 e6 exactly (every
+  delta 0.0), so the machinery did not drift.
+  e7_delta25 (DELTA 2^25, modulus 2^4250, 532
+  limbs, q_in 2^27): control 0.00124989
+  (1/DELTA model predicted 0.00111167, 1.12x);
+  first scaled-back 0.000450635; second x4
+  **0.00223868**, x8 0.000282658, increment
+  +0.00178836 — MEETS the 0.01 usable bar
+  (margin 0.00776) and the relative bar
+  (margin 0.02901); total HALVED vs e6 (ratio
+  0.513), increment fell 49% (ratio 0.508).
+  Oddity: x8 ROSE at 2^25 (0.000283 vs
+  0.000164 at 2^24) even as x4 halved; it
+  still survives the relative bar (ratio
+  0.072). Floor analysis (increment = floor +
+  A * 2^(-k), least squares, computed live in
+  the demo): all six points give floor
+  0.000718, last three 0.001545, last four
+  0.000696 — **fitted floor range
+  0.00070-0.00154**, current increment only
+  1.16-2.57x above it. Verdict: lever NOT
+  exhausted — the 2^24 stall was single-seed
+  noise (ratios 0.562, 0.472, 0.414, 0.878,
+  0.508) — but the floor is close, at most
+  one or two useful doublings left. Next
+  lever: DELTA 2^26 confirmation (modulus
+  2^4420, q_in 2^28), then increment
+  decomposition. Results shipped as
+  `ckks_second_bootstrap_delta25_staged.json`
+  (6 bootstraps, 223.5 s staged); the demo
+  loads it and runs in 0.1 s.
+- **`sidh_richelot_scalar_twist.py`** — Exact-
+  scalar recovery through the t1-flip twist
+  obstruction (Round 164, F1): the Round 162
+  open item, closed as a negative with the
+  mechanism fully measured. Verdict **NO** —
+  the exact scalars are not recovered; the
+  recovered secret stays (1, 127) = 173*(37,
+  91) mod 256. Exact Jacobian orders at all
+  nine chain curves (BSGS on Mumford
+  divisors, true-order refinement by prime
+  factors): only two orders occur,
+  3,872,278,144 = 2^7 x 7 x 157 x 27527 at C0,
+  C5, C6, C7 (t1 = -40) and 3,867,301,504 =
+  2^7 x 11 x 2746663 at C1, C2, C3, C4, C8
+  (t1 = +40) — the two values are #J(C0) and
+  its quadratic-twist order; t2 = 78,974 at
+  every curve. The twist relation holds at
+  every step: at flip maps 0, 4, 7 the
+  destination order is exactly the source's
+  twist order with a2 preserved; at the five
+  non-flip steps the order is preserved
+  exactly. The chain alternates between a
+  Jacobian and its quadratic twist exactly at
+  the t1 flips — the flips are fully
+  explained. Endpoint #J(C8)(Fp) =
+  3,867,301,504; Fp products across the 10
+  splits take 10 distinct values, Fp2
+  products 10 distinct, and **0 of the 40
+  twist combinations** (4 per split) equals
+  #J(C8). Higher-torsion push-forward
+  (Round 162's blocked item, unblocked by
+  the exact orders): exact-order-2^a
+  cofactor divisors die at steps 1, 4, 7, 8
+  for a = 1..4; all 15 two-torsion pair-sums
+  die at steps 1, 2, 3, so J[2] is dead by
+  step 3. Why c stays hidden: rebuilding
+  from (1, 127) reproduces roots0, the
+  47-node chain, the endpoint and the whole
+  t1 sequence exactly, so every measured
+  chain quantity is c-invariant; pairing
+  trivial on pushed-forward torsion by
+  adjunction from the measured round trip;
+  plus Round 156's information-theoretic
+  argument. Corrections stated in the
+  module: Round 162's "exact #J(C0) not
+  determined here" is corrected (extended
+  here to all nine curves); "full 2^a
+  push-forward for a >= 2 remains open" is
+  closed; "Fp2 products take 10 distinct
+  values" is extended (Fp products also 10
+  distinct, 0/40 twist combos match). The
+  demo re-verifies live by annihilation (4/4
+  on all 9 curves) and runs in 6.7-7.9 s;
+  results shipped as
+  `sidh_richelot_scalar_twist_staged.json`.
+- **`csidh_seasign_62bit_exact.py`** — SeaSign
+  at the 62-bit prime using the exact
+  class-group data (Round 164, F1): the
+  Round 163 solved class number and ideal
+  orders, used end to end. Prime
+  p = 2982653664078908819 reused (no new
+  search — a fresh prime would need its
+  class number re-derived). Exact class
+  data loaded from the Round 163 shipped
+  results and cross-checked live: acting
+  group 3,614,993,613 = 3^2 x 7 x 11 x 71 x
+  73471 cyclic; max order 1,204,997,871;
+  conductor ratio 3x holds. **Challenge
+  space widened to 7^14 = 678,223,072,849**
+  (~39.3 bits), digits in {-3..3}, 111x
+  Round 161's 5^14: the exact data demanded
+  it, because 5^14 exceeds the true h_floor
+  by only 1.69x (Round 161's "11x" was
+  against the estimate h ~ 5.5e8, which
+  undershot the true order 6.6x), while 7^14
+  exceeds true h_floor by **187.6x** and
+  h_max by 562.8x. Response box 43^14 ~
+  7.39e22 exceeds h_floor by ~2.04e13.
+  R = 26, A = 21 (R-A = 5 = max |e_i -
+  sk_i| = 3+2), so the accepted response
+  stays exactly uniform over [-21, 21]^14.
+  Ideal-order-aware choice: all fourteen
+  ideal orders re-derived live (0.17 s);
+  minimum [l_47] = 36,515,087 = h_floor/99,
+  far above the 7-value alphabet and
+  43-value response range, so no coordinate
+  is degenerate; nine ideals have full order
+  h_floor, so the fourteen ideals generate
+  the class group. Measured: expected
+  acceptance 0.0535 (~18.7 trials/sig),
+  **measured 0.0591 over 45 signatures /
+  762 trials**; **45/45 verify** staged, 2/2
+  live, 2/2 staged re-verified live; key
+  exchange shared j = 2171295847877283613
+  (identical to Round 161's); leak TV
+  before **0.5437** -> synthetic after
+  **0.0133** (real 0.2571 = sampling noise
+  at n=210); tamper tests 4/4 rejected.
+  Correction found during demo testing: an
+  early draft stated eleven ideals have
+  full order — the demo's assertion caught
+  it, only nine do ([l_3] and [l_5] are
+  deficient at h_floor/3, alongside [l_19]
+  = h/7, [l_23] = h/9, [l_47] = h/99);
+  fixed in the module, demo, and returned
+  dict. Results shipped as
+  `csidh_seasign_62bit_exact_prime_search.json`,
+  `csidh_seasign_62bit_exact_stage1_kex.json`,
+  `csidh_seasign_62bit_exact_stage2_before.json`,
+  `csidh_seasign_62bit_exact_stage3_signatures.json`,
+  `csidh_seasign_62bit_exact_stage4_after_synth.json`,
+  and
+  `csidh_seasign_62bit_exact_stage5_tamper.json`
+  (staged stage-3 run 308.8 s); the demo
+  loads them and runs in 4.0-4.8 s.
 
 ## Round 28 audit log — number-consistency check
 
