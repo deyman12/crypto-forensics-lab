@@ -4641,8 +4641,14 @@ def test_flagship_round164():
         "reproduces_round163_e6_exactly"] is True
     assert "e7_delta25_second_bootstrap_x4" in ck["usable_attempts"]
     assert ck["increment_decay_floor_analysis"]["lever_exhausted"] is False
-    assert ck["increment_decay_floor_analysis"]["fitted_floor_range"] == [
-        0.0006955765763332795, 0.0015446615114968895]
+    # Tolerance, not exact equality: the least-squares fit uses
+    # builtin sum(), whose float summation changed in Python
+    # 3.12 (Neumaier) vs 3.10/3.11 (naive), so the fitted
+    # floor differs by ~1 ULP (2e-19) across versions. CI
+    # 3.10/3.11 failed on the exact ==; 1e-9 covers it.
+    _fl = ck["increment_decay_floor_analysis"]["fitted_floor_range"]
+    assert abs(_fl[0] - 0.0006955765763332795) < 1e-9
+    assert abs(_fl[1] - 0.0015446615114968895) < 1e-9
     assert ck["total_seconds"] < 600.0
     # Track B1: exact-scalar recovery through the t1-flip
     # twist obstruction (Round 162's open item). Headline
