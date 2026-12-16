@@ -4729,6 +4729,163 @@ def test_flagship_round164():
     assert ss["total_seconds"] < 600.0
 
 
+def test_flagship_round165():
+    # All float comparisons in this test use a 1e-9 tolerance,
+    # never exact == on a computed float: Python 3.12's
+    # builtin sum() uses Neumaier summation while 3.10/3.11
+    # use naive summation, so a least-squares fit differs by
+    # ~1 ULP (2e-19) across versions. Round 164's CI failed
+    # on 3.10/3.11 over exactly this; 1e-9 covers it.
+    # Track A: CKKS second bootstrap at DELTA 2^26 and
+    # increment decomposition (Round 164's stated next
+    # levers). Headline is POSITIVE in the good direction:
+    # the second bootstrap x4 error is 0.00072316, the
+    # increment fell 68% to +0.00057171 (the Round 164
+    # prediction overshot by more than 2x), and the
+    # decomposition is conclusive: bootstrap-2's own noise
+    # is 80.7% of the increment, carried error only 20.9%
+    # of the total - the floor is bootstrap-2's own noise.
+    # The Round 164 fitted floor is falsified as a lower
+    # bound (the last-three fit is negative).
+    from platforms.signature_forensics.ckks_second_bootstrap_delta26 import (
+        ckks_second_bootstrap_delta26_demo)
+    ck = ckks_second_bootstrap_delta26_demo()
+    assert ck["seed"] == 151
+    assert ck["configurations"]["e8_delta26"]["delta_bits"] == 26
+    assert ck["configurations"]["e8_delta26"]["q_in_band"] == 268435456
+    assert ck["configurations"]["e8_delta26"]["bootstrap_modulus_limbs"] == 553
+    assert ck["reproduction_vs_round164_e7"][
+        "reproduces_round164_e7_within_tolerance"] is True
+    assert abs(ck["reproduction_vs_round164_e7"][
+        "second_bootstrap_x4_delta_vs_round164_e7"]) < 1e-9
+    assert abs(ck["verdicts"]["e8_delta26_second_bootstrap_x4"]["error"]
+               - 0.0007231562235647124) < 1e-9
+    assert abs(ck["verdicts"]["e8_delta26_second_bootstrap_x8"]["error"]
+               - 9.015629880433087e-05) < 1e-9
+    assert abs(ck["second_bootstrap_added_error"]["e8_delta26"]
+               - 0.0005717067549115826) < 1e-9
+    assert "e8_delta26_second_bootstrap_x4" in ck["usable_attempts"]
+    _pc = ck["prediction_check_delta26"]
+    assert _pc["prediction_holds"] is False
+    assert abs(_pc["measured_increment_at_delta_2_26"]
+               - 0.0005717067549115826) < 1e-9
+    assert abs(_pc["measured_second_bootstrap_total_at_delta_2_26"]
+               - 0.0007231562235647124) < 1e-9
+    _dc = ck["increment_decomposition_fresh_vs_chained"]
+    assert abs(_dc["fresh_second_bootstrap_x4_error"]
+               - 0.0004614618965300129) < 1e-9
+    assert abs(_dc["bootstrap2_own_added_error"]
+               - 0.0004614345168052453) < 1e-9
+    assert abs(_dc["carried_error_before_chained_second_bootstrap"]
+               - 0.00015144946865312982) < 1e-9
+    assert abs(_dc["own_noise_share_of_chained_increment"]
+               - 0.8071174825922924) < 1e-9
+    assert abs(_dc["chained_increment_over_own_noise"]
+               - 1.2389770034322751) < 1e-9
+    _fits = ck["increment_decay_floor_analysis"]["fits"]
+    assert abs(_fits["all_seven_points"]["floor"]
+               - 0.0005457253162103881) < 1e-9
+    assert abs(_fits["last_three_points_2_24_to_2_26"]["floor"]
+               - (-0.0002925845607166075)) < 1e-9
+    assert abs(_fits["last_four_points_2_23_to_2_26"]["floor"]
+               - 0.0007491388118787633) < 1e-9
+    assert ck["total_seconds"] < 600.0
+    # Track B1: direct lift to the product factor and the
+    # genus-2 Miller pairing (Round 164's open items).
+    # Headline is SPLIT: the direct lift is NEGATIVE with
+    # exact obstructions (no isogeny over Fp2 between
+    # J(C8) and any split product; 0 Mobius involutions),
+    # while the Miller pairing is POSITIVE - the direct
+    # verification confirms the adjunction triviality on
+    # 27/27 rows, and corrects the exponent to [2^j]
+    # (not [2^(2j)]).
+    from platforms.signature_forensics.sidh_richelot_direct_lift_miller import (
+        sidh_richelot_direct_lift_miller_demo)
+    ml = sidh_richelot_direct_lift_miller_demo()
+    assert ml["regression"]["t1"] == [-40, 40, 40, 40, 40,
+                                      -40, -40, -40, 40]
+    assert ml["regression"]["flips"] == [0, 4, 7]
+    assert sorted(set(ml["regression"]["orders"])) == [3867301504,
+                                                      3872278144]
+    assert ml["regression"]["t2"] == [78974]
+    assert ml["regression"]["nodes"] == 47
+    assert ml["regression"]["annihilation_mismatches"] == [0] * 9
+    _lf = ml["lift"]
+    assert _lf["jacobian_order_fp2_c8"] == 14975267090197528576
+    assert _lf["distinct_split_fp2_products"] == 10
+    assert _lf["any_split_fp2_match"] is False
+    assert _lf["fp2_product_match"] is True
+    assert _lf["two_torsion_lift"]["bijective"] is True
+    assert _lf["two_torsion_lift"]["homomorphism_mismatches"] == 0
+    assert _lf["two_torsion_lift"]["pairing_mismatches"] == 0
+    assert _lf["involutions"] == []
+    assert "no isogeny over Fp2" in ml["direct_lift_conclusion"]
+    assert ml["miller_validation"]["e2"]["mismatches"] == 0
+    assert ml["miller_validation"]["e2"]["checks"] == 256
+    assert ml["miller_validation"]["e2"]["failures"] == 0
+    for _k in ("2", "3", "4"):
+        _h = ml["miller_validation"]["higher"][_k]
+        assert _h["bilinearity_mismatches"] == 0
+        assert _h["alternation_mismatches"] == 0
+        assert _h["root_of_unity_mismatches"] == 0
+        assert _h["descent_to_e2_mismatches"] == 0
+    _aj = ml["adjunction_fp2"]
+    assert _aj["rows_total"] == 27
+    assert _aj["all_match_up_to_inverse"] is True
+    assert _aj["nontrivial_rows"] == 10
+    assert "27/27" in ml["adjunction_conclusion"]
+    assert ml["adjunction_live_row"]["measured"] == [0, 62206]
+    assert ml["adjunction_live_row"]["predicted"] == [0, 62206]
+    assert ml["adjunction_live_row"]["measured_order"] == 4
+    assert ml["adjunction_live_row"]["match_up_to_inverse"] is True
+    assert ml["fp2_torsion"]["two_adic_orders"] == [5, 5, 5, 3,
+                                                    5, 5, 5, 5]
+    assert ml["seconds"] < 600.0
+    # Track B2: SeaSign with the 9^14 challenge alphabet
+    # at the 62-bit prime, using the exact class-group
+    # data (Round 164's stated next lever). Headline is
+    # POSITIVE: 9^14 is viable at essentially Round 164's
+    # cost - acceptance measured 0.0578 vs 0.0574
+    # expected, 45/45 verify, leak TV 0.4454 -> 0.0167
+    # synthetic, tamper 4/4.
+    from platforms.signature_forensics.csidh_seasign_62bit_9alphabet import (
+        csidh_seasign_62bit_9alphabet_demo)
+    ss = csidh_seasign_62bit_9alphabet_demo()
+    assert ss["prime"] == 2982653664078908819
+    assert ss["challenge_base"] == 9
+    assert ss["challenge_positions"] == 14
+    assert ss["challenge_space"] == 22876792454961
+    assert ss["randomness_bound"] == 32
+    assert ss["acceptance_bound"] == 26
+    assert ss["secret_bound"] == 2
+    assert abs(ss["challenge_space_growth_vs_round_164"] - 33.7) < 1e-9
+    assert abs(ss["challenge_space_growth_vs_round_161"] - 3748.1) < 1e-9
+    assert abs(ss["expected_acceptance_rate"] - 0.0574) < 1e-9
+    assert abs(ss["acceptance_rate"] - 0.0578) < 1e-9
+    assert ss["total_signatures"] == 45
+    assert ss["total_trials"] == 778
+    assert ss["verify_ok"] == 45
+    assert ss["live_verify_ok"] == 2
+    assert ss["key_exchange_shared_j"] == 2171295847877283613
+    assert ss["key_exchange_match"] is True
+    assert abs(ss["before_total_variation_minus2_vs_plus2"]
+               - 0.4454) < 1e-9
+    assert abs(ss["after_total_variation_minus2_vs_plus2_synthetic"]
+               - 0.0167) < 1e-9
+    assert abs(ss["after_total_variation_minus2_vs_plus2"]
+               - 0.2714) < 1e-9
+    assert ss["tamper_rejected"] is True
+    assert ss["tamper_message_rejected"] is True
+    assert ss["tamper_response_rejected"] is True
+    assert ss["tamper_challenge_rejected"] is True
+    assert ss["tamper_pubkey_rejected"] is True
+    assert ss["class_number"]["acting_group_order_floor"] == 3614993613
+    assert ss["class_number"]["max_order"] == 1204997871
+    assert ss["prime_ideal_orders"]["floor"]["47"] == 36515087
+    assert ss["prime_ideal_orders"]["full_order_count_floor"] == 9
+    assert ss["total_seconds"] < 600.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4900,4 +5057,5 @@ if __name__ == "__main__":
     test_flagship_round162()
     test_flagship_round163()
     test_flagship_round164()
+    test_flagship_round165()
     print("all lab tests passed")

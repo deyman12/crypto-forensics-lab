@@ -1,0 +1,918 @@
+{
+ "module": "sidh_richelot_direct_lift_miller",
+ "round": 165,
+ "p": 62207,
+ "seed": 62207,
+ "regression": {
+  "t1": [
+   -40,
+   40,
+   40,
+   40,
+   40,
+   -40,
+   -40,
+   -40,
+   40
+  ],
+  "flips": [
+   0,
+   4,
+   7
+  ],
+  "orders": [
+   3872278144,
+   3867301504,
+   3867301504,
+   3867301504,
+   3867301504,
+   3872278144,
+   3872278144,
+   3872278144,
+   3867301504
+  ],
+  "t2": [
+   78974
+  ],
+  "exponents": [
+   484034768,
+   241706344,
+   483412688,
+   483412688,
+   241706344,
+   484034768,
+   484034768,
+   242017384,
+   120853172
+  ],
+  "nodes": 47,
+  "annihilation_mismatches": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "endpoint_roots": [
+   44786,
+   45629,
+   6681,
+   452,
+   26574,
+   22331
+  ]
+ },
+ "miller_validation": {
+  "cantor_line_agreement": {
+   "mismatches": 0,
+   "trials": 60
+  },
+  "e2": {
+   "mismatches": 0,
+   "checks": 256,
+   "failures": 0,
+   "eval_modes": {
+    "naive": 282,
+    "local": 230
+   },
+   "seconds": 4.6
+  },
+  "higher": {
+   "2": {
+    "m": 4,
+    "bilinearity_mismatches": 0,
+    "bilinearity_checks": 16,
+    "alternation_mismatches": 0,
+    "alternation_checks": 4,
+    "root_of_unity_mismatches": 0,
+    "root_of_unity_checks": 16,
+    "descent_to_e2_mismatches": 0,
+    "descent_to_e2_checks": 16,
+    "eval_modes": {
+     "local": 16,
+     "naive": 16
+    },
+    "seconds": 1.4
+   },
+   "3": {
+    "m": 8,
+    "bilinearity_mismatches": 0,
+    "bilinearity_checks": 16,
+    "alternation_mismatches": 0,
+    "alternation_checks": 4,
+    "root_of_unity_mismatches": 0,
+    "root_of_unity_checks": 16,
+    "descent_to_e2_mismatches": 0,
+    "descent_to_e2_checks": 16,
+    "eval_modes": {
+     "local": 8,
+     "naive": 24
+    },
+    "seconds": 1.1
+   },
+   "4": {
+    "m": 16,
+    "bilinearity_mismatches": 0,
+    "bilinearity_checks": 16,
+    "alternation_mismatches": 0,
+    "alternation_checks": 4,
+    "root_of_unity_mismatches": 0,
+    "root_of_unity_checks": 16,
+    "descent_to_e2_mismatches": 0,
+    "descent_to_e2_checks": 16,
+    "eval_modes": {
+     "local": 8,
+     "naive": 24
+    },
+    "seconds": 1.2
+   }
+  }
+ },
+ "fp2_torsion": {
+  "jacobian_order_fp2_c0": 14975267090197528576,
+  "odd_part": 914017766735689,
+  "two_adic_orders": [
+   5,
+   5,
+   5,
+   3,
+   5,
+   5,
+   5,
+   5
+  ],
+  "pairing_orders": {
+   "3": [
+    1,
+    4
+   ],
+   "4": [
+    1,
+    2,
+    8
+   ]
+  },
+  "pairing_order_lists": {
+   "3": [
+    1,
+    4,
+    4,
+    4,
+    1,
+    4,
+    4,
+    4,
+    1
+   ],
+   "4": [
+    1,
+    8,
+    8,
+    8,
+    1,
+    2,
+    8,
+    2,
+    1
+   ]
+  }
+ },
+ "adjunction_fp_rational": {
+  "rows_total": 32,
+  "all_measured_one": true,
+  "all_predicted_one": true,
+  "all_match_up_to_inverse": true,
+  "discriminating": false,
+  "note": "Fp-rational 2-Sylow is C16 x C2^3, so the pairing on Fp-rational 16-torsion takes only the values 1 and -1 and the prediction is 1 for group-structure reasons alone."
+ },
+ "adjunction_fp2": {
+  "rows_total": 27,
+  "all_match_up_to_inverse": true,
+  "nontrivial_rows": 10,
+  "summary": {
+   "3": {
+    "rows": 9,
+    "samples": 3,
+    "tries": 3,
+    "death_steps": [
+     4,
+     4,
+     4
+    ],
+    "recovery_failures": 0,
+    "seconds": 0.5
+   },
+   "4": {
+    "rows": 15,
+    "samples": 3,
+    "tries": 13,
+    "death_steps": [
+     6,
+     6,
+     6
+    ],
+    "recovery_failures": 6,
+    "seconds": 0.9
+   },
+   "5": {
+    "rows": 3,
+    "samples": 3,
+    "tries": 26,
+    "death_steps": [
+     null,
+     null,
+     null
+    ],
+    "recovery_failures": 17,
+    "seconds": 2.4
+   }
+  },
+  "rows": [
+   {
+    "a": 3,
+    "m": 8,
+    "j": 1,
+    "sample": 0,
+    "pairing_order_on_c0": 2,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 2,
+    "sample": 0,
+    "pairing_order_on_c0": 2,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 3,
+    "sample": 0,
+    "pairing_order_on_c0": 2,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 1,
+    "sample": 1,
+    "pairing_order_on_c0": 4,
+    "measured": [
+     62206,
+     0
+    ],
+    "measured_order": 2,
+    "predicted": [
+     62206,
+     0
+    ],
+    "predicted_order": 2,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 2,
+    "sample": 1,
+    "pairing_order_on_c0": 4,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 3,
+    "sample": 1,
+    "pairing_order_on_c0": 4,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 1,
+    "sample": 2,
+    "pairing_order_on_c0": 1,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "local",
+     "local"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 2,
+    "sample": 2,
+    "pairing_order_on_c0": 1,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "local",
+     "local"
+    ]
+   },
+   {
+    "a": 3,
+    "m": 8,
+    "j": 3,
+    "sample": 2,
+    "pairing_order_on_c0": 1,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "local",
+     "local"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 1,
+    "sample": 0,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     0,
+     62206
+    ],
+    "measured_order": 4,
+    "predicted": [
+     0,
+     62206
+    ],
+    "predicted_order": 4,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 2,
+    "sample": 0,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     62206,
+     0
+    ],
+    "measured_order": 2,
+    "predicted": [
+     62206,
+     0
+    ],
+    "predicted_order": 2,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 3,
+    "sample": 0,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 4,
+    "sample": 0,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 5,
+    "sample": 0,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 1,
+    "sample": 1,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     0,
+     62206
+    ],
+    "measured_order": 4,
+    "predicted": [
+     0,
+     62206
+    ],
+    "predicted_order": 4,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 2,
+    "sample": 1,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     62206,
+     0
+    ],
+    "measured_order": 2,
+    "predicted": [
+     62206,
+     0
+    ],
+    "predicted_order": 2,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 3,
+    "sample": 1,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 4,
+    "sample": 1,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 5,
+    "sample": 1,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 1,
+    "sample": 2,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     0,
+     62206
+    ],
+    "measured_order": 4,
+    "predicted": [
+     0,
+     62206
+    ],
+    "predicted_order": 4,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 2,
+    "sample": 2,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     62206,
+     0
+    ],
+    "measured_order": 2,
+    "predicted": [
+     62206,
+     0
+    ],
+    "predicted_order": 2,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 3,
+    "sample": 2,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 4,
+    "sample": 2,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 4,
+    "m": 16,
+    "j": 5,
+    "sample": 2,
+    "pairing_order_on_c0": 8,
+    "measured": [
+     1,
+     0
+    ],
+    "measured_order": 1,
+    "predicted": [
+     1,
+     0
+    ],
+    "predicted_order": 1,
+    "predicted_is_one": true,
+    "measured_is_one": true,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 5,
+    "m": 32,
+    "j": 1,
+    "sample": 0,
+    "pairing_order_on_c0": 16,
+    "measured": [
+     18449,
+     18449
+    ],
+    "measured_order": 8,
+    "predicted": [
+     18449,
+     18449
+    ],
+    "predicted_order": 8,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 5,
+    "m": 32,
+    "j": 1,
+    "sample": 1,
+    "pairing_order_on_c0": 16,
+    "measured": [
+     18449,
+     43758
+    ],
+    "measured_order": 8,
+    "predicted": [
+     18449,
+     43758
+    ],
+    "predicted_order": 8,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   },
+   {
+    "a": 5,
+    "m": 32,
+    "j": 1,
+    "sample": 2,
+    "pairing_order_on_c0": 16,
+    "measured": [
+     43758,
+     43758
+    ],
+    "measured_order": 8,
+    "predicted": [
+     43758,
+     18449
+    ],
+    "predicted_order": 8,
+    "predicted_is_one": false,
+    "measured_is_one": false,
+    "match_up_to_inverse": true,
+    "eval_modes": [
+     "naive",
+     "naive"
+    ]
+   }
+  ]
+ },
+ "lift": {
+  "jacobian_order_fp2_c8": 14975267090197528576,
+  "jacobian_order_fp_c8": 3867301504,
+  "jacobian_order_fp_twist_c8": 3872278144,
+  "fp2_product_match": true,
+  "split_fp2_products": [
+   14974882706103091200,
+   14974980787018137600,
+   14974533014271557632,
+   14974875708476572672,
+   14974949519796372480,
+   14975401263895987200,
+   14974851009845149696,
+   14975316313921699840,
+   14974945119372902400,
+   14975158113844346880
+  ],
+  "distinct_split_fp2_products": 10,
+  "any_split_fp2_match": false,
+  "two_torsion_lift": {
+   "split": [
+    0,
+    1,
+    2
+   ],
+   "bijective": true,
+   "homomorphism_mismatches": 0,
+   "homomorphism_checks": 256,
+   "pairing_mismatches": 0,
+   "pairing_checks": 256
+  },
+  "involutions": []
+ }
+}

@@ -4133,3 +4133,168 @@ and
 `csidh_seasign_62bit_exact_stage5_tamper.json`
 (staged stage-3 run 308.8 s); the demo loads
 them and runs in 4.0-4.8 s.
+
+## Round 165 — Second CKKS bootstrap at DELTA 2^26 with increment decomposition, direct lift to the product factor and genus-2 Miller pairing, SeaSign at the 62-bit prime with the 9^14 challenge alphabet
+
+**Second CKKS bootstrap at DELTA 2^26 and
+increment decomposition** (F1,
+`ckks_second_bootstrap_delta26.py`): the Round
+164 next levers, tested end to end. Seed 151, x =
+[0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+standard EvalMod [-16, 16]/deg-141.
+e7_delta25_reproduction (DELTA 2^25) reproduces
+Round 164 e7 exactly on all five numbers (every
+delta 0.0 within the 1e-9 tolerance), so the
+machinery did not drift. e8_delta26 (DELTA 2^26,
+modulus 2^4420, 553 limbs, q_in 2^28): control
+0.00073517 (1/DELTA model predicted 0.00055584,
+1.32x); first scaled-back 0.000151493; second x4
+**0.000723156**, x8 0.0000901563, increment
++0.000571707 — MEETS the 0.01 usable bar (margin
+0.00928) and the relative bar (margin 0.03053);
+total FELL 68% vs e7 (ratio 0.323), increment fell
+68% (ratio 0.320). The Round 164 prediction does
+NOT hold, in the good direction: predicted
+increment 0.00124-0.00188, measured 0.00057171
+(0.46x the low end); predicted total 0.0014-0.0023,
+measured 0.00072316 (0.52x the low end). Floor
+refit falsifies the Round 164 floor as a lower
+bound: all seven points give floor 0.000546, last
+three **-0.000293 (negative — the floor model
+breaks)**, last four 0.000749; range -0.00029 to
+0.00075; the three fits' 2^27 predictions disagree
+widely (0.00083, 0.00019, 0.00098). Increment
+decomposition (conclusive): a fresh second
+bootstrap on a fresh encryption of the same x^4
+at the same q_in gives own added noise
+**0.000461435 = 80.7% of the chained
+increment**, while the carried first-bootstrap
+error 0.000151449 is only 20.9% of the chained
+total; own plus carried sum to 0.00061288 against
+the chained total 0.00072316 (gap 0.00011027), so
+the chained increment is 1.24x bootstrap-2's own
+noise — approximately additive with a ~24%
+interaction term. Verdict: **the floor is
+bootstrap-2's own noise, not carried error** —
+and the fresh own-noise measurement (0.000461)
+already sits below the Round 164 fitted floor's
+low end (0.00070), confirming that floor was an
+artefact of the 2^24 stall. Next lever (not DELTA
+2^27, closed as the main lever): a third-bootstrap
+probe on the now-clean chained path, an EvalMod
+degree/range sweep at 2^26 to cut bootstrap-2's
+own noise, and a multi-seed spread of the 2^26
+increment. Results shipped as
+`ckks_second_bootstrap_delta26_staged.json` (7
+bootstraps, 332.1 s staged); the demo loads it
+and runs in 0.0 s.
+
+**Direct lift to the product factor on general
+divisors and genus-2 Miller pairing** (F1,
+`sidh_richelot_direct_lift_miller.py`): Round
+164's two open items. Regression check passes
+with no drift (t1 [-40, 40, 40, 40, 40, -40,
+-40, -40, 40], flips [0, 4, 7], orders
+{3,872,278,144, 3,867,301,504}, t2 78,974, 47
+nodes, annihilation 0/36, endpoint roots match).
+Direct lift: **NEGATIVE with exact
+obstructions**. The 2-torsion lift is a bijective,
+pairing-preserving homomorphism Jac[2] ->
+E_g[2] x E_h[2] (split 0, re-verified live:
+bijective, 0/256 homomorphism mismatches, 0/256
+pairing mismatches) — it cannot be a
+(2,2)-isogeny push-forward, which has non-trivial
+kernel inside Jac[2]. Degree-9 route closed by
+the Fp2 point-count test (decisive): #J(C8)(Fp2)
+= 14,975,267,090,197,528,576 (=
+3,867,301,504 x 3,872,278,144, cross-checked via
+the twist product); all 10 split products are
+distinct and none matches, so **no isogeny over
+Fp2 exists between J(C8) and any split product**
+(Tate). Quotient-map route blocked at step one:
+**0 Mobius involutions** over all 10 splits x
+720 permutations. Miller pairing: **POSITIVE**.
+Genus-2 Miller pairing implemented (Cantor line
+function, double-and-add, resultant evaluation +
+truncated power-series fallback for shared
+points/diagonal + shift with reciprocity
+correction). Validated: e_2 0/256 mismatches, 0
+failures (4.6 s); m = 4, 8, 16: bilinearity,
+alternation, root-of-unity, descent-to-e_2 all 0
+mismatches. Direct verification **CONFIRMS the
+adjunction triviality: 27/27 rows match** (up to
+the Kummer sign), including 10 rows with
+non-trivial measured values (orders 2, 4, 8).
+Correction found by the measurement: the
+adjunction exponent is **[2^j], not [2^(2j)]** —
+for a genus-2 (2,2)-isogeny phi-hat o phi = [2]
+(deg[2] = 2^4 = 16 = 4 x 4), so the j-step round
+trip is [2^j]; the original [2^(2j)] prediction
+was refuted by the data (measured orders are e_0
+order / 2^j) and the corrected prediction matches
+exactly — e.g. live demo row (a=4, j=1): measured
+= predicted = (0, 62206), order 4. Supporting
+numbers: Fp2 2-adic orders [5, 5, 5, 3, 5, 5, 5,
+5]; pairing image is mu_{2^(a-1)} (max orders 4,
+8, 16 at a = 3, 4, 5); Fp2 torsion dies earlier
+than Fp-rational (death steps 4 and 6 for a = 3,
+4, vs 7 and 8). Limitation: Kummer -> Mumford
+recovery fails when a pushed divisor's points lie
+in Fp4 (~50% per divisor per step); 17 failures
+in the a=5 run, which is why its chains stop at
+j=1. Next lever: extend the recovery and the lift
+tests to Fp4 (Fp4 arithmetic plus Cantor/Miller
+over Fp4) to complete the a=5 chains to j=2,3 and
+test whether an isogeny or a Mobius involution
+exists over Fp4. Results shipped as
+`sidh_richelot_direct_lift_miller_staged.json`;
+the demo loads it and runs in 8.6 s.
+
+**SeaSign at the 62-bit prime with the 9^14
+challenge alphabet** (F1,
+`csidh_seasign_62bit_9alphabet.py`): the Round
+164 next lever. Prime p = 2982653664078908819
+reused (no new search — a fresh prime would need
+its class number re-derived). Exact class data
+loaded from the Round 163 shipped results and
+cross-checked live: acting group 3,614,993,613 =
+3^2 x 7 x 11 x 71 x 73471 cyclic; max order
+1,204,997,871; conductor ratio 3x holds.
+**Challenge space widened to 9^14 =
+22,876,792,454,961** (~44.38 bits), digits in
+{-4..4}, 33.7x Round 164's 7^14, 3748.1x Round
+161's 5^14; exceeds exact h_floor by 6328.3x.
+R = 32, A = 26 (R-A = 6 = max |e_i - sk_i| =
+4+2), so the accepted response stays exactly
+uniform over [-26, 26]^14. (Keeping R = 26 would
+have forced A = 20 and acceptance 0.0275, ~36
+trials/sig.) Ideal-order-aware choice: all
+fourteen ideal orders re-derived live (0.097 s);
+minimum [l_47] = 36,515,087 = h_floor/99, far
+above the 9-value alphabet and 53-value
+response range, so no coordinate is degenerate;
+nine ideals have full order h_floor, so the
+fourteen ideals generate the class group.
+Measured: expected acceptance 0.0574 (~17.4
+trials/sig), **measured 0.0578 over 45
+signatures / 778 trials**; **45/45 verify**
+staged, 2/2 live, 2/2 staged re-verified live;
+key exchange shared j = 2171295847877283613
+(identical to Round 164's); leak TV before
+**0.4454** -> synthetic after **0.0167** (real
+0.2714 = sampling noise at n=210); tamper 4/4
+rejected. Corrections found during demo testing:
+the tamper-challenge wrap still used Round 164's
+-3/3 bounds (would have produced an
+out-of-alphabet digit 5); fixed to -4/4 in both
+module and stage 5; two mislabeled comparison
+fields fixed (challenge-space growth split into
+vs-Round-164 33.7 and vs-Round-161 3748.1). Next
+lever: 11-ary alphabet at (R, A) = (38, 31),
+expected acceptance (63/77)^14 ~ 0.0602; the
+binding constraint stays the smallest
+prime-ideal order 36,515,087. Results shipped as
+`csidh_seasign_62bit_9alphabet_staged.json` plus
+six per-stage JSONs (prime_search, stage1_kex
+through stage5_tamper); the demo loads them and
+runs in 8.6 s.
