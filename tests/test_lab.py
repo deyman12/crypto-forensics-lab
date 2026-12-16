@@ -4416,6 +4416,198 @@ def test_flagship_round161():
     assert lc["total_seconds"] < 1200.0
 
 
+def test_flagship_round162():
+    # Track A: second CKKS bootstrap at DELTA 2^23
+    # (Round 161's stated next lever). Headline is
+    # POSITIVE: e5 meets the 0.01 usable bar at
+    # 0.00481625 - the first second bootstrap in the
+    # lab to do so - and its x^8 survives the relative
+    # bar. The e3 reproduction config matches Round
+    # 161 e3 exactly, so the machinery did not drift.
+    from platforms.signature_forensics.ckks_second_bootstrap_delta23 import (
+        ckks_second_bootstrap_delta23_demo)
+    ck = ckks_second_bootstrap_delta23_demo()
+    assert ck["seed"] == 151
+    att = ck["attempts"]
+    assert abs(att["e3_reproduction"]["x4_error_after_second_bootstrap"]
+               - 0.012300517959650788) < 1e-9
+    assert abs(att["e3_reproduction"]["x8_error_after_second_bootstrap"]
+               - 0.0009144253153442904) < 1e-9
+    assert abs(att["e3_reproduction"]["second_bootstrap_added_error"]
+               - 0.009678118297346008) < 1e-9
+    assert abs(att["e5_delta23"]["x4_error_after_second_bootstrap"]
+               - 0.004816245402710136) < 1e-9
+    assert abs(att["e5_delta23"]["x8_error_after_second_bootstrap"]
+               - 0.0006137790635572589) < 1e-9
+    assert abs(att["e5_delta23"]["second_bootstrap_added_error"]
+               - 0.004004338284659174) < 1e-9
+    assert abs(att["e5_delta23"]["control"]["stage1_x4_error"]
+               - 0.006806764463952276) < 1e-9
+    assert abs(att["e5_delta23"]["first_bootstrap"][
+                   "x4_error_after_first_bootstrap_scaled_back"]
+               - 0.0008121462265912073) < 1e-9
+    assert ck["reproduction_vs_round161_e3"][
+        "reproduces_round161_e3_exactly"] is True
+    assert "e5_delta23_second_bootstrap_x4" in ck["usable_attempts"]
+    assert not any("e3_reproduction_second_bootstrap" in k
+                   for k in ck["usable_attempts"])
+    assert sorted(ck["usable_attempts"]) == sorted([
+        "e3_reproduction_first_bootstrap_scaled_back",
+        "e5_delta23_second_bootstrap_x4",
+        "e5_delta23_first_bootstrap_scaled_back"])
+    assert sorted(ck["surviving_attempts"]) == sorted([
+        "e3_reproduction_second_bootstrap_x4",
+        "e3_reproduction_second_bootstrap_x8",
+        "e3_reproduction_first_bootstrap_scaled_back",
+        "e5_delta23_second_bootstrap_x4",
+        "e5_delta23_second_bootstrap_x8",
+        "e5_delta23_first_bootstrap_scaled_back"])
+    assert ck["total_seconds"] < 120.0
+    # Track B: exact-scalar recovery via full 2^a
+    # torsion push-forward + Weil pairing on the
+    # product factor (Round 161 B2's open item).
+    # Headline is NEGATIVE with the mechanism
+    # identified: the exact scalars are NOT
+    # recovered (still (1, 127) up to c = 173).
+    from platforms.signature_forensics.sidh_richelot_scalar import (
+        sidh_richelot_scalar_demo)
+    sc = sidh_richelot_scalar_demo()
+    assert sc["exact_scalars_recovered"] is False
+    assert sc["true_secret"] == (37, 91)
+    assert sc["recovered_secret"] == (1, 127)
+    assert sc["scalar_c"] == 173
+    assert sc["recovered_is_scalar_times_true"] is True
+    assert sc["torsion_order"] == 256
+    assert sc["chain_nodes"] == 47
+    assert sc["endpoint_fp_roots"] == [44786, 45629, 6681, 452,
+                                        26574, 22331]
+    assert sc["t1_bracket_chain"] == [-40, 40, 40, 40, 40,
+                                       -40, -40, -40, 40]
+    assert sc["t1_cross_chain"] == [-40, -284, -180, 214, -512,
+                                     -191, 218, -212, -16]
+    assert sc["t1_bracket_dual_single_step"] == 40
+    assert sc["t1_cross_dual_single_step"] == -284
+    assert sc["t1_flip_steps_bracket"] == [0, 4, 7]
+    assert sc["q_maps_non_fp_coefficient_counts"] == [0]
+    assert sc["endpoint_splits"] == 10
+    assert sc["fp2_products_distinct"] == 10
+    assert all(v == 0 for v in
+               sc["annihilation_out_of_4"].values())
+    assert sc["exact_jacobian_group_order_determined"] is False
+    assert sc["higher_torsion_construction_succeeded"] is False
+    assert sc["two_torsion_nonzero_images"] == 0
+    assert sc["roundtrip_j8"] == [("down_up", 10, 10, 0),
+                                  ("up_down", 10, 10, 0)]
+    assert sc["roundtrip_all_ok_small"] is True
+    assert sc["factor_pairing"]["g"]["max_pairing_order"] == 4
+    assert sc["factor_pairing"]["h"]["max_pairing_order"] == 16
+    assert sc["factor_pairing"]["g"]["torsion_order_exponents"] == [2, 3]
+    assert sc["factor_pairing"]["h"]["torsion_order_exponents"] == [2, 4]
+    assert sc["factor_pairing"]["g"]["torsion_points_found"] == 4
+    assert sc["factor_pairing"]["h"]["torsion_points_found"] == 4
+    assert sc["c_invariance"]["roots_match"] is True
+    assert sc["c_invariance"]["chain_match"] is True
+    assert sc["c_invariance"]["chain_nodes"] == 47
+    assert sc["c_invariance"]["endpoint_match"] is True
+    assert sc["c_invariance"][
+        "t1_rebuilt_matches_bracket_chain"] is True
+    assert sc["total_seconds"] < 300.0
+
+def test_flagship_round163():
+    # Track A: CKKS second bootstrap at DELTA 2^24 and
+    # multi-seed validation of DELTA 2^23 (Round 162's
+    # stated next levers). Headline is MIXED: DELTA 2^24
+    # meets the 0.01 usable bar at 0.00436072, but only
+    # 9.5% below DELTA 2^23 - the DELTA lever is
+    # flattening on the chained path. Multi-seed DELTA
+    # 2^23 is NOT a one-seed fluke: all four seeds meet
+    # the usable bar.
+    from platforms.signature_forensics.ckks_second_bootstrap_delta24 import (
+        ckks_second_bootstrap_delta24_demo)
+    ck = ckks_second_bootstrap_delta24_demo()
+    assert ck["seed"] == 151
+    att = ck["attempts"]
+    assert abs(att["e3_reproduction"]["x4_error_after_second_bootstrap"]
+               - 0.012300517959650788) < 1e-9
+    assert abs(att["e3_reproduction"]["x8_error_after_second_bootstrap"]
+               - 0.0009144253153442904) < 1e-9
+    assert abs(att["e3_reproduction"]["second_bootstrap_added_error"]
+               - 0.009678118297346008) < 1e-9
+    assert abs(att["e5_delta23_reproduction"][
+                   "x4_error_after_second_bootstrap"]
+               - 0.004816245402710136) < 1e-9
+    assert abs(att["e5_delta23_reproduction"][
+                   "x8_error_after_second_bootstrap"]
+               - 0.0006137790635572589) < 1e-9
+    assert abs(att["e5_delta23_reproduction"][
+                   "second_bootstrap_added_error"]
+               - 0.004004338284659174) < 1e-9
+    assert abs(att["e6_delta24"]["x4_error_after_second_bootstrap"]
+               - 0.0043607236426389615) < 1e-9
+    assert abs(att["e6_delta24"]["x8_error_after_second_bootstrap"]
+               - 0.0001640031022141274) < 1e-9
+    assert abs(att["e6_delta24"]["second_bootstrap_added_error"]
+               - 0.003516942190055238) < 1e-9
+    assert ck["reproduction_vs_round161_e3_and_round162_e5"][
+        "reproduces_round161_e3_exactly"] is True
+    assert ck["reproduction_vs_round161_e3_and_round162_e5"][
+        "reproduces_round162_e5_exactly"] is True
+    assert "e6_delta24_second_bootstrap_x4" in ck["usable_attempts"]
+    assert ck["multiseed_delta23"]["usable_bar_met_on_all_seeds"] is True
+    assert ck["multiseed_delta23"]["relative_bar_met_on_all_seeds"] is True
+    assert ck["multiseed_delta23"]["seeds"] == [151, 152, 153, 154]
+    assert abs(ck["multiseed_delta23"]["second_bootstrap_x4_max"]
+               - 0.005244217784070172) < 1e-9
+    assert abs(ck["multiseed_delta23"]["second_bootstrap_x4_min"]
+               - 0.004283556858757631) < 1e-9
+    assert ck["total_seconds"] < 120.0
+    # Track B: exact class number + 14 prime-ideal orders
+    # at the 62-bit SeaSign prime (Round 161's open item),
+    # plus the exact Jacobian group order (Round 162's
+    # open item). Headline is POSITIVE on both: exact
+    # class numbers solved by BSGS, and #J(C0)(Fp)
+    # determined with t2. Exact scalars stay unrecovered.
+    from platforms.signature_forensics.csidh_class_number_62bit import (
+        csidh_class_number_62bit_demo)
+    cl = csidh_class_number_62bit_demo()
+    assert cl["prime"] == 2982653664078908819
+    assert cl["prime_is_prime"] is True
+    assert cl["class_number_max_order"] == 1204997871
+    assert cl["class_number_max_order_factors"] == {
+        "3": 1, "7": 1, "11": 1, "71": 1, "73471": 1}
+    assert cl["class_number_floor_order"] == 3614993613
+    assert cl["class_number_floor_order_factors"] == {
+        "3": 2, "7": 1, "11": 1, "71": 1, "73471": 1}
+    assert cl["conductor_ratio_ok"] is True
+    assert cl["class_group_max_order"]["generator"] == [
+        388557, 271831, 1919058039085]
+    assert cl["class_group_floor_order"]["generator"] == [
+        14196, -4370, 210105217250189]
+    assert cl["prime_ideal_orders"] == {
+        3: 1204997871, 5: 1204997871, 7: 3614993613,
+        11: 3614993613, 13: 3614993613, 17: 3614993613,
+        19: 516427659, 23: 401665957, 29: 3614993613,
+        37: 3614993613, 41: 3614993613, 47: 36515087,
+        53: 3614993613, 61: 3614993613}
+    assert cl["prime_ideal_orders"][47] == 36515087
+    assert cl["validation_old_primes"]["922565315211539"]["match"] is True
+    assert cl["validation_old_primes"]["775917001859"]["match"] is True
+    assert cl["validation_old_primes"]["922565315211539"][
+        "class_number_max_order"] == 22871509
+    assert cl["validation_old_primes"]["922565315211539"][
+        "class_number_floor_order"] == 68614527
+    jac = cl["jacobian"]
+    assert jac["jacobian_order_fp"] == 3872278144
+    assert jac["factors"] == {"2": 7, "7": 1, "157": 1, "27527": 1}
+    assert jac["t2"] == 78974
+    assert jac["jacobian_order_fp_twist"] == 3867301504
+    assert jac["jacobian_order_fp2"] == 14975267090197528576
+    assert jac["annihilation_killed"] == 6
+    assert jac["split_product_candidate"] == 3901219200
+    assert jac["twist_product_candidate"] == 3838513536
+    assert cl["total_seconds"] < 300.0
+
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -4584,4 +4776,6 @@ if __name__ == "__main__":
     test_flagship_round159()
     test_flagship_round160()
     test_flagship_round161()
+    test_flagship_round162()
+    test_flagship_round163()
     print("all lab tests passed")

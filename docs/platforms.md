@@ -3853,3 +3853,79 @@ and
 `csidh_seasign_larger_challenge_stage5_tamper.json`;
 the demo loads them and runs in 8.8 s (staged
 stage-3 run 395.8 s).
+
+## Round 162 — Second CKKS bootstrap at DELTA 2^23 meets the 0.01 usable bar, exact-scalar recovery via torsion push-forward blocked by a t1-flip twist obstruction on the bracket-dual Richelot chain
+
+**Second CKKS bootstrap at DELTA 2^23** (F1,
+`ckks_second_bootstrap_delta23.py`): the Round
+161 next lever, tested end to end. Seed 151, x =
+[0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+standard EvalMod [-16, 16]/deg-141. Two
+configurations: e3_reproduction (DELTA 2^22,
+modulus 2^3740, 468 limbs): reproduces Round
+161 e3 exactly (control 0.0122825; first
+scaled-back 0.00262328; second x4 0.0123005, x8
+0.000914425, increment +0.00967812 — every delta
+0.0), so the machinery did not drift.
+e5_delta23 (DELTA 2^23, modulus 2^3910, 489
+limbs): control 0.00680676; first 0.000812146;
+second x4 **0.00481625**, x8 0.000613779,
+increment +0.00400434 — MEETS the 0.01 usable bar
+(margin 0.00518) and the relative bar (margin
+0.02643), the first second bootstrap in the lab
+to meet the usable bar; its x8 survives the
+relative bar (ratio 0.16), the second x8 survival
+through a second bootstrap. The 1/DELTA model is
+wrong in both directions at once (over-promises
+the control 1.53x, under-promises the second
+bootstrap 0.88x); the increment scales near
+1/DELTA (+0.0365 at 2^20, +0.0205 at 2^21,
++0.0097 at 2^22, +0.0040 at 2^23) and is now the
+dominant term (+0.00400 of the 0.00482 total,
+with only 0.00081 carried). All single-seed, one
+fresh key instance per config. Next lever: DELTA
+2^24 (modulus 2^4080, q_in 2^26), increment
+predicted ~+0.0020, total ~0.0024 — a test, not
+a guarantee (the model has now missed in both
+directions). Results shipped as
+`ckks_second_bootstrap_delta23_staged.json` (6
+bootstraps, 173.9 s staged); the demo loads it
+and runs in 0.1 s.
+
+**Exact-scalar recovery via torsion push-forward
+and the product pairing** (F1,
+`sidh_richelot_scalar.py`): the Round 161 B2
+open item, closed as a negative with the
+mechanism identified. Verdict **NO** — the exact
+scalars are not recovered; the recovered secret
+stays (1, 127) = 173*(37, 91) mod 256. The
+bracket chain's t1 sequence is [-40, 40, 40,
+40, 40, -40, -40, -40, 40] with flips at steps
+0, 4 and 7 (single bracket dual t1 +40, single
+cross dual t1 -284, cross chain t1 wanders), so
+the chain is not an Fp-isogeny chain even though
+every Q map is Fp-rational; the split-factor
+group orders fail annihilation 0/4 for all five
+candidates and the Fp2 products take 10 distinct
+values across the 10 splits, so no cofactor
+construction of 2^a-torsion for a >= 2 succeeds
+and the full push-forward is blocked at its
+first step. What works: 2-torsion push-forward
+0/15 nonzero images; round trip Psi o Phi =
+[256] at j = 8, 10/10 in both directions; the
+factor pairing is non-degenerate on the factors'
+own torsion (max order 4 on g, 16 on h), so the
+pairing triviality on pushed-forward torsion is
+a property of the push-forward, not of a weak
+pairing. The chain carries no scalar
+information: rebuilding from (1, 127)
+reproduces roots0, the 47-node chain, the
+endpoint and the t1 sequence exactly. Honest
+scope note, stated in the module: the pairing
+triviality is by adjunction from the measured
+round trip, not a direct Miller computation on
+pushed-forward points; the direct lift to the
+product factor on general divisors is not
+implemented, and the exact Jacobian group order
+is not determined. The demo runs live in 9.4 s;
+no staged JSON is needed.
