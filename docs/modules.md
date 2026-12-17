@@ -3955,6 +3955,141 @@ saved share from 13.9% to 50.4%. Full write-up:
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 31.1 s.
 
+- **`ckks_seventh_bootstrap_delta26.py`**.
+  Seventh CKKS bootstrap at DELTA 2^26 (Round 170,
+  F1): the Round 169 next lever, tested end to
+  end. Same config as Round 169 (seed 151, x =
+  [0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+  standard EvalMod [-16, 16]/deg-141, DELTA 2^26
+  (modulus 2^4420, 553 limbs, q_in band 2^28,
+  chained-bootstrap q_in 2^26). The Round 165 e8
+  config and the Round 166 third, Round 167
+  fourth, Round 168 fifth, and Round 169 sixth
+  bootstraps reproduce exactly on all numbers
+  (every delta 0.0 within the 1e-9 tolerance),
+  so the machinery did not drift. Seventh
+  bootstrap x4 **0.003232583**, x8 0.000398693,
+  increment **+0.000478489**. MEETS the 0.01
+  usable bar (margin 0.00677) and the relative
+  bar on x4 and x8 (x4 uses 10.3% of its bar,
+  x8 20.4%). The increment ROSE 18.0% vs the
+  sixth (+0.000405 -> +0.000478, ratio 1.180),
+  so the sixth increment's fall PARTIALLY
+  REVERSES, but the seventh stays 42.7% below
+  the fifth (ratio 0.573) and 24.3% below the
+  settled fifth-increment multi-seed mean
+  (+0.00063187, ratio 0.757). The
+  sixth-increment-pace projection is MISSED the
+  other way: projected 0.00315933, measured
+  0.00323258 (ratio 1.023), after the
+  fifth-pace projection overestimated the sixth
+  by 15.6%. No pace is trusted. Carried error
+  into bootstrap 7 is 0.002754094 (85.2% of the
+  seventh total). Caveat: one seed (151); the
+  multi-seed spread of the sixth increment
+  settles the sixth mean, and an eighth-bootstrap
+  probe must be budgeted on it. Results shipped
+  as `ckks_seventh_bootstrap_delta26_staged.json`
+  (8 bootstraps precomputed once, 606.3 s); the
+  demo loads it and runs in 0.1 s.
+- **`ckks_sixth_bootstrap_multiseed.py`**.
+  Multi-seed spread of the sixth increment at
+  seeds 152-154 (Round 170, F1): the Round 169
+  next lever, tested end to end. Same DELTA 2^26
+  config. Per-seed sixth increments: seed 151
+  +0.00040539 (ratio 0.49 vs the fifth), seed
+  152 +0.00074510 (ratio 0.97), seed 153
+  +0.00049164 (ratio 1.47), seed 154 +0.00060587
+  (ratio 1.03). Spread +0.00040539 to +0.00074510
+  (1.84x, mean +0.00056200); sixth totals
+  0.00236750 to 0.00387918 (mean 0.00294805).
+  Verdict NEGATIVE on the fall being systematic:
+  the fall holds on only 2 of 4 seeds, the fresh
+  seeds split 2 and 2, and the ratio of the means
+  is 0.89, down only 11.1 percent vs the fifth
+  mean. Seed 151's 51.5 percent fall was the
+  deepest in the set, not the typical one. The
+  honest reading is a flat sixth increment on
+  the multi-seed mean, with no direction settled.
+  All four sixth totals meet the 0.01 usable bar
+  (worst margin 0.00612) and the relative bar on
+  x4 and x8. A seventh bootstrap must be
+  budgeted on the settled sixth mean (+0.00056200,
+  high end +0.00074510) and the worst sixth total
+  (seed 152, 0.00387918). Results shipped as
+  `ckks_sixth_bootstrap_multiseed_staged.json`
+  (21 bootstraps precomputed once, 1323.8 s);
+  the demo loads it and runs in 0.1 s.
+- **`sidh_richelot_scalar_outside_chain.py`**.
+  A scalar-recovery quantity from OUTSIDE the
+  chain (Round 170, F1): the Round 169 next
+  lever, tested end to end. Note: the Richelot
+  chain runs over the repo prime P = 62207 (N0 =
+  3,872,278,144), not the 62-bit SeaSign prime.
+  The quantity is the kernel-generator
+  Weil-pairing coordinates Q(m, n) = (dlog e(G,
+  P_A), dlog e(G, Q_A)) on E0[256], with zeta =
+  e_256(P_A, Q_A) = (3295, 22641) of exact order
+  256. By bilinearity Q(m, n) = (-n mod 256, m
+  mod 256), so it recovers the secret pair from
+  the generator itself. Measured: (37, 91) gives
+  (165, 37), (1, 127) gives (129, 1), orbit
+  controls (111, 17) = 3x gives (239, 111) and
+  (185, 199) = 5x gives (57, 185), each exactly
+  its scalar times (165, 37) mod 256; the
+  different-subgroup control (38, 91) gives
+  (165, 38), in no odd-scalar relation to the
+  true generator (0 hits over all 128 odd units).
+  Headline: the first c-sensitive measurement in
+  the scalar series, and it closes the scalar
+  question at the information level. Q is NOT a
+  function of the public key: roots0 rebuilt from
+  every orbit member is identical, so the public
+  data determines the coordinates only up to the
+  128-element odd-scalar orbit, and nothing
+  public distinguishes (129, 1) from (165, 37).
+  Exact scalars still NOT recovered: recovered
+  secret (1, 127) = 173*(37, 91). The scalar c
+  lives exactly in the choice of generator within
+  the kernel subgroup, which is why no public
+  quantity, chain or otherwise, varies with c.
+  Results shipped as
+  `sidh_richelot_scalar_outside_chain_staged.json`
+  (staging 0.6 s); the demo loads it and runs in
+  0.1 s.
+- **`csidh_seasign_62bit_19alphabet.py`**.
+  SeaSign with the 19-ary challenge alphabet
+  (Round 170, F1): the Round 169 next lever,
+  tested end to end. Prime p =
+  2982653664078908819 reused, exact class data
+  from Round 163 (acting group 3,614,993,613
+  cyclic, max order 1,204,997,871, conductor
+  ratio 3x). Challenge space 19^14 =
+  799,006,685,782,884,121 (~59.47 bits), digits
+  in {-9..9}, (R, A) = (59, 48), R - A = 11, so
+  the accepted response stays exactly uniform
+  over [-48, 48]^14. Challenge-space growth:
+  4.7x vs Round 169, 221,025,753.1x vs the exact
+  acting-group order. Measured: expected
+  acceptance 0.0572 (~17.5 trials/sig);
+  **measured 0.0627 over 45 signatures / 718
+  trials**; **45/45 verify** staged, 2/2 live,
+  2/2 staged re-verified live; key exchange
+  shared j = 2171295847877283613 (identical to
+  Rounds 164-169); leak TV before **0.2147**
+  (theoretical 0.2105) -> synthetic after
+  **0.0235** (real 0.3667 = sampling noise at
+  n=210 over 97 bins, expected ~0.38); tamper
+  4/4 rejected. Ideal orders re-derived live:
+  minimum [l_47] = 36,515,087 = h_floor/99; nine
+  ideals have full order h_floor, so the
+  fourteen ideals generate the class group.
+  Results shipped as
+  `csidh_seasign_62bit_19alphabet_staged.json`
+  plus six per-stage JSONs (prime_search,
+  stage1_kex through stage5_tamper); the demo
+  loads them and runs in 19.1 s.
+
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
