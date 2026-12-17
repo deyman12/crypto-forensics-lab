@@ -4720,3 +4720,119 @@ Results shipped as
 six per-stage JSONs (prime_search, stage1_kex
 through stage5_tamper); the demo loads them and
 runs in 34.6 s.
+
+## Round 169, Sixth CKKS bootstrap at DELTA 2^26 with multi-seed spread of the fifth increment, Fp8 Miller pairings e_3 and e_5, SeaSign at the 62-bit prime with the 17-ary challenge alphabet
+
+**Sixth CKKS bootstrap at DELTA 2^26**
+(F1, `ckks_sixth_bootstrap_delta26.py`): the
+Round 168 next lever, tested end to end. Same
+config as Round 168 (seed 151, x = [0.5, -0.25,
+0.4, 0.1], fresh x4 scaled x4, standard EvalMod
+[-16, 16]/deg-141, DELTA 2^26 (modulus 2^4420,
+553 limbs, q_in band 2^28, chained-bootstrap
+q_in 2^26). The Round 165 e8 config and the
+Round 166 third, Round 167 fourth, and Round
+168 fifth bootstraps reproduce exactly on all
+numbers. Sixth bootstrap x4 **0.002753938**,
+increment **+0.000405390**. MEETS the 0.01
+usable bar (margin 0.00725) and the relative
+bar on x4 and x8. The increment FELL 51.5% vs
+the fifth (ratio 0.485), so the rise breaks:
+the fifth-increment-pace projection (0.00318344)
+is refuted, measured 0.865x of it. The sixth
+increment is 0.798x the settled fourth-increment
+multi-seed mean and 0.624x its high end.
+Carried error into bootstrap 6 is 0.002348548
+(85.3% of the sixth total). Results shipped as
+`ckks_sixth_bootstrap_delta26_staged.json`
+(7 bootstraps precomputed once, 663.1 s); the
+demo loads it and runs in 0.1 s.
+
+**Multi-seed spread of the fifth increment**
+(F1, `ckks_fifth_bootstrap_multiseed.py`): the
+Round 168 next lever, tested end to end. Same
+DELTA 2^26 config, seeds 152-154. Per-seed
+fifth increments: seed 151 +0.00083500, seed
+152 +0.00076947, seed 153 +0.00033344, seed 154
++0.00058957. Spread +0.00033344 to +0.00083500
+(2.50x, mean +0.00063187); fifth totals
+0.00187586 to 0.00313427 (mean 0.00238607).
+Verdict POSITIVE in the modest sense: the rise
+holds on 3 of 4 seeds (only seed 153 fell,
+ratio 0.58), and on the multi-seed mean the
+fifth increment is up 24 percent vs the fourth
+(ratio of the means 1.24). All four fifth
+totals meet the 0.01 usable bar and the
+relative bar on x4 and x8. A sixth bootstrap
+must be budgeted on the settled fifth mean
+(+0.00063187, high end +0.00083500) and the
+worst fifth total (seed 152, 0.00313427).
+Results shipped as
+`ckks_fifth_bootstrap_multiseed_staged.json`
+(18 bootstraps precomputed once, 1369.6 s); the
+demo loads it and runs in 0.1 s.
+
+**Fp8 Miller pairings e_3 and e_5**
+(F1, `sidh_richelot_fp8_pairing.py`): the Round
+168 next lever, tested end to end. The Richelot
+chain runs over the repo prime P = 62207 (N0 =
+3,872,278,144), not the 62-bit SeaSign prime.
+Fp8 = Fp4[z]/(z^2 - D8) with Fp4 =
+Fp2[j]/(j^2 - D4), D4 = (1, 2), D8 = j, the
+first non-square in a fixed scan, verified live.
+N8 =
+50283803480574886332610440442804731472698939232561344322538983544052409958400,
+v_3(N8) = 2 and v_5(N8) = 2, first reached at
+k = 8, and the 3- and 5-Sylows have exponents 3
+and 5. Headline is NEGATIVE on the scalar with
+two exact obstructions measured: the Fp8 Weil
+pairings are identically 1 on Fp8-rational 3-
+and 5-torsion (isotropic torsion), so only the
+Tate form carries the adjunction test, and it
+is non-trivial for the first time at both
+torsions (e_3 Tate order 3, e_5 Tate order 5 at
+all 24 steps each). The [2^j] adjunction rule
+matches 24/24 Tate steps for both torsions;
+[4^j] matches 24/24 for e_3 (the two rules are
+inverses in mu_3, hence indistinguishable
+there) but only 12/24 for e_5 (exactly at j =
+2, 4, 6, 8), so [4^j] is refuted and [2^j]
+confirmed. Exact scalars still NOT recovered:
+every Fp8 pairing value is c-invariant,
+recovered secret (1, 127) = 173*(37, 91).
+Results shipped as
+`sidh_richelot_fp8_pairing_staged.json`
+(staging 79.3 s, one Miller loop 0.002-0.004 s,
+one pairing call 0.005-0.27 s); the demo loads
+it and runs in 10.2 s.
+
+**SeaSign with the 17-ary challenge alphabet**
+(F1, `csidh_seasign_62bit_17alphabet.py`): the
+Round 168 next lever, tested end to end. Prime
+p = 2982653664078908819 reused, exact class
+data from Round 163 (acting group 3,614,993,613
+cyclic, max order 1,204,997,871, conductor
+ratio 3x). Challenge space 17^14 =
+168,377,826,559,400,929 (~57.22 bits), digits in
+{-8..8}, (R, A) = (52, 42), R - A = 10, so the
+accepted response stays exactly uniform over
+[-42, 42]^14. Challenge-space growth: 5.8x vs
+Round 168, 46,577,627.7x vs the exact
+acting-group order. Measured: expected
+acceptance 0.0519 (~19.3 trials/sig);
+**measured 0.0534 over 45 signatures / 843
+trials**; **45/45 verify** staged, 2/2 live,
+2/2 staged re-verified live; key exchange
+shared j = 2171295847877283613 (identical to
+Rounds 164-168); leak TV before **0.2391**
+(theoretical 0.2353) -> synthetic after
+**0.0177** (real 0.3381 = sampling noise at
+n=210 over 85 bins, expected ~0.36); tamper
+4/4 rejected. Ideal orders re-derived live:
+minimum [l_47] = 36,515,087 = h_floor/99; nine
+ideals have full order h_floor, so the fourteen
+ideals generate the class group. Results shipped
+as `csidh_seasign_62bit_17alphabet_staged.json`
+plus six per-stage JSONs (prime_search,
+stage1_kex through stage5_tamper); the demo
+loads them and runs in 31.1 s.
