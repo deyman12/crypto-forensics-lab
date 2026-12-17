@@ -4090,6 +4090,137 @@ saved share from 13.9% to 50.4%. Full write-up:
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 19.1 s.
 
+- **`ckks_eighth_bootstrap_delta26.py`**.
+  Eighth CKKS bootstrap at DELTA 2^26 (Round 171,
+  F1): the Round 170 next lever, tested end to
+  end. Same config as Round 170 (seed 151, x =
+  [0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+  standard EvalMod [-16, 16]/deg-141, DELTA 2^26
+  (modulus 2^4420, 553 limbs, q_in band 2^28,
+  chained-bootstrap q_in 2^26). The Round 165 e8
+  config and the Round 166 third, Round 167
+  fourth, Round 168 fifth, Round 169 sixth, and
+  Round 170 seventh bootstraps reproduce exactly
+  on all numbers (every delta 0.0 within the 1e-9
+  tolerance), so the machinery did not drift.
+  Eighth bootstrap x4 **0.003834979**, x8
+  0.000471243, increment **+0.000602414**. MEETS
+  the 0.01 usable bar (margin 0.00617) and the
+  relative bar on x4 and x8 (x4 uses 6.1% of its
+  bar, x8 24.1%). The increment ROSE 25.9% vs the
+  seventh (+0.000478 -> +0.000602, ratio 1.259),
+  the second rise in a row, and lands 7.2% ABOVE
+  the settled sixth-increment multi-seed mean
+  (+0.00056200, ratio 1.072), the first increment
+  to exceed its own settled mean, though it stays
+  below the high end (+0.00074510) and 27.9%
+  below the fifth. The seventh-increment-pace
+  projection is MISSED the other way again
+  (projected 0.00371107, measured 0.00383498,
+  ratio 1.033). At the eighth pace, about 10 more
+  refreshes to the usable bar. Carried error into
+  bootstrap 8 is 0.003232565 (84.3% of the eighth
+  total). Caveat: one seed (151); the multi-seed
+  spread of the seventh increment settles the
+  seventh mean, and a ninth-bootstrap probe must
+  be budgeted on it. Results shipped as
+  `ckks_eighth_bootstrap_delta26_staged.json`
+  (9 bootstraps precomputed once, 1002.8 s); the
+  demo loads it and runs in 0.1 s.
+- **`ckks_seventh_bootstrap_multiseed.py`**.
+  Multi-seed spread of the seventh increment at
+  seeds 152-154 (Round 171, F1): the Round 170
+  next lever, tested end to end. Same DELTA 2^26
+  config. Per-seed seventh increments: seed 151
+  +0.00047849 (ratio 1.18 vs the sixth), seed
+  152 +0.00072134 (ratio 0.97), seed 153
+  +0.00061094 (ratio 1.24), seed 154 +0.00027306
+  (ratio 0.45). Spread +0.00027306 to +0.00072134
+  (2.64x, mean +0.00052096); seventh totals
+  0.00297838 to 0.00460040 (mean 0.00346901).
+  Verdict NEGATIVE on the partial reversal being
+  systematic: the rise holds on only 2 of 4
+  seeds, of the three fresh seeds only 153 agrees
+  with seed 151, 152 is essentially flat (-3.2%),
+  and 154 falls harder (-54.9%) than seed 151
+  rose. The honest reading is a flat seventh
+  increment on the multi-seed mean (ratio of the
+  means 0.93, mean ratio 0.96), with no direction
+  settled. All four seventh totals meet the 0.01
+  usable bar (worst margin 0.00540) and the
+  relative bar on x4 and x8. An eighth bootstrap
+  must be budgeted on the settled seventh mean
+  (+0.00052096, high end +0.00072134) and the
+  worst seventh total (seed 152, 0.00460040).
+  Results shipped as
+  `ckks_seventh_bootstrap_multiseed_staged.json`
+  (24 bootstraps precomputed once, 2013.5 s);
+  the demo loads it and runs in 0.1 s.
+- **`csidh_larger_prime_class_number.py`**.
+  The CSIDH prime scaled from 62 to 76 bits
+  (Round 171, F1): the Round 170 next lever, a
+  new isogeny direction now that the scalar
+  question is closed at the information level.
+  Control first: the Round 163 BSGS pipeline
+  re-run at the 62-bit prime reproduces lcm
+  1204997871 / 3614993613 exactly. Pace first:
+  measured 19 us per BSGS composition step
+  uncontended, so the small BSGS bound
+  (8*sqrt(p)/pi) needs about 20 s per element at
+  the new prime, fitting the 1500 s budget
+  (measured 592.1 s of element time), while the
+  big bound would need about 114 s per element.
+  Fresh prime p = 54311140569212850703379 (76
+  bits), p + 1 = 4*3*5*7*11*13*17*19*23*29*37*41*
+  47*53*61*131*139. Exact class number solved by
+  BSGS: h_max = 173,059,185,047 = 7^3 * 21773 *
+  23173, h_floor = 519,177,555,141 = 3 * 7^3 *
+  21773 * 23173, both groups cyclic (generators of
+  order exactly h found in both), conductor ratio
+  h_floor = 3 * h_max holds exactly. Smallest
+  ideal order [l_19] = 3,531,820,103 = h_max/49.
+  Key exchange at the new prime: shared j =
+  29096923683715170976300, identical from both
+  directions. SeaSign 5-ary proof at the new
+  prime: 6/6 signatures verify, measured
+  acceptance 0.2069 vs expected 0.3297
+  (small-sample fluctuation). Results shipped as
+  `csidh_larger_prime_class_number_staged.json`
+  plus per-stage JSONs; the demo loads it and
+  runs in 28.0 s.
+- **`csidh_seasign_62bit_21alphabet.py`**.
+  SeaSign with the 21-ary challenge alphabet
+  (Round 171, F1): the Round 170 next lever,
+  tested end to end. Prime p =
+  2982653664078908819 reused, exact class data
+  from Round 163 (acting group 3,614,993,613
+  cyclic, max order 1,204,997,871, conductor
+  ratio 3x). Challenge space 21^14 =
+  3,243,919,932,521,508,681 (~61.49 bits), digits
+  in {-10..10}, (R, A) = (66, 54), R - A = 12, so
+  the accepted response stays exactly uniform
+  over [-54, 54]^14. Challenge-space growth:
+  4.1x vs Round 170, 531,483,841.7x vs Round 161,
+  897,351,497.6x vs the exact acting-group order.
+  Measured: expected acceptance 0.0617 (~16.2
+  trials/sig); **measured 0.0684 over 45
+  signatures / 658 trials**; **45/45 verify**
+  staged, 2/2 live, 2/2 staged re-verified live;
+  key exchange shared j = 2171295847877283613
+  (identical to Rounds 164-170); leak TV before
+  **0.194** (theoretical 0.1905) -> synthetic
+  after **0.0212** (real 0.3524 = sampling noise
+  at n=210 over 109 bins, expected ~0.41);
+  tamper 4/4 rejected. Ideal orders re-derived
+  live: minimum [l_47] = 36,515,087 = h_floor/99;
+  nine ideals have full order h_floor, so the
+  fourteen ideals generate the class group.
+  Results shipped as
+  `csidh_seasign_62bit_21alphabet_staged.json`
+  plus six per-stage JSONs (prime_search,
+  stage1_kex through stage5_tamper); the demo
+  loads them and runs in 45.3 s.
+
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
