@@ -1,0 +1,102 @@
+{
+  "stage": "stage0_prime_search",
+  "command": "stage0_prime_reuse.py",
+  "seed": null,
+  "input_size": "prime reuse: no candidate pairs searched",
+  "start_time": "2026-12-17 11:16:42 UTC",
+  "time_box_seconds": 600,
+  "pairs_tried": 0,
+  "tried": [],
+  "found": {
+    "p": 2982653664078908819,
+    "p_bits": 62,
+    "p_plus_1_factors": [
+      3,
+      5,
+      7,
+      11,
+      13,
+      17,
+      19,
+      23,
+      29,
+      37,
+      41,
+      47,
+      53,
+      61
+    ],
+    "new_primes": [],
+    "reuse_reason": "exact class-group data at this prime (Round 163) justifies the 23^14 challenge space; a fresh prime would need its class number re-derived",
+    "prime_bases7": true,
+    "prime_bases13": true
+  },
+  "exact_class_number": {
+    "acting_group_order": 3614993613,
+    "acting_group_order_factors": {
+      "3": 2,
+      "7": 1,
+      "11": 1,
+      "71": 1,
+      "73471": 1
+    },
+    "max_order": 1204997871,
+    "max_order_factors": {
+      "3": 1,
+      "7": 1,
+      "11": 1,
+      "71": 1,
+      "73471": 1
+    },
+    "conductor_ratio_ok": true,
+    "source": "csidh_class_number_62bit_staged.json"
+  },
+  "exact_ideal_orders": {
+    "floor": {
+      "3": 1204997871,
+      "5": 1204997871,
+      "7": 3614993613,
+      "11": 3614993613,
+      "13": 3614993613,
+      "17": 3614993613,
+      "19": 516427659,
+      "23": 401665957,
+      "29": 3614993613,
+      "37": 3614993613,
+      "41": 3614993613,
+      "47": 36515087,
+      "53": 3614993613,
+      "61": 3614993613
+    },
+    "max": {
+      "3": 401665957,
+      "5": 401665957,
+      "7": 1204997871,
+      "11": 1204997871,
+      "13": 1204997871,
+      "17": 1204997871,
+      "19": 172142553,
+      "23": 401665957,
+      "29": 1204997871,
+      "37": 1204997871,
+      "41": 1204997871,
+      "47": 36515087,
+      "53": 1204997871,
+      "61": 1204997871
+    },
+    "min_order": 36515087,
+    "min_order_ideal": 47,
+    "full_order_count_floor": 9,
+    "generate_class_group": true
+  },
+  "validation": {
+    "challenge_space": 11592836324538749809,
+    "challenge_space_vs_exact_acting_group_order": 3206876018.5,
+    "challenge_space_vs_exact_max_order": 9620628055.5,
+    "challenge_space_21ary_vs_exact_acting_group_order": 897351497.6,
+    "response_box_vs_exact_acting_group_order": 3.9892168989704724e+19,
+    "min_ideal_order_vs_challenge_alphabet": 1587612.5,
+    "min_ideal_order_vs_response_range": 301777.6
+  },
+  "elapsed_seconds": 0.006
+}

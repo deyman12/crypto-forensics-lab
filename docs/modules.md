@@ -4220,6 +4220,141 @@ saved share from 13.9% to 50.4%. Full write-up:
   plus six per-stage JSONs (prime_search,
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 45.3 s.
+- **`ckks_ninth_bootstrap_delta26.py`**.
+  Ninth CKKS bootstrap at DELTA 2^26 (Round 172,
+  F1): the Round 171 next lever, tested end to
+  end. Same config as Round 171 (seed 151, x =
+  [0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+  standard EvalMod [-16, 16]/deg-141, DELTA 2^26
+  (modulus 2^4420, 553 limbs, q_in band 2^28,
+  chained-bootstrap q_in 2^26). The Round 165 e8
+  config and the Round 166 third, Round 167
+  fourth, Round 168 fifth, Round 169 sixth,
+  Round 170 seventh, and Round 171 eighth
+  bootstraps reproduce exactly on all numbers
+  (every delta 0.0 within the 1e-9 tolerance), so
+  the machinery did not drift. Ninth bootstrap x4
+  **0.004427333**, x8 0.000542405, increment
+  **+0.000592295**. MEETS the 0.01 usable bar
+  (margin 0.00557) and the relative bar on x4 and
+  x8 (x4 uses 7.1% of its bar, x8 27.8%). The
+  increment FELL 1.7% vs the eighth (+0.000602 ->
+  +0.000592, ratio 0.983), the first fall after
+  two rises in a row, and still lands 13.7% ABOVE
+  the settled seventh-increment multi-seed mean
+  (+0.00052096, ratio 1.137), though below its
+  high end (+0.00072134) and 29.1% below the
+  fifth. The eighth-increment-pace projection is
+  MISSED the other way for the first time
+  (projected 0.00443739, measured 0.00442733,
+  ratio 0.998). At the ninth pace, about 9.4 more
+  refreshes to the usable bar. Carried error into
+  bootstrap 9 is 0.003835038 (86.6% of the ninth
+  total). The ninth total is below the worst
+  seventh total across seeds (seed 152,
+  0.00460040), so a single seed-151 ninth total
+  is still inside the multi-seed seventh-total
+  range. Results shipped as
+  `ckks_ninth_bootstrap_delta26_staged.json`
+  (10 bootstraps precomputed once, 1352.7 s);
+  the demo loads it and runs in 0.1 s.
+- **`ckks_eighth_bootstrap_multiseed.py`**.
+  Multi-seed spread of the eighth increment at
+  seeds 152-154 (Round 172, F1): the Round 171
+  next lever, tested end to end. Same DELTA 2^26
+  config. Per-seed eighth increments: seed 151
+  +0.00060241 (ratio 1.26 vs the seventh), seed
+  152 +0.00057812 (ratio 0.80), seed 153
+  +0.00029541 (ratio 0.48), seed 154 +0.00032174
+  (ratio 1.18). Spread +0.00029541 to +0.00060241
+  (2.04x, mean +0.00044942); eighth totals
+  0.00327384 to 0.00517852 (mean 0.00391844).
+  Verdict NEGATIVE on the second consecutive rise
+  being systematic: the rise holds on only 2 of 4
+  seeds, of the three fresh seeds only 154 agrees
+  with seed 151, 152 falls 19.9% and 153 falls
+  51.6%, harder than seed 151 rose. The honest
+  reading is a flat eighth increment on the
+  multi-seed mean (ratio of the means 0.86, mean
+  ratio 0.93), with no direction settled. All
+  four eighth totals meet the 0.01 usable bar
+  (worst seed 152, 0.00517852, margin 0.00482148)
+  and the relative bar on x4 and x8 (worst x8
+  33.5% of its bar). A ninth bootstrap must be
+  budgeted on the settled eighth mean (+0.00044942,
+  high end +0.00060241) and the worst eighth total
+  (seed 152, 0.00517852). Results shipped as
+  `ckks_eighth_bootstrap_multiseed_staged.json`
+  (27 bootstraps precomputed once, 2959.8 s);
+  the demo loads it and runs in 0.1 s.
+- **`csidh_seasign_76bit_23alphabet.py`**.
+  SeaSign with the 23-ary challenge alphabet at
+  the new 76-bit prime (Round 172, F1): the Round
+  171 next lever, tested end to end. Prime p =
+  54311140569212850703379 reused, exact class
+  data from Round 171 (acting group 519,177,555,141
+  cyclic, max order 173,059,185,047, conductor
+  ratio 3x). Challenge space 23^14 =
+  11,592,836,324,538,749,809 (~63.33 bits), digits
+  in {-11..11}, (R, A) = (73, 60), R - A = 13, so
+  the accepted response stays exactly uniform
+  over [-60, 60]^14. Of the three (R, A) pairs
+  with R - A = 13, (73, 60) gives the best
+  acceptance (0.0655 vs 0.0476 at (66, 53) and
+  0.0576 at (70, 57)); a wider 25-ary step would
+  buy only 1.68 more bits at about 10% more
+  isogeny steps per commitment. Challenge-space
+  growth: 1,899,370,303.4x vs the Round 171 5-ary
+  proof at this prime, 3.6x vs the Round 171
+  21-ary at the 62-bit prime. Measured: expected
+  acceptance 0.0655 (~15.3 trials/sig);
+  **measured 0.0554 over 45 signatures / 812
+  trials**; **45/45 verify** staged, 2/2 live,
+  2/2 staged re-verified live; key exchange
+  shared j = 37628599640643164765025 (fresh
+  secrets, seed 1721); leak TV before **0.1765**
+  (theoretical 0.1739) -> synthetic after
+  **0.0223** (real 0.4381 = sampling noise at
+  n=210 over 121 bins, expected ~0.41); tamper
+  4/4 rejected. Ideal orders re-derived live:
+  minimum [l_19] = 3,531,820,103 = h_floor/147;
+  eight ideals have full order h_floor, so the
+  fourteen ideals generate the class group.
+  Results shipped as six per-stage JSONs
+  (prime_search, stage1_kex through
+  stage5_tamper); the demo loads them and runs
+  in 21.8 s.
+- **`csidh_seasign_62bit_23alphabet.py`**.
+  SeaSign with the 23-ary challenge alphabet
+  (Round 172, F1): the Round 171 next lever,
+  tested end to end. Prime p =
+  2982653664078908819 reused, exact class data
+  from Round 163 (acting group 3,614,993,613
+  cyclic, max order 1,204,997,871, conductor
+  ratio 3x). Challenge space 23^14 =
+  11,592,836,324,538,749,809 (~63.33 bits), digits
+  in {-11..11}, (R, A) = (73, 60), R - A = 13, so
+  the accepted response stays exactly uniform
+  over [-60, 60]^14. Challenge-space growth:
+  3.6x vs Round 171, 1,899,370,303.4x vs Round
+  161. Measured: expected acceptance 0.0655
+  (~15.3 trials/sig); **measured 0.0643 over 45
+  signatures / 700 trials**; **45/45 verify**
+  staged, 2/2 live, 2/2 staged re-verified live;
+  key exchange shared j = 2171295847877283613
+  (identical to Rounds 164-171); leak TV before
+  **0.1765** (theoretical 0.1739) -> synthetic
+  after **0.0223** (real 0.4 = sampling noise at
+  n=210 over 121 bins, expected ~0.43); tamper
+  4/4 rejected. Ideal orders re-derived live:
+  minimum [l_47] = 36,515,087 = h_floor/99; nine
+  ideals have full order h_floor, so the
+  fourteen ideals generate the class group.
+  Results shipped as
+  `csidh_seasign_62bit_23alphabet_staged.json`
+  plus six per-stage JSONs (prime_search,
+  stage1_kex through stage5_tamper); the demo
+  loads them and runs in 37.6 s.
 
 ## Round 28 audit log, number-consistency check
 
