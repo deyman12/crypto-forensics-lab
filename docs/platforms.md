@@ -4592,3 +4592,131 @@ arithmetic with an Fp6 Miller pairing e_7.
 Results shipped as
 `sidh_richelot_scalar_newidea_staged.json`; the
 demo loads it and runs in 0.6 s.
+
+## Round 168, Fifth CKKS bootstrap at DELTA 2^26 with multi-seed spread of the fourth increment, Fp6 Miller pairing e_7 with the adjunction settled, SeaSign at the 62-bit prime with the 15-ary challenge alphabet
+
+**Fifth CKKS bootstrap at DELTA 2^26** (F1,
+`ckks_fifth_bootstrap_delta26.py`): the Round 167
+next lever, tested end to end. Same config as
+Round 167 (seed 151, x = [0.5, -0.25, 0.4, 0.1],
+fresh x4 scaled x4, standard EvalMod [-16,
+16]/deg-141, DELTA 2^26 (modulus 2^4420, 553
+limbs, q_in 2^28). The Round 165 e8 config, the
+Round 166 third bootstrap, and the Round 167
+fourth bootstrap reproduce exactly on all numbers
+(every delta 0.0 within the 1e-9 tolerance), so
+the machinery did not drift. Fifth bootstrap x4
+**0.002348442**, x8 0.000290982, increment
+**+0.000834999**. MEETS the 0.01 usable bar
+(margin 0.00765) and the relative bar on x4 and
+x8 (x4 uses 7.5% of its bar, x8 14.9%). The
+increment ROSE 50.6% vs the fourth (+0.000555 ->
++0.000835, ratio 1.506), the second consecutive
+rise; it is 1.845x the settled third-increment
+multi-seed mean (+0.00045256) and just above its
+high end (+0.00079126), and 181.0% of
+bootstrap-2's own fresh noise (0.000461). The
+measured fifth total lands 13.6% above the
+fourth-increment-pace projection (0.00206805).
+Carried error into bootstrap 5 is 0.001513443
+(64.4% of the fifth total). Caveat: one seed
+(151); the multi-seed spread must come before a
+sixth-bootstrap total is trusted. Results shipped
+as `ckks_fifth_bootstrap_delta26_staged.json` (6
+bootstraps precomputed once, 414.8 s); the demo
+loads it and runs in 0.1 s.
+
+**Multi-seed spread of the fourth increment**
+(F1, `ckks_fourth_bootstrap_multiseed.py`): the
+Round 167 next lever, tested end to end. Same
+DELTA 2^26 config, seeds 151-154. Per-seed fourth
+increments: seed 151 +0.00055459 (ratio 2.35 vs
+the third), seed 152 +0.00064984 (ratio 0.82),
+seed 153 +0.00057501 (ratio 1.76), seed 154
++0.00025378 (ratio 0.56). Spread +0.00025378 to
++0.00064984 (2.56x, mean +0.00050831); fourth
+totals 0.00151346 to 0.00236478 (mean 0.00175420).
+Verdict NEGATIVE on the rise: it holds on only 2
+of 4 seeds; seeds 152 and 154 FELL, and on the
+multi-seed mean the fourth increment is
+essentially flat vs the third (ratio of the means
+1.12). Seed 151's rise was the high end of the
+spread, not the typical value. All four fourth
+totals meet the 0.01 usable bar (worst margin
+0.00764) and the relative bar on x4 and x8. A
+fifth bootstrap must be budgeted on the settled
+fourth mean (+0.00050831, high end +0.00064984)
+and the worst fourth total (seed 152, 0.00236478).
+Results shipped as
+`ckks_fourth_bootstrap_multiseed_staged.json` (15
+bootstraps precomputed once, 990.1 s); the demo
+loads it and runs in 0.1 s.
+
+**Fp6 Miller pairing e_7 with the adjunction
+settled** (F1, `sidh_richelot_fp6_pairing.py`):
+the Round 167 next lever, tested end to end.
+Note: the Richelot chain runs over the repo prime
+P = 62207 (N0 = 3,872,278,144), not the 62-bit
+SeaSign prime. Fp6 = Fp2[w]/(w^3 - D6) with D6 =
+(2, 1), the first non-cube in a fixed scan,
+verified live (D6^((p^2-1)/3) is a primitive cube
+root of unity). N6 =
+3357925761284661351650867633691519908557398084666802978816,
+v_7(N6) = 2, and the 7-Sylow has exponent 7, so
+J[7](Fp6) has rank 2. Headline is POSITIVE on the
+pairing, NEGATIVE on the scalar: e_7 is
+non-trivial for the first time, order 7 on C0 in
+all 3 samples, Weil and Tate, at every step of
+the 8-step chain (24/24 steps, 3 samples x 8
+steps, all recovered, [7]D = 0). The [2^j]
+adjunction rule matches 24/24 steps in both
+forms; the [4^j] prediction matches only 6/24
+(exactly at j = 3 and j = 6, where 2^j is
+congruent to 4^j mod 7), so the Round 167 [4^j]
+prediction is refuted and the Round 165 [2^j]
+rule is confirmed: the dual composition of one
+(2,2) step is [2]. Of the 48 recovered divisors,
+35 have u splitting over Fp6 and 13 do not, so 13
+have points in Fp12 and Fp4-style recovery would
+have failed on them; the symmetric Fp6 recovery
+was necessary. Exact scalars still NOT recovered:
+every Fp6 pairing value is c-invariant, recovered
+secret (1, 127) = 173*(37, 91). Next candidate:
+Fp8 3-torsion and 5-torsion (v_3 = v_5 = 2 at k =
+8), though neither escapes the c-invariance
+obstruction. Results shipped as
+`sidh_richelot_fp6_pairing_staged.json` (staging
+38.5 s, one Miller loop 0.006 s, one pairing call
+0.017-0.020 s); the demo loads it and runs in
+3.7 s.
+
+**SeaSign with the 15-ary challenge alphabet**
+(F1, `csidh_seasign_62bit_15alphabet.py`): the
+Round 167 next lever, tested end to end. Prime p
+= 2982653664078908819 reused, exact class data
+from Round 163 (acting group 3,614,993,613
+cyclic, max order 1,204,997,871, conductor ratio
+3x). Challenge space 15^14 =
+29,192,926,025,390,625 (~54.70 bits), digits in
+{-7..7}, (R, A) = (45, 36), R - A = 9, so the
+accepted response stays exactly uniform over
+[-36, 36]^14. Challenge-space growth: 7.4x vs
+Round 167, 8,075,512.5x vs the exact acting-group
+order. Measured: expected acceptance 0.0457
+(~21.9 trials/sig); **measured 0.0501 over 45
+signatures / 898 trials**; **45/45 verify**
+staged, 2/2 live, 2/2 staged re-verified live;
+key exchange shared j = 2171295847877283613
+(identical to Rounds 164-167); leak TV before
+**0.2703** (theoretical 4/15 = 0.2667) ->
+synthetic after **0.0143** (real 0.3333 =
+sampling noise at n=210 over 73 bins, expected
+~0.33); tamper 4/4 rejected. Ideal orders
+re-derived live: minimum [l_47] = 36,515,087 =
+h_floor/99; nine ideals have full order h_floor,
+so the fourteen ideals generate the class group.
+Results shipped as
+`csidh_seasign_62bit_15alphabet_staged.json` plus
+six per-stage JSONs (prime_search, stage1_kex
+through stage5_tamper); the demo loads them and
+runs in 34.6 s.
