@@ -1,0 +1,14 @@
+{
+  "stage": "stage5_tamper",
+  "command": "stage5_tamper.py",
+  "seed": 1766,
+  "input_size": "4 tamper tests on staged signature all_minus2 0",
+  "start_time": "2026-12-17 20:29:55 UTC",
+  "tamper_message_rejected": true,
+  "tamper_response_rejected": true,
+  "tamper_challenge_rejected": true,
+  "tamper_pubkey_rejected": true,
+  "tamper_rejected": true,
+  "tamper_response_index": 0,
+  "elapsed_seconds": 3.394
+}
