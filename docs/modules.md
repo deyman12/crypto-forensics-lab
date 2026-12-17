@@ -4530,6 +4530,234 @@ saved share from 13.9% to 50.4%. Full write-up:
   plus six per-stage JSONs (prime_search,
   stage1_kex through stage5_tamper); the demo
   loads them and runs in 63.0 s.
+- **`ckks_eleventh_bootstrap_delta26.py`**.
+  Eleventh CKKS bootstrap at DELTA 2^26 (Round
+  174, F1): the Round 173 next lever, tested end
+  to end. Same config as Round 173 (seed 151, x =
+  [0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+  standard EvalMod [-16, 16]/deg-141, DELTA 2^26
+  (modulus 2^4420, 553 limbs, q_in band 2^28,
+  chained-bootstrap q_in 2^26). The Round 165 e8
+  config and the Round 166 third through Round
+  173 tenth bootstraps reproduce exactly on all
+  numbers (every delta 0.0 within the 1e-9
+  tolerance), so the machinery did not drift.
+  Eleventh bootstrap x4 **0.005529083**, x8
+  0.000675186, increment **+0.000462432**. MEETS
+  the 0.01 usable bar (margin 0.00447092) and the
+  relative bar on x4 and x8 (x4 uses 8.85% of its
+  bar, x8 34.6%). The increment FELL 27.7% vs the
+  tenth (+0.000639 -> +0.000462, ratio 0.723), so
+  the tenth increment's rise does NOT hold, it
+  reverses after one step, mirroring the
+  ninth/tenth fall-then-rise pattern. The
+  eleventh increment sits 16.2% BELOW the settled
+  ninth-increment multi-seed mean (+0.00055161,
+  ratio 0.838) and 40.4% below its high end, the
+  first increment to sit below the ninth mean,
+  though 2.9% above the eighth mean and
+  essentially exactly at bootstrap-2's own fresh
+  noise (ratio 1.002). The eleventh total is the
+  first to clear the worst ninth total across
+  seeds (seed 152, 0.00551347, ratio 1.0028,
+  above by 0.0000156). The tenth-pace projection
+  OVERestimated the eleventh total by 3.2%
+  (projected 0.00570620, measured 0.00552908,
+  ratio 0.969); projection history is now
+  sixth-pace -2.3%, seventh-pace -3.3%,
+  eighth-pace +0.2%, ninth-pace -0.9%,
+  tenth-pace +3.2%, misses small and in both
+  directions, so no pace is trusted. At the
+  eleventh pace, about 9.7 more refreshes to the
+  usable bar (about 7.0 at the tenth pace).
+  Carried error into bootstrap 11 is 0.005066651
+  (91.6% of the eleventh total). Results shipped
+  as `ckks_eleventh_bootstrap_delta26_staged.json`
+  (12 bootstraps precomputed once, 1654.1 s);
+  the demo loads it and runs in 0.1 s.
+- **`ckks_tenth_bootstrap_multiseed.py`**.
+  Multi-seed spread of the tenth increment at
+  seeds 152-154 (Round 174, F1): the Round 173
+  next lever, tested end to end. Same DELTA 2^26
+  config. Per-seed tenth increments: seed 151
+  +0.00063940 (ratio 1.08 vs the ninth, rose
+  8.0%), seed 152 +0.00031126 (ratio 0.93, fell
+  7.1%), seed 153 +0.00031407 (ratio 0.62, fell
+  37.6%), seed 154 +0.00022472 (ratio 0.29, fell
+  71.0%). Spread +0.00022472 to +0.00063940
+  (2.85x, mean +0.00037236); tenth totals
+  0.00409107 to 0.00582477 (mean 0.00484246);
+  tenth x8 totals 0.00050242 to 0.00073808.
+  Verdict NEGATIVE on the tenth increment's rise
+  being systematic: the rise holds on only 1 of
+  4 seeds, all three fresh seeds fell. The ratio
+  of the means vs the settled ninth mean is
+  0.675, down 32.5%. The settled tenth mean is
+  the lowest settled increment mean since the
+  third (+0.00045256), and seed 154's +0.00022472
+  is the smallest single-seed increment in the
+  series. All four tenth totals meet the 0.01
+  usable bar (worst seed 152, 0.00582477, margin
+  0.00417523) and the relative bar on x4 and x8
+  (worst x8 37.8% of its bar). An eleventh
+  bootstrap must be budgeted on the settled tenth
+  mean (+0.00037236, high end +0.00063940) and
+  the worst tenth total (seed 152, 0.00582477);
+  expected eleventh total near 0.006197 to
+  0.006464, still below the 0.01 bar. Results
+  shipped as
+  `ckks_tenth_bootstrap_multiseed_staged.json`
+  (33 bootstraps precomputed once; the first
+  launch was killed by a service restart
+  mid-seed-153 and resumed from the seed-152
+  checkpoint, 1715.1 s for the resumed run);
+  the demo loads it and runs in 0.1 s.
+- **`csidh_seasign_62bit_27alphabet.py`**.
+  SeaSign with the 27-ary challenge alphabet at
+  the 62-bit prime (Round 174, F1): the Round
+  173 next lever and the one 27-ary confirmation
+  the Round 173 recommendation allowed, tested
+  end to end. Prime p = 2982653664078908819
+  reused, exact class data from Round 163
+  (acting group 3,614,993,613 cyclic, max order
+  1,204,997,871, conductor ratio 3x).
+  Challenge space 27^14 =
+  109,418,989,131,512,359,209 (~66.57 bits, 2.9x
+  the 25^14), digits in {-13..13}, (R, A) =
+  (87, 72), R - A = 15, so the accepted response
+  stays exactly uniform over [-72, 72]^14.
+  Expected acceptance (145/175)^14 = 0.07188,
+  recomputed from the formula in the module, not
+  copied from the brief. Measured: expected
+  acceptance 0.0719; **measured 0.0909 over 45
+  signatures / 495 trials** (11.0 trials/sig,
+  gap +0.019, about 1.6 sigma, inside the 0.05
+  tolerance); **45/45 verify** staged, 2/2 live,
+  2/2 staged re-verified live; key exchange
+  shared j = 2171295847877283613 (identical to
+  Rounds 164-173); leak TV before **0.1506**
+  (theoretical 4/27 = 0.1481) -> synthetic after
+  **0.0243** (real 0.4333 = sampling noise at
+  n=210 over 145 bins); tamper 4/4 rejected.
+  Ideal orders re-derived live: minimum [l_47] =
+  36,515,087 = h_floor/99; nine ideals have full
+  order h_floor, so the fourteen ideals generate
+  the class group; the smallest ideal order is
+  1,352,410.6x the 27-value alphabet.
+  Cost/benefit: the 27-ary step buys 1.55 more
+  bits over 25-ary at about 9% more isogeny steps
+  per commitment (mean |r| 43.7 vs 40.2) and
+  about 17% slower mean sign time (44.7 s vs
+  38.2 s). Verdict: **the ladder stops at
+  27-ary**; the next step, 29-ary at (R, A) =
+  (94, 78), would buy only 1.44 more bits at
+  about 8% more steps, and each further +2 step
+  buys less (1.35 at 31-ary, 1.27 at 33-ary);
+  reaching 128 bits would take about 45 more
+  rounds at falling gains, and the challenge
+  space is already about 3.0e10 times the exact
+  acting-group order, so the alphabet is no
+  longer the binding constraint. Results shipped
+  as `csidh_seasign_62bit_27alphabet_staged.json`
+  plus six per-stage JSONs (prime_search,
+  stage1_kex through stage5_tamper); the demo
+  loads them and runs in 108.5 s.
+- **`csidh_seasign_76bit_27alphabet.py`**.
+  SeaSign with the 27-ary challenge alphabet at
+  the 76-bit prime (Round 174, F1): the Round
+  173 next lever and the one 27-ary confirmation
+  the Round 173 recommendation allowed, tested
+  end to end. Prime p = 54311140569212850703379
+  reused, exact class data from Round 171
+  (acting group 519,177,555,141 cyclic, max
+  order 173,059,185,047, conductor ratio 3x).
+  Challenge space 27^14 =
+  109,418,989,131,512,359,209 (~66.57 bits, 2.94x
+  the 25^14), digits in {-13..13}, (R, A) =
+  (87, 72), R - A = 15, so the accepted response
+  stays exactly uniform over [-72, 72]^14.
+  Expected acceptance (145/175)^14 = 0.07188,
+  recomputed from the formula in the module.
+  Measured: expected acceptance 0.0719;
+  **measured 0.0648 over 45 signatures / 694
+  trials**; **45/45 verify** staged, 2/2 live,
+  2/2 staged re-verified live; key exchange
+  shared j = 37628599640643164765025 (identical
+  to Rounds 172-173); leak TV before **0.1506**
+  (theoretical 0.148) -> synthetic after
+  **0.0243** (real 0.4667 = sampling noise at
+  n=210 over 145 bins); tamper 4/4 rejected.
+  The low measured acceptance at this prime
+  repeats a third time (Round 172: 0.0554 vs
+  0.0655; Round 173: 0.0548 vs 0.0689; Round 174:
+  0.0648 vs 0.0719). The gap narrowed this time
+  (measured/expected 0.90, vs 0.85 and 0.80),
+  and each round individually is within about
+  1.6 sigma of expected, but three lows in a row
+  in the same direction is a real pattern with no
+  mechanism found (the Round 173 control probe
+  already ruled out the None-commitment
+  mechanism). Ideal orders re-derived live:
+  minimum [l_19] = 3,531,820,103 = h_floor/147;
+  eight ideals have full order h_floor, so the
+  fourteen ideals generate the class group.
+  Cost/benefit: the 27-ary step buys 1.56 more
+  bits over 25-ary at 8.8% more isogeny steps per
+  commitment (mean |r| 43.5 vs 40.0); mean sign
+  63.75 s, max 331.77 s, mean verify 3.50 s.
+  Verdict: **the ladder is not worth continuing
+  past 27-ary; stop here**. Results shipped as
+  six per-stage JSONs (prime_search, stage1_kex
+  through stage5_tamper), no aggregated staged
+  JSON, matching the Round 172/173 76-bit layout;
+  the demo loads them and runs in 138.0 s.
+- **`csidh_prime_78bit_class_number.py`**.
+  CSIDH prime scaled from 76 to 78 bits (Round
+  174, F1): the Round 173 next lever, tested end
+  to end. Fresh prime p = 154975701731876023378379
+  (78 bits), p + 1 = 4 x 3 x 5 x 7 x 11 x 13 x 17
+  x 19 x 23 x 29 x 37 x 41 x 47 x 53 x 61 x 223 x
+  233. Prime search: 151 candidates enumerated,
+  3 tried, the third (extension 223, 233) prime;
+  the first two (223, 229) and (227, 229)
+  composite. 78 bits is the largest size that
+  fits: 78-bit primes sit below the twelve-base
+  deterministic Miller-Rabin bound
+  318665857834031151167461 (about 2^78.06), so
+  primality rests on deterministic bases, and no
+  80-bit prime of this shape can. Pace first: the
+  stage-0 control at the 76-bit prime took
+  1135.6 s of BSGS element time, and
+  compose-count scaling to 78 bits projects about
+  713 s (max) and about 1122 s (floor), so the
+  solve was split into one 1500 s stage per
+  discriminant and each fit. Control: the Round
+  171 BSGS pipeline re-run at the 76-bit prime
+  reproduces lcm 173059185047 / 519177555141
+  exactly. Exact class numbers: h_max =
+  313665651125 = 5^3 x 9419 x 266411, pinned
+  after 12 elements, 491.6 s element time;
+  h_floor = 940996953375 = 3 x 5^3 x 9419 x
+  266411, pinned after 12 elements, 746.4 s
+  element time, 1238.0 s total across the two
+  stages. Conductor ratio h_floor = 3 x h_max
+  holds exactly. Both groups cyclic: max
+  generator (3, -1, 12914641810989668614865) of
+  order exactly h_max, floor generator (5, -2,
+  30995140346375204675676) of order exactly
+  h_floor. Smallest ideal order 12546626045 =
+  h_max/25 at ell = 11 (also 19). Key exchange
+  at the new prime: shared j =
+  75178235208152955901493, identical from both
+  directions. SeaSign 5-ary proof at the new
+  prime: **6/6 verify**, 11 trials, measured
+  acceptance 0.5455 vs expected 0.3297,
+  challenge space 5^14 = 6103515625. The floor
+  stage survived a VM restart mid-run and
+  resumed from its two-element checkpoint with
+  no lost work. Results shipped as
+  `csidh_prime_78bit_class_number_staged.json`;
+  the demo loads it and runs in 82.0 s.
 
 ## Round 28 audit log, number-consistency check
 
