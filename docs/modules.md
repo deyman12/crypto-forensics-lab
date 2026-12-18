@@ -6157,38 +6157,213 @@ saved share from 13.9% to 50.4%. Full write-up:
   through stage5_tamper), no aggregated staged
   JSON, matching the Round 172/173 76-bit layout;
   the demo loads them and runs in 67.6 s.
-- **`csidh_seasign_78bit_acceptance_probe_seed1759.py`**.
-  Fresh secret at the 78-bit prime at the 29-ary
-  parameters (Round 182, F1): the Round 181 next
-  lever, tested end to end. The Round 181
-  fixed-secret 29-ary reading ran above expected
-  (0.0812 vs 0.0745, z = +0.60), and this probe
+- **`ckks_eighteenth_bootstrap_multiseed.py`**.
+  Multi-seed spread of the eighteenth increment at
+  DELTA 2^26 (Round 183, F1): the Round 182 next
+  lever, testing whether seed 152's +106.3 percent
+  eighteenth-increment rise is systematic or a
+  single-seed effect, the same question the
+  seventeenth spread settled the other way. Same
+  DELTA 2^26 config (seeds 153-154 measured this
+  round, 151-152 cited from Rounds 181-182, x =
+  [0.5, -0.25, 0.4, 0.1], fresh x4 scaled x4,
+  standard EvalMod [-16, 16]/deg-141). Eighteenth
+  increments: seed 151 +0.00080581 (rose 16.0
+  percent, ratio 1.16), seed 152 +0.00095534
+  (rose 106.3 percent, ratio 2.06), seed 153
+  **+0.00026583** (FELL 24.6 percent, ratio 0.75),
+  seed 154 **+0.00026679** (FELL 32.3 percent,
+  ratio 0.68). The four-seed spread is +0.00026583
+  to +0.00095534 (range 0.00068952, mean
+  **+0.00057344**), ratio of the means 1.20 vs the
+  settled seventeenth mean (+0.00047609), up 20.4
+  percent on the mean inside a wide spread. The
+  rise holds on only 2 of 4 seeds; the fresh
+  seeds split 0 rises and 2 falls (fresh mean
+  +0.00026631, range 9.66e-07, ratio 0.5594 vs the
+  settled seventeenth mean). Verdict: **the rise
+  does NOT survive as a general claim, it is a
+  single-seed effect in either direction, and no
+  direction is settled**. Only 1 of 4 eighteenth
+  totals cross the 0.01 usable bar (seed 152,
+  0.01089); all four meet the relative bar on x4
+  and x8 (worst x8 0.00139766, 71.6 percent of its
+  bar). Carried error is 96.5 percent of the seed
+  153 total and 96.3 percent of the seed 154
+  total. The chain-advance check passes on every
+  chained step of every seed (largest gap 2.29e-07
+  on seed 151, tolerance 1e-6), so the spread is
+  a clean correctly-chained spread; every
+  reproduction gate holds with drift 0.0 (second
+  vs Round 166 through seventeenth vs Round 181).
+  Note: this module sets SEED = 153 explicitly
+  and computes seeds 153-154; it never imports
+  SEED from a shared module (the Round 182 A1
+  defect, imported SEED 151 while computing on
+  152, does not repeat). Results shipped as
+  `ckks_eighteenth_bootstrap_multiseed_staged.json`
+  (40 bootstraps precomputed once, 2123.0 s); the
+  demo loads it and runs in 0.0 s.
+- **`ckks_second_bootstrap_delta27.py`**.
+  Second bootstrap at DELTA 2^27 (Round 183, F1):
+  the first probe of a fresh chained run one
+  notch higher than DELTA 2^26, testing whether
+  a higher DELTA survives more refreshes before
+  crossing, the same way Round 165 opened the
+  DELTA 2^26 run. Same seed-151 x and EvalMod
+  config (DELTA 2^27, modulus 2^4591, 574 limbs,
+  q_in band 2^30, chained q_in 2^27). Second
+  bootstrap x4 **0.00035961**, x8 0.00001974,
+  increment **+0.00028222**, down 50.6 percent vs
+  DELTA 2^26 (ratio 0.4936), almost exactly
+  halving; the total fell 50.3 percent (ratio
+  0.4973), x8 fell 78 percent (ratio 0.2189).
+  Control x4 0.00022849 (1/DELTA model predicted
+  0.00027792, ratio 0.82, better than model).
+  Increment decomposition, conclusive at this
+  seed: a fresh second bootstrap at the same q_in
+  lands at 0.00025926, so bootstrap-2's own added
+  noise is 0.00025922, **91.8 percent of the
+  chained increment** (up from 80.7 percent at
+  2^26), while carried error 7.739e-05 is 21.5
+  percent of the chained total; the chained
+  increment is 1.09x own noise (was 1.24x), so
+  the split is more additive now, interaction
+  term only about 9 percent. The floor is still
+  bootstrap-2's own noise, not carried error.
+  Budget: **34.2 refreshes remain to the 0.01
+  bar** at the measured pace (headroom 0.00964
+  over a +0.0002822 increment), crossing
+  projected near the 36th bootstrap if increments
+  stayed flat, vs 16.2 refreshes at the DELTA 2^26
+  pace, a 2.11x longer runway; the estimator is
+  calibrated (at DELTA 2^26 it said 16.2 and the
+  actual crossing came at the 16th refresh after
+  the second), but increments grow along a chain
+  (at 2^26 the seventeenth ran 1.67x the second),
+  so 34 is an optimistic upper bound and the true
+  crossing comes earlier than the 36th. The Round
+  165 floor model is fully broken as a predictor:
+  no fit predicts the 2^27 increment (all-seven
+  0.00083210, last-three 0.00018990, last-four
+  0.00097863 vs measured 0.00028222), and refits
+  over 8 points give two negative floors. The
+  chain-advance check passes on both configs (e8
+  diff -4.39e-08, e9 diff 5.47e-08, tolerance
+  1e-6), and the e8 reproduction of Round 165 is
+  exact (every delta 0.0). Results shipped as
+  `ckks_second_bootstrap_delta27_staged.json`
+  (7 bootstraps precomputed once, 691.4 s); the
+  demo loads it and runs in 0.0 s.
+- **`csidh_seasign_78bit_33alphabet.py`**.
+  SeaSign with the 33-ary challenge alphabet at
+  the 78-bit prime (Round 183, F1): the Round
+  182 next lever, tested end to end. Prime p =
+  154975701731876023378379 reused, exact class
+  data from Round 174 (acting group
+  940,996,953,375 cyclic, max order
+  313,665,651,125, conductor ratio 3x).
+  Challenge space 33^14 =
+  1,816,331,681,783,800,622,529 (~70.62 bits,
+  1.26 more bits than the 31-ary proof, 2.40x
+  growth), digits in {-16..16}, (R, A) = (108,
+  90), R - A = 18, so the accepted response stays
+  exactly uniform over [-90, 90]^14. Correction
+  to the Round 183 brief, caught by recomputing
+  from the formula: the brief stated (181/217)^14
+  = 0.07898475, but the true value is **0.07889760**,
+  so 0.0789 is correct and the brief value is off
+  by about 0.000087; the module uses the
+  recomputed value and discloses the correction
+  in its docstring. Expected acceptance
+  (181/217)^14 = 0.0789. Measured: expected
+  acceptance 0.0789; **measured 0.0869 over 45
+  signatures / 518 trials** (11.51 trials/sig);
+  **45/45 verify** staged, 2/2 live, 2/2 staged
+  re-verified live; key exchange shared j =
+  52390610343570529733709 (same value as Rounds
+  175-182, deterministic given the fixed Alice/Bob
+  vectors); leak TV before **0.125**
+  (theoretical 4/33 = 0.1212) -> synthetic after
+  **0.0288** (real 0.4952 = sampling noise at
+  n=210 over 181 bins); tamper 4/4 rejected.
+  Ideal orders re-derived live: minimum [l_11] =
+  12,546,626,045 = h_max/25; four ideals have
+  full order h_floor, so the fourteen ideals
+  generate the class group. Cost/benefit: the
+  33-ary step buys 1.26 more bits at about 6.9
+  percent more isogeny steps per commitment (mean
+  |r| 54.25 vs 50.75), mean sign 47.16 s vs 52.72
+  s, mean verify 3.63 s vs 4.55 s (faster because
+  trials/sig came in at 11.51 vs 11.80 and
+  per-trial 4.10 s vs 4.47 s); expected trials
+  per signature fall to about 12.7 from about
+  13.0. This is the ninth acceptance reading at
+  the 78-bit prime and it runs ABOVE expected
+  (z = +0.67), so the series now stands above,
+  below, below, below, above, above, above,
+  above, above: still no consistent directional
+  pattern, and the reading is reported plainly.
+  The challenge hash uses the corrected offset -16
+  (staged signatures span digits -16..16, digit
+  -16 appears 13 times and 16 appears 13 times),
+  so the Round 174 offset defect does not repeat
+  here. Watch item: the mean-gap-after-synthetic
+  value +0.3627 did NOT trip the 0.4 demo bound,
+  but it sat close again (1.30 sigma against std
+  about 0.279), like Round 178's -0.3866, so the
+  module watch comment now records the updated
+  std (0.4 is only about a 1.4 sigma bound). The
+  before-TV bound in this module is set from the
+  33-ary theoretical TV of 0.1212, not the 0.1290
+  of the 31-ary module. Results shipped as six
+  per-stage JSONs (prime_search, stage1_kex
+  through stage5_tamper), no aggregated staged
+  JSON, matching the Round 172/173 76-bit layout;
+  the demo loads them and runs in 85.2 s.
+- **`csidh_seasign_78bit_acceptance_probe_seed1760.py`**.
+  Fresh secret at the 78-bit prime at the 31-ary
+  parameters (Round 183, F1): the Round 182 next
+  lever, tested end to end. The Round 182
+  fixed-secret 31-ary reading ran above expected
+  (0.0847 vs 0.0768, z = +0.69), and this probe
   tests whether it follows fresh keys. Expected
-  acceptance (157/189)^14 = 0.0745, recomputed
+  acceptance (169/203)^14 = 0.0768, recomputed
   from the formula. A fresh secret at the 78-bit
-  prime (seed 1759) reads **0.0713 over 45
-  signatures / 631 trials** (single-reading
-  z = -0.30), slightly below expected and inside
-  1 sigma, and pulls the pooled 29-ary test to
-  **z = +0.19 (p = 0.8488)**, gap +1.72 successes
-  over 1185 trials (90 successes, expected
-  88.28). The Round 181 reading alone was
-  z = +0.60 (p = 0.5462). The fresh reading runs
-  the other way from Round 181, and the pooled
-  test sits well inside 2 sigma. Rejections are
-  uniform across positions (chi2 9.95, df 13),
-  challenge digits are uniform (chi2 26.88, df
-  28), digit range -14..14 with digit -14
-  appearing 303 times and 14 appearing 333
-  times, confirming the corrected offset -14,
-  and there were zero None-commitments. Verdict:
-  **the above-expected 29-ary reading does not
-  follow fresh keys**, it is fluctuation with no
-  mechanism found. A second fresh 29-ary secret
+  prime (seed 1760) reads **0.0801 over 45
+  signatures / 562 trials** (single-reading
+  z = +0.29), slightly above expected and inside
+  1 sigma, and pulls the pooled 31-ary test to
+  **z = +0.69 (p = 0.4929)**, gap +6.04 successes
+  over 1093 trials (90 successes, expected
+  83.96). The Round 182 reading alone was
+  z = +0.69 (p = 0.4928). The pooled z is
+  unchanged by adding the fresh reading because
+  both readings sit the same distance above
+  expected, and the pooled test sits well inside
+  2 sigma. Rejections are uniform across
+  positions (chi2 8.03, df 13), challenge digits
+  are uniform (chi2 33.68, df 30), digit range
+  -15..15 with digit -15 appearing 287 times and
+  15 appearing 276 times, confirming the
+  corrected offset -15, and there were zero
+  None-commitments. Verdict: **the
+  above-expected 31-ary reading does not follow
+  fresh keys**, it is fluctuation with no
+  mechanism found. A second fresh 31-ary secret
   would only add weight, not a new direction.
-  Results shipped as two per-stage JSONs
-  (stage1_fresh78_seed1759, stage2_analysis);
-  the demo loads them and runs in 1.4 s.
+  Observation, audited and disclosed: signatures
+  2-6 accepted in only 1, 2, 2, 2, 3 trials, an
+  unusually fast early run; every trial's recorded
+  failed positions match an independent
+  recomputation, so it is a genuine (lucky) draw
+  from the deterministic per-signature RNG, not a
+  logic defect, and the pace regressed to the mean
+  over the full run (562 trials, close to the
+  about 585 expected). Results shipped as two
+  per-stage JSONs (stage1_fresh78_seed1760,
+  stage2_analysis); the demo loads them and runs
+  in 4.0 s.
 
 ## Round 28 audit log, number-consistency check
 
