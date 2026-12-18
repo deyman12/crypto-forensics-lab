@@ -6413,3 +6413,207 @@ a new direction. Results shipped as two
 per-stage JSONs (stage1_fresh78_seed1756,
 stage2_analysis); the demo loads them and runs
 in 1.0 s.
+
+## Round 180, Seventeenth CKKS bootstrap at DELTA 2^26 with multi-seed spread of the sixteenth increment, SeaSign at the 78-bit prime with the 27-ary challenge alphabet, fresh secret at the 78-bit prime at the 25-ary parameters
+
+**Seventeenth CKKS bootstrap at DELTA 2^26**
+(F1, `ckks_seventeenth_bootstrap_delta26.py`): the
+Round 179 next lever, tested end to end. Same
+config as Round 179 (seed 151, x = [0.5, -0.25,
+0.4, 0.1], fresh x4 scaled x4, standard EvalMod
+[-16, 16]/deg-141, DELTA 2^26 (modulus 2^4420,
+553 limbs, q_in band 2^28, chained-bootstrap
+q_in 2^26). The Round 165 e8 config and the
+Round 166 third through Round 178 fifteenth
+bootstraps reproduce exactly on all numbers.
+CORRECTION, disclosed plainly: Round 179's
+shipped sixteenth bootstrap was mis-chained. Its
+driver exhausted the fourteenth output a second
+time instead of the fifteenth output, so the
+shipped sixteenth total 0.007550184 is a second
+draw of the fifteenth bootstrap, not a chained
+sixteenth. The true chained sixteenth, measured
+in this module, is x4 **0.008441617**, x8
+0.001018072, increment **+0.000475004** (fell
+23.3% vs the fifteenth, 11th-largest of 16,
+20.9% below the settled fifteenth mean). The
+Round 179 module is deliberately NOT changed;
+the defect is documented here and in the
+flagship test, and the module asserts the shipped
+value as mis-chained (flag False by design) with
+a chain-advance check (tolerance 1e-6) guarding
+the defect class. Seventeenth bootstrap x4
+**0.009136526**, x8 0.001100492, increment
+**+0.000694851**. MEETS the 0.01 usable bar
+(margin 0.00086347) and the relative bar on x4
+and x8 (x4 14.6% of its bar, x8 28.2% of its
+bar). The increment ROSE 46.3% vs the corrected
+sixteenth (ratio 1.46), so the sixteenth's fall
+does NOT hold, and it is the third-largest
+increment in the series (only the fifth
++0.000835 and the fourteenth +0.000866 are
+greater). It sits 15.7% ABOVE the settled
+fifteenth mean (+0.00060053) and 4.0% below its
+high end (+0.00072354), and 1.51x bootstrap-2's
+own fresh noise. The sixteenth-pace projection
+UNDERestimated the seventeenth total by 2.5%
+(projected 0.00891662, measured 0.00913653,
+ratio 1.025), after the fifteenth-pace projection
+OVERestimated the corrected sixteenth total by
+1.7%, so the projection misses are now small and
+in both directions and no pace is trusted. At the
+seventeenth pace, about 1.2 more refreshes to
+the usable bar. Carried error into bootstrap 17
+is 0.008441675 (92.4% of the seventeenth total).
+The seventeenth total sits above the worst
+fifteenth total across seeds (seed 152,
+0.00893053) by 0.000206, the first total to clear
+that mark. The budget reference (a seventeenth
+near 0.010131585, above the bar, at the settled
+fifteenth pace) did NOT happen on seed 151: that
+projection was worst-total plus mean, a bound
+for the worst seed, not for seed 151, and the
+worst-seed (152) seventeenth remains unmeasured.
+The x8 channel added 0.00008242, so an
+eighteenth x8 would land near 0.00118291, about
+60.6% of its bar. Results shipped as
+`ckks_seventeenth_bootstrap_delta26_staged.json`
+(18 bootstraps precomputed once, 1858.1 s); the
+demo loads it and runs in 0.1 s.
+
+**Multi-seed spread of the sixteenth increment**
+(F1, `ckks_sixteenth_bootstrap_multiseed.py`):
+the Round 179 next lever, tested end to end.
+Same DELTA 2^26 config. Disclosure: the
+four-seed spread MIXES two constructions. Seed
+151 is Round 179's staged record, the
+mis-chained re-bootstrap (+0.00020360); seeds
+152-154 are true chained sixteenths measured in
+this round. Per-seed sixteenth increments: seed
+151 +0.00020360 (ratio 0.33 vs the fifteenth,
+fell 67.1%), seed 152 +0.00054088 (ratio 0.75,
+fell 25.2%), seed 153 +0.00073389 (ratio 1.34,
+rose 34.0%), seed 154 +0.00053241 (ratio 1.04,
+rose 4.2%). The mixed spread is +0.00020360 to
++0.00073389 (mean +0.00050270, max/min 3.60,
+range 0.00053029), and the ratio of the means vs
+the settled fifteenth mean is 0.84, down 16.3%,
+driven by seed 151's low mis-chained reading.
+The clean verdict comes from the fresh seeds
+alone: true chained increments +0.00054088 to
++0.00073389 (mean +0.00060239, max/min 1.38,
+range 0.00020148), the fresh seeds split 2 rises
+and 1 fall, and the fresh mean sits ABOVE the
+settled fifteenth mean (ratio 1.0031), so the
+sharp fall is not a systematic turn. The A1-style
+re-bootstrap cross-check agrees: fresh
+re-bootstrap increments +0.00048397 to
++0.00062643 (mean +0.00056652), and seed 151's
+A1 increment (+0.00020360) sits OUTSIDE, below,
+that range. The TRUE four-seed spread, derived
+in the flagship test from A1's corrected seed-151
+value plus the fresh seeds, is +0.00047500 to
++0.00073389 (mean +0.00057055, range 0.00025889),
+ratio of the means 0.95 vs the settled fifteenth
+mean, down 5.0%. All four sixteenth totals meet
+both bars (worst total seed 152, 0.00947146,
+margin 0.00052854; worst x8 62.0% of its bar). A
+seventeenth bootstrap budgeted on the fresh mean
+(+0.00060239) and the worst true-chained total
+(seed 152, 0.00947146) needs about 0.88 more
+refreshes at the fresh mean pace, 0.72 at the
+high-end pace (+0.00073389); a seventeenth lands
+near 0.01007385 at the settled pace, above the
+0.01 bar. Results shipped as
+`ckks_sixteenth_bootstrap_multiseed_staged.json`
+(54 bootstraps precomputed once, 3271.1 s); the
+demo loads it and runs in 0.1 s.
+
+**SeaSign with the 27-ary challenge alphabet at
+the 78-bit prime** (F1,
+`csidh_seasign_78bit_27alphabet.py`): the Round
+179 next lever, tested end to end. Prime p =
+154975701731876023378379 reused, exact class
+data from Round 174 (acting group
+940,996,953,375 cyclic, max order
+313,665,651,125, conductor ratio 3x). Challenge
+space 27^14 = 109,418,989,131,512,359,209 (~66.57
+bits, 1.55 more bits than the 25-ary proof),
+digits in {-13..13}, (R, A) = (87, 72), R - A =
+15, so the accepted response stays exactly
+uniform over [-72, 72]^14. Expected acceptance
+(145/175)^14 = 0.0719, recomputed from the
+formula in the module, not copied from the
+brief. Measured: expected acceptance 0.0719;
+**measured 0.0795 over 45 signatures / 566
+trials** (12.6 trials/sig); **45/45 verify**
+staged, 2/2 live, 2/2 staged re-verified live;
+key exchange shared j =
+52390610343570529733709 (same value as Rounds
+175-179, deterministic given the fixed Alice/Bob
+vectors); leak TV before **0.1519** (theoretical
+4/27 = 0.1481) -> synthetic after **0.0281**
+(real 0.4238 = sampling noise at n=210 over 145
+bins); tamper 4/4 rejected. Ideal orders
+re-derived live: minimum [l_11] = 12,546,626,045
+= h_max/25 (also [l_19]); four ideals have full
+order h_floor, so the fourteen ideals generate
+the class group; the smallest ideal order is
+464,689,853.5x the 27-value alphabet and
+86,528,455.5x the 145-value response range.
+Cost/benefit: the 27-ary step buys 1.55 more
+bits at about 8.7% more isogeny steps per
+commitment (mean |r| 43.75 vs 40.25), mean sign
+46.17 s vs 43.85 s, mean verify 3.86 s vs 3.10 s.
+This is the sixth acceptance reading at the
+78-bit prime and it runs ABOVE expected
+(z = +0.70), so the series now stands above,
+below, below, below, above, above: still no
+consistent directional pattern, and the reading
+is reported plainly. The challenge hash uses the
+corrected offset -13 (staged signatures span
+digits -13..13, digit -13 appears 23 times and
+13 appears 29 times), so the Round 174 offset
+defect does not repeat here. The
+mean-gap-after-synthetic value is -0.2217, which
+does NOT trip the 0.4 demo bound (Round 179 was
+0.0041; Round 178 was -0.3866, close to the
+bound). The before-TV bound in this module is
+> 0.13, not the > 0.18 of the 21-ary module,
+because the 27-ary theoretical TV of 0.1481
+would fail the old bound. The next step, 29-ary,
+would buy about 1.44 more bits (parameters to
+be derived and verified). Results shipped as six
+per-stage JSONs (prime_search, stage1_kex
+through stage5_tamper), no aggregated staged
+JSON, matching the Round 172/173 76-bit layout;
+the demo loads them and runs in 65.2 s.
+
+**Fresh secret at the 78-bit prime at the 25-ary
+parameters** (F1,
+`csidh_seasign_78bit_acceptance_probe_seed1757.py`):
+the Round 179 next lever, tested end to end.
+The Round 179 fixed-secret 25-ary reading ran
+above expected (0.0734 vs 0.0689, z = +0.44),
+and this probe tests whether it follows fresh
+keys. Expected acceptance (133/161)^14 = 0.0689,
+recomputed from the formula. A fresh secret at
+the 78-bit prime (seed 1757) reads **0.0602 over
+45 signatures / 747 trials** (single-reading
+z = -0.94), slightly below expected, and pulls
+the pooled 25-ary test to **z = -0.40
+(p = 0.6893)**, gap -3.73 successes over 1360
+trials (90 successes, expected 93.73). The Round
+179 reading alone was z = +0.44 (p = 0.661).
+Rejections are uniform across positions (chi2
+21.17, df 13), challenge digits are uniform
+(chi2 24.53, df 24), digit range -12..12 with
+digit -12 appearing 397 times, confirming the
+corrected offset -12, and there were zero
+None-commitments. Verdict: **the above-expected
+25-ary reading does not follow fresh keys**, it
+is fluctuation with no mechanism found. A second
+fresh 25-ary secret would only add weight, not a
+new direction. Results shipped as two per-stage
+JSONs (stage1_fresh78_seed1757, stage2_analysis);
+the demo loads them and runs in 1.4 s.
