@@ -58,7 +58,7 @@ from labcore import ROOT  # noqa: E402
 from labcore.bench import timed  # noqa: E402
 from labcore.crypto import N, ecdsa_sign  # noqa: E402
 
-from .fastlattice import lll_fast  # noqa: E402
+from platforms.signature_forensics.round_014.fastlattice import lll_fast  # noqa: E402
 
 sys.path.insert(0, str(ROOT / "experiments" / "13-hnp-lattice"))
 import hnp_lattice as _exp13  # noqa: E402

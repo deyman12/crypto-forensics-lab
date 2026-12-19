@@ -30,7 +30,7 @@ def make_case(kind: str, index: int) -> dict:
             r, s = ecdsa_sign(priv, z, secrets.randbelow(2 ** 160 - 1) + 1)
             sigs.append((r, s, z))
     elif kind == "leaked-msb":
-        from .leak import make_leaked_signatures
+        from platforms.signature_forensics.round_013.leak import make_leaked_signatures
         sigs, known = make_leaked_signatures(priv, 5, 160,
                                              label=f"leaked-{index}")
         return {"kind": kind, "priv": priv, "sigs": sigs,

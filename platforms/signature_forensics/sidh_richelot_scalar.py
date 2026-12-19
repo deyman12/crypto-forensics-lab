@@ -163,7 +163,7 @@ from platforms.signature_forensics.sidh_richelot_chain import (
 from platforms.signature_forensics.sidh_richelot_composed import (
     _apply_quad, _composed_check, _projective_equal,
     load_staged_data)
-from platforms.signature_forensics.sidh_richelot_dual import (
+from platforms.signature_forensics.round_159.sidh_richelot_dual import (
     _bracket_dual)
 from platforms.signature_forensics.sidh_secret_recovery import (
     _weil_pairing)

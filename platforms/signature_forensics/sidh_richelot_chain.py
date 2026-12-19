@@ -41,9 +41,9 @@ Standard library only. Deterministic: fixed seeds.
 import random
 import time
 
-from platforms.signature_forensics.sidh_richelot_fix import (
+from platforms.signature_forensics.round_158.sidh_richelot_fix import (
     _check_translation, _fit_translation, _setup)
-from platforms.signature_forensics.sidh_richelot_dual import (
+from platforms.signature_forensics.round_159.sidh_richelot_dual import (
     _bracket_dual_roots, _bracket_involution,
     _composition_check, _pin_candidates)
 from platforms.signature_forensics.sidh_class_group_mumford import (

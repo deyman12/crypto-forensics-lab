@@ -67,7 +67,7 @@ try:
 except Exception:
     _HAVE = False
 
-from .centered import build_centered_lattice, extract_centered
+from platforms.signature_forensics.round_030.centered import build_centered_lattice, extract_centered
 from .tiny_bias import make_tiny_bias_signatures
 
 

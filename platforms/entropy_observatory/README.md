@@ -5,49 +5,49 @@ Run: `python3 -m platforms.entropy_observatory.run` or
 
 Modules:
 
-- `families.py`, budgeted candidate spaces per generator family
-- `population.py`, configurable synthetic populations with
+- `families/families.py`, budgeted candidate spaces per generator family
+- `families/population.py`, configurable synthetic populations with
   planted weak slices and ground-truth labels
-- `discovery.py`, hypothesis testing against victim pubkeys;
+- `discovery/discovery.py`, hypothesis testing against victim pubkeys;
   candidate conversion uses labcore.fastpub (Round 15)
   with candidate accounting (Experiment 15's loop, generalized)
-- `decoys.py`, mixed-family victim sets: single-hit
+- `discovery/decoys.py`, mixed-family victim sets: single-hit
   discovery misattributes, confirmed discovery
   attributes per family with an unexplained count
-- `mutate4.py`, mutation for MWC multiplier pairs: a
+- `discovery/mutate4.py`, mutation for MWC multiplier pairs: a
   variant-pair victim identified after 1,501 candidates;
   documents the dead-second-limb trap for small seeds
-- `calendar_prior.py`, search orderings: calendar eras
+- `families/calendar_prior.py`, search orderings: calendar eras
   by deployment plausibility, human secrets by Zipf
   frequency; ordering is free budget
-- `mtclone.py`. MT19937 state cloning by untempering:
+- `families/mtclone.py`. MT19937 state cloning by untempering:
   624 outputs determine the state, the continuation is
   predicted exactly (the Milk Sad family, demonstrated)
-- `mutate3.py`, mutation for salted counter-hash: salt
+- `discovery/mutate3.py`, mutation for salted counter-hash: salt
   dictionary in both concatenation orders finds victims
   invisible to unsalted plans
-- `mutate2.py`, mutation for the affine-hash family:
+- `discovery/mutate2.py`, mutation for the affine-hash family:
   small human-chosen coefficient pairs (31,17), (33,7), ...
-- `mutate.py`, learned templates: LCG constant mutation
+- `discovery/mutate.py`, learned templates: LCG constant mutation
   through the historically deployed table (glibc, MSVC,
   Borland, ...) finds victims no fixed template lists
-- `hybrid.py`, phase-2 discovery: when every registered
+- `discovery/hybrid.py`, phase-2 discovery: when every registered
   family fails, DSL template specs are compiled and tested
-- `sequential.py`, iterative-deepening discovery: persistent
+- `discovery/sequential.py`, iterative-deepening discovery: persistent
   iterators, posterior re-ranking after failed rounds
-- `adaptive.py`, posterior-sized discovery plans; finds
+- `discovery/adaptive.py`, posterior-sized discovery plans; finds
   victims the fixed plan's budgets cannot reach
-- `distributed.py`, simulated distributed discovery across
+- `discovery/distributed.py`, simulated distributed discovery across
   families, with wall-step vs. total-candidate accounting
-- `batch.py`, batch-inversion census, with its measured
+- `families/batch.py`, batch-inversion census, with its measured
   negative result documented
-- `bayes.py`, naive-Bayes hypothesis ranking with stated
+- `discovery/bayes.py`, naive-Bayes hypothesis ranking with stated
   priors and likelihoods, comparable across cases
-- `dsl.py`, generator families defined as data and compiled;
+- `families/dsl.py`, generator families defined as data and compiled;
   new classes need no new code
-- `prioritize.py`, evidence-based hypothesis ranking with
+- `discovery/prioritize.py`, evidence-based hypothesis ranking with
   transparent, named scoring rules
-- `trials.py`, randomized-flaw trials: the planted family is
+- `discovery/trials.py`, randomized-flaw trials: the planted family is
   chosen by a seeded RNG, plus a false-discovery control on a
   strong victim (never matched)
 - `run.py`, family registry, population census, and a discovery
@@ -56,6 +56,6 @@ Modules:
 Unifies Experiments 01, 03, 06, 10, and 15. Generator families
 live in `labcore/rng.py`.
 
-Round 33: `java_random.py` adds the java.util.Random family - a 48-bit LCG whose full state falls to two observed nextInt() outputs (65,536 candidates for the 16 hidden bits); the demo clones the generator and predicts a victim's key exactly, verified against Java's canonical seed-42 output.
+Round 33: `families/java_random.py` adds the java.util.Random family - a 48-bit LCG whose full state falls to two observed nextInt() outputs (65,536 candidates for the 16 hidden bits); the demo clones the generator and predicts a victim's key exactly, verified against Java's canonical seed-42 output.
 
-Round 36: `generators2.py` clones SplitMix64 and xorshift64* from single outputs, replays PCG32 seeds, and models the Profanity 32-bit-seed failure with a measured replay rate.
+Round 36: `families/generators2.py` clones SplitMix64 and xorshift64* from single outputs, replays PCG32 seeds, and models the Profanity 32-bit-seed failure with a measured replay rate.

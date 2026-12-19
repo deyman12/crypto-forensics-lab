@@ -47,7 +47,7 @@ def main():
     print("Dimension dominates cost in exact arithmetic; wider "
           "bounds at fixed dimension are comparatively cheap.")
 
-    from platforms.signature_forensics.leak import (
+    from platforms.signature_forensics.round_013.leak import (
         make_leaked_signatures,
         recover_leaked,
     )
@@ -60,7 +60,7 @@ def main():
     print("The lattice does not care where the bias came from; "
           "only the size of the unknown part matters.")
 
-    from platforms.signature_forensics.fastlattice import recover_fast
+    from platforms.signature_forensics.round_014.fastlattice import recover_fast
     print("incremental LLL (Cohen) vs the naive curve above:")
     print("  correction to the earlier reading: 'dimension dominates "
           "cost' was an artifact of the naive full-recompute LLL. "
@@ -75,7 +75,7 @@ def main():
         print(f"  nonces < 2^{bits}, {m} signatures: recovered "
               f"{recovered3 == priv3} in {dt:.1f}s{note}")
 
-    from platforms.signature_forensics.frontier import frontier
+    from platforms.signature_forensics.round_016.frontier import frontier
     print("feasibility frontier (2 trials per configuration):")
     for row in frontier(configs=((232, 12), (240, 17)), trials=2):
         print(f"  nonces < 2^{row['bound_bits']}, {row['signatures']} sigs "
@@ -87,7 +87,7 @@ def main():
           "lottery that the rescue sometimes wins. BKZ with "
           "projected-block enumeration is the scoped next step.")
 
-    from platforms.signature_forensics.multistart import attempt_multistart
+    from platforms.signature_forensics.round_017.multistart import attempt_multistart
     priv4 = secrets.randbelow(N - 1) + 1
     sigs4 = hnp.make_biased_signatures(priv4, 17, 2 ** 240,
                                        label="multistart-demo")
@@ -96,7 +96,7 @@ def main():
           f"{outcome} in {dt:.1f}s (correct: {key4 == priv4}) - each "
           f"randomized re-basing is a new lottery ticket at full price")
 
-    from platforms.signature_forensics.bkz import recover_bkz
+    from platforms.signature_forensics.round_018.bkz import recover_bkz
     priv5 = secrets.randbelow(N - 1) + 1
     sigs5 = hnp.make_biased_signatures(priv5, 17, 2 ** 240,
                                        label="bkz-demo")
@@ -109,7 +109,7 @@ def main():
           "plain LLL alone.")
 
     from labcore.crypto import address_of as _addr21
-    from platforms.signature_forensics.unknown_bound import (
+    from platforms.signature_forensics.round_021.unknown_bound import (
         recover_unknown_bound,
     )
     priv7 = secrets.randbelow(N - 1) + 1
@@ -138,7 +138,7 @@ def main():
           "dimension ~20 and 36, which is why production "
           "attacks use floating-point BKZ")
 
-    from platforms.signature_forensics.schnorr import schnorr_demo
+    from platforms.signature_forensics.round_024.schnorr import schnorr_demo
     sd = schnorr_demo()
     print(f"second scheme (Schnorr): signatures verify "
           f"({sd['verify_ok']}); nonce reuse surrenders the key "
@@ -151,7 +151,7 @@ def main():
           "past beta 12, block size is not the binding "
           "constraint in this implementation")
 
-    from platforms.signature_forensics.bkz_progressive import (
+    from platforms.signature_forensics.round_019.bkz_progressive import (
         recover_progressive,
     )
     priv6 = secrets.randbelow(N - 1) + 1
@@ -211,7 +211,7 @@ def main():
               "stays stdlib-only; pip install fpylll enables the "
               "production-reducer comparison.")
 
-    from .centered import centered_demo
+    from platforms.signature_forensics.round_030.centered import centered_demo
     cd = centered_demo()["control_8bit_44_centered_decimal"]
     print(f"F1 round 30 (centered embedding): control 8-bit/44 "
           f"recovered={cd['recovered']} via the centered lattice "
@@ -235,7 +235,7 @@ def main():
               "sieving comparison needs the g6k build described "
               "in sieving.py; the platform is unaffected.")
 
-    from platforms.signature_forensics.bip340 import bip340_demo
+    from platforms.signature_forensics.round_033.bip340 import bip340_demo
     bd = bip340_demo()
     print(f"F1 round 33 (BIP340, the real construction): "
           f"sign + verify per the specification "
@@ -244,7 +244,7 @@ def main():
           f"8/8 sign); nonce reuse still surrenders the key "
           f"({bd['reuse_key_recovered']})")
 
-    from platforms.signature_forensics.bip32_leak import (
+    from platforms.signature_forensics.round_033.bip32_leak import (
         bip32_leak_demo)
     ld = bip32_leak_demo()
     print(f"F1 round 33 (BIP32 leak): a parent xpub plus one "
@@ -264,7 +264,7 @@ def main():
           f"({md['three_sessions_recovered']}) - verified "
           f"against the official BIP327 vectors")
 
-    from platforms.signature_forensics.polynonce import (
+    from platforms.signature_forensics.round_035.polynonce import (
         polynonce_demo)
     pd = polynonce_demo()
     print(f"F1 round 35 (polynonce): arithmetic-progression "
@@ -275,7 +275,7 @@ def main():
           f"({pd['quadratic_recovered']}); hashed-nonce "
           f"control screens clean (kind={pd['control_kind']})")
 
-    from platforms.signature_forensics.schnorr_bias import (
+    from platforms.signature_forensics.round_036.schnorr_bias import (
         schnorr_bias_demo)
     sb = schnorr_bias_demo()
     print(f"F1 round 36 (Schnorr nonce bias): "
@@ -285,7 +285,7 @@ def main():
           f"({sb['recovered']}); detector v5 adds polynonce "
           f"screening and MuSig2 session analysis")
 
-    from platforms.signature_forensics.quantum import quantum_demo
+    from platforms.signature_forensics.round_036.quantum import quantum_demo
     qd = quantum_demo()
     print(f"F1 round 36 (quantum model): secp256k1 Shor at "
           f"~{qd['logical_qubits']} logical qubits / "
@@ -309,7 +309,7 @@ def main():
           f"S+L malleation rejected by strict verification "
           f"({ed['malleated_s_rejected_strict']})")
 
-    from platforms.signature_forensics.eip712 import (
+    from platforms.signature_forensics.round_040.eip712 import (
         eip712_demo)
     e7 = eip712_demo()
     print(f"F1 round 40 (EIP-712 permit): typed-data permit "
@@ -319,7 +319,7 @@ def main():
           f"{e7['cross_chain_replay_recovers_owner']} - the "
           f"domain separator binds chain and contract")
 
-    from platforms.signature_forensics.ring_signature import (
+    from platforms.signature_forensics.round_041.ring_signature import (
         ring_demo)
     rg = ring_demo()
     print(f"F1 round 41 (ring signatures): LSAG signature "
@@ -329,7 +329,7 @@ def main():
           f"({rg['same_signer_same_key_image']}) - "
           f"double-spend evidence without identity")
 
-    from platforms.signature_forensics.threshold import (
+    from platforms.signature_forensics.round_043.threshold import (
         threshold_demo)
     th = threshold_demo()
     print(f"F1 round 43 (threshold Schnorr): "
@@ -339,7 +339,7 @@ def main():
           f"verifies ({th['signature_verifies']}), 2 "
           f"shares reconstruct the wrong key")
 
-    from platforms.signature_forensics.adaptor import (
+    from platforms.signature_forensics.round_044.adaptor import (
         adaptor_demo)
     ad = adaptor_demo()
     print(f"F1 round 44 (adaptor signatures): "
@@ -349,7 +349,7 @@ def main():
           f"which completes leg B - atomic swap without "
           f"a hash lock")
 
-    from platforms.signature_forensics.der_encoding import (
+    from platforms.signature_forensics.round_045.der_encoding import (
         der_demo)
     de = der_demo()
     print(f"F1 round 45 (DER strictness): strict decode "
@@ -359,7 +359,7 @@ def main():
           f"low-R grinding found a {de['low_r_der_length']}"
           f"-byte encoding in {de['low_r_tries']} tries")
 
-    from platforms.signature_forensics.pedersen import (
+    from platforms.signature_forensics.round_051.pedersen import (
         pedersen_demo)
     pd = pedersen_demo()
     print(f"F1 round 51 (Pedersen commitments): "
@@ -367,13 +367,13 @@ def main():
           f"blindings summed ({pd['homomorphic_addition']});"
           f" opening proof verifies, wrong value claim "
           f"rejected")
-    from platforms.signature_forensics.vrf import vrf_demo
+    from platforms.signature_forensics.round_051.vrf import vrf_demo
     vr = vrf_demo()
     print(f"F1 round 51 (VRF): proof verifies, output "
           f"deterministic per key+input, forged output "
           f"and wrong key rejected")
 
-    from platforms.signature_forensics.range_proof import (
+    from platforms.signature_forensics.round_052.range_proof import (
         range_proof_demo)
     rp = range_proof_demo()
     print(f"F1 round 52 (range proof): 16-bit "
@@ -381,7 +381,7 @@ def main():
           f"({rp['range_proof_verifies']}); tampered bit "
           f"commitment and out-of-range value rejected")
 
-    from platforms.signature_forensics.blind_signature import (
+    from platforms.signature_forensics.round_053.blind_signature import (
         blind_demo)
     bl = blind_demo()
     print(f"F1 round 53 (blind signatures): RSA blinded "
@@ -389,14 +389,14 @@ def main():
           f"signer cannot link; Schnorr blind form "
           f"verifies ({bl['schnorr_blind_verifies']})")
 
-    from platforms.signature_forensics.dlc import dlc_demo
+    from platforms.signature_forensics.round_054.dlc import dlc_demo
     dl = dlc_demo()
     print(f"F1 round 54 (DLC): CET pre-signatures verify "
           f"for both outcomes; oracle attestation "
           f"completes only the attested CET, the other "
           f"stays stuck ({dl['unattested_cet_stuck']})")
 
-    from platforms.signature_forensics.frost_dkg import (
+    from platforms.signature_forensics.round_056.frost_dkg import (
         frost_dkg_demo)
     fd = frost_dkg_demo()
     print(f"F1 round 56 (FROST DKG): {fd['threshold']}-of-"
@@ -404,7 +404,7 @@ def main():
           f"all shares verify against Feldman commitments, "
           f"group key is the sum nobody held whole")
 
-    from platforms.signature_forensics.double_ratchet import (
+    from platforms.signature_forensics.round_057.double_ratchet import (
         double_ratchet_demo)
     dr = double_ratchet_demo()
     print(f"F1 round 57 (double ratchet): per-message "
@@ -412,7 +412,7 @@ def main():
           f"({dr['replay_rejected']}), DH rotation heals "
           f"the session for the reply")
 
-    from platforms.signature_forensics.hash_signatures import (
+    from platforms.signature_forensics.round_059.hash_signatures import (
         hash_sig_demo)
     hs = hash_sig_demo()
     print(f"F1 round 59 (hash signatures): Lamport "
@@ -420,7 +420,7 @@ def main():
           f"{hs['winternitz_signature_bytes']} B "
           f"({hs['winternitz_chains']} chains); both verify, "
           f"wrong messages rejected")
-    from platforms.signature_forensics.merkle_signatures import (
+    from platforms.signature_forensics.round_059.merkle_signatures import (
         merkle_sig_demo)
     mk = merkle_sig_demo()
     print(f"F1 round 59 (Merkle signatures): {mk['leaves']} "
@@ -428,7 +428,7 @@ def main():
           f"{mk['path_length']}, indices advance per "
           f"signature")
 
-    from platforms.signature_forensics.zk_proofs import (
+    from platforms.signature_forensics.round_061.zk_proofs import (
         zk_demo)
     zk = zk_demo()
     print(f"F1 round 61 (zero knowledge): Schnorr "
@@ -436,19 +436,19 @@ def main():
           f"indistinguishable, Fiat-Shamir turns it into "
           f"a signature")
 
-    from platforms.signature_forensics.oblivious_transfer import (
+    from platforms.signature_forensics.round_062.oblivious_transfer import (
         ot_demo)
     ot = ot_demo()
     print(f"F1 round 62 (oblivious transfer): receiver "
           f"learns exactly the chosen secret; the other "
           f"stays hidden ({ot['other_hidden_both']})")
 
-    from platforms.signature_forensics.pairings import (
+    from platforms.signature_forensics.round_068.pairings import (
         pairing_demo)
     pr = pairing_demo()
     print(f"F1 round 68 (pairings): bilinearity and "
           f"distributivity hold in the exponent model")
-    from platforms.signature_forensics.bls_aggregation import (
+    from platforms.signature_forensics.round_068.bls_aggregation import (
         bls_demo)
     bl = bls_demo()
     print(f"F1 round 68 (BLS): {bl['validators']} "
@@ -456,109 +456,109 @@ def main():
           f"{bl['aggregate_size_points']} point, verified "
           f"against the summed public key")
 
-    from platforms.signature_forensics.identity_based import (
+    from platforms.signature_forensics.round_069.identity_based import (
         ibe_demo)
     ib = ibe_demo()
     print(f"F1 round 69 (IBE): encrypt to an email "
           f"address; only the extracted key decrypts")
-    from platforms.signature_forensics.three_party_dh import (
+    from platforms.signature_forensics.round_069.three_party_dh import (
         three_party_demo)
     tp = three_party_demo()
     print(f"F1 round 69 (three-party DH): one broadcast "
           f"round, all three agree on e(G,G)^abc")
 
-    from platforms.signature_forensics.r1cs import (
+    from platforms.signature_forensics.round_070.r1cs import (
         r1cs_demo)
     rc = r1cs_demo()
     print(f"F1 round 70 (R1CS): x^3+x+5 flattens to "
           f"{rc['constraints']} constraints; tampered "
           f"witness rejected")
-    from platforms.signature_forensics.kzg_commitments import (
+    from platforms.signature_forensics.round_070.kzg_commitments import (
         kzg_demo)
     kz = kzg_demo()
     print(f"F1 round 70 (KZG): polynomial commitment "
           f"opens at x=3 to {kz['value_at_3']}, proof "
           f"one point")
 
-    from platforms.signature_forensics.stark_trace import (
+    from platforms.signature_forensics.round_071.stark_trace import (
         stark_trace_demo)
     st = stark_trace_demo()
     print(f"F1 round 71 (STARK trace): {st['rows']}-row "
           f"Fibonacci trace obeys its transition "
           f"constraints; tampering caught")
-    from platforms.signature_forensics.fri_folding import (
+    from platforms.signature_forensics.round_071.fri_folding import (
         fri_demo)
     fr = fri_demo()
     print(f"F1 round 71 (FRI): degree folds "
           f"{fr['degrees']} to a constant, consistency "
           f"checked")
 
-    from platforms.signature_forensics.uov_signatures import (
+    from platforms.signature_forensics.round_072.uov_signatures import (
         uov_demo)
     uv = uov_demo()
     print(f"F1 round 72 (UOV): vinegar fixed, oil solved "
           f"linearly; signature verifies, forgery "
           f"rejected")
 
-    from platforms.signature_forensics.rsa_fault import (
+    from platforms.signature_forensics.round_076.rsa_fault import (
         rsa_fault_demo)
     rf = rsa_fault_demo()
     print(f"F1 round 76 (RSA fault): one glitched CRT "
           f"half, gcd factors the modulus")
 
-    from platforms.signature_forensics.proof_aggregation import (
+    from platforms.signature_forensics.round_087.proof_aggregation import (
         aggregation_demo)
     _ag = aggregation_demo()
     print(f"F1 round 87 (proof aggregation): "
           f"{_ag['blocks']} blocks, {_ag['tree_levels']} "
           f"levels, 1 L1 verification")
 
-    from platforms.signature_forensics.threshold_decryption import (
+    from platforms.signature_forensics.round_088.threshold_decryption import (
         threshold_demo)
     _td = threshold_demo()
     print(f"F1 round 88 (threshold decryption): 3 "
           f"partials decrypt, 2 fail")
-    from platforms.signature_forensics.proactive_sharing import (
+    from platforms.signature_forensics.round_088.proactive_sharing import (
         proactive_demo)
     _ps2 = proactive_demo()
     print(f"F1 round 88 (proactive sharing): refresh "
           f"preserves secret, mixed epochs fail")
 
-    from platforms.signature_forensics.anonymous_credentials import (
+    from platforms.signature_forensics.round_089.anonymous_credentials import (
         credential_demo)
     _ac = credential_demo()
     print(f"F1 round 89 (anonymous credentials): age "
           f"predicate proven, other attributes hidden")
-    from platforms.signature_forensics.nullifiers import (
+    from platforms.signature_forensics.round_089.nullifiers import (
         nullifier_demo)
     _nf = nullifier_demo()
     print(f"F1 round 89 (nullifiers): double-spend "
           f"rejected, notes unlinkable")
 
-    from platforms.signature_forensics.semaphore import (
+    from platforms.signature_forensics.round_090.semaphore import (
         semaphore_demo)
     _sm = semaphore_demo()
     print(f"F1 round 90 (Semaphore): membership proven, "
           f"scope nullifiers unlinkable across scopes")
-    from platforms.signature_forensics.rate_limit_nullifier import (
+    from platforms.signature_forensics.round_090.rate_limit_nullifier import (
         rln_demo)
     _rl = rln_demo()
     print(f"F1 round 90 (rate-limit nullifiers): k "
           f"actions per epoch, reuse rejected")
 
-    from platforms.signature_forensics.encrypted_mempool import (
+    from platforms.signature_forensics.round_096.encrypted_mempool import (
         mempool_demo)
     _em = mempool_demo()
     print(f"F1 round 96 (encrypted mempool): order "
           f"committed before decryption")
 
-    from platforms.signature_forensics.attestation_aggregation import (
+    from platforms.signature_forensics.round_099.attestation_aggregation import (
         aggregation_cost_demo)
     _agg = aggregation_cost_demo()
     print(f"F1 round 99 (attestation aggregation): 100 "
           f"validators, one aggregate point verifies")
 
-    from platforms.signature_forensics.zkvm_cycles import (
+    from platforms.signature_forensics.round_100.zkvm_cycles import (
         zkvm_demo)
     _zk = zkvm_demo()
     print(f"F1 round 100 (zkVM): ETH block "
@@ -571,135 +571,135 @@ def main():
     print(f"F1 round 101 (BLS12-381): real Tate pairing, "
           f"bilinear={_bls['bilinear_e_2P_3Q_equals_e_P_Q_pow_6']}")
 
-    from platforms.signature_forensics.bulletproofs import (
+    from platforms.signature_forensics.round_101.bulletproofs import (
         bulletproofs_demo)
     _bp = bulletproofs_demo()
     print(f"F1 round 101 (Bulletproofs): 16-bit range "
           f"proof valid={_bp['value_in_range_proven']}, "
           f"{_bp['group_elements_in_proof']} group elements")
 
-    from platforms.signature_forensics.groth16 import (
+    from platforms.signature_forensics.round_102.groth16 import (
         groth16_demo)
     _g16 = groth16_demo()
     print(f"F1 round 102 (Groth16): x^3+x+5=35 proven, "
           f"valid={_g16['proof_valid']}")
 
-    from platforms.signature_forensics.wesolowski_vdf import (
+    from platforms.signature_forensics.round_102.wesolowski_vdf import (
         wesolowski_demo)
     _vdf = wesolowski_demo()
     print(f"F1 round 102 (Wesolowski VDF): "
           f"{_vdf['sequential_squarings']} squarings, "
           f"verify {_vdf['verify_seconds']}s")
 
-    from platforms.signature_forensics.ml_kem import (
+    from platforms.signature_forensics.round_103.ml_kem import (
         ml_kem_demo)
     _kem = ml_kem_demo()
     print(f"F1 round 103 (ML-KEM-768): shared secrets "
           f"match={_kem['shared_secrets_match']}")
 
-    from platforms.signature_forensics.ml_dsa import (
+    from platforms.signature_forensics.round_103.ml_dsa import (
         ml_dsa_demo)
     _dsa = ml_dsa_demo()
     print(f"F1 round 103 (ML-DSA-65): signature "
           f"valid={_dsa['signature_valid']}")
 
-    from platforms.signature_forensics.slh_dsa import (
+    from platforms.signature_forensics.round_104.slh_dsa import (
         slh_dsa_demo)
     _slh = slh_dsa_demo()
     print(f"F1 round 104 (SLH-DSA-128s): "
           f"{_slh['signature_bytes']}-byte signature "
           f"valid={_slh['signature_valid']}")
 
-    from platforms.signature_forensics.bbs_signatures import (
+    from platforms.signature_forensics.round_105.bbs_signatures import (
         bbs_demo)
     _bbs = bbs_demo()
     print(f"F1 round 105 (BBS): selective disclosure "
           f"valid={_bbs['selective_disclosure_valid']}")
 
-    from platforms.signature_forensics.sd_jwt import (
+    from platforms.signature_forensics.round_105.sd_jwt import (
         sd_jwt_demo)
     _sd = sd_jwt_demo()
     print(f"F1 round 105 (SD-JWT): 2 of 5 claims "
           f"disclosed, undisclosed absent="
           f"{_sd['undisclosed_absent']}")
 
-    from platforms.signature_forensics.threshold_ecdsa import (
+    from platforms.signature_forensics.round_106.threshold_ecdsa import (
         threshold_ecdsa_demo)
     _te = threshold_ecdsa_demo()
     print(f"F1 round 106 (threshold ECDSA): 2-of-2 "
           f"valid={_te['signature_valid']}")
 
-    from platforms.signature_forensics.opaque_pake import (
+    from platforms.signature_forensics.round_106.opaque_pake import (
         opaque_demo)
     _op = opaque_demo()
     print(f"F1 round 106 (OPAQUE): login="
           f"{_op['login_succeeds']}, wrong password "
           f"rejected={_op['wrong_password_rejected']}")
 
-    from platforms.signature_forensics.mls_treekem import (
+    from platforms.signature_forensics.round_107.mls_treekem import (
         mls_demo)
     _mls = mls_demo()
     print(f"F1 round 107 (MLS TreeKEM): removed member "
           f"locked out="
           f"{not _mls['removed_member_can_decrypt']}")
 
-    from platforms.signature_forensics.pqxdh import (
+    from platforms.signature_forensics.round_107.pqxdh import (
         pqxdh_demo)
     _pq = pqxdh_demo()
     print(f"F1 round 107 (PQXDH): session keys match="
           f"{_pq['session_keys_match']}")
 
-    from platforms.signature_forensics.zk_email import (
+    from platforms.signature_forensics.round_108.zk_email import (
         zk_email_demo)
     _zk = zk_email_demo()
     print(f"F1 round 108 (ZK Email): claim proof "
           f"valid={_zk['zk_claim_proof_valid']}")
 
-    from platforms.signature_forensics.tls_notary import (
+    from platforms.signature_forensics.round_108.tls_notary import (
         tls_notary_demo)
     _tls = tls_notary_demo()
     print(f"F1 round 108 (TLSNotary): disclosure "
           f"valid={_tls['disclosure_valid']}")
 
-    from platforms.signature_forensics.sphinx_mixnet import (
+    from platforms.signature_forensics.round_108.sphinx_mixnet import (
         sphinx_demo)
     _sph = sphinx_demo()
     print(f"F1 round 108 (Sphinx): delivered="
           f"{_sph['message_delivered']}, replay "
           f"rejected={_sph['replay_rejected']}")
 
-    from platforms.signature_forensics.drand_beacon import (
+    from platforms.signature_forensics.round_108.drand_beacon import (
         drand_demo)
     _dr = drand_demo()
     print(f"F1 round 108 (drand): 3-of-5 beacon "
           f"valid={_dr['beacon_valid']}")
 
-    from platforms.signature_forensics.ctv_covenants import (
+    from platforms.signature_forensics.round_109.ctv_covenants import (
         ctv_demo)
     _ctv = ctv_demo()
     print(f"F1 round 109 (CTV/CSFS): template spend "
           f"valid={_ctv['ctv_template_spend_valid']}")
 
-    from platforms.signature_forensics.bolt12_offers import (
+    from platforms.signature_forensics.round_109.bolt12_offers import (
         bolt12_demo)
     _b12 = bolt12_demo()
     print(f"F1 round 109 (BOLT12): offer reusable="
           f"{_b12['offer_reusable']}")
 
-    from platforms.signature_forensics.spdz_mpc import (
+    from platforms.signature_forensics.round_110.spdz_mpc import (
         spdz_demo)
     _spdz = spdz_demo()
     print(f"F1 round 110 (SPDZ): 7*11+5="
           f"{_spdz['result']}, cheating detected="
           f"{_spdz['cheating_detected']}")
 
-    from platforms.signature_forensics.voprf import (
+    from platforms.signature_forensics.round_110.voprf import (
         voprf_demo)
     _voprf = voprf_demo()
     print(f"F1 round 110 (VOPRF): rogue server "
           f"rejected={_voprf['rogue_server_rejected']}")
 
-    from platforms.signature_forensics.fhe_bootstrapping import (
+    from platforms.signature_forensics.round_110.fhe_bootstrapping import (
         fhe_demo)
     _fhe = fhe_demo()
     print(f"F1 round 110 (FHE): budget "
@@ -707,13 +707,13 @@ def main():
           f"{_fhe['exhausted_budget_bits']} -> "
           f"{_fhe['refreshed_budget_bits']} bits")
 
-    from platforms.signature_forensics.io_obfuscation import (
+    from platforms.signature_forensics.round_110.io_obfuscation import (
         io_demo)
     _io = io_demo()
     print(f"F1 round 110 (iO): lockable obfuscation "
           f"unlocks={_io['correct_input_unlocks']}")
 
-    from platforms.signature_forensics.hnp_3bit import (
+    from platforms.signature_forensics.round_148.hnp_3bit import (
         hnp_3bit_demo)
     _h3 = hnp_3bit_demo()
     print(f"F1 round 148 (HNP 3-bit): gap "
@@ -728,19 +728,19 @@ def main():
           f"{_tf['identity_correct']}, noise="
           f"{_tf['noise_after_bootstrap']}")
 
-    from platforms.signature_forensics.plonk_kzg import (
+    from platforms.signature_forensics.round_148.plonk_kzg import (
         plonk_demo)
     _pl = plonk_demo()
     print(f"F1 round 148 (PLONK): proof valid="
           f"{_pl['proof_valid']}")
 
-    from platforms.signature_forensics.differential_aes import (
+    from platforms.signature_forensics.round_148.differential_aes import (
         differential_aes_demo)
     _da = differential_aes_demo()
     print(f"F1 round 148 (Square attack): round key "
           f"recovered={_da['round_key_recovered']}")
 
-    from platforms.signature_forensics.coppersmith_rsa import (
+    from platforms.signature_forensics.round_149.coppersmith_rsa import (
         coppersmith_demo)
     _co = coppersmith_demo()
     print(f"F1 round 149 (Coppersmith): stereotyped e=3 "
@@ -748,20 +748,20 @@ def main():
           f"partial-exposure gap="
           f"{_co['partial_exposure']['gap_bits']} bits")
 
-    from platforms.signature_forensics.halo2_recursion import (
+    from platforms.signature_forensics.round_149.halo2_recursion import (
         halo2_demo)
     _h2 = halo2_demo()
     print(f"F1 round 149 (Halo2): lookups valid="
           f"{_h2['lookup1_valid'] and _h2['lookup2_valid']}, "
           f"batched pairing={_h2['batched_pairing_valid']}")
 
-    from platforms.signature_forensics.ckks_homomorphic import (
+    from platforms.signature_forensics.round_149.ckks_homomorphic import (
         ckks_demo)
     _ck = ckks_demo()
     print(f"F1 round 149 (CKKS): (x+1)^2 max error="
           f"{_ck['max_error']:.2e}")
 
-    from platforms.signature_forensics.impossible_differential_aes import (
+    from platforms.signature_forensics.round_149.impossible_differential_aes import (
         impossible_differential_demo)
     _id = impossible_differential_demo()
     print(f"F1 round 149 (impossible differential): Mini-AES "
@@ -769,7 +769,7 @@ def main():
           f"real-AES diagonal violations="
           f"{_id['real_aes']['diagonal_zero_violations']}")
 
-    from platforms.signature_forensics.bgv_bfv import bgv_bfv_demo
+    from platforms.signature_forensics.round_150.bgv_bfv import bgv_bfv_demo
     _bb = bgv_bfv_demo()
     print(f"F1 round 150 (BGV): (5+1)^2="
           f"{_bb['bgv']['square']}, depth-2="
@@ -779,20 +779,20 @@ def main():
           f"{_bb['bfv']['square']}, depth-2="
           f"{_bb['bfv']['depth2']}")
 
-    from platforms.signature_forensics.verkle_kzg import verkle_kzg_demo
+    from platforms.signature_forensics.round_150.verkle_kzg import verkle_kzg_demo
     _vk = verkle_kzg_demo()
     print(f"F1 round 150 (Verkle KZG): {_vk['n_values']} values, "
           f"{_vk['n_openings']} openings, multiproof="
           f"{_vk['multiproof_valid']}, pairings batched="
           f"{_vk['pairings_batched']}")
 
-    from platforms.signature_forensics.sqisign import sqisign_demo
+    from platforms.signature_forensics.round_150.sqisign import sqisign_demo
     _sq = sqisign_demo()
     print(f"F1 round 150 (SQISign): {_sq['n_nodes']}-node graph, "
           f"valid={_sq['valid_signature_accepted']}, wrong-msg "
           f"rejected={_sq['wrong_message_rejected']}")
 
-    from platforms.signature_forensics.functional_bootstrapping import (
+    from platforms.signature_forensics.round_150.functional_bootstrapping import (
         functional_bootstrapping_demo)
     _fb = functional_bootstrapping_demo()
     print(f"F1 round 150 (functional bootstrapping): "
@@ -808,7 +808,7 @@ def main():
           f"{_cb['x4_bootstrapped_max_error']:.4f}, post-bootstrap "
           f"x^8 error={_cb['x8_post_bootstrap_max_error']:.4f}")
 
-    from platforms.signature_forensics.tfhe_multiprecision import (
+    from platforms.signature_forensics.round_151.tfhe_multiprecision import (
         tfhe_multiprecision_demo)
     _tm = tfhe_multiprecision_demo()
     print(f"F1 round 151 (TFHE multi-precision): "
@@ -817,13 +817,13 @@ def main():
           f"{_tm['chained']['correct']}, multi-limb="
           f"{_tm['multi_limb_correct']}")
 
-    from platforms.signature_forensics.csidh_large import (
+    from platforms.signature_forensics.round_151.csidh_large import (
         csidh_large_demo)
     _cs = csidh_large_demo()
     print(f"F1 round 151 (CSIDH p={_cs['prime']}): shared j="
           f"{_cs['shared_j_alice']}, match={_cs['shared_match']}")
 
-    from platforms.signature_forensics.sidh_attack import (
+    from platforms.signature_forensics.round_151.sidh_attack import (
         sidh_attack_demo)
     _sa = sidh_attack_demo()
     print(f"F1 round 151 (SIDH + Castryck-Decru): shared match="
@@ -843,7 +843,7 @@ def main():
           f"{_cs2['x4_bootstrapped_max_error']:.4f}, post-bootstrap "
           f"x^16 error={_cs2['x16_post_bootstrap_max_error']:.4f}")
 
-    from platforms.signature_forensics.tfhe_gadget import (
+    from platforms.signature_forensics.round_152.tfhe_gadget import (
         tfhe_gadget_demo)
     _tg = tfhe_gadget_demo()
     print(f"F1 round 152 (TFHE gadget decomposition): rotation "
@@ -854,7 +854,7 @@ def main():
           f"{_tg['multi_limb_correct']}/{_tg['multi_limb_trials']}, "
           f"all correct={_tg['all_correct']}")
 
-    from platforms.signature_forensics.csidh_huge import (
+    from platforms.signature_forensics.round_152.csidh_huge import (
         csidh_huge_demo)
     _ch = csidh_huge_demo()
     print(f"F1 round 152 (CSIDH p={_ch['prime']}): shared j="
@@ -868,7 +868,7 @@ def main():
           f"Richelot involution={_sr['richelot_involution_ok']}, "
           f"attack recovers kernel={_sr['attack_recovers_kernel']}")
 
-    from platforms.signature_forensics.tfhe_n256 import (
+    from platforms.signature_forensics.round_153.tfhe_n256 import (
         tfhe_n256_demo)
     _tn = tfhe_n256_demo()
     print(f"F1 round 153 (TFHE N=256): rotation error dim64 max="
@@ -890,7 +890,7 @@ def main():
           f"x^16 error={_cw['x16_post_bootstrap_max_error']:.2e}, "
           f"Horner 13 multiplies error={_cw['horner_max_error']:.4f}")
 
-    from platforms.signature_forensics.csidh_classgroup import (
+    from platforms.signature_forensics.round_153.csidh_classgroup import (
         csidh_classgroup_demo)
     _cg = csidh_classgroup_demo()
     print(f"F1 round 153 (CSIDH class-group p={_cg['prime']}): "
@@ -908,7 +908,7 @@ def main():
           f"{_ss['recombine_to_kernel']}, public j match="
           f"{_ss['recovered_public_j_match']}")
 
-    from platforms.signature_forensics.tfhe_n512 import (
+    from platforms.signature_forensics.round_154.tfhe_n512 import (
         tfhe_n512_demo)
     _tn5 = tfhe_n512_demo()
     print(f"F1 round 154 (TFHE N=512 + NTT): NTT verified="
@@ -923,7 +923,7 @@ def main():
           f"{_tn5['lut6_dim32_trials']}, 8-bit={_tn5['lut8_correct']}/"
           f"{_tn5['lut8_trials']}")
 
-    from platforms.signature_forensics.ckks_double_bootstrap_rootcause import (
+    from platforms.signature_forensics.round_154.ckks_double_bootstrap_rootcause import (
         ckks_double_bootstrap_rootcause_demo)
     _cb = ckks_double_bootstrap_rootcause_demo()
     print(f"F1 round 154 (CKKS double bootstrap root cause): direct "
@@ -943,7 +943,7 @@ def main():
           f"secret recovered={_gg['secret_recovered']}, recovered shared "
           f"j match={_gg['recovered_shared_j_match']}")
 
-    from platforms.signature_forensics.sidh_secret_recovery_large import (
+    from platforms.signature_forensics.round_154.sidh_secret_recovery_large import (
         sidh_secret_recovery_large_demo)
     _sl = sidh_secret_recovery_large_demo()
     print(f"F1 round 154 (SIKE recovery at larger prime p="
@@ -969,7 +969,7 @@ def main():
           f"{_t10['lut8_trials']}, 8-bit single feasible="
           f"{_t10['lut8_single_feasible']}")
 
-    from platforms.signature_forensics.ckks_triple_bootstrap import (
+    from platforms.signature_forensics.round_155.ckks_triple_bootstrap import (
         ckks_triple_bootstrap_demo)
     _tb = ckks_triple_bootstrap_demo()
     print(f"F1 round 155 (CKKS triple bootstrap): triple bootstrap "
@@ -980,7 +980,7 @@ def main():
           f"third={_tb['x8_after_third_bootstrap_max_error']:.4f}, "
           f"Horner after third={_tb['horner_after_third_bootstrap_max_error']:.4f}")
 
-    from platforms.signature_forensics.csidh_signatures import (
+    from platforms.signature_forensics.round_155.csidh_signatures import (
         csidh_signatures_demo)
     _cs3 = csidh_signatures_demo()
     print(f"F1 round 155 (CSIDH signatures p={_cs3['prime']}): class "
@@ -1001,7 +1001,7 @@ def main():
           f"{_gc['secret_exact_match']}, shared j match="
           f"{_gc['recovered_shared_j_match']}")
 
-    from platforms.signature_forensics.tfhe_gadget_error import (
+    from platforms.signature_forensics.round_156.tfhe_gadget_error import (
         tfhe_gadget_error_demo)
     _ge = tfhe_gadget_error_demo()
     _by = {v["gadget_base"]: v for v in _ge["variants"]}
@@ -1042,7 +1042,7 @@ def main():
           f"exact match={_es['secret_exact_match']}, 128 odd scalars same "
           f"public j={_es['scalar_ambiguity_same_public_j']}")
 
-    from platforms.signature_forensics.csidh_seasign import (
+    from platforms.signature_forensics.round_156.csidh_seasign import (
         csidh_seasign_demo)
     _ss2 = csidh_seasign_demo()
     print(f"F1 round 156 (CSIDH SeaSign p={_ss2['prime']}): acceptance "
@@ -1053,7 +1053,7 @@ def main():
           f"{_ss2['verify_all_ok']}, tamper rejected="
           f"{_ss2['tamper_rejected']}")
 
-    from platforms.signature_forensics.tfhe_n2048 import tfhe_n2048_demo
+    from platforms.signature_forensics.round_157.tfhe_n2048 import tfhe_n2048_demo
     _n2 = tfhe_n2048_demo()
     print(f"F1 round 157 (TFHE N=2048): NTT 4096-point "
           f"{_n2['ntt_verified_exact']}/{_n2['ntt_verified_cases']} exact, "
@@ -1095,7 +1095,7 @@ def main():
           f"{_cg['secret_reconfirmation']['recovered_n']}, exact match="
           f"{_cg['secret_reconfirmation']['secret_exact_match']}")
 
-    from platforms.signature_forensics.csidh_seasign_large import (
+    from platforms.signature_forensics.round_157.csidh_seasign_large import (
         csidh_seasign_large_demo)
     _sl = csidh_seasign_large_demo()
     print(f"F1 round 157 (CSIDH SeaSign large p={_sl['prime']}): challenge "
@@ -1108,79 +1108,79 @@ def main():
           f"{_sl['tamper_rejected']}, key exchange match="
           f"{_sl['key_exchange_match']}")
 
-    from platforms.signature_forensics.witness_encryption import (
+    from platforms.signature_forensics.round_111.witness_encryption import (
         witness_encryption_demo)
     _we = witness_encryption_demo()
     print(f"F1 round 111 (witness encryption): "
           f"decrypts={_we['decrypts_with_witness']}")
 
-    from platforms.signature_forensics.quantum_money import (
+    from platforms.signature_forensics.round_111.quantum_money import (
         quantum_money_demo)
     _qm = quantum_money_demo()
     print(f"F1 round 111 (quantum money): forgeries "
           f"accepted={_qm['forgeries_accepted']}/"
           f"{_qm['forgery_trials']}")
 
-    from platforms.signature_forensics.abe_functional import (
+    from platforms.signature_forensics.round_111.abe_functional import (
         abe_demo)
     _abe = abe_demo()
     print(f"F1 round 111 (ABE): policy decrypts="
           f"{_abe['satisfying_key_decrypts']}")
 
-    from platforms.signature_forensics.garbled_ram import (
+    from platforms.signature_forensics.round_111.garbled_ram import (
         garbled_ram_demo)
     _gr = garbled_ram_demo()
     print(f"F1 round 111 (garbled RAM): ORAM shapes "
           f"identical={_gr['access_shapes_identical']}")
 
-    from platforms.signature_forensics.snark_folding import (
+    from platforms.signature_forensics.round_112.snark_folding import (
         folding_demo)
     _fold = folding_demo()
     print(f"F1 round 112 (folding): "
           f"{_fold['steps_folded']} steps folded, valid="
           f"{_fold['folded_instance_valid']}")
 
-    from platforms.signature_forensics.mpc_in_head import (
+    from platforms.signature_forensics.round_112.mpc_in_head import (
         mpc_in_head_demo)
     _mpch = mpc_in_head_demo()
     print(f"F1 round 112 (MPC-in-head): honest "
           f"{_mpch['honest_accepted']}/"
           f"{_mpch['repetitions']} accepted")
 
-    from platforms.signature_forensics.pir import pir_demo
+    from platforms.signature_forensics.round_112.pir import pir_demo
     _pir = pir_demo()
     print(f"F1 round 112 (PIR): two-server="
           f"{_pir['two_server_record_correct']}, "
           f"single-server="
           f"{_pir['single_server_record_correct']}")
 
-    from platforms.signature_forensics.anonymous_routing import (
+    from platforms.signature_forensics.round_112.anonymous_routing import (
         anonymous_routing_demo)
     _anon = anonymous_routing_demo()
     print(f"F1 round 112 (anonymous routing): delivered="
           f"{_anon['payload_delivered']}, guard sees "
           f"destination={_anon['guard_sees_destination']}")
 
-    from platforms.signature_forensics.lattice_signature import (
+    from platforms.signature_forensics.round_113.lattice_signature import (
         lattice_signature_demo)
     _lat = lattice_signature_demo()
     print(f"F1 round 113 (lattice signature): valid="
           f"{_lat['signature_valid']}, attempts="
           f"{_lat['signing_attempts_with_aborts']}")
 
-    from platforms.signature_forensics.code_based_kem import (
+    from platforms.signature_forensics.round_113.code_based_kem import (
         code_based_kem_demo)
     _code = code_based_kem_demo()
     print(f"F1 round 113 (code-based KEM): shared secret "
           f"matches={_code['shared_secret_matches']}")
 
-    from platforms.signature_forensics.isogeny_kem import (
+    from platforms.signature_forensics.round_113.isogeny_kem import (
         isogeny_demo)
     _iso = isogeny_demo()
     print(f"F1 round 113 (CSIDH): shared secret matches="
           f"{_iso['shared_secret_matches']}")
 
-    from platforms.signature_forensics.xmss_signatures import (
+    from platforms.signature_forensics.round_113.xmss_signatures import (
         xmss_demo)
     _xmss = xmss_demo()
     print(f"F1 round 113 (XMSS): valid="
@@ -1188,13 +1188,13 @@ def main():
           f"{_xmss['chains_leaking_extra_values_on_reuse']} "
           f"chains")
 
-    from platforms.signature_forensics.blind_pq_signature import (
+    from platforms.signature_forensics.round_114.blind_pq_signature import (
         blind_pq_demo)
     _blind = blind_pq_demo()
     print(f"F1 round 114 (blind PQ): token redeems="
           f"{_blind['token_redeems']}")
 
-    from platforms.signature_forensics.ring_anonymity import (
+    from platforms.signature_forensics.round_114.ring_anonymity import (
         ring_anonymity_demo)
     _ring = ring_anonymity_demo()
     print(f"F1 round 114 (ring anonymity): matched "
@@ -1202,14 +1202,14 @@ def main():
           f"vs mismatched "
           f"{_ring['mismatched_decoys_effective_bits']} bits")
 
-    from platforms.signature_forensics.group_signature import (
+    from platforms.signature_forensics.round_114.group_signature import (
         group_signature_demo)
     _group = group_signature_demo()
     print(f"F1 round 114 (group signature): valid="
           f"{_group['signature_valid']}, opener traces="
           f"{_group['opener_traces_signer']}")
 
-    from platforms.signature_forensics.aggregate_rogue_key import (
+    from platforms.signature_forensics.round_114.aggregate_rogue_key import (
         aggregate_rogue_demo)
     _agg = aggregate_rogue_demo()
     print(f"F1 round 114 (aggregate): rogue forgery "
@@ -1217,97 +1217,97 @@ def main():
           f"PoP blocks="
           f"{not _agg['rogue_proof_of_possession_valid']}")
 
-    from platforms.signature_forensics.threshold_pq_decryption import (
+    from platforms.signature_forensics.round_115.threshold_pq_decryption import (
         threshold_pq_demo)
     _tpq = threshold_pq_demo()
     print(f"F1 round 115 (threshold PQ): quorum decrypts="
           f"{_tpq['quorum_decrypts']}")
 
-    from platforms.signature_forensics.proactive_refresh import (
+    from platforms.signature_forensics.round_115.proactive_refresh import (
         proactive_demo)
     _pro = proactive_demo()
     print(f"F1 round 115 (proactive): mixed epoch fails="
           f"{_pro['mixed_epoch_reconstruction_fails']}")
 
-    from platforms.signature_forensics.pedersen_dkg import (
+    from platforms.signature_forensics.round_115.pedersen_dkg import (
         dkg_demo)
     _dkg = dkg_demo()
     print(f"F1 round 115 (DKG): cheater disqualified="
           f"{_dkg['cheating_dealer_disqualified']}")
 
-    from platforms.signature_forensics.pedersen_vss import (
+    from platforms.signature_forensics.round_115.pedersen_vss import (
         vss_demo)
     _vss = vss_demo()
     print(f"F1 round 115 (VSS): shares verify="
           f"{_vss['all_shares_verify']}, cheat caught="
           f"{_vss['cheating_dealer_caught']}")
 
-    from platforms.signature_forensics.confidential_tx import (
+    from platforms.signature_forensics.round_116.confidential_tx import (
         confidential_tx_demo)
     _ct = confidential_tx_demo()
     print(f"F1 round 116 (confidential tx): balance="
           f"{_ct['balance_verifies']}, range proof="
           f"{_ct['range_proof_verifies']}")
 
-    from platforms.signature_forensics.mimblewimble import (
+    from platforms.signature_forensics.round_116.mimblewimble import (
         mimblewimble_demo)
     _mw = mimblewimble_demo()
     print(f"F1 round 116 (Mimblewimble): cut-through "
           f"{_mw['outputs_before_cut_through']} -> "
           f"{_mw['outputs_after_cut_through']} outputs")
 
-    from platforms.signature_forensics.shielded_pool import (
+    from platforms.signature_forensics.round_116.shielded_pool import (
         shielded_pool_demo)
     _pool = shielded_pool_demo()
     print(f"F1 round 116 (shielded pool): spend="
           f"{_pool['spend_accepted']}, double spend "
           f"rejected={_pool['double_spend_rejected']}")
 
-    from platforms.signature_forensics.stealth_payments import (
+    from platforms.signature_forensics.round_116.stealth_payments import (
         stealth_demo)
     _stealth = stealth_demo()
     print(f"F1 round 116 (stealth): recipient controls="
           f"{_stealth['recipient_controls_funds']}, view "
           f"tag filter={_stealth['view_tag_filter_rate']}")
 
-    from platforms.signature_forensics.threshold_eddsa import (
+    from platforms.signature_forensics.round_117.threshold_eddsa import (
         threshold_eddsa_demo)
     _ted = threshold_eddsa_demo()
     print(f"F1 round 117 (threshold EdDSA): quorum valid="
           f"{_ted['quorum_signature_valid']}")
 
-    from platforms.signature_forensics.frost_signing import (
+    from platforms.signature_forensics.round_117.frost_signing import (
         frost_signing_demo)
     _frost = frost_signing_demo()
     print(f"F1 round 117 (FROST): quorum valid="
           f"{_frost['quorum_signature_valid']}")
 
-    from platforms.signature_forensics.adaptor_pq import (
+    from platforms.signature_forensics.round_117.adaptor_pq import (
         adaptor_pq_demo)
     _adapt = adaptor_pq_demo()
     print(f"F1 round 117 (adaptor PQ): adapted valid="
           f"{_adapt['adapted_signature_valid']}")
 
-    from platforms.signature_forensics.key_rotation import (
+    from platforms.signature_forensics.round_117.key_rotation import (
         key_rotation_demo)
     _rot = key_rotation_demo()
     print(f"F1 round 117 (key rotation): same secret="
           f"{_rot['same_secret_after_rotation']}, public "
           f"unchanged={_rot['public_key_unchanged']}")
 
-    from platforms.signature_forensics.zk_login import (
+    from platforms.signature_forensics.round_118.zk_login import (
         zk_login_demo)
     _zklogin = zk_login_demo()
     print(f"F1 round 118 (ZK login): JWT valid="
           f"{_zklogin['jwt_signature_valid']}")
 
-    from platforms.signature_forensics.passkey_recovery import (
+    from platforms.signature_forensics.round_118.passkey_recovery import (
         passkey_recovery_demo)
     _passkey = passkey_recovery_demo()
     print(f"F1 round 118 (passkey recovery): seed "
           f"recovered={_passkey['seed_recovered']}")
 
-    from platforms.signature_forensics.social_recovery import (
+    from platforms.signature_forensics.round_118.social_recovery import (
         social_recovery_demo)
     _social = social_recovery_demo()
     print(f"F1 round 118 (social recovery): executes "
@@ -1315,34 +1315,34 @@ def main():
           f"{_social['recovery_executes_after_delay']}, "
           f"veto works={_social['owner_veto_blocks_attack']}")
 
-    from platforms.signature_forensics.hw_attestation import (
+    from platforms.signature_forensics.round_118.hw_attestation import (
         hw_attestation_demo)
     _hw = hw_attestation_demo()
     print(f"F1 round 118 (HW attestation): genuine="
           f"{_hw['genuine_device_attests']}, replay "
           f"rejected={_hw['replay_rejected']}")
 
-    from platforms.signature_forensics.account_abstraction import (
+    from platforms.signature_forensics.round_119.account_abstraction import (
         account_abstraction_demo)
     _aa = account_abstraction_demo()
     print(f"F1 round 119 (account abstraction): userop "
           f"executed={_aa['userop_executed']}, replay "
           f"rejected={_aa['replay_rejected']}")
 
-    from platforms.signature_forensics.session_keys import (
+    from platforms.signature_forensics.round_119.session_keys import (
         session_keys_demo)
     _sess = session_keys_demo()
     print(f"F1 round 119 (session keys): cap enforced="
           f"{_sess['cap_enforced']}, revocation="
           f"{_sess['revocation_enforced']}")
 
-    from platforms.signature_forensics.spending_limits import (
+    from platforms.signature_forensics.round_119.spending_limits import (
         spending_limits_demo)
     _lim = spending_limits_demo()
     print(f"F1 round 119 (spending limits): over-limit "
           f"blocked={_lim['over_limit_blocked']}")
 
-    from platforms.signature_forensics.intent_swaps import (
+    from platforms.signature_forensics.round_119.intent_swaps import (
         intent_swaps_demo)
     _intent = intent_swaps_demo()
     print(f"F1 round 119 (intent swaps): settled="

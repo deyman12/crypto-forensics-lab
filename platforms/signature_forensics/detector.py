@@ -27,8 +27,8 @@ analysis for session cases. Same calibration rule.
 """
 from labcore.crypto import N, address_of, recover_from_nonce_reuse
 
-from .fastlattice import lll_fast, recover_fast
-from .leak import build_shifted_lattice, extract_from_pairs, shift_signatures
+from platforms.signature_forensics.round_014.fastlattice import lll_fast, recover_fast
+from platforms.signature_forensics.round_013.leak import build_shifted_lattice, extract_from_pairs, shift_signatures
 
 HNP_BOUND = 2 ** 160
 
@@ -60,7 +60,7 @@ def analyze_case(case: dict) -> dict:
         # a linear solve; try it before any lattice work.
         from labcore.crypto import pub_of
 
-        from .polynonce import screen
+        from platforms.signature_forensics.round_035.polynonce import screen
         _kind, candidate = screen(sigs, pub_of(case["priv"]))
         if candidate is not None:
             recovered = candidate
@@ -99,7 +99,7 @@ def analyze_case(case: dict) -> dict:
         # fixed-bound stages miss, climb the ladder (and, for
         # leaked cases, the shifted ladder) until a verified
         # key appears or the ladder runs out.
-        from .unknown_bound import LADDER, recover_unknown_bound
+        from platforms.signature_forensics.round_021.unknown_bound import LADDER, recover_unknown_bound
         target = address_of(case["priv"])
         candidate, _bits = recover_unknown_bound(sigs, target)
         if candidate is None and "known" in case:

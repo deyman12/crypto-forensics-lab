@@ -78,7 +78,7 @@ from platforms.signature_forensics.sidh_richelot import (
 from platforms.signature_forensics.sidh_richelot_chain import (
     _CHAIN_LENGTH, _curve_data, _find_bracket_chain,
     _forward_step, _reverse_step, _translation_matrices)
-from platforms.signature_forensics.sidh_richelot_fix import (
+from platforms.signature_forensics.round_158.sidh_richelot_fix import (
     _setup)
 
 _STAGED_FILENAME = "sidh_richelot_composed_staged.json"

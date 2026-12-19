@@ -27,7 +27,7 @@ import secrets
 
 from labcore.crypto import G, N, P, point_add, point_mul
 
-from .bip340 import _bytes, _tagged, verify as schnorr_verify
+from platforms.signature_forensics.round_033.bip340 import _bytes, _tagged, verify as schnorr_verify
 
 
 # --- point helpers ------------------------------------------------------

@@ -216,21 +216,21 @@ def test_flagship_platforms():
     # F2: discovery finds an LCG victim within budget
     from labcore.crypto import pub_of
     from labcore.rng import FAMILIES
-    from platforms.entropy_observatory.discovery import discover
+    from platforms.entropy_observatory.discovery.discovery import discover
     victim = {pub_of(FAMILIES["lcg32"]["generate"](42))}
     log = discover(victim, [("counter-hash", 20), ("lcg32", 100)])
     assert log[-1]["matched"] and log[-1]["family"] == "lcg32"
     # F3: tiny benchmark solves both ways
-    from platforms.interval_lab.benchmark import bench_width
+    from platforms.interval_lab.solvers.benchmark import bench_width
     row = bench_width(16, repeats=1)
     assert row["bsgs"]["solved"] == 1 and row["kangaroo"]["solved"] == 1
     # F4: estimator combinatorics + one-word recovery
-    from platforms.recovery_workbench.estimator import estimate
+    from platforms.recovery_workbench.seed_recovery.estimator import estimate
     assert estimate(1)["candidates"] == 2048
     assert estimate(2)["candidates"] == 2048 * 2048
     import hashlib as _hl
     from labcore.bip import first_bip44_address, mnemonic_from_entropy
-    from platforms.recovery_workbench.mnemonic import recover_missing_word
+    from platforms.recovery_workbench.seed_recovery.mnemonic import recover_missing_word
     words = mnemonic_from_entropy(_hl.sha256(b"f4 test").digest()[:16])
     target = first_bip44_address(words)
     damaged = list(words)
@@ -239,7 +239,7 @@ def test_flagship_platforms():
     found, _ = recover_missing_word(damaged, 3, target)
     assert found == original
     # F5: mini tournament (interval walk excluded for speed)
-    from platforms.adversarial_econ.tournament import run_tournament
+    from platforms.adversarial_econ.disclosure_race.tournament import run_tournament
     out = run_tournament(n_strong=20, n_brain=3, n_seed=2, n_interval=0,
                          random_budget=50, seed_hi=150, include_interval=False)
     assert out["results"]["phrases"].get("brainwallet") == 3
@@ -249,21 +249,21 @@ def test_flagship_platforms():
 def test_flagship_deepening():
     sys.path.insert(0, str(ROOT))
     # F3: tuned BSGS solves with a non-sqrt baby-step size
-    from platforms.interval_lab.solvers import make_lab_puzzle
-    from platforms.interval_lab.tradeoff import bsgs_tuned
+    from platforms.interval_lab.solvers.solvers import make_lab_puzzle
+    from platforms.interval_lab.solvers.tradeoff import bsgs_tuned
     secret, pub, lo, hi = make_lab_puzzle(16)
     found, _, mem = bsgs_tuned(pub, lo, hi, 64)
     assert found == secret and mem == 64
     # F4: path map yields distinct addresses per path
-    from platforms.recovery_workbench.paths import lab_path_map
+    from platforms.recovery_workbench.seed_recovery.paths import lab_path_map
     paths = lab_path_map()
     assert len(paths) == 12 and len(set(paths.values())) == 12
     # F2: one randomized trial is identified; strong victim never is
-    from platforms.entropy_observatory.trials import run_trials
+    from platforms.entropy_observatory.discovery.trials import run_trials
     trials = run_trials(1)
     assert trials["correct"] == 1 and trials["false_discovery_on_strong"] is False
     # F5: a patch delay cannot improve the saved share
-    from platforms.adversarial_econ.sweep import saved_share
+    from platforms.adversarial_econ.disclosure_race.sweep import saved_share
     assert saved_share(0.4, 60, runs=2) <= saved_share(0.4, 0, runs=2)
 
 
@@ -280,25 +280,25 @@ def test_flagship_round13():
     assert bip86_address(_words) == \
         "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"
     # F2: DSL family compiles deterministically; evidence ranks device first
-    from platforms.entropy_observatory.dsl import compile_family
-    from platforms.entropy_observatory.prioritize import prioritize
+    from platforms.entropy_observatory.families.dsl import compile_family
+    from platforms.entropy_observatory.discovery.prioritize import prioritize
     spec = {"name": "t", "kind": "lcg", "a": 1664525, "c": 1013904223,
             "seed_bits": 32, "window": [0, 10]}
     assert compile_family(spec)(7) == compile_family(spec)(7)
     ranked = prioritize({"device_model_known": True})
     assert ranked[0][0] == "device-prng" and ranked[0][1] > 0
     # F3: simulated parallel Kangaroo solves a small interval
-    from platforms.interval_lab.parallel import parallel_search
+    from platforms.interval_lab.kangaroo.parallel import parallel_search
     assert parallel_search(bits=16, workers=2)["solved"]
     # F5: agent model accounting closes
-    from platforms.adversarial_econ.agents import run_agents
+    from platforms.adversarial_econ.disclosure_race.agents import run_agents
     out = run_agents(n_wallets=200, days=200)
     total = out["saved_pct"] + out["swept_pct"] + out["at_risk_pct"]
     assert abs(total - 100.0) <= 0.3 and out["saved_pct"] > 0
     # F1: leaked-MSB HNP variant (small configuration)
     import secrets as _sec
     from labcore.crypto import N as _N
-    from platforms.signature_forensics.leak import (
+    from platforms.signature_forensics.round_013.leak import (
         make_leaked_signatures, recover_leaked)
     priv = _sec.randbelow(_N - 1) + 1
     sigs, known = make_leaked_signatures(priv, 4, 160, label="test-leak")
@@ -311,24 +311,24 @@ def test_flagship_round14():
     import secrets as _sec
     from labcore.crypto import N as _N
     from platforms.signature_forensics import hnp as _f1hnp
-    from platforms.signature_forensics.fastlattice import recover_fast
+    from platforms.signature_forensics.round_014.fastlattice import recover_fast
     priv = _sec.randbelow(_N - 1) + 1
     sigs = _f1hnp.make_biased_signatures(priv, 5, 2 ** 160, label="test-fast")
     assert recover_fast(sigs, 2 ** 160) == priv
     # F2: naive Bayes ranks brainwallet first for a human-chosen secret
-    from platforms.entropy_observatory.bayes import posterior
+    from platforms.entropy_observatory.discovery.bayes import posterior
     ranked = posterior({"human_chosen_secret": True})
     assert ranked[0][0] == "brainwallet" and ranked[0][1] > 0.8
     # F3: distinguished-points Kangaroo solves a small interval
-    from platforms.interval_lab.dp_kangaroo import dp_demo
+    from platforms.interval_lab.kangaroo.dp_kangaroo import dp_demo
     assert dp_demo(bits=18, dp_bits=4)["solved"]
     # F4: taptree builds and both control blocks verify
-    from platforms.recovery_workbench.taptree import (
+    from platforms.recovery_workbench.bitcoin.taptree import (
         build_taptree, verify_control_block)
     tree = build_taptree(111, [222, 333])
     assert verify_control_block(tree, 0) and verify_control_block(tree, 1)
     # F5: calibration lands within 10 points of the aggregate target
-    from platforms.adversarial_econ.calibrate import calibrate
+    from platforms.adversarial_econ.disclosure_race.calibrate import calibrate
     assert calibrate(n_wallets=500)["best"]["error_points"] < 10
 
 
@@ -354,11 +354,11 @@ def test_flagship_round15():
         first_bip44_address_fast)
     assert first_bip44_address_fast(_words) == first_bip44_address(_words)
     # F3 scaling fit: empirical slopes near the theoretical 0.5
-    from platforms.interval_lab.scaling_fit import scaling_fit
+    from platforms.interval_lab.solvers.scaling_fit import scaling_fit
     fit = scaling_fit(bits=(14, 18, 22), reps=1)
     assert 0.2 < fit["bsgs"] < 0.8 and 0.1 < fit["kangaroo"] < 0.9
     # F5 reproducibility audit: all published numbers within tolerance
-    from platforms.adversarial_econ.recheck import recheck
+    from platforms.adversarial_econ.disclosure_race.recheck import recheck
     assert all(row["within_tolerance"] for row in recheck())
 
 
@@ -372,20 +372,20 @@ def test_flagship_round16():
     import secrets as _sec
     from labcore.crypto import N as _N
     from platforms.signature_forensics import hnp as _hnp16
-    from platforms.signature_forensics.frontier import attempt
+    from platforms.signature_forensics.round_016.frontier import attempt
     priv = _sec.randbelow(_N - 1) + 1
     sigs = _hnp16.make_biased_signatures(priv, 9, 2 ** 224, label="test-frontier")
     assert attempt(priv, sigs, 2 ** 224) in ("lll", "rescue")
     # F3 DP sweep: both dial settings solve a small interval
-    from platforms.interval_lab.dp_sweep import dp_sweep
+    from platforms.interval_lab.kangaroo.dp_sweep import dp_sweep
     rows = dp_sweep(bits=18, dp_values=(2, 4))
     assert all(r["solved"] for r in rows)
     assert rows[0]["points_stored"] > rows[1]["points_stored"]
     # F4 fast Stage A: survivor set identical to the reference filter
     import hashlib as _hl
     from labcore.bip import WORDS as _W, mnemonic_from_entropy as _mfe
-    from platforms.recovery_workbench.stagea import stage_a_fast
-    from platforms.recovery_workbench.two_word import stage_a as _stage_a_ref
+    from platforms.recovery_workbench.seed_recovery.stagea import stage_a_fast
+    from platforms.recovery_workbench.seed_recovery.two_word import stage_a as _stage_a_ref
     words = _mfe(_hl.sha256(b"crypto-forensics-lab mnemonic demo").digest()[:16])
     damaged = list(words)
     damaged[2] = damaged[7] = "?????"
@@ -393,7 +393,7 @@ def test_flagship_round16():
     known[2] = known[7] = _W[0]
     assert set(stage_a_fast(damaged, 2, 7, known)) == set(_stage_a_ref(damaged, 2, 7))
     # F5 Monte Carlo interval: plausible band for scenario A
-    from platforms.adversarial_econ.bootstrap import scenario_a_interval
+    from platforms.adversarial_econ.disclosure_race.bootstrap import scenario_a_interval
     iv = scenario_a_interval(replicates=6)
     assert 25 < iv["mean"] < 55 and iv["ci95_low"] <= iv["mean"] <= iv["ci95_high"]
 
@@ -402,21 +402,21 @@ def test_flagship_round17():
     sys.path.insert(0, str(ROOT))
     # F2 distributed discovery finds the planted victim
     from labcore.fastpub import pub_of_fast as _pf
-    from platforms.entropy_observatory.distributed import distributed_discover
-    from platforms.entropy_observatory.families import generate as _gen17
+    from platforms.entropy_observatory.discovery.distributed import distributed_discover
+    from platforms.entropy_observatory.families.families import generate as _gen17
     victim = {_pf(_gen17("lcg32", 300))}
     plan = [("brainwallet", 100), ("lcg32", 500)]
     out = distributed_discover(victim, plan, chunk=25)
     assert out["found"] and out["family"] == "lcg32"
     # F3 shaped kangaroo still solves (table construction is sound)
-    from platforms.interval_lab.adaptive import shaped_kangaroo
-    from platforms.interval_lab.solvers import make_lab_puzzle as _mk
+    from platforms.interval_lab.kangaroo.adaptive import shaped_kangaroo
+    from platforms.interval_lab.solvers.solvers import make_lab_puzzle as _mk
     secret, pub, lo, hi = _mk(16)
     found, _ = shaped_kangaroo(pub, lo, hi)
     assert found == secret
     # F5 network effect: word of mouth saves strictly more owners
-    from platforms.adversarial_econ.agents import run_agents
-    from platforms.adversarial_econ.network import run_agents_network
+    from platforms.adversarial_econ.disclosure_race.agents import run_agents
+    from platforms.adversarial_econ.disclosure_race.network import run_agents_network
     base = run_agents(n_wallets=500, seed=3)
     net = run_agents_network(n_wallets=500, seed=3)
     assert net["saved_pct"] > base["saved_pct"]
@@ -424,7 +424,7 @@ def test_flagship_round17():
     import secrets as _sec
     from labcore.crypto import N as _N
     from platforms.signature_forensics import hnp as _h17
-    from platforms.signature_forensics.multistart import attempt_multistart
+    from platforms.signature_forensics.round_017.multistart import attempt_multistart
     priv = _sec.randbelow(_N - 1) + 1
     sigs = _h17.make_biased_signatures(priv, 9, 2 ** 224, label="test-ms")
     outcome, key = attempt_multistart(sigs, 2 ** 224, restarts=0)
@@ -438,23 +438,23 @@ def test_flagship_round18():
     import secrets as _sec
     from labcore.crypto import N as _N
     from platforms.signature_forensics import hnp as _h18
-    from platforms.signature_forensics.bkz import recover_bkz
+    from platforms.signature_forensics.round_018.bkz import recover_bkz
     priv = _sec.randbelow(_N - 1) + 1
     sigs = _h18.make_biased_signatures(priv, 9, 2 ** 224, label="test-bkz")
     key, _how = recover_bkz(sigs, 2 ** 224)
     assert key == priv
     # F2 adaptive plan: posterior evidence puts MWC first, sized up
-    from platforms.entropy_observatory.adaptive import adaptive_plan
+    from platforms.entropy_observatory.discovery.adaptive import adaptive_plan
     plan = adaptive_plan({"creation_window_known": True})
     assert plan[0][0] == "mwc1616-timestamp" and plan[0][1] > 600
     # F3 multi-process search solves a small instance
-    from platforms.interval_lab.multiproc import parallel_search_mp
+    from platforms.interval_lab.kangaroo.multiproc import parallel_search_mp
     assert parallel_search_mp(18, 2, secret_fraction=0.9)["solved"]
     # F4 parallel Stage B finds a planted survivor match
     import hashlib as _hl
     from labcore.bip import WORDS as _W18, mnemonic_from_entropy as _mfe18
     from labcore.bip import first_bip44_address as _fb18
-    from platforms.recovery_workbench.stageb_parallel import stage_b_parallel
+    from platforms.recovery_workbench.seed_recovery.stageb_parallel import stage_b_parallel
     words = _mfe18(_hl.sha256(b"crypto-forensics-lab mnemonic demo").digest()[:16])
     target = _fb18(words)
     damaged = list(words)
@@ -463,7 +463,7 @@ def test_flagship_round18():
     found = stage_b_parallel(survivors, damaged, 2, 7, target, workers=2)
     assert found is not None and found[0] == words[2] and found[1] == words[7]
     # F5 topology: both topologies save a nonzero share
-    from platforms.adversarial_econ.topology import run_topology
+    from platforms.adversarial_econ.disclosure_race.topology import run_topology
     for mode in ("scale-free", "random"):
         out = run_topology(n_wallets=300, mode=mode)
         assert out["saved_pct"] > 0
@@ -475,7 +475,7 @@ def test_flagship_round19():
     import secrets as _sec
     from labcore.crypto import N as _N
     from platforms.signature_forensics import hnp as _h19
-    from platforms.signature_forensics.bkz_progressive import (
+    from platforms.signature_forensics.round_019.bkz_progressive import (
         recover_progressive,
     )
     priv = _sec.randbelow(_N - 1) + 1
@@ -484,8 +484,8 @@ def test_flagship_round19():
     assert key == priv
     # F2 sequential deepening finds a victim beyond fixed budgets
     from labcore.fastpub import pub_of_fast as _pf19
-    from platforms.entropy_observatory.families import generate as _g19
-    from platforms.entropy_observatory.sequential import sequential_discover
+    from platforms.entropy_observatory.families.families import generate as _g19
+    from platforms.entropy_observatory.discovery.sequential import sequential_discover
     victim = {_pf19(_g19("lcg32", 400))}
     out = sequential_discover(victim, {"creation_window_known": True},
                               base_round=100, max_rounds=4)
@@ -494,12 +494,12 @@ def test_flagship_round19():
     # walk is randomized, so a single small instance can
     # miss its budget (CI flakes in Rounds 34 and 48) -
     # bounded retries, any success proves the mechanism
-    from platforms.interval_lab.dp_server import dp_server_search
+    from platforms.interval_lab.kangaroo.dp_server import dp_server_search
     assert any(dp_server_search(16, 4)["solved"]
                for _ in range(5))
     # F5 hub defense saves at least the plain scale-free share
-    from platforms.adversarial_econ.hub_defense import run_hub_defense
-    from platforms.adversarial_econ.topology import run_topology
+    from platforms.adversarial_econ.disclosure_race.hub_defense import run_hub_defense
+    from platforms.adversarial_econ.disclosure_race.topology import run_topology
     base = run_topology(n_wallets=500, mode="scale-free")
     hub = run_hub_defense(n_wallets=500)
     assert hub["saved_pct"] >= base["saved_pct"] - 3.0
@@ -515,8 +515,8 @@ def test_flagship_round20():
     assert rep["per_kind"]["leaked-msb"]["critical"] == 1
     # F2 phase-2 fallback finds a DSL-only victim
     from labcore.fastpub import pub_of_fast as _pf20
-    from platforms.entropy_observatory.dsl import compile_family as _cf
-    from platforms.entropy_observatory.hybrid import (
+    from platforms.entropy_observatory.families.dsl import compile_family as _cf
+    from platforms.entropy_observatory.discovery.hybrid import (
         TEMPLATES,
         discover_with_fallback,
     )
@@ -525,15 +525,15 @@ def test_flagship_round20():
                                           ("lcg32", 100)])
     assert out["phase"] == 2 and out["family"] == "affine-hash-a"
     # F3 negation diagnostic: the cycle problem is measurable
-    from platforms.interval_lab.negation import cycle_diagnostic
+    from platforms.interval_lab.kangaroo.negation import cycle_diagnostic
     diag = cycle_diagnostic(16)
     assert diag["distinct_points"] < diag["tame_steps"] * 0.5
     # F4 multi-path recovery finds the planted non-canonical path
-    from platforms.recovery_workbench.multipath import multipath_demo
+    from platforms.recovery_workbench.seed_recovery.multipath import multipath_demo
     demo = multipath_demo()
     assert demo["correct"] and demo["found_at_path"] == demo["target_path"]
     # F5 competition: staggered starts save at least as much
-    from platforms.adversarial_econ.competition import run_competition
+    from platforms.adversarial_econ.disclosure_race.competition import run_competition
     solo = run_competition([("solo", 90, 90)])
     stag = run_competition()
     assert stag["saved_pct"] >= solo["saved_pct"] - 1.0
@@ -545,7 +545,7 @@ def test_flagship_round21():
     import secrets as _sec
     from labcore.crypto import N as _N, address_of as _addr
     from platforms.signature_forensics import hnp as _h21
-    from platforms.signature_forensics.unknown_bound import (
+    from platforms.signature_forensics.round_021.unknown_bound import (
         recover_unknown_bound,
     )
     # The ladder claims high-probability recovery per instance,
@@ -563,25 +563,25 @@ def test_flagship_round21():
     assert recovered
     # F2 mutation table finds an MSVC-constants victim
     from labcore.fastpub import pub_of_fast as _pf21
-    from platforms.entropy_observatory.dsl import compile_family as _cf21
-    from platforms.entropy_observatory.mutate import discover_mutated
+    from platforms.entropy_observatory.families.dsl import compile_family as _cf21
+    from platforms.entropy_observatory.discovery.mutate import discover_mutated
     victim = {_pf21(_cf21({"name": "v", "kind": "lcg", "a": 214013,
                            "c": 2531011, "seed_bits": 32,
                            "window": [0, 5000]})(777))}
     out = discover_mutated(victim)
     assert out["family"] == "lcg-msvc" and out["parameter"] == 777
     # F3 mirror kangaroo solves a small instance
-    from platforms.interval_lab.negation2 import mirror_kangaroo
-    from platforms.interval_lab.solvers import make_lab_puzzle as _mk21
+    from platforms.interval_lab.kangaroo.negation2 import mirror_kangaroo
+    from platforms.interval_lab.solvers.solvers import make_lab_puzzle as _mk21
     secret, pub, lo, hi = _mk21(18)
     found, _ = mirror_kangaroo(pub, lo, hi)
     assert found == secret
     # F4 multi-format recovery finds the planted BIP84 address
-    from platforms.recovery_workbench.multipath2 import multiformat_demo
+    from platforms.recovery_workbench.seed_recovery.multipath2 import multiformat_demo
     demo = multiformat_demo()
     assert demo["correct"] and demo["found_at"].startswith("BIP84")
     # F5 targeted segmentation saves more than uniform
-    from platforms.adversarial_econ.segments import run_segmented
+    from platforms.adversarial_econ.disclosure_race.segments import run_segmented
     uni = run_segmented(n_wallets=900, targeted=False)
     tar = run_segmented(n_wallets=900, targeted=True)
     assert tar["saved_pct"] > uni["saved_pct"]
@@ -606,8 +606,8 @@ def test_flagship_round22():
     assert recovered
     # F2 affine mutation finds the a=31, b=17 victim
     from labcore.fastpub import pub_of_fast as _pf22
-    from platforms.entropy_observatory.dsl import compile_family as _cf22
-    from platforms.entropy_observatory.mutate2 import (
+    from platforms.entropy_observatory.families.dsl import compile_family as _cf22
+    from platforms.entropy_observatory.discovery.mutate2 import (
         discover_mutated_affine,
     )
     victim = {_pf22(_cf22({"name": "v", "kind": "affine-hash", "a": 31,
@@ -616,13 +616,13 @@ def test_flagship_round22():
     m = discover_mutated_affine(victim)
     assert m["family"] == "affine-31-17" and m["parameter"] == 444
     # F3 three herds solve a small instance
-    from platforms.interval_lab.herds import three_herd
-    from platforms.interval_lab.solvers import make_lab_puzzle as _mk22
+    from platforms.interval_lab.kangaroo.herds import three_herd
+    from platforms.interval_lab.solvers.solvers import make_lab_puzzle as _mk22
     secret, pub, lo, hi = _mk22(18)
     found, _, _ = three_herd(pub, lo, hi)
     assert found == secret
     # F4 fast segwit matches reference and BIP vectors
-    from platforms.recovery_workbench.fastsegwit import (
+    from platforms.recovery_workbench.seed_recovery.fastsegwit import (
         bip84_address_fast,
         bip86_address_fast,
     )
@@ -632,7 +632,7 @@ def test_flagship_round22():
     assert bip86_address_fast(vec) == \
         "bc1p5cyxnuxmeuwuvkwfem96lqzszd02n6xdcjrs20cac6yqjjwudpxqkedrcr"
     # F5 timing dominates coverage for the passive segment
-    from platforms.adversarial_econ.passive import (
+    from platforms.adversarial_econ.disclosure_race.passive import (
         run_passive_intervention,
     )
     early = run_passive_intervention(coverage=0.5, intervention_day=90)
@@ -644,7 +644,7 @@ def test_flagship_round23():
     sys.path.insert(0, str(ROOT))
     # F2 salted-counter mutation finds the x1 victim
     from labcore.fastpub import pub_of_fast as _pf23
-    from platforms.entropy_observatory.mutate3 import (
+    from platforms.entropy_observatory.discovery.mutate3 import (
         _salted_key,
         discover_mutated_counter,
     )
@@ -652,20 +652,20 @@ def test_flagship_round23():
     out = discover_mutated_counter(victim, window=(0, 1200))
     assert out["family"] == "counter-salt-x1" and out["parameter"] == 999
     # F3 mirror DP solves and stores no more than classic
-    from platforms.interval_lab.mirror_dp import compare_mirror_dp
+    from platforms.interval_lab.kangaroo.mirror_dp import compare_mirror_dp
     rows = compare_mirror_dp(20, 4, 2)
     assert all(r["solved"] for r in rows)
     # F4 batched leaf derivation is identical to plain
     import hashlib as _hl23
     from labcore.bip import mnemonic_from_entropy as _mfe23
-    from platforms.recovery_workbench.fastsegwit import (
+    from platforms.recovery_workbench.seed_recovery.fastsegwit import (
         derive_all_leaves,
         derive_all_leaves_batched,
     )
     words = _mfe23(_hl23.sha256(b"round23 batch check").digest()[:16])
     assert derive_all_leaves(words) == derive_all_leaves_batched(words)
     # F5 the cliff: day-110 intervention is much worse than day-90
-    from platforms.adversarial_econ.cliff import timing_curve
+    from platforms.adversarial_econ.disclosure_race.cliff import timing_curve
     curve = {row["day"]: row["passive_saved_pct"]
              for row in timing_curve(days=(90, 110))}
     assert curve[90] > curve[110] + 20
@@ -674,23 +674,23 @@ def test_flagship_round23():
 def test_flagship_round24():
     sys.path.insert(0, str(ROOT))
     # F1 Schnorr: verify + reuse recovery
-    from platforms.signature_forensics.schnorr import schnorr_demo
+    from platforms.signature_forensics.round_024.schnorr import schnorr_demo
     sd = schnorr_demo()
     assert sd["verify_ok"] and sd["reuse_recovered"]
     # F2 MT19937 cloning predicts the continuation
-    from platforms.entropy_observatory.mtclone import clone_demo
+    from platforms.entropy_observatory.families.mtclone import clone_demo
     md = clone_demo()
     assert md["all_match"] and md["observed"] == 624
     # F3 multi-target BSGS amortizes
-    from platforms.interval_lab.multitarget import compare_multitarget
+    from platforms.interval_lab.kangaroo.multitarget import compare_multitarget
     mt = compare_multitarget(20, 3)
     assert mt["solved"] and mt["per_target_multi"] < mt["per_target_single"]
     # F4 passphrase recovery
-    from platforms.recovery_workbench.passphrase import passphrase_demo
+    from platforms.recovery_workbench.seed_recovery.passphrase import passphrase_demo
     pd = passphrase_demo()
     assert pd["correct"] and pd["recovered"] == "orange"
     # F5 incident calibration brackets the documented aggregate
-    from platforms.adversarial_econ.incident import calibrate_incident
+    from platforms.adversarial_econ.disclosure_race.incident import calibrate_incident
     cal = calibrate_incident()
     assert cal["best"]["error"] < 5
     assert cal["best"]["dormant_fraction"] >= 0.55
@@ -745,13 +745,13 @@ def test_flagship_round25():
     import secrets as _sec25
     from labcore.crypto import N as _N25
     from platforms.signature_forensics import hnp as _h25
-    from platforms.signature_forensics.bkz_wide import recover_wide
+    from platforms.signature_forensics.round_025.bkz_wide import recover_wide
     priv = _sec25.randbelow(_N25 - 1) + 1
     sigs = _h25.make_biased_signatures(priv, 9, 2 ** 208, label="test-wide")
     key, _how = recover_wide(sigs, 2 ** 208)
     assert key == priv
     # F2 orderings behave as claimed
-    from platforms.entropy_observatory.calendar_prior import (
+    from platforms.entropy_observatory.families.calendar_prior import (
         era_order,
         zipf_order,
     )
@@ -759,18 +759,18 @@ def test_flagship_round25():
     assert zipf_order(["zebra", "galaxy"],
                       {"galaxy": 100, "zebra": 1})[0] == "galaxy"
     # F3 DP sweep solves at every setting
-    from platforms.interval_lab.dp_tuning import dp_sweep
+    from platforms.interval_lab.kangaroo.dp_tuning import dp_sweep
     rows = dp_sweep(20, dp_values=(2, 6, 10))
     assert all(r["solved"] for r in rows)
     assert rows[0]["stored"] > rows[-1]["stored"]
     # F4 unknown-position recovery
-    from platforms.recovery_workbench.unknown_position import (
+    from platforms.recovery_workbench.seed_recovery.unknown_position import (
         unknown_position_demo,
     )
     upd = unknown_position_demo()
     assert upd["correct"]
     # F5 adaptation hurts owners at reference parameters
-    from platforms.adversarial_econ.adaptive import run_adaptive
+    from platforms.adversarial_econ.disclosure_race.adaptive import run_adaptive
     assert run_adaptive(adapt=True)["saved_pct"] < \
         run_adaptive(adapt=False)["saved_pct"]
 
@@ -778,18 +778,18 @@ def test_flagship_round25():
 def test_flagship_round26():
     sys.path.insert(0, str(ROOT))
     # F1 many-signature HNP: the cheap grid cell recovers
-    from platforms.signature_forensics.hnp_many import measure_cell
+    from platforms.signature_forensics.round_026.hnp_many import measure_cell
     cell = measure_cell(32, 10)
     assert cell["recovered"] and cell["dimension"] == 12
     # F2 MWC multiplier mutation finds the variant pair
-    from platforms.entropy_observatory.mutate4 import mwc_mutation_demo
+    from platforms.entropy_observatory.discovery.mutate4 import mwc_mutation_demo
     m4 = mwc_mutation_demo()
     assert m4["pair"] == (18273, 31727)
     # F3 mirror DP server solves
-    from platforms.interval_lab.dp_server_mirror import mirror_server_demo
+    from platforms.interval_lab.kangaroo.dp_server_mirror import mirror_server_demo
     assert mirror_server_demo(20)["solved"]
     # F4 24-word recovery
-    from platforms.recovery_workbench.words24 import (
+    from platforms.recovery_workbench.seed_recovery.words24 import (
         mnemonic_valid_24,
         make_24,
         words24_demo,
@@ -797,7 +797,7 @@ def test_flagship_round26():
     assert mnemonic_valid_24(make_24())
     assert words24_demo()["correct"]
     # F5 value triage collapses saved value, not saved count
-    from platforms.adversarial_econ.triage import run_triage
+    from platforms.adversarial_econ.disclosure_race.triage import run_triage
     tr = run_triage(value_order=False)
     tv = run_triage(value_order=True)
     assert tv["saved_value_pct"] < tr["saved_value_pct"]
@@ -811,24 +811,24 @@ def test_flagship_round27():
     assert row["min_signatures"] is not None
     assert row["min_signatures"] <= row["floor"] + 2
     # F2 decoy attribution
-    from platforms.entropy_observatory.decoys import decoy_demo
+    from platforms.entropy_observatory.discovery.decoys import decoy_demo
     dd = decoy_demo()
     assert dd["single_first_hit"] == "decoy-lcg"
     assert set(dd["confirmed"]) == {"decoy-lcg", "decoy-counter"}
     assert dd["unexplained"] == 0
     # F3 modular kangaroo solves and beats classic ops
-    from platforms.interval_lab.modular import modular_demo
+    from platforms.interval_lab.kangaroo.modular import modular_demo
     md = modular_demo(22, 7)
     assert md["solved"] and md["total_ops"] < md["classic_ops"]
     # F4 stage B24 slice finds a planted pair (full-leaf mode)
-    from platforms.recovery_workbench.stageb24 import (
+    from platforms.recovery_workbench.seed_recovery.stageb24 import (
         search_stageb24,
         survivor_pairs,
     )
-    from platforms.recovery_workbench.fastsegwit import (
+    from platforms.recovery_workbench.seed_recovery.fastsegwit import (
         bip84_address_fast,
     )
-    from platforms.recovery_workbench.words24 import make_24
+    from platforms.recovery_workbench.seed_recovery.words24 import make_24
     words = make_24()
     it = survivor_pairs(words)
     first = [next(it) for _ in range(12)]
@@ -839,7 +839,7 @@ def test_flagship_round27():
                                          mode="full")
     assert found == first[10]
     # F5 overlap costs saved share at low capacity
-    from platforms.adversarial_econ.overlap import run_overlap
+    from platforms.adversarial_econ.disclosure_race.overlap import run_overlap
     assert run_overlap(disclosures=(90, 120), capacity=30)[
         "saved_pct"] <= run_overlap(disclosures=(90,),
                                     capacity=30)["saved_pct"]
@@ -854,7 +854,7 @@ def test_flagship_round29():
         assert _oe.pubkey_point(123456789) == _pm(123456789)
         assert _oe.point_add(_pm(3), _pm(4)) == _pm(7)
     # F4 compiled pipeline: agrees with the pure-Python path
-    from platforms.recovery_workbench import fastc as _fc
+    from platforms.recovery_workbench.seed_recovery import fastc as _fc
     if _fc.available():
         import hashlib as _hl
         from labcore.bip import mnemonic_from_entropy as _mfe
@@ -862,7 +862,7 @@ def test_flagship_round29():
         _b = _fc.benchmark(_w, 5)
         assert _b["agree"] is True
     # F3 C walk: solves the demo instance when the .so exists
-    from platforms.interval_lab import cwalk as _cw
+    from platforms.interval_lab.kangaroo import cwalk as _cw
     if _fc.available():
         _ok = False
         for _ in range(2):
@@ -889,7 +889,7 @@ def test_flagship_round30():
     # answer's shape (bounds are checked, not assumed)
     import hashlib as _hl30
     from labcore.crypto import N as _N30
-    from platforms.signature_forensics.centered import (
+    from platforms.signature_forensics.round_030.centered import (
         attempt_centered, build_centered_lattice,
         extract_centered)
     from platforms.signature_forensics.tiny_bias import (
@@ -933,7 +933,7 @@ def test_flagship_round33():
     sys.path.insert(0, str(ROOT))
     # F1 BIP340: official test vector 0 signs byte-exact and
     # verifies; the reuse demo recovers the key
-    from platforms.signature_forensics.bip340 import (
+    from platforms.signature_forensics.round_033.bip340 import (
         pubkey_of, sign, verify, bip340_demo)
     _sk = 3
     _pub = bytes.fromhex(
@@ -948,7 +948,7 @@ def test_flagship_round33():
     _bd = bip340_demo()
     assert _bd["signed_and_verified"] and _bd["reuse_key_recovered"]
     # F1 BIP32 leak: xpub + one leaf key climbs two levels
-    from platforms.signature_forensics.bip32_leak import bip32_leak_demo
+    from platforms.signature_forensics.round_033.bip32_leak import bip32_leak_demo
     _ld = bip32_leak_demo()
     assert _ld["parent_recovered"] and _ld["chain_recovered_too"]
     # F1 phase map at 8 bits: 44 signatures recover with
@@ -970,7 +970,7 @@ def test_flagship_round33():
     # F2 Java Random: the seed-42 first output is the
     # family's canonical fingerprint; the clone demo
     # recovers the victim key from two observed outputs
-    from platforms.entropy_observatory.java_random import (
+    from platforms.entropy_observatory.families.java_random import (
         JavaRandom, java_random_demo)
     assert JavaRandom(42).next_int() == -1170105035
     _jd = java_random_demo()
@@ -982,7 +982,7 @@ def test_flagship_round34():
     # F4 BIP85: the specification's own vectors - raw
     # entropy at m/83696968'/0'/0' and the 12-word child
     # mnemonic at m/83696968'/39'/0'/12'/0'
-    from platforms.recovery_workbench.bip85 import bip85_demo
+    from platforms.recovery_workbench.seed_recovery.bip85 import bip85_demo
     _bd = bip85_demo()
     assert _bd["raw_entropy_matches_vector"]
     assert _bd["mnemonic_matches_vector"]
@@ -990,7 +990,7 @@ def test_flagship_round34():
     # F4 BIP352: the synthetic round trip, plus official
     # vector case 0 reproduced field-for-field (input
     # pubkeys, private-key sum, shared secret, output)
-    from platforms.recovery_workbench import silent_payments as _sp
+    from platforms.recovery_workbench.bitcoin import silent_payments as _sp
     _sd = _sp.silent_payments_demo()
     assert _sd["scan_found"]
     _vins = [
@@ -1019,7 +1019,7 @@ def test_flagship_round34():
     # F4 SLIP39: official vector 1 (single share, no
     # sharing) and vector 4 (basic 2-of-3) recover with
     # the vectors' passphrase; the demo round-trips
-    from platforms.recovery_workbench.slip39 import (
+    from platforms.recovery_workbench.seed_recovery.slip39 import (
         combine_mnemonics, slip39_demo)
     _one = ("duckling enlarge academic academic agency result "
             "length solution fridge kidney coal piece deal husband "
@@ -1064,7 +1064,7 @@ def test_flagship_round35():
     assert _md["three_sessions_recovered"]
     # F1 polynonce: arithmetic from 3 signatures, quadratic
     # from 4, hashed-nonce control screens clean.
-    from platforms.signature_forensics.polynonce import (
+    from platforms.signature_forensics.round_035.polynonce import (
         polynonce_demo)
     _pd = polynonce_demo()
     assert _pd["arithmetic_recovered"]
@@ -1072,7 +1072,7 @@ def test_flagship_round35():
     assert _pd["control_kind"] is None
     # F4 partial-WIF recovery: 3 unknown characters by
     # enumeration with checksum pruning + address match.
-    from platforms.recovery_workbench.wif_recovery import (
+    from platforms.recovery_workbench.seed_recovery.wif_recovery import (
         wif_recovery_demo)
     _wr = wif_recovery_demo(3)
     assert _wr["recovered"]
@@ -1082,7 +1082,7 @@ def test_flagship_round35():
 def test_flagship_round36():
     # F1 Schnorr nonce bias: HNP recovery from 4 BIP340
     # signatures with 128-bit nonces.
-    from platforms.signature_forensics.schnorr_bias import (
+    from platforms.signature_forensics.round_036.schnorr_bias import (
         schnorr_bias_demo)
     assert schnorr_bias_demo()["recovered"]
     # F1 detector v5: polynonce corpus kind is CRITICAL,
@@ -1116,11 +1116,11 @@ def test_flagship_round36():
     assert analyze_musig2_sessions(observed, pks,
                                    pks[0])["recovered"] is True
     # F1 quantum model sanity.
-    from platforms.signature_forensics.quantum import quantum_demo
+    from platforms.signature_forensics.round_036.quantum import quantum_demo
     qd = quantum_demo()
     assert qd["physical_qubits_at_1000_to_1"] == 2_330_000
     # F2 generators II.
-    from platforms.entropy_observatory.generators2 import (
+    from platforms.entropy_observatory.families.generators2 import (
         generators2_demo)
     g2 = generators2_demo()
     assert g2["splitmix64_cloned_from_one_output"]
@@ -1128,19 +1128,19 @@ def test_flagship_round36():
     assert g2["pcg32_seed_recovered"]
     assert g2["profanity_seed_recovered"]
     # F4 Electrum + multisig.
-    from platforms.recovery_workbench.electrum import (
+    from platforms.recovery_workbench.seed_recovery.electrum import (
         electrum_demo, seed_version)
     el = electrum_demo()
     assert el["version"] == "segwit"
     assert el["same_phrase_different_seed"]
     assert seed_version(el["mnemonic"]) == "segwit"
-    from platforms.recovery_workbench.multisig import multisig_demo
+    from platforms.recovery_workbench.bitcoin.multisig import multisig_demo
     ms = multisig_demo()
     assert ms["spend_with_two_of_three"]
     assert not ms["out_of_order_accepted"]
     assert not ms["duplicate_signature_accepted"]
     # F5 puzzle economics: EV is deeply negative.
-    from platforms.adversarial_econ.puzzle_econ import (
+    from platforms.adversarial_econ.disclosure_race.puzzle_econ import (
         puzzle_econ_demo)
     pe = puzzle_econ_demo()
     assert pe["ev_per_range_usd"] < -0.7
@@ -1150,9 +1150,9 @@ def test_flagship_round36():
 def test_flagship_round37():
     # F4 lost-wallet search: coins under the Electrum salt
     # and in a BIP85 child, invisible to a naive restore.
-    from platforms.recovery_workbench.electrum import (
+    from platforms.recovery_workbench.seed_recovery.electrum import (
         electrum_seed)
-    from platforms.recovery_workbench.lost_wallet import (
+    from platforms.recovery_workbench.seed_recovery.lost_wallet import (
         address_at, search_lost_wallet)
     mn = ("abandon abandon abandon abandon abandon abandon "
           "abandon abandon abandon abandon abandon about")
@@ -1163,7 +1163,7 @@ def test_flagship_round37():
         "Electrum BIP84 m/84'/0'/1'/0/7"
     # F5 recoverability matrix: algebra always falls,
     # correct keys never do, at a 1 core-hour budget.
-    from platforms.adversarial_econ.recoverability import (
+    from platforms.adversarial_econ.disclosure_race.recoverability import (
         recoverability_matrix, simulate_population)
     rows = {r["class"]: r for r in recoverability_matrix()}
     assert rows["nonce reuse (2 sigs)"][
@@ -1175,7 +1175,7 @@ def test_flagship_round37():
     assert sim["correctly generated key"] == 0.0
     # F2 Android SecureRandom model: nonce collision
     # across process lifetimes, key recovered.
-    from platforms.entropy_observatory.android_securerandom \
+    from platforms.entropy_observatory.families.android_securerandom \
         import android_demo
     ad = android_demo()
     assert ad["same_nonce_across_processes"]
@@ -1210,7 +1210,7 @@ def test_flagship_round38():
         "2b4be7f19ee27bbf30c667b642d5f4aa69fd169872f8fc3"
         "059c08ebae2eb19e7")
     # F5 solo mining: browser expectation is geological.
-    from platforms.adversarial_econ.solo_mining import (
+    from platforms.adversarial_econ.disclosure_race.solo_mining import (
         solo_mining_demo)
     sm = solo_mining_demo()
     assert sm["browser_expected_years"] > 1e8
@@ -1233,7 +1233,7 @@ def test_flagship_round39():
     assert ed["malleated_s_rejected_strict"]
     assert ed["identity_is_small_order"]
     # F4 Solana wallet mechanics.
-    from platforms.recovery_workbench.solana_wallet import (
+    from platforms.recovery_workbench.chains.solana_wallet import (
         find_program_address, keypair_from_seed32,
         solana_wallet_demo, _is_on_curve)
     sw = solana_wallet_demo()
@@ -1251,7 +1251,7 @@ def test_flagship_round39():
 
 def test_flagship_round40():
     # F4 Ethereum accounts: CREATE/CREATE2 known values.
-    from platforms.recovery_workbench.ethereum import (
+    from platforms.recovery_workbench.chains.ethereum import (
         create2_address, create_address, ethereum_demo)
     sender = bytes.fromhex(
         "6ac7ea33f8831ea9dcc53393aaa88b25a785dbf0")
@@ -1262,13 +1262,13 @@ def test_flagship_round40():
     assert ethereum_demo()["salt_mining"]["address"] \
         .lower().startswith("0xca")
     # F1 EIP-712 permit + replay boundary.
-    from platforms.signature_forensics.eip712 import (
+    from platforms.signature_forensics.round_040.eip712 import (
         eip712_demo)
     e7 = eip712_demo()
     assert e7["permit_verifies"]
     assert not e7["cross_chain_replay_recovers_owner"]
     # F4 keystore: AES vector + both KDFs.
-    from platforms.recovery_workbench.keystore import (
+    from platforms.recovery_workbench.chains.keystore import (
         keystore_demo)
     ks = keystore_demo()
     assert ks["aes_fips197_vector"]
@@ -1279,7 +1279,7 @@ def test_flagship_round40():
 
 def test_flagship_round41():
     # F4 Monero: dual keys, stealth, subaddress.
-    from platforms.recovery_workbench.monero import (
+    from platforms.recovery_workbench.chains.monero import (
         monero_demo)
     x = monero_demo()
     assert x["address_length"] == 95
@@ -1292,7 +1292,7 @@ def test_flagship_round41():
     assert x["subaddress"].startswith("8")
     assert x["subaddress_differs"]
     # F1 ring signatures: anonymity + linkability.
-    from platforms.signature_forensics.ring_signature import (
+    from platforms.signature_forensics.round_041.ring_signature import (
         ring_demo)
     r = ring_demo()
     assert r["verifies"]
@@ -1303,13 +1303,13 @@ def test_flagship_round41():
 
 
 def test_flagship_round42():
-    from platforms.recovery_workbench.lightning_keys import (
+    from platforms.recovery_workbench.bitcoin.lightning_keys import (
         lightning_keys_demo)
     ln = lightning_keys_demo()
     assert ln["delayed_key_matches"]
     assert ln["revocation_key_matches"]
     assert ln["keys_rotate_per_state"]
-    from platforms.recovery_workbench.bolt11 import (
+    from platforms.recovery_workbench.bitcoin.bolt11 import (
         amount_to_msat, bolt11_demo)
     b = bolt11_demo()
     assert b["amount_msat"] == 250_000_000
@@ -1317,7 +1317,7 @@ def test_flagship_round42():
     assert b["checksum_rejects_corruption"]
     assert amount_to_msat("1m") == 100_000_000
     assert amount_to_msat("10000p") == 1000
-    from platforms.adversarial_econ.lightning_penalty import (
+    from platforms.adversarial_econ.privacy.lightning_penalty import (
         cheat_ev, lightning_penalty_demo)
     lp = lightning_penalty_demo()
     sc = lp["scenarios"]
@@ -1329,7 +1329,7 @@ def test_flagship_round42():
 
 
 def test_flagship_round43():
-    from platforms.signature_forensics.threshold import (
+    from platforms.signature_forensics.round_043.threshold import (
         threshold_demo)
     th = threshold_demo()
     assert th["all_shares_verify"]
@@ -1338,7 +1338,7 @@ def test_flagship_round43():
     assert th["below_threshold_wrong"]
     assert th["signature_verifies"]
     assert not th["tampered_message_verifies"]
-    from platforms.recovery_workbench.passkey import (
+    from platforms.recovery_workbench.smart_wallets.passkey import (
         passkey_demo)
     pk = passkey_demo()
     assert pk["generator_order_ok"]
@@ -1348,7 +1348,7 @@ def test_flagship_round43():
 
 
 def test_flagship_round44():
-    from platforms.signature_forensics.adaptor import (
+    from platforms.signature_forensics.round_044.adaptor import (
         adaptor_demo)
     ad = adaptor_demo()
     assert ad["pre_signatures_verify"]
@@ -1356,7 +1356,7 @@ def test_flagship_round44():
     assert ad["leg_a_completed_valid"]
     assert ad["secret_extracted"]
     assert ad["leg_b_completed_valid"]
-    from platforms.recovery_workbench.cosmos import (
+    from platforms.recovery_workbench.chains.cosmos import (
         cosmos_demo)
     cs = cosmos_demo()
     # key 1 hash160 payload matches the BIP84 vector's
@@ -1368,7 +1368,7 @@ def test_flagship_round44():
 
 
 def test_flagship_round45():
-    from platforms.signature_forensics.der_encoding import (
+    from platforms.signature_forensics.round_045.der_encoding import (
         der_demo)
     de = der_demo()
     assert de["der_roundtrip"]
@@ -1376,7 +1376,7 @@ def test_flagship_round45():
     assert de["trailing_garbage_rejected"]
     assert de["unnecessary_padding_rejected"]
     assert de["low_r_found"] and de["low_r_verifies"]
-    from platforms.recovery_workbench.bip322 import (
+    from platforms.recovery_workbench.seed_recovery.bip322 import (
         bip322_demo)
     b3 = bip322_demo()
     assert b3["address_script"] == \
@@ -1387,7 +1387,7 @@ def test_flagship_round45():
 
 
 def test_flagship_round46():
-    from platforms.recovery_workbench.zcash import (
+    from platforms.recovery_workbench.chains.zcash import (
         zcash_demo)
     zc = zcash_demo()
     assert zc["t1_address_key1"] == \
@@ -1395,7 +1395,7 @@ def test_flagship_round46():
     assert zc["t3_prefix_ok"]
     assert zc["fvk_excludes_ask"]
     assert zc["hierarchy_deterministic"]
-    from platforms.adversarial_econ.fee_market import (
+    from platforms.adversarial_econ.mev_pbs.fee_market import (
         fee_market_demo)
     fm = fee_market_demo()
     assert fm["rbf_acceptable"]
@@ -1406,14 +1406,14 @@ def test_flagship_round46():
 
 
 def test_flagship_round47():
-    from platforms.recovery_workbench.xrp import xrp_demo
+    from platforms.recovery_workbench.chains.xrp import xrp_demo
     xr = xrp_demo()
     assert xr["classic_address_key1"] == \
         "rBgGZ9tc4him9KBzD8fKFiQz3fSZpaSwMH"
     assert xr["address_payload_is_hash160"]
     assert xr["seed_starts_with_s"]
     assert xr["seed_roundtrip"]
-    from platforms.recovery_workbench.htlc import htlc_demo
+    from platforms.recovery_workbench.bitcoin.htlc import htlc_demo
     ht = htlc_demo()
     assert ht["script_starts_op_if"]
     assert ht["claim_before_timeout"]
@@ -1424,7 +1424,7 @@ def test_flagship_round47():
 
 
 def test_flagship_round48():
-    from platforms.recovery_workbench.cardano import (
+    from platforms.recovery_workbench.chains.cardano import (
         cardano_demo)
     ca = cardano_demo()
     assert ca["base_address"].startswith("addr1q")
@@ -1433,7 +1433,7 @@ def test_flagship_round48():
     assert ca["reward_starts_stake1"]
     assert ca["stake_key_changes_base"]
     assert ca["credential_len"] == 28
-    from platforms.recovery_workbench.psbt_roles import (
+    from platforms.recovery_workbench.bitcoin.psbt_roles import (
         psbt_roles_demo)
     pr = psbt_roles_demo()
     assert pr["original_untouched"]
@@ -1444,7 +1444,7 @@ def test_flagship_round48():
 
 
 def test_flagship_round49():
-    from platforms.recovery_workbench.descriptors import (
+    from platforms.recovery_workbench.bitcoin.descriptors import (
         descriptors_demo)
     ds = descriptors_demo()
     assert ds["spec_vector_valid"]
@@ -1452,7 +1452,7 @@ def test_flagship_round49():
     assert ds["payload_error_detected"]
     assert ds["case_error_detected"]
     assert ds["wpkh_checksum_ok"]
-    from platforms.recovery_workbench.covenant_ctv import (
+    from platforms.recovery_workbench.bitcoin.covenant_ctv import (
         covenant_demo)
     cv = covenant_demo()
     assert cv["committed_spend_matches"]
@@ -1462,14 +1462,14 @@ def test_flagship_round49():
 
 
 def test_flagship_round50():
-    from platforms.recovery_workbench.taproot_tree import (
+    from platforms.recovery_workbench.bitcoin.taproot_tree import (
         taproot_tree_demo)
     tt = taproot_tree_demo()
     assert tt["all_proofs_verify"]
     assert tt["proof_length"] == 2
     assert tt["forged_leaf_rejected"]
     assert tt["branch_order_independent"]
-    from platforms.recovery_workbench.miniscript import (
+    from platforms.recovery_workbench.bitcoin.miniscript import (
         miniscript_demo)
     mn = miniscript_demo()
     assert mn["vault_path_count"] == 2
@@ -1479,14 +1479,14 @@ def test_flagship_round50():
 
 
 def test_flagship_round51():
-    from platforms.signature_forensics.pedersen import (
+    from platforms.signature_forensics.round_051.pedersen import (
         pedersen_demo)
     pd = pedersen_demo()
     assert pd["homomorphic_addition"]
     assert pd["opening_proof_verifies"]
     assert pd["wrong_value_claim_rejected"]
     assert pd["blinding_unlinks"]
-    from platforms.signature_forensics.vrf import vrf_demo
+    from platforms.signature_forensics.round_051.vrf import vrf_demo
     vr = vrf_demo()
     assert vr["proof_verifies"]
     assert vr["deterministic_output"]
@@ -1496,13 +1496,13 @@ def test_flagship_round51():
 
 
 def test_flagship_round52():
-    from platforms.signature_forensics.range_proof import (
+    from platforms.signature_forensics.round_052.range_proof import (
         range_proof_demo)
     rp = range_proof_demo()
     assert rp["range_proof_verifies"]
     assert rp["tampered_bit_rejected"]
     assert rp["out_of_range_rejected"]
-    from platforms.interval_lab.utreexo import utreexo_demo
+    from platforms.interval_lab.primitives.utreexo import utreexo_demo
     ux = utreexo_demo()
     assert ux["root_heights"] == [0, 2, 3]
     assert ux["proof_verifies"]
@@ -1513,14 +1513,14 @@ def test_flagship_round52():
 
 
 def test_flagship_round53():
-    from platforms.signature_forensics.blind_signature import (
+    from platforms.signature_forensics.round_053.blind_signature import (
         blind_demo)
     bl = blind_demo()
     assert bl["rsa_signature_verifies"]
     assert bl["blinded_differs"]
     assert bl["signer_cannot_link"]
     assert bl["schnorr_blind_verifies"]
-    from platforms.adversarial_econ.coinjoin import (
+    from platforms.adversarial_econ.privacy.coinjoin import (
         coinjoin_demo)
     cj = coinjoin_demo()
     assert cj["anonymity_bits"] == 5.64
@@ -1530,12 +1530,12 @@ def test_flagship_round53():
 
 
 def test_flagship_round54():
-    from platforms.signature_forensics.dlc import dlc_demo
+    from platforms.signature_forensics.round_054.dlc import dlc_demo
     dl = dlc_demo()
     assert dl["pre_signatures_verify"]
     assert dl["attested_cet_completes"]
     assert dl["unattested_cet_stuck"]
-    from platforms.recovery_workbench.statechain import (
+    from platforms.recovery_workbench.bitcoin.statechain import (
         statechain_demo)
     sc = statechain_demo()
     assert sc["current_owner"] == "carol"
@@ -1547,13 +1547,13 @@ def test_flagship_round54():
 
 
 def test_flagship_round55():
-    from platforms.recovery_workbench.ark import ark_demo
+    from platforms.recovery_workbench.bitcoin.ark import ark_demo
     ak = ark_demo()
     assert ak["unilateral_exit_verifies"]
     assert ak["proof_length"] == 3
     assert ak["forfeit_blocked_before_connector"]
     assert ak["forfeit_claimable_after_connector"]
-    from platforms.adversarial_econ.bitvm import bitvm_demo
+    from platforms.adversarial_econ.privacy.bitvm import bitvm_demo
     bv = bitvm_demo()
     assert bv["first_bad_step"] == 700
     assert bv["bisection_rounds"] == 10
@@ -1561,14 +1561,14 @@ def test_flagship_round55():
 
 
 def test_flagship_round56():
-    from platforms.signature_forensics.frost_dkg import (
+    from platforms.signature_forensics.round_056.frost_dkg import (
         frost_dkg_demo)
     fd = frost_dkg_demo()
     assert fd["all_shares_verified"]
     assert fd["aggregate_shares_verify"]
     assert fd["group_key_matches_sum"]
     assert fd["threshold_reconstructs"]
-    from platforms.recovery_workbench.x25519_noise import (
+    from platforms.recovery_workbench.crypto.x25519_noise import (
         x25519_demo)
     xn = x25519_demo()
     assert xn["rfc7748_vector_exact"]
@@ -1582,7 +1582,7 @@ def test_flagship_round57():
     assert cp["rfc8439_block_prefix_exact"]
     assert cp["aead_round_trip"]
     assert cp["tamper_rejected"]
-    from platforms.signature_forensics.double_ratchet import (
+    from platforms.signature_forensics.round_057.double_ratchet import (
         double_ratchet_demo)
     dr = double_ratchet_demo()
     assert dr["first_message"]
@@ -1592,13 +1592,13 @@ def test_flagship_round57():
 
 
 def test_flagship_round58():
-    from platforms.recovery_workbench.onion_address import (
+    from platforms.recovery_workbench.crypto.onion_address import (
         onion_demo)
     oa = onion_demo()
     assert oa["length"] == 62
     assert oa["round_trip"]
     assert oa["typo_detected_or_key_changed"]
-    from platforms.recovery_workbench.ipfs_cid import (
+    from platforms.recovery_workbench.crypto.ipfs_cid import (
         ipfs_demo)
     ip = ipfs_demo()
     assert ip["cid_v0_starts_qm"]
@@ -1609,7 +1609,7 @@ def test_flagship_round58():
 
 
 def test_flagship_round59():
-    from platforms.signature_forensics.hash_signatures import (
+    from platforms.signature_forensics.round_059.hash_signatures import (
         hash_sig_demo)
     hs = hash_sig_demo()
     assert hs["lamport_verifies"]
@@ -1617,7 +1617,7 @@ def test_flagship_round59():
     assert hs["lamport_signature_bytes"] == 8192
     assert hs["winternitz_verifies"]
     assert hs["winternitz_signature_bytes"] == 2144
-    from platforms.signature_forensics.merkle_signatures import (
+    from platforms.signature_forensics.round_059.merkle_signatures import (
         merkle_sig_demo)
     mk = merkle_sig_demo()
     assert mk["first_verifies"]
@@ -1627,13 +1627,13 @@ def test_flagship_round59():
 
 
 def test_flagship_round60():
-    from platforms.interval_lab.rsa_accumulator import (
+    from platforms.interval_lab.primitives.rsa_accumulator import (
         accumulator_demo)
     ac = accumulator_demo()
     assert ac["membership_verifies"]
     assert ac["non_member_rejected"]
     assert ac["value_changes_on_removal"]
-    from platforms.interval_lab.vdf import vdf_demo
+    from platforms.interval_lab.primitives.vdf import vdf_demo
     vd = vdf_demo()
     assert vd["verifies"]
     assert vd["wrong_steps_rejected"]
@@ -1641,7 +1641,7 @@ def test_flagship_round60():
 
 
 def test_flagship_round61():
-    from platforms.signature_forensics.zk_proofs import (
+    from platforms.signature_forensics.round_061.zk_proofs import (
         zk_demo)
     zk = zk_demo()
     assert zk["honest_identification"]
@@ -1649,7 +1649,7 @@ def test_flagship_round61():
     assert zk["wrong_challenge_rejected"]
     assert zk["fiat_shamir_verifies"]
     assert zk["fiat_shamir_wrong_message_rejected"]
-    from platforms.recovery_workbench.paillier import (
+    from platforms.recovery_workbench.crypto.paillier import (
         paillier_demo)
     pa = paillier_demo()
     assert pa["tally_correct"]
@@ -1658,13 +1658,13 @@ def test_flagship_round61():
 
 
 def test_flagship_round62():
-    from platforms.signature_forensics.oblivious_transfer import (
+    from platforms.signature_forensics.round_062.oblivious_transfer import (
         ot_demo)
     ot = ot_demo()
     assert ot["choice0_learns_m0"]
     assert ot["choice1_learns_m1"]
     assert ot["other_hidden_both"]
-    from platforms.adversarial_econ.garbled_circuit import (
+    from platforms.adversarial_econ.privacy.garbled_circuit import (
         garbled_demo)
     gc = garbled_demo()
     assert gc["and_truth_table_correct"]
@@ -1672,12 +1672,12 @@ def test_flagship_round62():
 
 
 def test_flagship_round63():
-    from platforms.adversarial_econ.private_set_intersection import (
+    from platforms.adversarial_econ.privacy.private_set_intersection import (
         psi_demo)
     ps = psi_demo()
     assert ps["intersection_correct"]
     assert ps["disjoint_empty"]
-    from platforms.adversarial_econ.differential_privacy import (
+    from platforms.adversarial_econ.privacy.differential_privacy import (
         dp_demo)
     dp = dp_demo()
     assert dp["accuracy_improves_with_epsilon"]
@@ -1685,12 +1685,12 @@ def test_flagship_round63():
 
 
 def test_flagship_round64():
-    from platforms.recovery_workbench.inner_product_fe import (
+    from platforms.recovery_workbench.crypto.inner_product_fe import (
         ipfe_demo)
     ip = ipfe_demo()
     assert ip["dot_correct"]
     assert ip["second_correct"]
-    from platforms.recovery_workbench.timelock import (
+    from platforms.recovery_workbench.crypto.timelock import (
         timelock_demo)
     tl = timelock_demo()
     assert tl["opens_after_work"]
@@ -1698,13 +1698,13 @@ def test_flagship_round64():
 
 
 def test_flagship_round65():
-    from platforms.recovery_workbench.searchable_encryption import (
+    from platforms.recovery_workbench.crypto.searchable_encryption import (
         sse_demo)
     sse = sse_demo()
     assert sse["bitcoin_results"] == ["doc-1", "doc-2"]
     assert sse["missing_empty"]
     assert sse["server_sees_no_keywords"]
-    from platforms.recovery_workbench.broadcast_encryption import (
+    from platforms.recovery_workbench.crypto.broadcast_encryption import (
         broadcast_demo)
     be = broadcast_demo()
     assert be["allowed_decrypt"]
@@ -1713,11 +1713,11 @@ def test_flagship_round65():
 
 
 def test_flagship_round66():
-    from platforms.entropy_observatory.lwe_encryption import (
+    from platforms.entropy_observatory.crypto.lwe_encryption import (
         lwe_demo)
     lw = lwe_demo()
     assert lw["all_correct"]
-    from platforms.entropy_observatory.lattice_basics import (
+    from platforms.entropy_observatory.crypto.lattice_basics import (
         lattice_demo)
     lb = lattice_demo()
     assert lb["shortest_reduced"] < 2
@@ -1725,25 +1725,25 @@ def test_flagship_round66():
 
 
 def test_flagship_round67():
-    from platforms.entropy_observatory.error_correcting_codes import (
+    from platforms.entropy_observatory.crypto.error_correcting_codes import (
         codes_demo)
     cd = codes_demo()
     assert cd["clean_decode"]
     assert cd["all_single_errors_corrected"]
     assert cd["double_error_uncorrectable"]
-    from platforms.entropy_observatory.mceliece import (
+    from platforms.entropy_observatory.crypto.mceliece import (
         mceliece_demo)
     mc = mceliece_demo()
     assert mc["all_error_positions_decrypt"]
 
 
 def test_flagship_round68():
-    from platforms.signature_forensics.pairings import (
+    from platforms.signature_forensics.round_068.pairings import (
         pairing_demo)
     pr = pairing_demo()
     assert pr["bilinearity_holds"]
     assert pr["distributivity_holds"]
-    from platforms.signature_forensics.bls_aggregation import (
+    from platforms.signature_forensics.round_068.bls_aggregation import (
         bls_demo)
     bl = bls_demo()
     assert bl["single_verifies"]
@@ -1752,12 +1752,12 @@ def test_flagship_round68():
 
 
 def test_flagship_round69():
-    from platforms.signature_forensics.identity_based import (
+    from platforms.signature_forensics.round_069.identity_based import (
         ibe_demo)
     ib = ibe_demo()
     assert ib["alice_decrypts"]
     assert ib["bob_cannot"]
-    from platforms.signature_forensics.three_party_dh import (
+    from platforms.signature_forensics.round_069.three_party_dh import (
         three_party_demo)
     tp = three_party_demo()
     assert tp["all_agree"]
@@ -1765,13 +1765,13 @@ def test_flagship_round69():
 
 
 def test_flagship_round70():
-    from platforms.signature_forensics.r1cs import (
+    from platforms.signature_forensics.round_070.r1cs import (
         r1cs_demo)
     rc = r1cs_demo()
     assert rc["witness_valid"]
     assert rc["tampered_rejected"]
     assert rc["out"] == 35
-    from platforms.signature_forensics.kzg_commitments import (
+    from platforms.signature_forensics.round_070.kzg_commitments import (
         kzg_demo)
     kz = kzg_demo()
     assert kz["opening_verifies"]
@@ -1779,12 +1779,12 @@ def test_flagship_round70():
 
 
 def test_flagship_round71():
-    from platforms.signature_forensics.stark_trace import (
+    from platforms.signature_forensics.round_071.stark_trace import (
         stark_trace_demo)
     st = stark_trace_demo()
     assert st["trace_valid"]
     assert st["tampered_rejected"]
-    from platforms.signature_forensics.fri_folding import (
+    from platforms.signature_forensics.round_071.fri_folding import (
         fri_demo)
     fr = fri_demo()
     assert fr["degrees"] == [7, 3, 1, 0]
@@ -1792,12 +1792,12 @@ def test_flagship_round71():
 
 
 def test_flagship_round72():
-    from platforms.signature_forensics.uov_signatures import (
+    from platforms.signature_forensics.round_072.uov_signatures import (
         uov_demo)
     uv = uov_demo()
     assert uv["signature_verifies"]
     assert uv["forged_rejected"]
-    from platforms.entropy_observatory.isogeny_graph import (
+    from platforms.entropy_observatory.crypto.isogeny_graph import (
         isogeny_demo)
     ig = isogeny_demo()
     assert ig["deterministic"]
@@ -1805,13 +1805,13 @@ def test_flagship_round72():
 
 
 def test_flagship_round73():
-    from platforms.entropy_observatory.gsw_fhe import (
+    from platforms.entropy_observatory.crypto.gsw_fhe import (
         gsw_demo)
     gw = gsw_demo()
     assert gw["decrypt_one"] == 1
     assert gw["decrypt_zero"] == 0
     assert gw["sum_is_two"]
-    from platforms.entropy_observatory.ckks_approx import (
+    from platforms.entropy_observatory.crypto.ckks_approx import (
         ckks_demo)
     ck = ckks_demo()
     assert ck["sum_error"] < 1e-9
@@ -1819,24 +1819,24 @@ def test_flagship_round73():
 
 
 def test_flagship_round74():
-    from platforms.entropy_observatory.bb84_qkd import (
+    from platforms.entropy_observatory.quantum.bb84_qkd import (
         bb84_demo)
     bb = bb84_demo()
     assert bb["clean_error_rate"] == 0.0
     assert bb["eve_detectable"]
-    from platforms.entropy_observatory.quantum_teleportation import (
+    from platforms.entropy_observatory.quantum.quantum_teleportation import (
         teleportation_demo)
     qt = teleportation_demo()
     assert qt["all_outcomes_recover"]
 
 
 def test_flagship_round75():
-    from platforms.entropy_observatory.grover_search import (
+    from platforms.entropy_observatory.quantum.grover_search import (
         grover_demo)
     gr = grover_demo()
     assert gr["success_probability"] > 0.99
     assert gr["overshoot_probability"] < 0.01
-    from platforms.entropy_observatory.shor_period import (
+    from platforms.entropy_observatory.quantum.shor_period import (
         shor_demo)
     sh = shor_demo()
     assert sh["both_factored"]
@@ -1844,12 +1844,12 @@ def test_flagship_round75():
 
 
 def test_flagship_round76():
-    from platforms.entropy_observatory.cache_timing import (
+    from platforms.entropy_observatory.side_channels.cache_timing import (
         cache_timing_demo)
     ct = cache_timing_demo()
     assert ct["leaky_attack_works"]
     assert ct["constant_time_defends"]
-    from platforms.signature_forensics.rsa_fault import (
+    from platforms.signature_forensics.round_076.rsa_fault import (
         rsa_fault_demo)
     rf = rsa_fault_demo()
     assert rf["correct_verifies"]
@@ -1857,36 +1857,36 @@ def test_flagship_round76():
 
 
 def test_flagship_round77():
-    from platforms.entropy_observatory.power_analysis import (
+    from platforms.entropy_observatory.side_channels.power_analysis import (
         power_demo)
     pw = power_demo()
     assert pw["attack_works"]
     assert pw["masking_defends"]
-    from platforms.entropy_observatory.spectre_model import (
+    from platforms.entropy_observatory.side_channels.spectre_model import (
         spectre_demo)
     sp = spectre_demo()
     assert sp["leak_works"]
 
 
 def test_flagship_round78():
-    from platforms.recovery_workbench.tls_key_schedule import (
+    from platforms.recovery_workbench.crypto.tls_key_schedule import (
         tls_demo)
     tl = tls_demo()
     assert tl["client_server_keys_differ"]
     assert tl["transcript_binding"]
-    from platforms.interval_lab.ct_log import ct_demo
+    from platforms.interval_lab.primitives.ct_log import ct_demo
     ct = ct_demo()
     assert ct["inclusion_verifies"]
     assert ct["forged_rejected"]
 
 
 def test_flagship_round79():
-    from platforms.recovery_workbench.dnssec import (
+    from platforms.recovery_workbench.crypto.dnssec import (
         dnssec_demo)
     dn = dnssec_demo()
     assert dn["chain_validates"]
     assert dn["swapped_key_rejected"]
-    from platforms.adversarial_econ.rpki import rpki_demo
+    from platforms.adversarial_econ.protocol.rpki import rpki_demo
     rp = rpki_demo()
     assert rp["legitimate"] == "Valid"
     assert rp["hijack"] == "Invalid"
@@ -1894,12 +1894,12 @@ def test_flagship_round79():
 
 
 def test_flagship_round80():
-    from platforms.adversarial_econ.difficulty_adjustment import (
+    from platforms.adversarial_econ.staking_consensus.difficulty_adjustment import (
         difficulty_demo)
     da = difficulty_demo()
     assert da["recovers_to_600"]
     assert da["shock_epoch_fast"]
-    from platforms.adversarial_econ.selfish_mining import (
+    from platforms.adversarial_econ.staking_consensus.selfish_mining import (
         selfish_demo)
     sm = selfish_demo()
     assert not sm["alpha_20_profitable"]
@@ -1907,13 +1907,13 @@ def test_flagship_round80():
 
 
 def test_flagship_round81():
-    from platforms.adversarial_econ.pos_slashing import (
+    from platforms.adversarial_econ.staking_consensus.pos_slashing import (
         slashing_demo)
     ps = slashing_demo()
     assert ps["double_vote_slashable"]
     assert ps["surround_vote_slashable"]
     assert ps["honest_sequence_safe"]
-    from platforms.adversarial_econ.casper_finality import (
+    from platforms.adversarial_econ.staking_consensus.casper_finality import (
         casper_demo)
     cf = casper_demo()
     assert cf["two_thirds_justifies"]
@@ -1922,24 +1922,24 @@ def test_flagship_round81():
 
 
 def test_flagship_round82():
-    from platforms.adversarial_econ.mev_ordering import (
+    from platforms.adversarial_econ.mev_pbs.mev_ordering import (
         mev_demo)
     mv = mev_demo()
     assert mv["sandwich_profitable"]
     assert mv["victim_loss_y"] > 0
-    from platforms.adversarial_econ.pbs_auction import (
+    from platforms.adversarial_econ.mev_pbs.pbs_auction import (
         pbs_demo)
     pb = pbs_demo()
     assert pb["competition_pays_more"]
 
 
 def test_flagship_round83():
-    from platforms.adversarial_econ.fraud_proofs import (
+    from platforms.adversarial_econ.rollups.fraud_proofs import (
         fraud_demo)
     fp = fraud_demo()
     assert fp["disputed_step"] == 700
     assert fp["one_step_decides"]
-    from platforms.adversarial_econ.data_availability import (
+    from platforms.adversarial_econ.rollups.data_availability import (
         da_demo)
     da = da_demo()
     assert da["samples_30_probability"] > 0.99999999
@@ -1947,12 +1947,12 @@ def test_flagship_round83():
 
 
 def test_flagship_round84():
-    from platforms.recovery_workbench.account_abstraction import (
+    from platforms.recovery_workbench.smart_wallets.account_abstraction import (
         aa_demo)
     aa = aa_demo()
     assert aa["valid_op"] and aa["replay_rejected"]
     assert aa["bad_signature_rejected"]
-    from platforms.recovery_workbench.paymaster import (
+    from platforms.recovery_workbench.smart_wallets.paymaster import (
         paymaster_demo)
     pm = paymaster_demo()
     assert pm["sponsored"]
@@ -1961,12 +1961,12 @@ def test_flagship_round84():
 
 
 def test_flagship_round85():
-    from platforms.adversarial_econ.restaking import (
+    from platforms.adversarial_econ.staking_consensus.restaking import (
         restaking_demo)
     rs = restaking_demo()
     assert rs["slash_exceeds_half_stake"]
     assert rs["annual_yield_eth"] > 0
-    from platforms.adversarial_econ.liquid_staking import (
+    from platforms.adversarial_econ.staking_consensus.liquid_staking import (
         lst_demo)
     lst = lst_demo()
     assert lst["exchange_rate"] == 1.04
@@ -1974,12 +1974,12 @@ def test_flagship_round85():
 
 
 def test_flagship_round86():
-    from platforms.adversarial_econ.intent_auction import (
+    from platforms.adversarial_econ.cross_chain.intent_auction import (
         intent_demo)
     ia = intent_demo()
     assert ia["competition_helps"]
     assert ia["fill_rate"] > 0.99
-    from platforms.adversarial_econ.cross_chain_intent import (
+    from platforms.adversarial_econ.cross_chain.cross_chain_intent import (
         cross_chain_demo)
     cc = cross_chain_demo()
     assert cc["settled_with_proof"]
@@ -1988,25 +1988,25 @@ def test_flagship_round86():
 
 
 def test_flagship_round87():
-    from platforms.signature_forensics.proof_aggregation import (
+    from platforms.signature_forensics.round_087.proof_aggregation import (
         aggregation_demo)
     ag = aggregation_demo()
     assert ag["tree_levels"] == 10
     assert ag["l1_verifications"] == 1
     assert ag["deterministic_root"]
-    from platforms.adversarial_econ.proof_market import (
+    from platforms.adversarial_econ.rollups.proof_market import (
         proof_market_demo)
     pm = proof_market_demo()
     assert pm["more_provers_cheaper"]
 
 
 def test_flagship_round88():
-    from platforms.signature_forensics.threshold_decryption import (
+    from platforms.signature_forensics.round_088.threshold_decryption import (
         threshold_demo)
     td = threshold_demo()
     assert td["three_partials_decrypt"]
     assert td["two_partials_fail"]
-    from platforms.signature_forensics.proactive_sharing import (
+    from platforms.signature_forensics.round_088.proactive_sharing import (
         proactive_demo)
     ps = proactive_demo()
     assert ps["secret_preserved"]
@@ -2014,12 +2014,12 @@ def test_flagship_round88():
 
 
 def test_flagship_round89():
-    from platforms.signature_forensics.anonymous_credentials import (
+    from platforms.signature_forensics.round_089.anonymous_credentials import (
         credential_demo)
     ac = credential_demo()
     assert ac["age_predicate_proven"]
     assert ac["wrong_country_rejected"]
-    from platforms.signature_forensics.nullifiers import (
+    from platforms.signature_forensics.round_089.nullifiers import (
         nullifier_demo)
     nf = nullifier_demo()
     assert nf["first_spend_ok"]
@@ -2027,12 +2027,12 @@ def test_flagship_round89():
 
 
 def test_flagship_round90():
-    from platforms.signature_forensics.semaphore import (
+    from platforms.signature_forensics.round_090.semaphore import (
         semaphore_demo)
     sm = semaphore_demo()
     assert sm["member_proven"] and sm["outsider_rejected"]
     assert sm["different_scope_unlinkable"]
-    from platforms.signature_forensics.rate_limit_nullifier import (
+    from platforms.signature_forensics.round_090.rate_limit_nullifier import (
         rln_demo)
     rl = rln_demo()
     assert rl["three_actions_ok"]
@@ -2041,12 +2041,12 @@ def test_flagship_round90():
 
 
 def test_flagship_round91():
-    from platforms.adversarial_econ.quadratic_funding import (
+    from platforms.adversarial_econ.governance.quadratic_funding import (
         qf_demo)
     qf = qf_demo()
     assert qf["breadth_wins"]
     assert qf["sybil_gain_vs_honest"] > 0
-    from platforms.adversarial_econ.conviction_voting import (
+    from platforms.adversarial_econ.governance.conviction_voting import (
         conviction_demo)
     cv = conviction_demo()
     assert cv["sustained_passes"]
@@ -2054,36 +2054,36 @@ def test_flagship_round91():
 
 
 def test_flagship_round92():
-    from platforms.adversarial_econ.lmsr_market import (
+    from platforms.adversarial_econ.governance.lmsr_market import (
         lmsr_demo)
     lm = lmsr_demo()
     assert lm["prices_sum_to_one"]
     assert lm["price_after_buying_50"] > 0.5
-    from platforms.adversarial_econ.futarchy import (
+    from platforms.adversarial_econ.governance.futarchy import (
         futarchy_demo)
     fu = futarchy_demo()
     assert fu["proposal_adopted"]
 
 
 def test_flagship_round93():
-    from platforms.adversarial_econ.optimistic_oracle import (
+    from platforms.adversarial_econ.governance.optimistic_oracle import (
         oracle_demo)
     oo = oracle_demo()
     assert oo["undisputed_accepted"]
     assert oo["false_claim_disputed"]
-    from platforms.adversarial_econ.schelling_oracle import (
+    from platforms.adversarial_econ.governance.schelling_oracle import (
         schelling_demo)
     so = schelling_demo()
     assert so["honest_majority_rate"] > 0.99
 
 
 def test_flagship_round94():
-    from platforms.adversarial_econ.bridge_trust import (
+    from platforms.adversarial_econ.cross_chain.bridge_trust import (
         bridge_demo)
     bt = bridge_demo()
     assert bt["multisig_cheapest_to_corrupt"]
     assert bt["security_ratio_light_vs_multisig"] == 200
-    from platforms.recovery_workbench.light_client import (
+    from platforms.recovery_workbench.chains.light_client import (
         light_client_demo)
     lc = light_client_demo()
     assert lc["headers_accepted"] == 5
@@ -2091,11 +2091,11 @@ def test_flagship_round94():
 
 
 def test_flagship_round95():
-    from platforms.interval_lab.verkle_witness import (
+    from platforms.interval_lab.primitives.verkle_witness import (
         verkle_demo)
     vk = verkle_demo()
     assert vk["reduction_factor"] > 3
-    from platforms.interval_lab.state_expiry import (
+    from platforms.interval_lab.primitives.state_expiry import (
         expiry_demo)
     se = expiry_demo()
     assert se["resurrection_with_witness"]
@@ -2103,12 +2103,12 @@ def test_flagship_round95():
 
 
 def test_flagship_round96():
-    from platforms.adversarial_econ.inclusion_lists import (
+    from platforms.adversarial_econ.mev_pbs.inclusion_lists import (
         inclusion_demo)
     il = inclusion_demo()
     assert il["compliant_block_valid"]
     assert il["censoring_block_invalid"]
-    from platforms.signature_forensics.encrypted_mempool import (
+    from platforms.signature_forensics.round_096.encrypted_mempool import (
         mempool_demo)
     em = mempool_demo()
     assert not em["searcher_sees_plaintext"]
@@ -2116,12 +2116,12 @@ def test_flagship_round96():
 
 
 def test_flagship_round97():
-    from platforms.adversarial_econ.based_rollup import (
+    from platforms.adversarial_econ.rollups.based_rollup import (
         based_demo)
     br = based_demo()
     assert br["based_censorship_resistant"]
     assert br["based_atomic_composability"]
-    from platforms.adversarial_econ.preconfs import (
+    from platforms.adversarial_econ.rollups.preconfs import (
         preconf_demo)
     pc = preconf_demo()
     assert pc["honored_promise"]
@@ -2129,22 +2129,22 @@ def test_flagship_round97():
 
 
 def test_flagship_round98():
-    from platforms.adversarial_econ.blob_fees import (
+    from platforms.adversarial_econ.rollups.blob_fees import (
         blob_demo)
     bf = blob_demo()
     assert bf["congestion_raises_price"]
-    from platforms.interval_lab.peerdas import (
+    from platforms.interval_lab.primitives.peerdas import (
         peerdas_demo)
     pd = peerdas_demo()
     assert pd["detection_rate"] > 0.99
 
 
 def test_flagship_round99():
-    from platforms.adversarial_econ.single_slot_finality import (
+    from platforms.adversarial_econ.staking_consensus.single_slot_finality import (
         ssf_demo)
     ssf = ssf_demo()
     assert ssf["sigs_per_second_current"] > 80000
-    from platforms.signature_forensics.attestation_aggregation import (
+    from platforms.signature_forensics.round_099.attestation_aggregation import (
         aggregation_cost_demo)
     agg = aggregation_cost_demo()
     assert agg["aggregate_verifies"]
@@ -2152,11 +2152,11 @@ def test_flagship_round99():
 
 
 def test_flagship_round100():
-    from platforms.signature_forensics.zkvm_cycles import (
+    from platforms.signature_forensics.round_100.zkvm_cycles import (
         zkvm_demo)
     zk = zkvm_demo()
     assert zk["eth_block_seconds_10_gpus"] < zk["slot_seconds"]
-    from platforms.adversarial_econ.realtime_proving import (
+    from platforms.adversarial_econ.rollups.realtime_proving import (
         realtime_demo)
     rt = realtime_demo()
     assert not rt["meets_slot_single"]
@@ -2171,7 +2171,7 @@ def test_flagship_round101():
     assert bls["g2_generator_on_curve"]
     assert bls["pairing_non_degenerate"]
     assert bls["bilinear_e_2P_3Q_equals_e_P_Q_pow_6"]
-    from platforms.signature_forensics.bulletproofs import (
+    from platforms.signature_forensics.round_101.bulletproofs import (
         bulletproofs_demo, range_prove, range_verify)
     bp = bulletproofs_demo()
     assert bp["value_in_range_proven"]
@@ -2181,12 +2181,12 @@ def test_flagship_round101():
 
 
 def test_flagship_round102():
-    from platforms.signature_forensics.groth16 import (
+    from platforms.signature_forensics.round_102.groth16 import (
         groth16_demo)
     g16 = groth16_demo()
     assert g16["proof_valid"]
     assert g16["wrong_public_input_rejected"]
-    from platforms.signature_forensics.wesolowski_vdf import (
+    from platforms.signature_forensics.round_102.wesolowski_vdf import (
         wesolowski_demo)
     vdf = wesolowski_demo()
     assert vdf["proof_valid"]
@@ -2195,14 +2195,14 @@ def test_flagship_round102():
 
 
 def test_flagship_round103():
-    from platforms.signature_forensics.ml_kem import (
+    from platforms.signature_forensics.round_103.ml_kem import (
         ml_kem_demo)
     kem = ml_kem_demo()
     assert kem["shared_secrets_match"]
     assert kem["tampered_implicit_rejection"]
     assert kem["encapsulation_key_bytes"] == 1184
     assert kem["ciphertext_bytes"] == 1088
-    from platforms.signature_forensics.ml_dsa import (
+    from platforms.signature_forensics.round_103.ml_dsa import (
         ml_dsa_demo)
     dsa = ml_dsa_demo()
     assert dsa["signature_valid"]
@@ -2212,14 +2212,14 @@ def test_flagship_round103():
 
 
 def test_flagship_round104():
-    from platforms.signature_forensics.slh_dsa import (
+    from platforms.signature_forensics.round_104.slh_dsa import (
         slh_dsa_demo)
     slh = slh_dsa_demo()
     assert slh["signature_valid"]
     assert slh["wrong_message_rejected"]
     assert slh["public_key_bytes"] == 32
     assert slh["signature_bytes"] == 7856
-    from platforms.adversarial_econ.pq_bitcoin_migration import (
+    from platforms.adversarial_econ.protocol.pq_bitcoin_migration import (
         pq_migration_demo)
     pq = pq_migration_demo()
     assert pq["ml_dsa_capacity_ratio"] < 0.2
@@ -2228,13 +2228,13 @@ def test_flagship_round104():
 
 
 def test_flagship_round105():
-    from platforms.signature_forensics.bbs_signatures import (
+    from platforms.signature_forensics.round_105.bbs_signatures import (
         bbs_demo)
     bbs = bbs_demo()
     assert bbs["full_signature_valid"]
     assert bbs["selective_disclosure_valid"]
     assert bbs["wrong_disclosed_message_rejected"]
-    from platforms.signature_forensics.sd_jwt import (
+    from platforms.signature_forensics.round_105.sd_jwt import (
         sd_jwt_demo)
     sd = sd_jwt_demo()
     assert sd["undisclosed_absent"]
@@ -2243,12 +2243,12 @@ def test_flagship_round105():
 
 
 def test_flagship_round106():
-    from platforms.signature_forensics.threshold_ecdsa import (
+    from platforms.signature_forensics.round_106.threshold_ecdsa import (
         threshold_ecdsa_demo)
     te = threshold_ecdsa_demo()
     assert te["signature_valid"]
     assert te["wrong_message_rejected"]
-    from platforms.signature_forensics.opaque_pake import (
+    from platforms.signature_forensics.round_106.opaque_pake import (
         opaque_demo)
     op = opaque_demo()
     assert op["login_succeeds"]
@@ -2257,13 +2257,13 @@ def test_flagship_round106():
 
 
 def test_flagship_round107():
-    from platforms.signature_forensics.mls_treekem import (
+    from platforms.signature_forensics.round_107.mls_treekem import (
         mls_demo)
     mls = mls_demo()
     assert mls["epoch_secret_rotated"]
     assert mls["remaining_member_can_decrypt"]
     assert not mls["removed_member_can_decrypt"]
-    from platforms.signature_forensics.pqxdh import (
+    from platforms.signature_forensics.round_107.pqxdh import (
         pqxdh_demo)
     pq = pqxdh_demo()
     assert pq["session_keys_match"]
@@ -2272,23 +2272,23 @@ def test_flagship_round107():
 
 
 def test_flagship_round108():
-    from platforms.signature_forensics.zk_email import (
+    from platforms.signature_forensics.round_108.zk_email import (
         zk_email_demo)
     zk = zk_email_demo()
     assert zk["dkim_signature_valid"]
     assert zk["zk_claim_proof_valid"]
     assert zk["forged_claim_rejected"]
-    from platforms.signature_forensics.tls_notary import (
+    from platforms.signature_forensics.round_108.tls_notary import (
         tls_notary_demo)
     tls = tls_notary_demo()
     assert tls["disclosure_valid"]
     assert tls["forged_chunk_rejected"]
-    from platforms.signature_forensics.sphinx_mixnet import (
+    from platforms.signature_forensics.round_108.sphinx_mixnet import (
         sphinx_demo)
     sph = sphinx_demo()
     assert sph["message_delivered"]
     assert sph["replay_rejected"]
-    from platforms.signature_forensics.drand_beacon import (
+    from platforms.signature_forensics.round_108.drand_beacon import (
         drand_demo)
     dr = drand_demo()
     assert dr["beacon_valid"]
@@ -2297,25 +2297,25 @@ def test_flagship_round108():
 
 
 def test_flagship_round109():
-    from platforms.signature_forensics.ctv_covenants import (
+    from platforms.signature_forensics.round_109.ctv_covenants import (
         ctv_demo)
     ctv = ctv_demo()
     assert ctv["ctv_template_spend_valid"]
     assert ctv["ctv_tampered_spend_rejected"]
     assert ctv["csfs_oracle_signature_valid"]
-    from platforms.adversarial_econ.vault_design import (
+    from platforms.adversarial_econ.protocol.vault_design import (
         vault_demo)
     vault = vault_demo()
     assert vault["early_withdrawal_blocked"]
     assert vault["recovery_during_delay_works"]
     assert vault["withdrawal_after_delay_works"]
-    from platforms.signature_forensics.bolt12_offers import (
+    from platforms.signature_forensics.round_109.bolt12_offers import (
         bolt12_demo)
     b12 = bolt12_demo()
     assert b12["offer_signature_valid"]
     assert b12["payment_preimage_valid"]
     assert b12["offer_reusable"]
-    from platforms.adversarial_econ.lightning_splicing import (
+    from platforms.adversarial_econ.privacy.lightning_splicing import (
         splicing_demo)
     splice = splicing_demo()
     assert splice["splice_out_blocked_by_htlc"]
@@ -2324,22 +2324,22 @@ def test_flagship_round109():
 
 
 def test_flagship_round110():
-    from platforms.signature_forensics.spdz_mpc import (
+    from platforms.signature_forensics.round_110.spdz_mpc import (
         spdz_demo)
     spdz = spdz_demo()
     assert spdz["result_correct"]
     assert spdz["cheating_detected"]
-    from platforms.signature_forensics.voprf import (
+    from platforms.signature_forensics.round_110.voprf import (
         voprf_demo)
     voprf = voprf_demo()
     assert voprf["deterministic_output"]
     assert voprf["rogue_server_rejected"]
-    from platforms.signature_forensics.fhe_bootstrapping import (
+    from platforms.signature_forensics.round_110.fhe_bootstrapping import (
         fhe_demo)
     fhe = fhe_demo()
     assert fhe["value_still_correct"]
     assert fhe["refresh_restores_budget"]
-    from platforms.signature_forensics.io_obfuscation import (
+    from platforms.signature_forensics.round_110.io_obfuscation import (
         io_demo)
     io = io_demo()
     assert io["correct_input_unlocks"]
@@ -2347,22 +2347,22 @@ def test_flagship_round110():
 
 
 def test_flagship_round111():
-    from platforms.signature_forensics.witness_encryption import (
+    from platforms.signature_forensics.round_111.witness_encryption import (
         witness_encryption_demo)
     we = witness_encryption_demo()
     assert we["decrypts_with_witness"]
     assert we["wrong_witness_fails"]
-    from platforms.signature_forensics.quantum_money import (
+    from platforms.signature_forensics.round_111.quantum_money import (
         quantum_money_demo)
     qm = quantum_money_demo()
     assert qm["genuine_note_verifies"]
     assert qm["forgeries_accepted"] == 0
-    from platforms.signature_forensics.abe_functional import (
+    from platforms.signature_forensics.round_111.abe_functional import (
         abe_demo)
     abe = abe_demo()
     assert abe["satisfying_key_decrypts"]
     assert abe["non_satisfying_key_rejected"]
-    from platforms.signature_forensics.garbled_ram import (
+    from platforms.signature_forensics.round_111.garbled_ram import (
         garbled_ram_demo)
     gr = garbled_ram_demo()
     assert gr["oram_reads_correct"]
@@ -2371,22 +2371,22 @@ def test_flagship_round111():
 
 
 def test_flagship_round112():
-    from platforms.signature_forensics.snark_folding import (
+    from platforms.signature_forensics.round_112.snark_folding import (
         folding_demo)
     fold = folding_demo()
     assert fold["folded_instance_valid"]
     assert fold["tampered_step_rejected"]
-    from platforms.signature_forensics.mpc_in_head import (
+    from platforms.signature_forensics.round_112.mpc_in_head import (
         mpc_in_head_demo)
     mpch = mpc_in_head_demo()
     assert mpch["honest_accepted"] == mpch["repetitions"]
     assert mpch["tampered_view_rejected"] == \
         mpch["forgery_trials"]
-    from platforms.signature_forensics.pir import pir_demo
+    from platforms.signature_forensics.round_112.pir import pir_demo
     pir = pir_demo()
     assert pir["two_server_record_correct"]
     assert pir["single_server_record_correct"]
-    from platforms.signature_forensics.anonymous_routing import (
+    from platforms.signature_forensics.round_112.anonymous_routing import (
         anonymous_routing_demo)
     anon = anonymous_routing_demo()
     assert anon["payload_delivered"]
@@ -2395,18 +2395,18 @@ def test_flagship_round112():
 
 
 def test_flagship_round113():
-    from platforms.signature_forensics.lattice_signature import (
+    from platforms.signature_forensics.round_113.lattice_signature import (
         lattice_signature_demo)
     lat = lattice_signature_demo()
     assert lat["signature_valid"]
     assert lat["tampered_signature_rejected"]
-    from platforms.signature_forensics.code_based_kem import (
+    from platforms.signature_forensics.round_113.code_based_kem import (
         code_based_kem_demo)
     assert code_based_kem_demo()["shared_secret_matches"]
-    from platforms.signature_forensics.isogeny_kem import (
+    from platforms.signature_forensics.round_113.isogeny_kem import (
         isogeny_demo)
     assert isogeny_demo()["shared_secret_matches"]
-    from platforms.signature_forensics.xmss_signatures import (
+    from platforms.signature_forensics.round_113.xmss_signatures import (
         xmss_demo)
     xmss = xmss_demo()
     assert xmss["signature_valid"]
@@ -2414,22 +2414,22 @@ def test_flagship_round113():
 
 
 def test_flagship_round114():
-    from platforms.signature_forensics.blind_pq_signature import (
+    from platforms.signature_forensics.round_114.blind_pq_signature import (
         blind_pq_demo)
     blind = blind_pq_demo()
     assert blind["token_redeems"]
     assert blind["wrong_blinding_rejected"]
-    from platforms.signature_forensics.ring_anonymity import (
+    from platforms.signature_forensics.round_114.ring_anonymity import (
         ring_anonymity_demo)
     ring = ring_anonymity_demo()
     assert ring["matched_decoys_effective_bits"] > 3.0
     assert ring["mismatched_decoys_effective_bits"] < 1.0
-    from platforms.signature_forensics.group_signature import (
+    from platforms.signature_forensics.round_114.group_signature import (
         group_signature_demo)
     group = group_signature_demo()
     assert group["signature_valid"]
     assert group["opener_traces_signer"]
-    from platforms.signature_forensics.aggregate_rogue_key import (
+    from platforms.signature_forensics.round_114.aggregate_rogue_key import (
         aggregate_rogue_demo)
     agg = aggregate_rogue_demo()
     assert agg["honest_aggregate_verifies"]
@@ -2438,22 +2438,22 @@ def test_flagship_round114():
 
 
 def test_flagship_round115():
-    from platforms.signature_forensics.threshold_pq_decryption import (
+    from platforms.signature_forensics.round_115.threshold_pq_decryption import (
         threshold_pq_demo)
     tpq = threshold_pq_demo()
     assert tpq["quorum_decrypts"]
     assert tpq["different_quorum_decrypts"]
-    from platforms.signature_forensics.proactive_refresh import (
+    from platforms.signature_forensics.round_115.proactive_refresh import (
         proactive_demo)
     pro = proactive_demo()
     assert pro["epoch2_reconstructs"]
     assert pro["mixed_epoch_reconstruction_fails"]
-    from platforms.signature_forensics.pedersen_dkg import (
+    from platforms.signature_forensics.round_115.pedersen_dkg import (
         dkg_demo)
     dkg = dkg_demo()
     assert dkg["cheating_dealer_disqualified"]
     assert dkg["group_key_consistent"]
-    from platforms.signature_forensics.pedersen_vss import (
+    from platforms.signature_forensics.round_115.pedersen_vss import (
         vss_demo)
     vss = vss_demo()
     assert vss["all_shares_verify"]
@@ -2462,22 +2462,22 @@ def test_flagship_round115():
 
 
 def test_flagship_round116():
-    from platforms.signature_forensics.confidential_tx import (
+    from platforms.signature_forensics.round_116.confidential_tx import (
         confidential_tx_demo)
     ct = confidential_tx_demo()
     assert ct["balance_verifies"]
     assert ct["range_proof_verifies"]
     assert ct["inflation_breaks_balance"]
-    from platforms.signature_forensics.mimblewimble import (
+    from platforms.signature_forensics.round_116.mimblewimble import (
         mimblewimble_demo)
     mw = mimblewimble_demo()
     assert mw["tx1_valid"] and mw["tx2_valid"]
-    from platforms.signature_forensics.shielded_pool import (
+    from platforms.signature_forensics.round_116.shielded_pool import (
         shielded_pool_demo)
     pool = shielded_pool_demo()
     assert pool["spend_accepted"]
     assert pool["double_spend_rejected"]
-    from platforms.signature_forensics.stealth_payments import (
+    from platforms.signature_forensics.round_116.stealth_payments import (
         stealth_demo)
     stealth = stealth_demo()
     assert stealth["recipient_controls_funds"]
@@ -2485,24 +2485,24 @@ def test_flagship_round116():
 
 
 def test_flagship_round117():
-    from platforms.signature_forensics.threshold_eddsa import (
+    from platforms.signature_forensics.round_117.threshold_eddsa import (
         threshold_eddsa_demo)
     ted = threshold_eddsa_demo()
     assert ted["quorum_signature_valid"]
     assert ted["other_quorum_valid"]
     assert ted["same_quorum_deterministic"]
-    from platforms.signature_forensics.frost_signing import (
+    from platforms.signature_forensics.round_117.frost_signing import (
         frost_signing_demo)
     frost = frost_signing_demo()
     assert frost["quorum_signature_valid"]
     assert frost["other_quorum_valid"]
-    from platforms.signature_forensics.adaptor_pq import (
+    from platforms.signature_forensics.round_117.adaptor_pq import (
         adaptor_pq_demo)
     adapt = adaptor_pq_demo()
     assert adapt["pre_signature_valid"]
     assert adapt["adapted_signature_valid"]
     assert adapt["adapting_reveals_witness"]
-    from platforms.signature_forensics.key_rotation import (
+    from platforms.signature_forensics.round_117.key_rotation import (
         key_rotation_demo)
     rot = key_rotation_demo()
     assert rot["same_secret_after_rotation"]
@@ -2511,23 +2511,23 @@ def test_flagship_round117():
 
 
 def test_flagship_round118():
-    from platforms.signature_forensics.zk_login import (
+    from platforms.signature_forensics.round_118.zk_login import (
         zk_login_demo)
     zklogin = zk_login_demo()
     assert zklogin["jwt_signature_valid"]
     assert zklogin["salt_changes_address"]
-    from platforms.signature_forensics.passkey_recovery import (
+    from platforms.signature_forensics.round_118.passkey_recovery import (
         passkey_recovery_demo)
     passkey = passkey_recovery_demo()
     assert passkey["seed_recovered"]
     assert passkey["other_passkey_cannot_recover"]
-    from platforms.signature_forensics.social_recovery import (
+    from platforms.signature_forensics.round_118.social_recovery import (
         social_recovery_demo)
     social = social_recovery_demo()
     assert social["recovery_executes_after_delay"]
     assert social["owner_veto_blocks_attack"]
     assert social["delay_enforced"]
-    from platforms.signature_forensics.hw_attestation import (
+    from platforms.signature_forensics.round_118.hw_attestation import (
         hw_attestation_demo)
     hw = hw_attestation_demo()
     assert hw["genuine_device_attests"]
@@ -2536,24 +2536,24 @@ def test_flagship_round118():
 
 
 def test_flagship_round119():
-    from platforms.signature_forensics.account_abstraction import (
+    from platforms.signature_forensics.round_119.account_abstraction import (
         account_abstraction_demo)
     aa = account_abstraction_demo()
     assert aa["userop_executed"]
     assert aa["replay_rejected"]
     assert aa["paymaster_sponsored_executes"]
-    from platforms.signature_forensics.session_keys import (
+    from platforms.signature_forensics.round_119.session_keys import (
         session_keys_demo)
     sess = session_keys_demo()
     assert sess["in_scope_use_ok"]
     assert sess["cap_enforced"]
     assert sess["revocation_enforced"]
-    from platforms.signature_forensics.spending_limits import (
+    from platforms.signature_forensics.round_119.spending_limits import (
         spending_limits_demo)
     lim = spending_limits_demo()
     assert lim["over_limit_blocked"]
     assert lim["increase_applies_after_delay"]
-    from platforms.signature_forensics.intent_swaps import (
+    from platforms.signature_forensics.round_119.intent_swaps import (
         intent_swaps_demo)
     intent = intent_swaps_demo()
     assert intent["settled"]
@@ -2562,25 +2562,25 @@ def test_flagship_round119():
 
 
 def test_flagship_round120():
-    from platforms.adversarial_econ.cross_chain_messaging import (
+    from platforms.adversarial_econ.cross_chain.cross_chain_messaging import (
         cross_chain_demo)
     cc = cross_chain_demo()
     assert cc["message_delivered"]
     assert cc["replay_rejected"]
     assert cc["single_verifier_forgery_rejected"]
-    from platforms.adversarial_econ.bridge_security import (
+    from platforms.adversarial_econ.cross_chain.bridge_security import (
         bridge_security_demo)
     bridge = bridge_security_demo()
     assert bridge["honest_mint_ok"]
     assert bridge["under_quorum_blocked"]
     assert bridge["circuit_breaker_tripped"]
-    from platforms.adversarial_econ.light_client import (
+    from platforms.adversarial_econ.protocol.light_client import (
         light_client_demo)
     lc = light_client_demo()
     assert lc["tx_inclusion_proven"]
     assert lc["fake_tx_rejected"]
     assert lc["broken_link_rejected"]
-    from platforms.adversarial_econ.finality_gadget import (
+    from platforms.adversarial_econ.staking_consensus.finality_gadget import (
         finality_demo)
     fin = finality_demo()
     assert fin["epoch0_finalized"]
@@ -2588,41 +2588,41 @@ def test_flagship_round120():
 
 
 def test_flagship_round121():
-    from platforms.adversarial_econ.restaking_economics import (
+    from platforms.adversarial_econ.staking_consensus.restaking_economics import (
         restaking_demo)
     restake = restaking_demo()
     assert restake["leverage_ratio"] > 1.0
     assert restake["net_yield_pct"] > 0
-    from platforms.adversarial_econ.mev_auctions import (
+    from platforms.adversarial_econ.mev_pbs.mev_auctions import (
         mev_auctions_demo)
     mev = mev_auctions_demo()
     assert mev["alpha_win_share"] < 1.0
     assert mev["proposer_revenue_share"] > 0.8
-    from platforms.adversarial_econ.pbs_design import pbs_demo
+    from platforms.adversarial_econ.mev_pbs.pbs_design import pbs_demo
     pbs = pbs_demo()
     assert pbs["pbs_uplift_ratio"] > 1.0
-    from platforms.adversarial_econ.based_rollups import (
+    from platforms.adversarial_econ.rollups.based_rollups import (
         based_rollups_demo)
     based = based_rollups_demo()
     assert based["avg_confirmation_seconds"] < 12
 
 
 def test_flagship_round122():
-    from platforms.adversarial_econ.data_availability_sampling import (
+    from platforms.adversarial_econ.rollups.data_availability_sampling import (
         das_demo)
     das = das_demo()
     assert das["failure_prob_30_samples_half_withheld"] < 1e-8
     assert das["samples_for_1e9_security"] == 30
-    from platforms.adversarial_econ.danksharding import (
+    from platforms.adversarial_econ.rollups.danksharding import (
         danksharding_demo)
     dank = danksharding_demo()
     assert dank["blob_fee_after_20_full_blocks"] > 100
     assert dank["throughput_uplift"] == 10
-    from platforms.adversarial_econ.stateless_clients import (
+    from platforms.adversarial_econ.protocol.stateless_clients import (
         stateless_clients_demo)
     stateless = stateless_clients_demo()
     assert stateless["scenarios"][-1]["shrink_factor"] > 4
-    from platforms.adversarial_econ.verkle_trees import (
+    from platforms.adversarial_econ.protocol.verkle_trees import (
         verkle_trees_demo)
     verkle = verkle_trees_demo()
     assert verkle["single_opening_valid"]
@@ -2630,22 +2630,22 @@ def test_flagship_round122():
 
 
 def test_flagship_round123():
-    from platforms.adversarial_econ.enshrined_pbs import (
+    from platforms.adversarial_econ.mev_pbs.enshrined_pbs import (
         enshrined_pbs_demo)
     epbs = enshrined_pbs_demo()
     assert epbs["epbs_ptc_timely_slots"] > 900
     assert not epbs["trusted_relay_needed"]
-    from platforms.adversarial_econ.inclusion_lists import (
+    from platforms.adversarial_econ.mev_pbs.inclusion_lists import (
         inclusion_delay_demo)
     il = inclusion_delay_demo()
     assert il["max_delay_slots_with_inclusion_list"] == 1
     assert il["max_delay_slots_no_inclusion_list"] > 1
-    from platforms.adversarial_econ.encrypted_mempool import (
+    from platforms.adversarial_econ.mev_pbs.encrypted_mempool import (
         encrypted_mempool_demo)
     em = encrypted_mempool_demo()
     assert not em["sandwich_possible"]
     assert em["decryption_success_rate"] > 0.99
-    from platforms.adversarial_econ.mev_burn import (
+    from platforms.adversarial_econ.mev_pbs.mev_burn import (
         mev_burn_demo)
     burn = mev_burn_demo()
     assert burn["mev_burn_income_variance"] == 0.0
@@ -2653,20 +2653,20 @@ def test_flagship_round123():
 
 
 def test_flagship_round124():
-    from platforms.adversarial_econ.single_slot_finality import (
+    from platforms.adversarial_econ.staking_consensus.single_slot_finality import (
         ssf_latency_demo)
     ssf = ssf_latency_demo()
     assert ssf["finality_speedup"] == 64
     assert ssf["ssf_finality_seconds"] == 12
-    from platforms.adversarial_econ.proposer_timing_games import (
+    from platforms.adversarial_econ.mev_pbs.proposer_timing_games import (
         proposer_timing_demo)
     timing = proposer_timing_demo()
     assert 0 < timing["equilibrium_delay_seconds"] < 10
-    from platforms.adversarial_econ.attestation_aggregation import (
+    from platforms.adversarial_econ.staking_consensus.attestation_aggregation import (
         attestation_aggregation_demo)
     agg = attestation_aggregation_demo()
     assert agg["scenarios"][-1]["compression_ratio"] > 20
-    from platforms.adversarial_econ.validator_economics import (
+    from platforms.adversarial_econ.staking_consensus.validator_economics import (
         validator_economics_demo)
     econ = validator_economics_demo()
     assert econ["solo_profitable"]
@@ -2675,21 +2675,21 @@ def test_flagship_round124():
 
 
 def test_flagship_round125():
-    from platforms.adversarial_econ.orbit_committees import (
+    from platforms.adversarial_econ.staking_consensus.orbit_committees import (
         orbit_committees_demo)
     orbit = orbit_committees_demo()
     assert orbit["orbit_sizes"][1][
         "failure_probability"] < 1e-50
-    from platforms.adversarial_econ.rainbow_staking import (
+    from platforms.adversarial_econ.staking_consensus.rainbow_staking import (
         rainbow_staking_demo)
     rainbow = rainbow_staking_demo()
     assert rainbow["nakamoto_coefficient_light_only"] > \
         rainbow["nakamoto_coefficient_all"]
-    from platforms.adversarial_econ.issuance_curve_reform import (
+    from platforms.adversarial_econ.staking_consensus.issuance_curve_reform import (
         issuance_curve_demo)
     issuance = issuance_curve_demo()
     assert issuance["capped_savings_at_100m_eth"] > 0
-    from platforms.adversarial_econ.epbs_fork_choice import (
+    from platforms.adversarial_econ.mev_pbs.epbs_fork_choice import (
         epbs_fork_choice_demo)
     fork = epbs_fork_choice_demo()
     assert fork["late_blocks_reorged"] == fork["late_blocks"]
@@ -2698,22 +2698,22 @@ def test_flagship_round125():
 
 
 def test_flagship_round126():
-    from platforms.adversarial_econ.execution_tickets import (
+    from platforms.adversarial_econ.mev_pbs.execution_tickets import (
         execution_tickets_demo)
     et = execution_tickets_demo()
     assert et["ticket_revenue_variance"] < \
         et["proposer_mev_variance"]
     assert et["protocol_revenue_per_1000_slots"] > 100
-    from platforms.adversarial_econ.mev_smoothing_pools import (
+    from platforms.adversarial_econ.mev_pbs.mev_smoothing_pools import (
         mev_smoothing_pools_demo)
     pool = mev_smoothing_pools_demo()
     assert pool["pooled_income_variance"] == 0.0
     assert pool["solo_income_variance"] > 1.0
-    from platforms.adversarial_econ.validator_set_caps import (
+    from platforms.adversarial_econ.staking_consensus.validator_set_caps import (
         validator_set_caps_demo)
     caps = validator_set_caps_demo()
     assert caps["consolidation_factor"] == 64
-    from platforms.adversarial_econ.solo_staking_ux import (
+    from platforms.adversarial_econ.staking_consensus.solo_staking_ux import (
         solo_staking_ux_demo)
     ux = solo_staking_ux_demo()
     assert ux["configurations"]["dvt_4_of_7"][
@@ -2722,20 +2722,20 @@ def test_flagship_round126():
 
 
 def test_flagship_round127():
-    from platforms.adversarial_econ.peerdas import peerdas_demo
+    from platforms.adversarial_econ.rollups.peerdas import peerdas_demo
     peerdas = peerdas_demo()
     assert peerdas["reconstructable"]
     assert peerdas["column_uncovered_probability"] < 1e-50
-    from platforms.adversarial_econ.full_danksharding import (
+    from platforms.adversarial_econ.rollups.full_danksharding import (
         full_danksharding_demo)
     full = full_danksharding_demo()
     assert full["blobs_per_block"] == 64
     assert full["estimated_rollup_tps"] > 10000
-    from platforms.adversarial_econ.blob_gas_economics import (
+    from platforms.adversarial_econ.rollups.blob_gas_economics import (
         blob_gas_economics_demo)
     blob = blob_gas_economics_demo()
     assert blob["cost_ratio_calldata_vs_blob"] > 100
-    from platforms.adversarial_econ.data_availability_committees import (
+    from platforms.adversarial_econ.rollups.data_availability_committees import (
         data_availability_committees_demo)
     dac = data_availability_committees_demo()
     assert dac["hybrid_failure_probability"] < \
@@ -2743,20 +2743,20 @@ def test_flagship_round127():
 
 
 def test_flagship_round128():
-    from platforms.adversarial_econ.zkevm_proving import (
+    from platforms.adversarial_econ.rollups.zkevm_proving import (
         zkevm_proving_demo)
     zk = zkevm_proving_demo()
     assert zk["fastest_vs_slowest"] == 12.0
-    from platforms.adversarial_econ.validity_rollups import (
+    from platforms.adversarial_econ.rollups.validity_rollups import (
         validity_rollups_demo)
     vr = validity_rollups_demo()
     assert vr["finality_speedup"] == 840
     assert vr["prover_cost_share_pct"] > 90
-    from platforms.adversarial_econ.shared_sequencing import (
+    from platforms.adversarial_econ.rollups.shared_sequencing import (
         shared_sequencing_demo)
     ss = shared_sequencing_demo()
     assert ss["atomic_cross_rollup_possible"]
-    from platforms.adversarial_econ.cross_rollup_atomicity import (
+    from platforms.adversarial_econ.rollups.cross_rollup_atomicity import (
         cross_rollup_atomicity_demo)
     atom = cross_rollup_atomicity_demo()
     assert atom["shared_sequencer_failure_rate"] < \
@@ -2764,40 +2764,40 @@ def test_flagship_round128():
 
 
 def test_flagship_round129():
-    from platforms.adversarial_econ.rollup_economics import (
+    from platforms.adversarial_econ.rollups.rollup_economics import (
         rollup_economics_demo)
     re = rollup_economics_demo()
     assert re["optimistic_break_even_tps"] < 1.0
     assert re["scenarios"][-1]["optimistic_profit_usd"] > 0
-    from platforms.adversarial_econ.sequencer_decentralization import (
+    from platforms.adversarial_econ.rollups.sequencer_decentralization import (
         sequencer_decentralization_demo)
     seq = sequencer_decentralization_demo()
     assert seq["bft_committee_down_slots"] == 0
-    from platforms.adversarial_econ.l2_fees import l2_fees_demo
+    from platforms.adversarial_econ.rollups.l2_fees import l2_fees_demo
     l2 = l2_fees_demo()
     assert l2["l2_cheaper_than_l1_ratio"] > 100
-    from platforms.adversarial_econ.intent_centric_rollups import (
+    from platforms.adversarial_econ.rollups.intent_centric_rollups import (
         intent_centric_rollups_demo)
     intent = intent_centric_rollups_demo()
     assert intent["avg_intent_price_improvement_pct"] > 0
 
 
 def test_flagship_round130():
-    from platforms.recovery_workbench.account_abstraction_v2 import (
+    from platforms.recovery_workbench.smart_wallets.account_abstraction_v2 import (
         aa_v2_demo)
     aa = aa_v2_demo()
     assert aa["address_preserved_under_7702"]
     assert aa["batching_gas_saved_pct"] > 50
-    from platforms.recovery_workbench.paymaster_economics import (
+    from platforms.recovery_workbench.smart_wallets.paymaster_economics import (
         paymaster_economics_demo)
     pm = paymaster_economics_demo()
     assert pm["break_even_paying_share_pct"] == 30.0
-    from platforms.recovery_workbench.session_key_delegation import (
+    from platforms.recovery_workbench.smart_wallets.session_key_delegation import (
         session_key_delegation_demo)
     sk = session_key_delegation_demo()
     assert sk["widening_blocked"]
     assert sk["revocation_propagates"]
-    from platforms.recovery_workbench.social_recovery_v2 import (
+    from platforms.recovery_workbench.recovery_planning.social_recovery_v2 import (
         social_recovery_v2_demo)
     sr = social_recovery_v2_demo()
     assert sr["honest_recovery_possible"]
@@ -2805,22 +2805,22 @@ def test_flagship_round130():
 
 
 def test_flagship_round131():
-    from platforms.recovery_workbench.passkey_wallets import (
+    from platforms.recovery_workbench.smart_wallets.passkey_wallets import (
         passkey_wallets_demo)
     pk = passkey_wallets_demo()
     assert pk["assertion_valid"]
     assert pk["tampered_challenge_rejected"]
-    from platforms.recovery_workbench.webauthn_recovery import (
+    from platforms.recovery_workbench.smart_wallets.webauthn_recovery import (
         webauthn_recovery_demo)
     wr = webauthn_recovery_demo()
     assert wr["recovery_with_backup_ok"]
     assert wr["stranger_key_rejected"]
-    from platforms.recovery_workbench.biometric_signing import (
+    from platforms.recovery_workbench.smart_wallets.biometric_signing import (
         biometric_signing_demo)
     bio = biometric_signing_demo()
     assert bio["session_biometric_prompts"] < \
         bio["per_tx_biometric_prompts"]
-    from platforms.recovery_workbench.device_bound_keys import (
+    from platforms.recovery_workbench.smart_wallets.device_bound_keys import (
         device_bound_keys_demo)
     dbk = device_bound_keys_demo()
     assert dbk["export_refused"]
@@ -2828,23 +2828,23 @@ def test_flagship_round131():
 
 
 def test_flagship_round132():
-    from platforms.recovery_workbench.threshold_passkeys import (
+    from platforms.recovery_workbench.smart_wallets.threshold_passkeys import (
         threshold_passkeys_demo)
     tp = threshold_passkeys_demo()
     assert tp["reconstruction_matches"]
     assert tp["signature_valid"]
-    from platforms.recovery_workbench.mpc_wallets import (
+    from platforms.recovery_workbench.smart_wallets.mpc_wallets import (
         mpc_wallets_demo)
     mpc = mpc_wallets_demo()
     assert mpc["joint_signature_valid"]
     assert not mpc["single_party_signature_valid"]
     assert mpc["full_key_never_assembled"]
-    from platforms.recovery_workbench.key_rotation_ux import (
+    from platforms.recovery_workbench.smart_wallets.key_rotation_ux import (
         key_rotation_ux_demo)
     kr = key_rotation_ux_demo()
     assert kr["address_preserved"]
     assert kr["old_key_rejected_after_revoke"]
-    from platforms.recovery_workbench.inheritance_planning import (
+    from platforms.recovery_workbench.recovery_planning.inheritance_planning import (
         inheritance_planning_demo)
     inh = inheritance_planning_demo()
     assert inh["switch_armed"]
@@ -2852,21 +2852,21 @@ def test_flagship_round132():
 
 
 def test_flagship_round133():
-    from platforms.recovery_workbench.stealth_address_ux import (
+    from platforms.recovery_workbench.crypto.stealth_address_ux import (
         stealth_address_ux_demo)
     sa = stealth_address_ux_demo()
     assert sa["stealth_address_found"]
     assert sa["filter_rate"] >= 0.98
-    from platforms.recovery_workbench.privacy_pools import (
+    from platforms.recovery_workbench.crypto.privacy_pools import (
         privacy_pools_demo)
     pp = privacy_pools_demo()
     assert pp["membership_proof_valid"]
     assert pp["flagged_withdrawal_blocked"]
-    from platforms.recovery_workbench.coin_control import (
+    from platforms.recovery_workbench.bitcoin.coin_control import (
         coin_control_demo)
     cc = coin_control_demo()
     assert not cc["privacy_aware_mixed_labels"]
-    from platforms.recovery_workbench.fee_bumping_ux import (
+    from platforms.recovery_workbench.bitcoin.fee_bumping_ux import (
         fee_bumping_ux_demo)
     fb = fee_bumping_ux_demo()
     assert fb["rbf_cheaper_than_cpfp"]
@@ -2874,24 +2874,24 @@ def test_flagship_round133():
 
 
 def test_flagship_round134():
-    from platforms.recovery_workbench.hardware_wallet_ux import (
+    from platforms.recovery_workbench.wallet_ux.hardware_wallet_ux import (
         hardware_wallet_ux_demo)
     hw = hardware_wallet_ux_demo()
     assert hw["firmware_genuine"]
     assert hw["tampered_destination_caught"]
-    from platforms.recovery_workbench.airgapped_signing import (
+    from platforms.recovery_workbench.smart_wallets.airgapped_signing import (
         airgapped_signing_demo)
     ag = airgapped_signing_demo()
     assert ag["signature_verified"]
     assert not ag["usb_or_network_used"]
     assert ag["large_tx_frames"] == 8
-    from platforms.recovery_workbench.psbt_workflows import (
+    from platforms.recovery_workbench.bitcoin.psbt_workflows import (
         psbt_workflows_demo)
     psbt = psbt_workflows_demo()
     assert psbt["finalize_with_one_sig_rejected"]
     assert psbt["finalized_with_two_sigs"]
     assert psbt["extracted_tx_present"]
-    from platforms.recovery_workbench.multisig_coordination import (
+    from platforms.recovery_workbench.bitcoin.multisig_coordination import (
         multisig_coordination_demo)
     ms = multisig_coordination_demo()
     assert ms["quorum_reached"]
@@ -2900,23 +2900,23 @@ def test_flagship_round134():
 
 
 def test_flagship_round135():
-    from platforms.recovery_workbench.seedless_onboarding import (
+    from platforms.recovery_workbench.smart_wallets.seedless_onboarding import (
         seedless_onboarding_demo)
     so = seedless_onboarding_demo()
     assert not so["seed_phrase_shown"]
     assert so["recoverable"]
     assert so["onboarding_steps"] < so["seed_phrase_steps"]
-    from platforms.recovery_workbench.social_login_wallets import (
+    from platforms.recovery_workbench.smart_wallets.social_login_wallets import (
         social_login_wallets_demo)
     sl = social_login_wallets_demo()
     assert sl["address_stable_per_identity"]
     assert sl["different_identity_different_address"]
-    from platforms.recovery_workbench.gasless_ux import (
+    from platforms.recovery_workbench.smart_wallets.gasless_ux import (
         gasless_ux_demo)
     gl = gasless_ux_demo()
     assert not gl["user_needs_eth"]
     assert gl["monthly_profit_usd"] > 0
-    from platforms.recovery_workbench.transaction_simulation import (
+    from platforms.recovery_workbench.wallet_ux.transaction_simulation import (
         transaction_simulation_demo)
     ts = transaction_simulation_demo()
     assert ts["malicious_caught"] == ts["malicious_total"]
@@ -2924,22 +2924,22 @@ def test_flagship_round135():
 
 
 def test_flagship_round136():
-    from platforms.recovery_workbench.cross_chain_wallets import (
+    from platforms.recovery_workbench.chains.cross_chain_wallets import (
         cross_chain_wallets_demo)
     ccw = cross_chain_wallets_demo()
     assert ccw["derivation_deterministic"]
     assert ccw["different_seed_different_address"]
-    from platforms.recovery_workbench.bridging_ux import (
+    from platforms.recovery_workbench.chains.bridging_ux import (
         bridging_ux_demo)
     br = bridging_ux_demo()
     assert br["refund_path_exists"]
     assert br["bridges_succeeded"] >= 90
-    from platforms.recovery_workbench.chain_abstraction import (
+    from platforms.recovery_workbench.chains.chain_abstraction import (
         chain_abstraction_demo)
     ca = chain_abstraction_demo()
     assert ca["settled_on"] == "arbitrum"
     assert ca["user_signs_once"]
-    from platforms.recovery_workbench.unified_balances import (
+    from platforms.recovery_workbench.chains.unified_balances import (
         unified_balances_demo)
     ub = unified_balances_demo()
     assert ub["total_usd"] == 9450.5
@@ -2947,21 +2947,21 @@ def test_flagship_round136():
 
 
 def test_flagship_round137():
-    from platforms.recovery_workbench.wallet_security_audits import (
+    from platforms.recovery_workbench.wallet_ux.wallet_security_audits import (
         wallet_security_audits_demo)
     wa = wallet_security_audits_demo()
     assert wa["score"] <= 100
     assert wa["checks_passed"] + len(wa["failed_checks"]) == 6
-    from platforms.recovery_workbench.phishing_defense import (
+    from platforms.recovery_workbench.security.phishing_defense import (
         phishing_defense_demo)
     ph = phishing_defense_demo()
     assert ph["phishing_missed"] == 0
     assert ph["false_alarms"] == 0
-    from platforms.recovery_workbench.approval_hygiene import (
+    from platforms.recovery_workbench.security.approval_hygiene import (
         approval_hygiene_demo)
     ah = approval_hygiene_demo()
     assert ah["unlimited_approvals"] + ah["stale_approvals"] > 0
-    from platforms.recovery_workbench.recovery_drills import (
+    from platforms.recovery_workbench.recovery_planning.recovery_drills import (
         recovery_drills_demo)
     rd = recovery_drills_demo()
     assert rd["drilled_avg_recovery_minutes"] < \
@@ -2971,21 +2971,21 @@ def test_flagship_round137():
 
 
 def test_flagship_round138():
-    from platforms.recovery_workbench.account_recovery_ux import (
+    from platforms.recovery_workbench.recovery_planning.account_recovery_ux import (
         account_recovery_ux_demo)
     ar = account_recovery_ux_demo()
     assert ar["overall_success_rate"] > 0.8
-    from platforms.recovery_workbench.guardian_incentives import (
+    from platforms.recovery_workbench.recovery_planning.guardian_incentives import (
         guardian_incentives_demo)
     gi = guardian_incentives_demo()
     assert gi["quorum_reached_per_100"] >= 95
     assert gi["bonds_slashed"] == gi["collusions"]
-    from platforms.recovery_workbench.deadman_switch_v2 import (
+    from platforms.recovery_workbench.recovery_planning.deadman_switch_v2 import (
         deadman_switch_v2_demo)
     dm = deadman_switch_v2_demo()
     assert not dm["full_released_by_day_200"]
     assert dm["owner_can_cancel_any_stage"]
-    from platforms.recovery_workbench.estate_planning import (
+    from platforms.recovery_workbench.recovery_planning.estate_planning import (
         estate_planning_demo)
     ep = estate_planning_demo()
     assert ep["total_value_usd"] == 100000
@@ -2993,22 +2993,22 @@ def test_flagship_round138():
 
 
 def test_flagship_round139():
-    from platforms.recovery_workbench.wallet_ux_research import (
+    from platforms.recovery_workbench.wallet_ux.wallet_ux_research import (
         wallet_ux_research_demo)
     ux = wallet_ux_research_demo()
     assert ux["worst_task"] == "backup_seed"
     assert not ux["sus_above_average"]
-    from platforms.recovery_workbench.onboarding_funnels import (
+    from platforms.recovery_workbench.wallet_ux.onboarding_funnels import (
         onboarding_funnels_demo)
     of = onboarding_funnels_demo()
     assert of["biggest_drop_step"] == "backup_seed"
     assert of["seedless_conversion"] > of["overall_conversion"]
-    from platforms.recovery_workbench.error_messages import (
+    from platforms.recovery_workbench.wallet_ux.error_messages import (
         error_messages_demo)
     em = error_messages_demo()
     assert em["recovery_after_clear_error"] > \
         em["recovery_after_unclear_error"]
-    from platforms.recovery_workbench.wallet_accessibility import (
+    from platforms.recovery_workbench.wallet_ux.wallet_accessibility import (
         wallet_accessibility_demo)
     acc = wallet_accessibility_demo()
     assert acc["checks_passed"] == 4
@@ -3016,22 +3016,22 @@ def test_flagship_round139():
 
 
 def test_flagship_round140():
-    from platforms.recovery_workbench.wallet_backup_ux import (
+    from platforms.recovery_workbench.wallet_ux.wallet_backup_ux import (
         wallet_backup_ux_demo)
     bu = wallet_backup_ux_demo()
     assert bu["best_completion_method"] == "cloud_encrypted"
-    from platforms.recovery_workbench.cloud_backups import (
+    from platforms.recovery_workbench.wallet_ux.cloud_backups import (
         cloud_backups_demo)
     cb = cloud_backups_demo()
     assert cb["recovery_with_correct_password"]
     assert not cb["recovery_with_wrong_password"]
     assert not cb["provider_can_read_backup"]
-    from platforms.recovery_workbench.encrypted_backups import (
+    from platforms.recovery_workbench.wallet_ux.encrypted_backups import (
         encrypted_backups_demo)
     eb = encrypted_backups_demo()
     assert eb["weak_password_crackable"]
     assert not eb["strong_password_crackable"]
-    from platforms.recovery_workbench.backup_verification import (
+    from platforms.recovery_workbench.recovery_planning.backup_verification import (
         backup_verification_demo)
     bv = backup_verification_demo()
     assert bv["restore_matches_original"]
@@ -3041,23 +3041,23 @@ def test_flagship_round140():
 
 
 def test_flagship_round141():
-    from platforms.recovery_workbench.seed_phrase_security import (
+    from platforms.recovery_workbench.wallet_ux.seed_phrase_security import (
         seed_phrase_security_demo)
     sp = seed_phrase_security_demo()
     assert sp["safest_storage"] == "metal_plate"
     assert sp["worst_storage"] == "cloud_note"
-    from platforms.recovery_workbench.bip39_wordlist_ux import (
+    from platforms.recovery_workbench.wallet_ux.bip39_wordlist_ux import (
         bip39_wordlist_ux_demo)
     b39 = bip39_wordlist_ux_demo()
     assert b39["checksum_validates"]
     assert b39["checksum_catches_swap"]
     assert b39["invalid_word_flagged"]
-    from platforms.recovery_workbench.passphrase_ux import (
+    from platforms.recovery_workbench.wallet_ux.passphrase_ux import (
         passphrase_ux_demo)
     pp = passphrase_ux_demo()
     assert pp["same_seed_different_passphrase"]
     assert pp["typo_opens_different_wallet"]
-    from platforms.recovery_workbench.hidden_wallets import (
+    from platforms.recovery_workbench.chains.hidden_wallets import (
         hidden_wallets_demo)
     hw = hidden_wallets_demo()
     assert hw["attacker_accepts_decoy"] > \
@@ -3065,23 +3065,23 @@ def test_flagship_round141():
 
 
 def test_flagship_round142():
-    from platforms.recovery_workbench.wallet_threat_modeling import (
+    from platforms.recovery_workbench.wallet_ux.wallet_threat_modeling import (
         wallet_threat_modeling_demo)
     tm = wallet_threat_modeling_demo()
     assert tm["top_risk"] == "approval_drain"
     assert tm["threats_modeled"] == 6
-    from platforms.recovery_workbench.supply_chain_security import (
+    from platforms.recovery_workbench.security.supply_chain_security import (
         supply_chain_security_demo)
     sc = supply_chain_security_demo()
     assert sc["hash_mismatch_detected"]
     assert sc["all_versions_pinned"]
-    from platforms.recovery_workbench.firmware_verification import (
+    from platforms.recovery_workbench.security.firmware_verification import (
         firmware_verification_demo)
     fv = firmware_verification_demo()
     assert fv["signature_valid"]
     assert fv["tampered_firmware_rejected"]
     assert fv["downgrade_refused"]
-    from platforms.recovery_workbench.reproducible_builds import (
+    from platforms.recovery_workbench.security.reproducible_builds import (
         reproducible_builds_demo)
     rb = reproducible_builds_demo()
     assert rb["deterministic_hashes_match"]
@@ -3089,22 +3089,22 @@ def test_flagship_round142():
 
 
 def test_flagship_round143():
-    from platforms.recovery_workbench.incident_response import (
+    from platforms.recovery_workbench.security.incident_response import (
         incident_response_demo)
     ir = incident_response_demo()
     assert ir["runbook_exists"]
     assert ir["severity_levels"] == 4
-    from platforms.recovery_workbench.key_compromise_playbooks import (
+    from platforms.recovery_workbench.security.key_compromise_playbooks import (
         key_compromise_playbooks_demo)
     kc = key_compromise_playbooks_demo()
     assert kc["fast_response_save_rate"] > \
         kc["slow_response_save_rate"]
-    from platforms.recovery_workbench.fund_recovery import (
+    from platforms.recovery_workbench.security.fund_recovery import (
         fund_recovery_demo)
     fr = fund_recovery_demo()
     assert fr["fully_recovered"] + fr["partially_recovered"] + \
         fr["lost"] == 100
-    from platforms.recovery_workbench.postmortems import (
+    from platforms.recovery_workbench.security.postmortems import (
         postmortems_demo)
     pm = postmortems_demo()
     assert pm["blameless"]
@@ -3112,24 +3112,24 @@ def test_flagship_round143():
 
 
 def test_flagship_round144():
-    from platforms.recovery_workbench.wallet_insurance import (
+    from platforms.recovery_workbench.wallet_ux.wallet_insurance import (
         wallet_insurance_demo)
     wi = wallet_insurance_demo()
     assert wi["claims_covered"] + wi["claims_excluded"] == 100
     assert wi["premium_risky_usd_per_year"] > \
         wi["premium_clean_usd_per_year"]
-    from platforms.recovery_workbench.smart_contract_wallets_v2 import (
+    from platforms.recovery_workbench.smart_wallets.smart_contract_wallets_v2 import (
         smart_contract_wallets_v2_demo)
     scw = smart_contract_wallets_v2_demo()
     assert scw["upgrade_executed"]
     assert scw["upgrade_before_timelock_rejected"]
     assert scw["batched_calls"] == 5
-    from platforms.recovery_workbench.account_recovery_v2 import (
+    from platforms.recovery_workbench.recovery_planning.account_recovery_v2 import (
         account_recovery_v2_demo)
     arv = account_recovery_v2_demo()
     assert arv["median_v2_hours"] < arv["v1_timelock_hours"]
     assert arv["guardian_veto_blocks_stolen_key"]
-    from platforms.recovery_workbench.social_recovery_ux import (
+    from platforms.recovery_workbench.recovery_planning.social_recovery_ux import (
         social_recovery_ux_demo)
     sr = social_recovery_ux_demo()
     assert sr["chosen_guardian_success"] > \
@@ -3139,22 +3139,22 @@ def test_flagship_round144():
 
 
 def test_flagship_round145():
-    from platforms.recovery_workbench.wallet_analytics import (
+    from platforms.recovery_workbench.wallet_ux.wallet_analytics import (
         wallet_analytics_demo)
     wa = wallet_analytics_demo()
     assert wa["total_transactions"] == 280
     assert wa["analytics_run_locally"]
-    from platforms.recovery_workbench.spending_insights import (
+    from platforms.recovery_workbench.wallet_ux.spending_insights import (
         spending_insights_demo)
     si = spending_insights_demo()
     assert si["largest_category"] == "defi"
     assert "defi" in si["over_budget"]
-    from platforms.recovery_workbench.tax_reporting import (
+    from platforms.recovery_workbench.wallet_ux.tax_reporting import (
         tax_reporting_demo)
     tr = tax_reporting_demo()
     assert tr["fifo_gain_usd"] == 2200.0
     assert tr["lifo_gain_usd"] == 1650.0
-    from platforms.recovery_workbench.portfolio_rebalancing import (
+    from platforms.recovery_workbench.wallet_ux.portfolio_rebalancing import (
         portfolio_rebalancing_demo)
     pr = portfolio_rebalancing_demo()
     assert pr["needs_rebalance"]
@@ -3162,22 +3162,22 @@ def test_flagship_round145():
 
 
 def test_flagship_round146():
-    from platforms.recovery_workbench.wallet_notifications import (
+    from platforms.recovery_workbench.wallet_ux.wallet_notifications import (
         wallet_notifications_demo)
     wn = wallet_notifications_demo()
     assert wn["spam_never_notified"]
     assert wn["delivered"] == 100 - wn["spam_filtered"]
-    from platforms.recovery_workbench.price_alerts import (
+    from platforms.recovery_workbench.wallet_ux.price_alerts import (
         price_alerts_demo)
     pa = price_alerts_demo()
     assert pa["read_rate_few"] > pa["read_rate_many"]
     assert pa["hours_above_threshold"] > 0
-    from platforms.recovery_workbench.gas_optimization import (
+    from platforms.recovery_workbench.wallet_ux.gas_optimization import (
         gas_optimization_demo)
     go = gas_optimization_demo()
     assert go["savings_percent"] > 50
     assert go["off_peak_cost_eth"] < go["peak_cost_eth"]
-    from platforms.recovery_workbench.transaction_batching import (
+    from platforms.recovery_workbench.wallet_ux.transaction_batching import (
         transaction_batching_demo)
     tb = transaction_batching_demo()
     assert tb["savings_percent"] == 23.7
@@ -3185,29 +3185,29 @@ def test_flagship_round146():
 
 
 def test_flagship_round147():
-    from platforms.recovery_workbench.address_poisoning import (
+    from platforms.recovery_workbench.security.address_poisoning import (
         address_poisoning_demo)
     ap = address_poisoning_demo()
     assert ap["full_check_victims"] == 0
-    from platforms.recovery_workbench.clipboard_hijacking import (
+    from platforms.recovery_workbench.security.clipboard_hijacking import (
         clipboard_hijacking_demo)
     ch = clipboard_hijacking_demo()
     assert ch["hardware_wallet_catches"] == \
         ch["pastes_swapped"]
-    from platforms.recovery_workbench.fake_wallet_apps import (
+    from platforms.recovery_workbench.security.fake_wallet_apps import (
         fake_wallet_apps_demo)
     fw = fake_wallet_apps_demo()
     assert fw["avoided_by_checking"] > 90
-    from platforms.recovery_workbench.dapp_connection_security import (
+    from platforms.recovery_workbench.security.dapp_connection_security import (
         dapp_connection_security_demo)
     dc = dapp_connection_security_demo()
     assert dc["decoded_before_signing"] < \
         dc["blind_signed_messages"]
-    from platforms.recovery_workbench.rpc_network_privacy import (
+    from platforms.recovery_workbench.security.rpc_network_privacy import (
         rpc_network_privacy_demo)
     rn = rpc_network_privacy_demo()
     assert rn["own_node_leakage"] == 0
-    from platforms.recovery_workbench.stolen_fund_tracing import (
+    from platforms.recovery_workbench.security.stolen_fund_tracing import (
         stolen_fund_tracing_demo)
     sf = stolen_fund_tracing_demo()
     assert sf["frozen_by_exchange"] <= \
@@ -3216,7 +3216,7 @@ def test_flagship_round147():
 
 
 def test_flagship_round148():
-    from platforms.signature_forensics.differential_aes import (
+    from platforms.signature_forensics.round_148.differential_aes import (
         differential_aes_demo)
     da = differential_aes_demo()
     assert da["round_key_recovered"]
@@ -3227,11 +3227,11 @@ def test_flagship_round148():
     assert tf["nand_correct"]
     assert tf["identity_correct"]
     assert tf["noise_after_bootstrap"] < (1 << 25)
-    from platforms.signature_forensics.plonk_kzg import (
+    from platforms.signature_forensics.round_148.plonk_kzg import (
         plonk_demo)
     pl = plonk_demo()
     assert pl["proof_valid"]
-    from platforms.signature_forensics.hnp_3bit import (
+    from platforms.signature_forensics.round_148.hnp_3bit import (
         hnp_3bit_demo)
     h3 = hnp_3bit_demo()
     assert h3["gap_3bit_100"]["dimension"] == 102
@@ -3242,7 +3242,7 @@ def test_flagship_round148():
         assert "recovered" in h3["frontier_3bit_100"]
 
 def test_flagship_round149():
-    from platforms.signature_forensics.coppersmith_rsa import (
+    from platforms.signature_forensics.round_149.coppersmith_rsa import (
         coppersmith_demo)
     co = coppersmith_demo()
     if co["available"]:
@@ -3250,12 +3250,12 @@ def test_flagship_round149():
         assert co["stereotyped_e3"]["check"]
         assert not co["partial_exposure"]["recovered"]
         assert co["partial_exposure"]["gap_bits"] > 0
-    from platforms.signature_forensics.ckks_homomorphic import (
+    from platforms.signature_forensics.round_149.ckks_homomorphic import (
         ckks_demo)
     ck = ckks_demo()
     assert ck["max_error"] < 0.01
     assert ck["encrypt_decrypt_max_error"] < 0.01
-    from platforms.signature_forensics.halo2_recursion import (
+    from platforms.signature_forensics.round_149.halo2_recursion import (
         halo2_demo)
     h2 = halo2_demo()
     assert h2["lookup1_valid"]
@@ -3263,7 +3263,7 @@ def test_flagship_round149():
     assert h2["invalid_witness_rejected"]
     assert h2["batched_pairing_valid"]
     assert h2["tampered_opening_rejected"]
-    from platforms.signature_forensics.impossible_differential_aes import (
+    from platforms.signature_forensics.round_149.impossible_differential_aes import (
         impossible_differential_demo)
     im = impossible_differential_demo()
     assert im["real_aes"]["forward_trail_all_active_after_2_rounds"]
@@ -3275,7 +3275,7 @@ def test_flagship_round149():
 
 
 def test_flagship_round150():
-    from platforms.signature_forensics.bgv_bfv import bgv_bfv_demo
+    from platforms.signature_forensics.round_150.bgv_bfv import bgv_bfv_demo
     bb = bgv_bfv_demo()
     assert bb["bgv"]["decrypt_correct"]
     assert bb["bgv"]["square_correct"]
@@ -3285,7 +3285,7 @@ def test_flagship_round150():
     assert bb["bfv"]["add_correct"]
     assert bb["bfv"]["square_correct"]
     assert bb["bfv"]["depth2_correct"]
-    from platforms.signature_forensics.verkle_kzg import verkle_kzg_demo
+    from platforms.signature_forensics.round_150.verkle_kzg import verkle_kzg_demo
     vk = verkle_kzg_demo()
     assert vk["single_opening_valid"]
     assert vk["multiproof_valid"]
@@ -3294,7 +3294,7 @@ def test_flagship_round150():
     assert vk["tampered_proof_rejected"]
     assert vk["all_openings_individually_valid"]
     assert vk["values_correct"]
-    from platforms.signature_forensics.sqisign import sqisign_demo
+    from platforms.signature_forensics.round_150.sqisign import sqisign_demo
     sq = sqisign_demo()
     assert sq["n_nodes"] == 21
     assert sq["every_node_degree_3"]
@@ -3305,7 +3305,7 @@ def test_flagship_round150():
     assert sq["wrong_message_rejected"]
     assert sq["tampered_response_rejected"]
     assert sq["second_message_accepted"]
-    from platforms.signature_forensics.functional_bootstrapping import (
+    from platforms.signature_forensics.round_150.functional_bootstrapping import (
         functional_bootstrapping_demo)
     fb = functional_bootstrapping_demo()
     assert fb["all_correct"]
@@ -3330,7 +3330,7 @@ def test_flagship_round151():
     assert cb["modulus_after_bootstrap_bits"] > 200
     assert cb["x4_bootstrapped_max_error"] < 0.05
     assert cb["x8_post_bootstrap_max_error"] < 0.01
-    from platforms.signature_forensics.tfhe_multiprecision import (
+    from platforms.signature_forensics.round_151.tfhe_multiprecision import (
         tfhe_multiprecision_demo)
     tm = tfhe_multiprecision_demo()
     assert tm["all_correct"]
@@ -3338,14 +3338,14 @@ def test_flagship_round151():
     assert tm["chained"]["correct"]
     assert tm["multi_limb_correct"]
     assert tm["n_bootstraps_total"] == 48
-    from platforms.signature_forensics.csidh_large import (
+    from platforms.signature_forensics.round_151.csidh_large import (
         csidh_large_demo)
     cs = csidh_large_demo()
     assert cs["prime"] == 12011
     assert cs["base_point_count"] == 12012
     assert cs["base_j"] == 1728
     assert cs["shared_match"]
-    from platforms.signature_forensics.sidh_attack import (
+    from platforms.signature_forensics.round_151.sidh_attack import (
         sidh_attack_demo)
     sa = sidh_attack_demo()
     assert sa["shared_match"]
@@ -3365,7 +3365,7 @@ def test_flagship_round152():
     assert cs["x8_post_bootstrap_max_error"] < 0.01
     assert cs["evalmod_fit_max_error"] < 1e-4
     assert cs["evalmod_wrap_range"] == [0, 3]
-    from platforms.signature_forensics.tfhe_gadget import (
+    from platforms.signature_forensics.round_152.tfhe_gadget import (
         tfhe_gadget_demo)
     tg = tfhe_gadget_demo()
     assert tg["all_correct"]
@@ -3374,7 +3374,7 @@ def test_flagship_round152():
     assert tg["multi_limb_correct"] == tg["multi_limb_trials"] == 24
     assert tg["rotation_error_max_abs"] <= 7
     assert tg["exact_phase_max_error"] == 0.0
-    from platforms.signature_forensics.csidh_huge import (
+    from platforms.signature_forensics.round_152.csidh_huge import (
         csidh_huge_demo)
     ch = csidh_huge_demo()
     assert ch["prime"] == 1021019
@@ -3397,7 +3397,7 @@ def test_flagship_round152():
     assert sr["attack_recovers_kernel"]
 
 def test_flagship_round153():
-    from platforms.signature_forensics.tfhe_n256 import (
+    from platforms.signature_forensics.round_153.tfhe_n256 import (
         tfhe_n256_demo)
     tf = tfhe_n256_demo()
     assert tf["all_correct"]
@@ -3418,7 +3418,7 @@ def test_flagship_round153():
     assert cw["x8_post_bootstrap_max_error"] < 0.01
     assert cw["x16_post_bootstrap_max_error"] < 1e-4
     assert cw["bootstrap_wrap_range"] == [0, 3]
-    from platforms.signature_forensics.csidh_classgroup import (
+    from platforms.signature_forensics.round_153.csidh_classgroup import (
         csidh_classgroup_demo)
     cg = csidh_classgroup_demo()
     assert cg["prime"] == 19399379
@@ -3445,7 +3445,7 @@ def test_flagship_round153():
     assert ss["recovered_torsion_images_match"]
 
 def test_flagship_round154():
-    from platforms.signature_forensics.tfhe_n512 import (
+    from platforms.signature_forensics.round_154.tfhe_n512 import (
         tfhe_n512_demo)
     tf = tfhe_n512_demo()
     assert tf["ntt_verified_exact"]
@@ -3458,7 +3458,7 @@ def test_flagship_round154():
     assert tf["lut6_dim64_correct"] >= 60
     assert tf["lut6_dim32_correct"] == tf["lut6_dim32_trials"] == 64
     assert tf["lut8_correct"] == tf["lut8_trials"] == 8
-    from platforms.signature_forensics.ckks_double_bootstrap_rootcause import (
+    from platforms.signature_forensics.round_154.ckks_double_bootstrap_rootcause import (
         ckks_double_bootstrap_rootcause_demo)
     cb = ckks_double_bootstrap_rootcause_demo()
     assert cb["double_bootstrap_works"]
@@ -3496,7 +3496,7 @@ def test_flagship_round154():
     assert gg["recovered_torsion_images_match"]
     assert gg["recovered_shared_match"]
     assert gg["recovered_shared_j_match"]
-    from platforms.signature_forensics.sidh_secret_recovery_large import (
+    from platforms.signature_forensics.round_154.sidh_secret_recovery_large import (
         sidh_secret_recovery_large_demo)
     sl = sidh_secret_recovery_large_demo()
     assert sl["prime"] == 214990847
@@ -3533,7 +3533,7 @@ def test_flagship_round155():
     assert tf["lut8_correct"] == tf["lut8_trials"] == 8
     assert not tf["lut8_single_feasible"]
     assert tf["all_correct"]
-    from platforms.signature_forensics.ckks_triple_bootstrap import (
+    from platforms.signature_forensics.round_155.ckks_triple_bootstrap import (
         ckks_triple_bootstrap_demo)
     ct = ckks_triple_bootstrap_demo()
     assert ct["triple_bootstrap_works"]
@@ -3549,7 +3549,7 @@ def test_flagship_round155():
         assert min(ct[key]) >= -1
         assert max(ct[key]) <= 3
     assert ct["modulus_after_third_bootstrap_bits"] == 301
-    from platforms.signature_forensics.csidh_signatures import (
+    from platforms.signature_forensics.round_155.csidh_signatures import (
         csidh_signatures_demo)
     cs = csidh_signatures_demo()
     assert cs["prime"] == 911770859
@@ -3595,7 +3595,7 @@ def test_flagship_round155():
     assert gc["recovered_shared_j_match"]
 
 def test_flagship_round156():
-    from platforms.signature_forensics.tfhe_gadget_error import (
+    from platforms.signature_forensics.round_156.tfhe_gadget_error import (
         tfhe_gadget_error_demo)
     tg = tfhe_gadget_error_demo()
     assert tg["all_correct"]
@@ -3663,7 +3663,7 @@ def test_flagship_round156():
     assert es["scalar_ambiguity_same_subgroup"] == 128
     assert es["scalar_ambiguity_same_public_j"] == 128
     assert es["scalar_ambiguity_same_shared_j"] == 128
-    from platforms.signature_forensics.csidh_seasign import (
+    from platforms.signature_forensics.round_156.csidh_seasign import (
         csidh_seasign_demo)
     ss = csidh_seasign_demo()
     assert ss["prime"] == 911770859
@@ -3682,7 +3682,7 @@ def test_flagship_round156():
     assert ss["tamper_pubkey_rejected"]
 
 def test_flagship_round157():
-    from platforms.signature_forensics.tfhe_n2048 import tfhe_n2048_demo
+    from platforms.signature_forensics.round_157.tfhe_n2048 import tfhe_n2048_demo
     tn = tfhe_n2048_demo()
     assert tn["all_correct"]
     assert tn["ring_degree"] == 2048
@@ -3775,7 +3775,7 @@ def test_flagship_round157():
     assert sr["recovered_is_scalar_multiple"]
     assert sr["recovered_public_j_match"]
     assert sr["recovered_shared_j_match"]
-    from platforms.signature_forensics.csidh_seasign_large import (
+    from platforms.signature_forensics.round_157.csidh_seasign_large import (
         csidh_seasign_large_demo)
     sl = csidh_seasign_large_demo()
     assert sl["prime"] == 775917001859
@@ -3795,7 +3795,7 @@ def test_flagship_round157():
     assert sl["tamper_pubkey_rejected"]
 
 def test_flagship_round158():
-    from platforms.signature_forensics.tfhe_lut8_full256 import (
+    from platforms.signature_forensics.round_158.tfhe_lut8_full256 import (
         tfhe_lut8_full256_demo)
     lu = tfhe_lut8_full256_demo()
     assert lu["lut8_full256_correct"] == 256
@@ -3812,7 +3812,7 @@ def test_flagship_round158():
     # 256-input sweep; this bound only guards against it
     # accidentally re-running the full sweep.
     assert lu["lut8_full256_seconds"] < 1800.0
-    from platforms.signature_forensics.tfhe_n4096 import tfhe_n4096_demo
+    from platforms.signature_forensics.round_158.tfhe_n4096 import tfhe_n4096_demo
     tn = tfhe_n4096_demo()
     assert tn["all_correct"]
     assert tn["ring_degree"] == 4096
@@ -3848,7 +3848,7 @@ def test_flagship_round158():
     # Round 157. The lower bound only guards against a
     # degenerate instant return.
     assert 5.0 < tn["bootstrap_seconds_mean"] < 600.0
-    from platforms.signature_forensics.ckks_band_cascade import (
+    from platforms.signature_forensics.round_158.ckks_band_cascade import (
         ckks_band_cascade_demo)
     cc = ckks_band_cascade_demo()
     assert cc["band_20bit_q_in"] == 2 ** 22
@@ -3890,7 +3890,7 @@ def test_flagship_round158():
         "x16_after_stage2b_chain_exhaustion",
         "x16_after_stage2b_chain_bootstrap",
     }
-    from platforms.signature_forensics.sidh_richelot_fix import (
+    from platforms.signature_forensics.round_158.sidh_richelot_fix import (
         sidh_richelot_fix_demo)
     rf = sidh_richelot_fix_demo()
     assert rf["approach_that_works"] is None
@@ -3950,7 +3950,7 @@ def test_flagship_round158():
     assert cn["prime_ideal_orders"][5] == 628455
     assert cn["prime_ideal_orders"][7] == 628455
     assert cn["prime_ideal_orders"][11] == 125691
-    from platforms.signature_forensics.csidh_seasign_scaled import (
+    from platforms.signature_forensics.round_158.csidh_seasign_scaled import (
         csidh_seasign_scaled_demo)
     ss = csidh_seasign_scaled_demo()
     assert ss["prime"] == 775917001859
@@ -3979,7 +3979,7 @@ def test_flagship_round158():
 
 def test_flagship_round159():
     # Track A1: full 8-bit circuit from verified LUT8s.
-    from platforms.signature_forensics.tfhe_lut8_circuit import (
+    from platforms.signature_forensics.round_159.tfhe_lut8_circuit import (
         tfhe_lut8_circuit_demo)
     ci = tfhe_lut8_circuit_demo()
     assert ci["lut8_circuit_sbox_correct"] == 256
@@ -4008,7 +4008,7 @@ def test_flagship_round159():
     # several times the local measurement (Round 157 lesson).
     assert ci["lut8_circuit_seconds"] < 900.0
     # Track A2: LUT8 feasible-region map.
-    from platforms.signature_forensics.tfhe_lut8_feasible_map import (
+    from platforms.signature_forensics.round_159.tfhe_lut8_feasible_map import (
         tfhe_lut8_feasible_map_demo)
     fm = tfhe_lut8_feasible_map_demo()
     assert fm["lut8_map_feasible_point"] == "8:3"
@@ -4069,7 +4069,7 @@ def test_flagship_round159():
     assert 0.05 < floor_max < 0.1
     assert ck["c1_fresh_scale_result"]["x4_error_after_first_bootstrap_scaled_back"] < 0.01
     # Track B1: Richelot dual question.
-    from platforms.signature_forensics.sidh_richelot_dual import (
+    from platforms.signature_forensics.round_159.sidh_richelot_dual import (
         sidh_richelot_dual_demo)
     rd = sidh_richelot_dual_demo()
     assert rd["cross_product_dual_is_classical"] is False
@@ -4100,7 +4100,7 @@ def test_flagship_round159():
     # is several times that.
     assert rd["total_seconds"] < 600.0
     # Track B2: exhaustive order-9 proof.
-    from platforms.signature_forensics.csidh_order_nine import (
+    from platforms.signature_forensics.round_159.csidh_order_nine import (
         csidh_order_nine_demo)
     on = csidh_order_nine_demo()
     assert on["prime"] == 775917001859
@@ -4121,7 +4121,7 @@ def test_flagship_round159():
     # bound also covers the full-live-scan fallback (~424 s).
     assert on["total_seconds"] < 600.0
     # Track B3: SeaSign scaled to 5^12.
-    from platforms.signature_forensics.csidh_seasign_larger import (
+    from platforms.signature_forensics.round_159.csidh_seasign_larger import (
         csidh_seasign_larger_demo)
     sg = csidh_seasign_larger_demo()
     assert sg["prime"] == 922565315211539
@@ -4166,7 +4166,7 @@ def test_flagship_round160():
     # error 0.00726) is tested end to end here. Headline is
     # negative: the predicted ~0.022 second-bootstrap error
     # missed on every variant.
-    from platforms.signature_forensics.ckks_second_bootstrap_scaled import (
+    from platforms.signature_forensics.round_160.ckks_second_bootstrap_scaled import (
         ckks_second_bootstrap_scaled_demo)
     ck = ckks_second_bootstrap_scaled_demo()
     ctrl = ck["control_stage1_round157_reproduction"]
@@ -4234,7 +4234,7 @@ def test_flagship_round160():
     assert ch["total_seconds"] < 1800.0
 
     # Track B2: class number at the new prime.
-    from platforms.signature_forensics.csidh_class_number_newprime import (
+    from platforms.signature_forensics.round_160.csidh_class_number_newprime import (
         csidh_class_number_newprime_demo)
     cn = csidh_class_number_newprime_demo()
     assert cn["prime"] == 922565315211539
@@ -4256,7 +4256,7 @@ def test_flagship_round160():
     assert cn["total_seconds"] < 1200.0
 
     # Track B3: raising R restores SeaSign acceptance.
-    from platforms.signature_forensics.csidh_seasign_raise_r import (
+    from platforms.signature_forensics.round_160.csidh_seasign_raise_r import (
         csidh_seasign_raise_r_demo)
     rr = csidh_seasign_raise_r_demo()
     assert rr["prime"] == 922565315211539
@@ -4284,7 +4284,7 @@ def test_flagship_round161():
     # the 0.01 usable bar; closest is e3 (DELTA 2^22)
     # at 0.01230. Larger modulus is a closed lever
     # (worse at both DELTA 2^20 and 2^21).
-    from platforms.signature_forensics.ckks_second_bootstrap_modulus import (
+    from platforms.signature_forensics.round_161.ckks_second_bootstrap_modulus import (
         ckks_second_bootstrap_modulus_demo)
     ck = ckks_second_bootstrap_modulus_demo()
     assert ck["seed"] == 151
@@ -4355,7 +4355,7 @@ def test_flagship_round161():
     # Track B2: endpoint product decomposition and the
     # endpoint-to-generator step re-run on the
     # bracket-dual endpoint (Round 155's method).
-    from platforms.signature_forensics.sidh_richelot_endpoint import (
+    from platforms.signature_forensics.round_161.sidh_richelot_endpoint import (
         sidh_richelot_endpoint_demo)
     ep = sidh_richelot_endpoint_demo()
     assert ep["verdict"].startswith("YES")
@@ -4386,7 +4386,7 @@ def test_flagship_round161():
     # Track B3: SeaSign at a 5^14 challenge space, fresh
     # prime chosen with the Round 160 class number in
     # mind, R = 21.
-    from platforms.signature_forensics.csidh_seasign_larger_challenge import (
+    from platforms.signature_forensics.round_161.csidh_seasign_larger_challenge import (
         csidh_seasign_larger_challenge_demo)
     lc = csidh_seasign_larger_challenge_demo()
     assert lc["prime"] == 2982653664078908819
@@ -4424,7 +4424,7 @@ def test_flagship_round162():
     # lab to do so - and its x^8 survives the relative
     # bar. The e3 reproduction config matches Round
     # 161 e3 exactly, so the machinery did not drift.
-    from platforms.signature_forensics.ckks_second_bootstrap_delta23 import (
+    from platforms.signature_forensics.round_162.ckks_second_bootstrap_delta23 import (
         ckks_second_bootstrap_delta23_demo)
     ck = ckks_second_bootstrap_delta23_demo()
     assert ck["seed"] == 151
@@ -4522,7 +4522,7 @@ def test_flagship_round163():
     # flattening on the chained path. Multi-seed DELTA
     # 2^23 is NOT a one-seed fluke: all four seeds meet
     # the usable bar.
-    from platforms.signature_forensics.ckks_second_bootstrap_delta24 import (
+    from platforms.signature_forensics.round_163.ckks_second_bootstrap_delta24 import (
         ckks_second_bootstrap_delta24_demo)
     ck = ckks_second_bootstrap_delta24_demo()
     assert ck["seed"] == 151
@@ -4567,7 +4567,7 @@ def test_flagship_round163():
     # open item). Headline is POSITIVE on both: exact
     # class numbers solved by BSGS, and #J(C0)(Fp)
     # determined with t2. Exact scalars stay unrecovered.
-    from platforms.signature_forensics.csidh_class_number_62bit import (
+    from platforms.signature_forensics.round_163.csidh_class_number_62bit import (
         csidh_class_number_62bit_demo)
     cl = csidh_class_number_62bit_demo()
     assert cl["prime"] == 2982653664078908819
@@ -4618,7 +4618,7 @@ def test_flagship_round164():
     # was single-seed noise. The fitted floor is
     # 0.00070-0.00154, so the lever is NOT exhausted but
     # has at most one or two useful doublings left.
-    from platforms.signature_forensics.ckks_second_bootstrap_delta25 import (
+    from platforms.signature_forensics.round_164.ckks_second_bootstrap_delta25 import (
         ckks_second_bootstrap_delta25_demo)
     ck = ckks_second_bootstrap_delta25_demo()
     assert ck["seed"] == 151
@@ -4696,7 +4696,7 @@ def test_flagship_round164():
     # true acting-group order), acceptance measured
     # 0.0591 vs 0.0535 expected, 45/45 verify, leak
     # TV 0.5437 -> 0.0133 synthetic, tamper 4/4.
-    from platforms.signature_forensics.csidh_seasign_62bit_exact import (
+    from platforms.signature_forensics.round_164.csidh_seasign_62bit_exact import (
         csidh_seasign_62bit_exact_demo)
     ss = csidh_seasign_62bit_exact_demo()
     assert ss["prime"] == 2982653664078908819
@@ -4747,7 +4747,7 @@ def test_flagship_round165():
     # of the total - the floor is bootstrap-2's own noise.
     # The Round 164 fitted floor is falsified as a lower
     # bound (the last-three fit is negative).
-    from platforms.signature_forensics.ckks_second_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_165.ckks_second_bootstrap_delta26 import (
         ckks_second_bootstrap_delta26_demo)
     ck = ckks_second_bootstrap_delta26_demo()
     assert ck["seed"] == 151
@@ -4799,7 +4799,7 @@ def test_flagship_round165():
     # verification confirms the adjunction triviality on
     # 27/27 rows, and corrects the exponent to [2^j]
     # (not [2^(2j)]).
-    from platforms.signature_forensics.sidh_richelot_direct_lift_miller import (
+    from platforms.signature_forensics.round_165.sidh_richelot_direct_lift_miller import (
         sidh_richelot_direct_lift_miller_demo)
     ml = sidh_richelot_direct_lift_miller_demo()
     assert ml["regression"]["t1"] == [-40, 40, 40, 40, 40,
@@ -4848,7 +4848,7 @@ def test_flagship_round165():
     # cost - acceptance measured 0.0578 vs 0.0574
     # expected, 45/45 verify, leak TV 0.4454 -> 0.0167
     # synthetic, tamper 4/4.
-    from platforms.signature_forensics.csidh_seasign_62bit_9alphabet import (
+    from platforms.signature_forensics.round_165.csidh_seasign_62bit_9alphabet import (
         csidh_seasign_62bit_9alphabet_demo)
     ss = csidh_seasign_62bit_9alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -4903,7 +4903,7 @@ def test_flagship_round166():
     # thin. (An earlier draft compared the x8 ratio 0.0306
     # against the x^4 absolute bar 0.03125 and wrongly
     # called x^8 thin; the ratio's bar is 0.5.)
-    from platforms.signature_forensics.ckks_third_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_166.ckks_third_bootstrap_delta26 import (
         ckks_third_bootstrap_delta26_demo)
     tb = ckks_third_bootstrap_delta26_demo()
     assert tb["seed"] == 151
@@ -4952,7 +4952,7 @@ def test_flagship_round166():
     # question: the 1.24x interaction term was one draw
     # (range 0.65-1.31x across seeds), and the split
     # itself survives on every seed.
-    from platforms.signature_forensics.ckks_second_bootstrap_evalmod_sweep import (
+    from platforms.signature_forensics.round_166.ckks_second_bootstrap_evalmod_sweep import (
         ckks_second_bootstrap_evalmod_sweep_demo)
     sw = ckks_second_bootstrap_evalmod_sweep_demo()
     assert sw["seed"] == 151
@@ -5016,7 +5016,7 @@ def test_flagship_round166():
     # split products (0 of 10 Fp4 point counts match),
     # and no Mobius involution over Fp4 (0 of 7200
     # candidates).
-    from platforms.signature_forensics.sidh_richelot_fp4_lift import (
+    from platforms.signature_forensics.round_166.sidh_richelot_fp4_lift import (
         sidh_richelot_fp4_lift_demo)
     fp = sidh_richelot_fp4_lift_demo()
     assert fp["regression"]["t1"] == [-40, 40, 40, 40, 40,
@@ -5067,7 +5067,7 @@ def test_flagship_round166():
     # acceptance measured 0.0532 vs 0.0602 expected,
     # 45/45 verify, leak TV 0.3662 -> 0.0157
     # synthetic, tamper 4/4.
-    from platforms.signature_forensics.csidh_seasign_62bit_11alphabet import (
+    from platforms.signature_forensics.round_166.csidh_seasign_62bit_11alphabet import (
         csidh_seasign_62bit_11alphabet_demo)
     ss = csidh_seasign_62bit_11alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -5124,7 +5124,7 @@ def test_flagship_round167():
     # (+0.000236 -> +0.000555, ratio 2.350), landing back
     # near the second increment, so the third was the
     # outlier low and no falling trend can be projected.
-    from platforms.signature_forensics.ckks_fourth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_167.ckks_fourth_bootstrap_delta26 import (
         ckks_fourth_bootstrap_delta26_demo)
     fb = ckks_fourth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -5180,7 +5180,7 @@ def test_flagship_round167():
     # spread (+0.000236 to +0.000791, mean +0.000453),
     # and on seed 152 the third increment did not fall
     # at all (ratio 1.02 vs the second).
-    from platforms.signature_forensics.ckks_second_bootstrap_evalmod_replicate import (
+    from platforms.signature_forensics.round_167.ckks_second_bootstrap_evalmod_replicate import (
         ckks_second_bootstrap_evalmod_replicate_demo)
     rp = ckks_second_bootstrap_evalmod_replicate_demo()
     assert rp["seed"] == 151
@@ -5226,7 +5226,7 @@ def test_flagship_round167():
     # 0.0627 over 45 signatures / 718 trials, 45/45
     # verify, leak TV before 0.3078, synthetic after
     # 0.0188, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_13alphabet import (
+    from platforms.signature_forensics.round_167.csidh_seasign_62bit_13alphabet import (
         csidh_seasign_62bit_13alphabet_demo)
     ss = csidh_seasign_62bit_13alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -5269,7 +5269,7 @@ def test_flagship_round167():
     # outside the lab's Fp4 pairing machinery. Even so,
     # every quantity is c-invariant, so the scalar stays
     # hidden: recovered secret (1, 127) = 173*(37, 91).
-    from platforms.signature_forensics.sidh_richelot_scalar_newidea import (
+    from platforms.signature_forensics.round_167.sidh_richelot_scalar_newidea import (
         sidh_richelot_scalar_newidea_demo)
     ni = sidh_richelot_scalar_newidea_demo()
     assert ni["exact_scalars_recovered"] is False
@@ -5315,7 +5315,7 @@ def test_flagship_round168():
     # 1.845x the settled third-increment mean and just
     # above its high end. The third was the outlier low;
     # no falling trend exists.
-    from platforms.signature_forensics.ckks_fifth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_168.ckks_fifth_bootstrap_delta26 import (
         ckks_fifth_bootstrap_delta26_demo)
     fb = ckks_fifth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -5379,7 +5379,7 @@ def test_flagship_round168():
     # increment is essentially flat vs the third (ratio of
     # the means 1.12, inside a 2.56x spread). All four
     # fourth totals meet both bars.
-    from platforms.signature_forensics.ckks_fourth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_168.ckks_fourth_bootstrap_multiseed import (
         ckks_fourth_bootstrap_multiseed_demo)
     rp = ckks_fourth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -5447,7 +5447,7 @@ def test_flagship_round168():
     # 62-bit prime belongs to the CSIDH/SeaSign track
     # only. The k = 1 Jacobian order below pins the
     # chain prime.
-    from platforms.signature_forensics.sidh_richelot_fp6_pairing import (
+    from platforms.signature_forensics.round_168.sidh_richelot_fp6_pairing import (
         P as _fp6_chain_prime,
         sidh_richelot_fp6_pairing_demo)
     assert _fp6_chain_prime == 62207
@@ -5487,7 +5487,7 @@ def test_flagship_round168():
     # measured 0.0501 over 45 signatures / 898 trials,
     # 45/45 verify, leak TV before 0.2703, synthetic
     # after 0.0143, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_15alphabet import (
+    from platforms.signature_forensics.round_168.csidh_seasign_62bit_15alphabet import (
         csidh_seasign_62bit_15alphabet_demo)
     ss = csidh_seasign_62bit_15alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -5545,7 +5545,7 @@ def test_flagship_round169():
     # projection (0.00318) is refuted, measured 0.865x of
     # it. The sixth increment is 0.798x the settled
     # fourth-increment mean and 0.624x its high end.
-    from platforms.signature_forensics.ckks_sixth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_169.ckks_sixth_bootstrap_delta26 import (
         ckks_sixth_bootstrap_delta26_demo)
     fb = ckks_sixth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -5615,7 +5615,7 @@ def test_flagship_round169():
     # on 3 of 4 seeds; only seed 153 fell (ratio 0.58).
     # Spread +0.00033344 to +0.00083500 (2.50x, mean
     # +0.00063187). All four fifth totals meet both bars.
-    from platforms.signature_forensics.ckks_fifth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_169.ckks_fifth_bootstrap_multiseed import (
         ckks_fifth_bootstrap_multiseed_demo)
     rp = ckks_fifth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -5685,7 +5685,7 @@ def test_flagship_round169():
     # 62-bit SeaSign prime; the 62-bit prime belongs to
     # the CSIDH/SeaSign track only. The k = 1 Jacobian
     # order below pins the chain prime.
-    from platforms.signature_forensics.sidh_richelot_fp8_pairing import (
+    from platforms.signature_forensics.round_169.sidh_richelot_fp8_pairing import (
         P as _fp8_chain_prime,
         sidh_richelot_fp8_pairing_demo)
     assert _fp8_chain_prime == 62207
@@ -5740,7 +5740,7 @@ def test_flagship_round169():
     # measured 0.0534 over 45 signatures / 843 trials,
     # 45/45 verify, leak TV before 0.2391, synthetic
     # after 0.0177, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_17alphabet import (
+    from platforms.signature_forensics.round_169.csidh_seasign_62bit_17alphabet import (
         csidh_seasign_62bit_17alphabet_demo)
     ss = csidh_seasign_62bit_17alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -5802,7 +5802,7 @@ def test_flagship_round170():
     # the other way (measured 1.023x of projected), after
     # the fifth-pace projection overestimated the sixth by
     # 15.6%. No pace is trusted.
-    from platforms.signature_forensics.ckks_seventh_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_170.ckks_seventh_bootstrap_delta26 import (
         ckks_seventh_bootstrap_delta26_demo)
     fb = ckks_seventh_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -5881,7 +5881,7 @@ def test_flagship_round170():
     # is a flat sixth increment on the multi-seed mean,
     # with no direction settled. All four sixth totals
     # meet both bars.
-    from platforms.signature_forensics.ckks_sixth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_170.ckks_sixth_bootstrap_multiseed import (
         ckks_sixth_bootstrap_multiseed_demo)
     rp = ckks_sixth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -5949,7 +5949,7 @@ def test_flagship_round170():
     # the repo prime P = 62207, not the 62-bit SeaSign
     # prime; the module pins staged["p"] == 62207 in its
     # demo.
-    from platforms.signature_forensics.sidh_richelot_scalar_outside_chain import (
+    from platforms.signature_forensics.round_170.sidh_richelot_scalar_outside_chain import (
         sidh_richelot_scalar_outside_chain_demo)
     sc = sidh_richelot_scalar_outside_chain_demo()
     assert sc["exact_scalars_recovered"] is False
@@ -5985,7 +5985,7 @@ def test_flagship_round170():
     # measured 0.0627 over 45 signatures / 718 trials,
     # 45/45 verify, leak TV before 0.2147, synthetic
     # after 0.0235, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_19alphabet import (
+    from platforms.signature_forensics.round_170.csidh_seasign_62bit_19alphabet import (
         csidh_seasign_62bit_19alphabet_demo)
     ss = csidh_seasign_62bit_19alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -6047,7 +6047,7 @@ def test_flagship_round171():
     # projection is MISSED the other way again
     # (measured 1.033x of projected). At the eighth
     # pace, about 10 more refreshes to the usable bar.
-    from platforms.signature_forensics.ckks_eighth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_171.ckks_eighth_bootstrap_delta26 import (
         ckks_eighth_bootstrap_delta26_demo)
     fb = ckks_eighth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -6127,7 +6127,7 @@ def test_flagship_round171():
     # The honest reading is a flat seventh increment on
     # the multi-seed mean, with no direction settled.
     # All four seventh totals meet both bars.
-    from platforms.signature_forensics.ckks_seventh_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_171.ckks_seventh_bootstrap_multiseed import (
         ckks_seventh_bootstrap_multiseed_demo)
     rp = ckks_seventh_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -6185,7 +6185,7 @@ def test_flagship_round171():
     # measured 0.0684 over 45 signatures / 658 trials,
     # 45/45 verify, leak TV before 0.194, synthetic
     # after 0.0212, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_21alphabet import (
+    from platforms.signature_forensics.round_171.csidh_seasign_62bit_21alphabet import (
         csidh_seasign_62bit_21alphabet_demo)
     ss = csidh_seasign_62bit_21alphabet_demo()
     assert ss["prime"] == 2982653664078908819
@@ -6237,7 +6237,7 @@ def test_flagship_round171():
     # the 1500 s budget (measured 592.1 s of element
     # time) while the big bound would need about
     # 114 s per element.
-    from platforms.signature_forensics.csidh_larger_prime_class_number import (
+    from platforms.signature_forensics.round_171.csidh_larger_prime_class_number import (
         csidh_larger_prime_class_number_demo)
     lp = csidh_larger_prime_class_number_demo()
     assert lp["prime"] == 54311140569212850703379
@@ -6295,7 +6295,7 @@ def test_flagship_round172():
     # way for the first time (measured 0.998x of
     # projected). At the ninth pace, about 9.4 more
     # refreshes to the usable bar.
-    from platforms.signature_forensics.ckks_ninth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_172.ckks_ninth_bootstrap_delta26 import (
         ckks_ninth_bootstrap_delta26_demo)
     fb = ckks_ninth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -6377,7 +6377,7 @@ def test_flagship_round172():
     # reading is a flat eighth increment on the
     # multi-seed mean, with no direction settled. All
     # four eighth totals meet both bars.
-    from platforms.signature_forensics.ckks_eighth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_172.ckks_eighth_bootstrap_multiseed import (
         ckks_eighth_bootstrap_multiseed_demo)
     rp = ckks_eighth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -6437,7 +6437,7 @@ def test_flagship_round172():
     # measured 0.0554 over 45 signatures / 812 trials,
     # 45/45 verify, leak TV before 0.1765, synthetic
     # after 0.0223, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_76bit_23alphabet import (
+    from platforms.signature_forensics.round_172.csidh_seasign_76bit_23alphabet import (
         csidh_seasign_76bit_23alphabet_demo)
     ss = csidh_seasign_76bit_23alphabet_demo()
     assert ss["prime"] == 54311140569212850703379
@@ -6485,7 +6485,7 @@ def test_flagship_round172():
     # measured 0.0643 over 45 signatures / 700 trials,
     # 45/45 verify, leak TV before 0.1765, synthetic
     # after 0.0223, tamper 4/4 rejected.
-    from platforms.signature_forensics.csidh_seasign_62bit_23alphabet import (
+    from platforms.signature_forensics.round_172.csidh_seasign_62bit_23alphabet import (
         csidh_seasign_62bit_23alphabet_demo)
     st = csidh_seasign_62bit_23alphabet_demo()
     assert st["prime"] == 2982653664078908819
@@ -6551,7 +6551,7 @@ def test_flagship_round173():
     # after the eighth-pace projection overestimated the
     # ninth by 0.2%. At the tenth pace, about 7.7 more
     # refreshes to the usable bar.
-    from platforms.signature_forensics.ckks_tenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_173.ckks_tenth_bootstrap_delta26 import (
         ckks_tenth_bootstrap_delta26_demo)
     fb = ckks_tenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -6634,7 +6634,7 @@ def test_flagship_round173():
     # on the multi-seed mean the ninth increment actually
     # rose. The honest reading is that no direction is
     # settled. All four ninth totals meet both bars.
-    from platforms.signature_forensics.ckks_ninth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_173.ckks_ninth_bootstrap_multiseed import (
         ckks_ninth_bootstrap_multiseed_demo)
     rp = ckks_ninth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -6704,7 +6704,7 @@ def test_flagship_round173():
     # commitment, and each further +2 step buys under
     # 1.6 bits and falling, so the ladder should stop
     # after 25-ary.
-    from platforms.signature_forensics.csidh_seasign_76bit_25alphabet import (
+    from platforms.signature_forensics.round_173.csidh_seasign_76bit_25alphabet import (
         csidh_seasign_76bit_25alphabet_demo)
     ss = csidh_seasign_76bit_25alphabet_demo()
     assert ss["prime"] == 54311140569212850703379
@@ -6760,7 +6760,7 @@ def test_flagship_round173():
     # steps per commitment, and the staged batch was
     # faster than Round 172 in wall time because the
     # measured acceptance rose (0.0723 vs 0.0643).
-    from platforms.signature_forensics.csidh_seasign_62bit_25alphabet import (
+    from platforms.signature_forensics.round_173.csidh_seasign_62bit_25alphabet import (
         csidh_seasign_62bit_25alphabet_demo)
     st = csidh_seasign_62bit_25alphabet_demo()
     assert st["prime"] == 2982653664078908819
@@ -6830,7 +6830,7 @@ def test_flagship_round174():
     # projected). At the eleventh pace, about 9.7 more
     # refreshes to the usable bar (about 7.0 at the tenth
     # pace).
-    from platforms.signature_forensics.ckks_eleventh_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_174.ckks_eleventh_bootstrap_delta26 import (
         ckks_eleventh_bootstrap_delta26_demo)
     fb = ckks_eleventh_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -6919,7 +6919,7 @@ def test_flagship_round174():
     # mean since the third, and seed 154's +0.00022472 is
     # the smallest single-seed increment in the series.
     # All four tenth totals meet both bars.
-    from platforms.signature_forensics.ckks_tenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_174.ckks_tenth_bootstrap_multiseed import (
         ckks_tenth_bootstrap_multiseed_demo)
     rp = ckks_tenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -6988,7 +6988,7 @@ def test_flagship_round174():
     # at about 9% more isogeny steps per commitment,
     # and the ladder stops at 27-ary: the next step,
     # 29-ary, would buy only 1.44 more bits.
-    from platforms.signature_forensics.csidh_seasign_62bit_27alphabet import (
+    from platforms.signature_forensics.round_174.csidh_seasign_62bit_27alphabet import (
         csidh_seasign_62bit_27alphabet_demo)
     sg = csidh_seasign_62bit_27alphabet_demo()
     assert sg["prime"] == 2982653664078908819
@@ -7046,7 +7046,7 @@ def test_flagship_round174():
     # in the same direction is a real pattern with no
     # mechanism found. The ladder is not worth
     # continuing past 27-ary; stop here.
-    from platforms.signature_forensics.csidh_seasign_76bit_27alphabet import (
+    from platforms.signature_forensics.round_174.csidh_seasign_76bit_27alphabet import (
         csidh_seasign_76bit_27alphabet_demo)
     sh = csidh_seasign_76bit_27alphabet_demo()
     assert sh["prime"] == 54311140569212850703379
@@ -7102,7 +7102,7 @@ def test_flagship_round174():
     # 80-bit prime of this shape can. Key exchange
     # shared j = 75178235208152955901493, SeaSign
     # 5-ary proof 6/6 verify.
-    from platforms.signature_forensics.csidh_prime_78bit_class_number import (
+    from platforms.signature_forensics.round_174.csidh_prime_78bit_class_number import (
         csidh_prime_78bit_class_number_demo)
     pc = csidh_prime_78bit_class_number_demo()
     assert pc["prime"] == 154975701731876023378379
@@ -7176,7 +7176,7 @@ def test_flagship_round175():
     # tenth-pace projection overestimated the eleventh by
     # 3.2%. At the twelfth pace, about 14.0 more refreshes
     # to the usable bar (about 9.7 at the eleventh pace).
-    from platforms.signature_forensics.ckks_twelfth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_175.ckks_twelfth_bootstrap_delta26 import (
         ckks_twelfth_bootstrap_delta26_demo)
     fb = ckks_twelfth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -7271,7 +7271,7 @@ def test_flagship_round175():
     # mean sits above the tenth mean but below the
     # eighth (+0.00044942) and ninth (+0.00055161)
     # means. All four eleventh totals meet both bars.
-    from platforms.signature_forensics.ckks_eleventh_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_175.ckks_eleventh_bootstrap_multiseed import (
         ckks_eleventh_bootstrap_multiseed_demo)
     rp = ckks_eleventh_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -7341,7 +7341,7 @@ def test_flagship_round175():
     # 19-ary at (R, A) = (59, 48), would buy only 2.25
     # more bits at about 13.5% more isogeny steps per
     # commitment.
-    from platforms.signature_forensics.csidh_seasign_78bit_17alphabet import (
+    from platforms.signature_forensics.round_175.csidh_seasign_78bit_17alphabet import (
         csidh_seasign_78bit_17alphabet_demo)
     sg = csidh_seasign_78bit_17alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -7419,7 +7419,7 @@ def test_flagship_round175():
     # test is a second fresh secret at the 76-bit prime
     # (seed 1753), 45 signatures at the same 27-ary
     # parameters.
-    from platforms.signature_forensics.csidh_seasign_76bit_acceptance_probe import (
+    from platforms.signature_forensics.round_175.csidh_seasign_76bit_acceptance_probe import (
         csidh_seasign_76bit_acceptance_probe_demo)
     pb = csidh_seasign_76bit_acceptance_probe_demo()
     assert pb["prime_76"] == 54311140569212850703379
@@ -7505,7 +7505,7 @@ def test_flagship_round176():
     # pace, about 5.4 more refreshes to the usable bar
     # (about 11.8 from the thirteenth total at the twelfth
     # pace).
-    from platforms.signature_forensics.ckks_thirteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_176.ckks_thirteenth_bootstrap_delta26 import (
         ckks_thirteenth_bootstrap_delta26_demo)
     fb = ckks_thirteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -7602,7 +7602,7 @@ def test_flagship_round176():
     # settled twelfth mean sits below the eleventh mean
     # but above the settled tenth mean (+0.00037236, up
     # 5.3%). All four twelfth totals meet both bars.
-    from platforms.signature_forensics.ckks_twelfth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_176.ckks_twelfth_bootstrap_multiseed import (
         ckks_twelfth_bootstrap_multiseed_demo)
     rp = ckks_twelfth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -7675,7 +7675,7 @@ def test_flagship_round176():
     # staged signatures span digits -9..9 with digit
     # -9 appearing 35 times, so the Round 174 offset
     # defect does not repeat here.
-    from platforms.signature_forensics.csidh_seasign_78bit_19alphabet import (
+    from platforms.signature_forensics.round_176.csidh_seasign_78bit_19alphabet import (
         csidh_seasign_78bit_19alphabet_demo)
     sg = csidh_seasign_78bit_19alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -7747,7 +7747,7 @@ def test_flagship_round176():
     # test would be a third fresh secret at the 76-bit
     # prime, or a fresh secret at the 78-bit prime at
     # the 19-ary parameters.
-    from platforms.signature_forensics.csidh_seasign_76bit_acceptance_probe_seed1753 import (
+    from platforms.signature_forensics.round_176.csidh_seasign_76bit_acceptance_probe_seed1753 import (
         csidh_seasign_76bit_acceptance_probe_seed1753_demo)
     pb = csidh_seasign_76bit_acceptance_probe_seed1753_demo()
     assert pb["prime_76"] == 54311140569212850703379
@@ -7838,7 +7838,7 @@ def test_flagship_round177():
     # twelfth-pace projection underestimated the
     # thirteenth by 5.8%. At the fourteenth pace, about
     # 3.1 more refreshes to the usable bar.
-    from platforms.signature_forensics.ckks_fourteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_177.ckks_fourteenth_bootstrap_delta26 import (
         ckks_fourteenth_bootstrap_delta26_demo)
     fb = ckks_fourteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -7945,7 +7945,7 @@ def test_flagship_round177():
     # 0.00744485) plus the settled mean lands at
     # 0.00791752, plus the high end at 0.00817288,
     # both below the 0.01 bar.
-    from platforms.signature_forensics.ckks_thirteenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_177.ckks_thirteenth_bootstrap_multiseed import (
         ckks_thirteenth_bootstrap_multiseed_demo)
     rp = ckks_thirteenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -8030,7 +8030,7 @@ def test_flagship_round177():
     # (it claimed 2.13 more bits and expected
     # acceptance about 0.0654 for (66, 54)); the true
     # values are 2.02 bits and (109/133)^14 = 0.0617.
-    from platforms.signature_forensics.csidh_seasign_78bit_21alphabet import (
+    from platforms.signature_forensics.round_177.csidh_seasign_78bit_21alphabet import (
         csidh_seasign_78bit_21alphabet_demo)
     sg = csidh_seasign_78bit_21alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -8105,7 +8105,7 @@ def test_flagship_round177():
     # fresh secret at the 78-bit prime (seed 1755) at
     # the same 19-ary parameters would only add weight,
     # not a new direction.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1754 import (
+    from platforms.signature_forensics.round_177.csidh_seasign_78bit_acceptance_probe_seed1754 import (
         csidh_seasign_78bit_acceptance_probe_seed1754_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1754_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -8185,7 +8185,7 @@ def test_flagship_round178():
     # ABOVE the worst thirteenth total across seeds (seed
     # 152, 0.00744485) by 0.00052165, the first total to
     # clear that mark.
-    from platforms.signature_forensics.ckks_fifteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_178.ckks_fifteenth_bootstrap_delta26 import (
         ckks_fifteenth_bootstrap_delta26_demo)
     fb = ckks_fifteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -8296,7 +8296,7 @@ def test_flagship_round178():
     # 154's change was printed as a percent although its
     # ratio is not meaningful as a percent for a negative
     # base; numerics are unchanged.
-    from platforms.signature_forensics.ckks_fourteenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_178.ckks_fourteenth_bootstrap_multiseed import (
         ckks_fourteenth_bootstrap_multiseed_demo)
     rp = ckks_fourteenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -8402,7 +8402,7 @@ def test_flagship_round178():
     # in this module is > 0.15, not the > 0.18 of the
     # 21-ary module, because the 23-ary theoretical TV
     # of 0.1739 would fail the old bound.
-    from platforms.signature_forensics.csidh_seasign_78bit_23alphabet import (
+    from platforms.signature_forensics.round_178.csidh_seasign_78bit_23alphabet import (
         csidh_seasign_78bit_23alphabet_demo)
     sg = csidh_seasign_78bit_23alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -8451,7 +8451,7 @@ def test_flagship_round178():
     assert sg["prime_ideal_orders"]["min_order_ideal"] == 11
     import json as _json
     import os as _os
-    import platforms.signature_forensics.csidh_seasign_78bit_23alphabet as _b1mod
+    import platforms.signature_forensics.round_178.csidh_seasign_78bit_23alphabet as _b1mod
     _b1_stage3 = _os.path.join(
         _os.path.dirname(_b1mod.__file__),
         "csidh_seasign_78bit_23alphabet_stage3_signatures.json")
@@ -8489,7 +8489,7 @@ def test_flagship_round178():
     # offset -9, and there were zero None-commitments.
     # A third fresh secret would only add weight, not a
     # new direction.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1755 import (
+    from platforms.signature_forensics.round_178.csidh_seasign_78bit_acceptance_probe_seed1755 import (
         csidh_seasign_78bit_acceptance_probe_seed1755_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1755_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -8578,7 +8578,7 @@ def test_flagship_round179():
     # 0.00065673. The x8 channel actually fell in absolute
     # terms (added error -0.00004906), so a seventeenth x8
     # would land near 0.00086304, about 44.2% of its bar.
-    from platforms.signature_forensics.ckks_sixteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_179.ckks_sixteenth_bootstrap_delta26 import (
         ckks_sixteenth_bootstrap_delta26_demo)
     fb = ckks_sixteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -8695,7 +8695,7 @@ def test_flagship_round179():
     # in the module during wiring ("1 falls" to "1
     # fall" in the spread verdict string); numerics are
     # unchanged and the demo was re-run after the fix.
-    from platforms.signature_forensics.ckks_fifteenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_179.ckks_fifteenth_bootstrap_multiseed import (
         ckks_fifteenth_bootstrap_multiseed_demo)
     rp = ckks_fifteenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -8800,7 +8800,7 @@ def test_flagship_round179():
     # module is > 0.14, not the > 0.18 of the 21-ary
     # module, because the 25-ary theoretical TV of 0.16
     # would fail the old bound.
-    from platforms.signature_forensics.csidh_seasign_78bit_25alphabet import (
+    from platforms.signature_forensics.round_179.csidh_seasign_78bit_25alphabet import (
         csidh_seasign_78bit_25alphabet_demo)
     sg = csidh_seasign_78bit_25alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -8855,7 +8855,7 @@ def test_flagship_round179():
     assert abs(_z25 - 0.44) < 0.01
     import json as _json
     import os as _os
-    import platforms.signature_forensics.csidh_seasign_78bit_25alphabet as _b1mod
+    import platforms.signature_forensics.round_179.csidh_seasign_78bit_25alphabet as _b1mod
     _b1_stage3 = _os.path.join(
         _os.path.dirname(_b1mod.__file__),
         "csidh_seasign_78bit_25alphabet_stage3_signatures.json")
@@ -8890,7 +8890,7 @@ def test_flagship_round179():
     # corrected offset -11, and there were zero
     # None-commitments. A second fresh 23-ary secret
     # would only add weight, not a new direction.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1756 import (
+    from platforms.signature_forensics.round_179.csidh_seasign_78bit_acceptance_probe_seed1756 import (
         csidh_seasign_78bit_acceptance_probe_seed1756_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1756_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -9013,7 +9013,7 @@ def test_flagship_round180():
     # worst-total plus mean, a bound for the worst
     # seed, not for seed 151, and the worst-seed (152)
     # seventeenth remains unmeasured.
-    from platforms.signature_forensics.ckks_seventeenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_180.ckks_seventeenth_bootstrap_delta26 import (
         ckks_seventeenth_bootstrap_delta26_demo)
     fb = ckks_seventeenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -9178,7 +9178,7 @@ def test_flagship_round180():
     # "2 rises and 1 fall", matching the DOC);
     # numerics are unchanged and the demo was re-run
     # after the fix.
-    from platforms.signature_forensics.ckks_sixteenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_180.ckks_sixteenth_bootstrap_multiseed import (
         ckks_sixteenth_bootstrap_multiseed_demo)
     rp = ckks_sixteenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -9339,7 +9339,7 @@ def test_flagship_round180():
     # ((145/175)^14 / (137/167)^14 = 1.1496);
     # numerics are unchanged and the demo was re-run
     # after the fix.
-    from platforms.signature_forensics.csidh_seasign_78bit_27alphabet import (
+    from platforms.signature_forensics.round_180.csidh_seasign_78bit_27alphabet import (
         csidh_seasign_78bit_27alphabet_demo)
     sg = csidh_seasign_78bit_27alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -9394,7 +9394,7 @@ def test_flagship_round180():
     assert abs(_z27 - 0.70) < 0.01
     import json as _json
     import os as _os
-    import platforms.signature_forensics.csidh_seasign_78bit_27alphabet as _b1mod
+    import platforms.signature_forensics.round_180.csidh_seasign_78bit_27alphabet as _b1mod
     _b1_stage3 = _os.path.join(
         _os.path.dirname(_b1mod.__file__),
         "csidh_seasign_78bit_27alphabet_stage3_signatures.json")
@@ -9431,7 +9431,7 @@ def test_flagship_round180():
     # corrected offset -12, and there were zero
     # None-commitments. A second fresh 25-ary secret
     # would only add weight, not a new direction.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1757 import (
+    from platforms.signature_forensics.round_180.csidh_seasign_78bit_acceptance_probe_seed1757 import (
         csidh_seasign_78bit_acceptance_probe_seed1757_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1757_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -9531,7 +9531,7 @@ def test_flagship_round181():
     # (all gaps within 1e-6), and the shipped Round
     # 179 sixteenth value is still flagged as the
     # mis-chained redraw (flag False by design).
-    from platforms.signature_forensics.ckks_eighteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_181.ckks_eighteenth_bootstrap_delta26 import (
         ckks_eighteenth_bootstrap_delta26_demo)
     fb = ckks_eighteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -9710,7 +9710,7 @@ def test_flagship_round181():
     # test only where the previous two totals are
     # more than 1e-4 apart, with the 1e-6 primary
     # test governing otherwise.
-    from platforms.signature_forensics.ckks_seventeenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_181.ckks_seventeenth_bootstrap_multiseed import (
         ckks_seventeenth_bootstrap_multiseed_demo)
     rp = ckks_seventeenth_bootstrap_multiseed_demo()
     assert rp["seed"] == 151
@@ -9874,7 +9874,7 @@ def test_flagship_round181():
     # module. The next step, 31-ary, would buy only
     # 1.35 more bits at about 7.4% more isogeny
     # steps per commitment.
-    from platforms.signature_forensics.csidh_seasign_78bit_29alphabet import (
+    from platforms.signature_forensics.round_181.csidh_seasign_78bit_29alphabet import (
         csidh_seasign_78bit_29alphabet_demo)
     sg = csidh_seasign_78bit_29alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -9930,7 +9930,7 @@ def test_flagship_round181():
     assert abs(_z29 - 0.60) < 0.01
     import json as _json
     import os as _os
-    import platforms.signature_forensics.csidh_seasign_78bit_29alphabet as _b1mod
+    import platforms.signature_forensics.round_181.csidh_seasign_78bit_29alphabet as _b1mod
     _b1_stage3 = _os.path.join(
         _os.path.dirname(_b1mod.__file__),
         "csidh_seasign_78bit_29alphabet_stage3_signatures.json")
@@ -9971,7 +9971,7 @@ def test_flagship_round181():
     # and there were zero None-commitments. A second
     # fresh 27-ary secret would only add weight, not a
     # new direction.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1758 import (
+    from platforms.signature_forensics.round_181.csidh_seasign_78bit_acceptance_probe_seed1758 import (
         csidh_seasign_78bit_acceptance_probe_seed1758_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1758_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -10060,7 +10060,7 @@ def test_flagship_round182():
     # (the shipped staged JSON top-level seed was also
     # corrected from 151 to 152; the staged computation
     # itself always ran on seed 152, config seeds [152]).
-    from platforms.signature_forensics.ckks_eighteenth_bootstrap_seed152_delta26 import (
+    from platforms.signature_forensics.round_182.ckks_eighteenth_bootstrap_seed152_delta26 import (
         ckks_eighteenth_bootstrap_seed152_delta26_demo)
     fa = ckks_eighteenth_bootstrap_seed152_delta26_demo()
     assert fa["seed"] == 152
@@ -10197,7 +10197,7 @@ def test_flagship_round182():
     # gap 2.29e-07, tolerance 1e-6), and the shipped
     # Round 179 sixteenth value is still flagged as the
     # mis-chained redraw (flag False by design).
-    from platforms.signature_forensics.ckks_nineteenth_bootstrap_delta26 import (
+    from platforms.signature_forensics.round_182.ckks_nineteenth_bootstrap_delta26 import (
         ckks_nineteenth_bootstrap_delta26_demo)
     fb = ckks_nineteenth_bootstrap_delta26_demo()
     assert fb["seed"] == 151
@@ -10314,7 +10314,7 @@ def test_flagship_round182():
     # chi2 values passed. The 0.4 bound was not moved.
     # The shipped value asserted below is the re-run
     # value +0.1614, inside the bound.
-    from platforms.signature_forensics.csidh_seasign_78bit_31alphabet import (
+    from platforms.signature_forensics.round_182.csidh_seasign_78bit_31alphabet import (
         csidh_seasign_78bit_31alphabet_demo)
     sg = csidh_seasign_78bit_31alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -10387,7 +10387,7 @@ def test_flagship_round182():
     # Challenge hash uses the corrected offset -14,
     # digits exactly -14..14, the Round 174 offset
     # defect does not repeat.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1759 import (
+    from platforms.signature_forensics.round_182.csidh_seasign_78bit_acceptance_probe_seed1759 import (
         csidh_seasign_78bit_acceptance_probe_seed1759_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1759_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -10470,7 +10470,7 @@ def test_flagship_round183():
     # it never imports SEED from a shared module (the
     # Round 182 A1 defect, imported SEED 151 while
     # computing on 152, does not repeat).
-    from platforms.signature_forensics.ckks_eighteenth_bootstrap_multiseed import (
+    from platforms.signature_forensics.round_183.ckks_eighteenth_bootstrap_multiseed import (
         ckks_eighteenth_bootstrap_multiseed_demo)
     fa = ckks_eighteenth_bootstrap_multiseed_demo()
     assert fa["seed"] == 153
@@ -10558,7 +10558,7 @@ def test_flagship_round183():
     # and refits over 8 points give two negative
     # floors. Chain-advance check passes on both
     # configs (e8 diff -4.39e-08, e9 diff 5.47e-08).
-    from platforms.signature_forensics.ckks_second_bootstrap_delta27 import (
+    from platforms.signature_forensics.round_183.ckks_second_bootstrap_delta27 import (
         ckks_second_bootstrap_delta27_demo)
     fb = ckks_second_bootstrap_delta27_demo()
     assert fb["seed"] == 151
@@ -10657,7 +10657,7 @@ def test_flagship_round183():
     # again (1.30 sigma against std about 0.279), like
     # Round 178's -0.3866, so the watch comment now
     # records the updated std.
-    from platforms.signature_forensics.csidh_seasign_78bit_33alphabet import (
+    from platforms.signature_forensics.round_183.csidh_seasign_78bit_33alphabet import (
         csidh_seasign_78bit_33alphabet_demo)
     sg = csidh_seasign_78bit_33alphabet_demo()
     assert sg["prime"] == 154975701731876023378379
@@ -10736,7 +10736,7 @@ def test_flagship_round183():
     # would only add weight. Challenge hash uses the
     # corrected offset -15, digits exactly -15..15,
     # the Round 174 offset defect does not repeat.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1760 import (
+    from platforms.signature_forensics.round_183.csidh_seasign_78bit_acceptance_probe_seed1760 import (
         csidh_seasign_78bit_acceptance_probe_seed1760_demo)
     pb = csidh_seasign_78bit_acceptance_probe_seed1760_demo()
     assert pb["prime_78"] == 154975701731876023378379
@@ -10822,7 +10822,7 @@ def test_flagship_round184():
     # x4 (ratio 1.891). Chain-advance check passes on
     # both steps (second diff 5.47e-08, third diff
     # 3.80e-08), tolerance 1e-6.
-    from platforms.signature_forensics.ckks_third_bootstrap_delta27 import (
+    from platforms.signature_forensics.round_184.ckks_third_bootstrap_delta27 import (
         ckks_third_bootstrap_delta27_demo)
     fa = ckks_third_bootstrap_delta27_demo()
     assert fa["seed"] == 151
@@ -10932,7 +10932,7 @@ def test_flagship_round184():
     # never imports SEED from a shared module (the
     # Round 182 A1 defect, imported SEED 151 while
     # computing on 152, does not repeat).
-    from platforms.signature_forensics.ckks_second_bootstrap_delta27_multiseed import (
+    from platforms.signature_forensics.round_184.ckks_second_bootstrap_delta27_multiseed import (
         ckks_second_bootstrap_delta27_multiseed_demo)
     fb = ckks_second_bootstrap_delta27_multiseed_demo()
     assert fb["seed"] == 152
@@ -11085,7 +11085,7 @@ def test_flagship_round184():
     # 0.01051555 vs the measured 0.01053331, measured
     # 1.776e-05 above). Chain-advance check passes on
     # all 18 steps (max gap 1.97e-07), tolerance 1e-6.
-    from platforms.signature_forensics.ckks_nineteenth_bootstrap_seed152_delta26 import (
+    from platforms.signature_forensics.round_184.ckks_nineteenth_bootstrap_seed152_delta26 import (
         ckks_nineteenth_bootstrap_seed152_delta26_demo)
     fc = ckks_nineteenth_bootstrap_seed152_delta26_demo()
     assert fc["seed"] == 152
@@ -11207,7 +11207,7 @@ def test_flagship_round184():
     # defect does not repeat. Mean-gap-after-synthetic
     # -0.0398 does NOT trip the 0.4 demo bound; no
     # re-run was needed.
-    from platforms.signature_forensics.csidh_seasign_78bit_35alphabet import (
+    from platforms.signature_forensics.round_184.csidh_seasign_78bit_35alphabet import (
         csidh_seasign_78bit_35alphabet_demo)
     fd = csidh_seasign_78bit_35alphabet_demo()
     assert fd["prime"] == 154975701731876023378379
@@ -11274,7 +11274,7 @@ def test_flagship_round184():
     # acceptance (181/217)^14 = 0.07889760, NOT the
     # wrong Round 183 brief value 0.07898475; the
     # correction is disclosed in the module docstring.
-    from platforms.signature_forensics.csidh_seasign_78bit_acceptance_probe_seed1761 import (
+    from platforms.signature_forensics.round_184.csidh_seasign_78bit_acceptance_probe_seed1761 import (
         csidh_seasign_78bit_acceptance_probe_seed1761_demo)
     fe = csidh_seasign_78bit_acceptance_probe_seed1761_demo()
     assert fe["prime_78"] == 154975701731876023378379

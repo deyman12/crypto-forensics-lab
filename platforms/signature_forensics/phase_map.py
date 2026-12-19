@@ -17,7 +17,7 @@ from labcore.crypto import N
 
 from .hnp import make_biased_signatures
 from .tiny_bias import attempt as decimal_attempt
-from .fastlattice import recover_fast
+from platforms.signature_forensics.round_014.fastlattice import recover_fast
 
 
 def min_signatures(bias_bits: int, counts, method="decimal") -> dict:

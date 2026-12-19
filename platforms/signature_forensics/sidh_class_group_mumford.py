@@ -115,7 +115,7 @@ import time
 from collections import Counter
 from math import gcd
 
-from platforms.signature_forensics.csidh_signatures import (
+from platforms.signature_forensics.round_155.csidh_signatures import (
     ELLS3, E0 as CSIDH_E0, P3, _apply_ell, _j_invariant)
 from platforms.signature_forensics.sidh_exact_scalar import (
     IDENT, _cantor_add, _cantor_is_zero, _cantor_neg, _p_eval,
