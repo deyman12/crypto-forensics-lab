@@ -1,0 +1,1186 @@
+{
+  "seed": 152,
+  "input": [
+    0.5,
+    -0.25,
+    0.4,
+    0.1
+  ],
+  "config": {
+    "delta_bits": 26,
+    "delta": 67108864,
+    "fresh_scale_factor": 4,
+    "evalmod_standard": {
+      "range": 16.0,
+      "sine_degree": 141,
+      "arcsin_degree": 9
+    },
+    "seeds": [
+      152
+    ],
+    "bootstrap_modulus_bits": 4420,
+    "round157_reference_control_x4": 0.03557348974228781,
+    "round157_reference_control_x8": 0.003290841356769659,
+    "round160_d1_reference_second_bootstrap_x4": 0.04399231334139257,
+    "round160_d1_reference_first_scaled_back_x4": 0.007523580813929774,
+    "round165_e8_reference": {
+      "control_x4_error": 0.0007351695312154741,
+      "control_x8_error": 9.195712311261282e-05,
+      "first_scaled_back_x4_error": 0.0001514933789435872,
+      "second_bootstrap_x4_error": 0.0007231562235647124,
+      "second_bootstrap_x8_error": 9.015629880433087e-05,
+      "second_bootstrap_increment": 0.0005717067549115826,
+      "bootstrap2_own_noise": 0.0004614345168052453,
+      "carried_error_before_second_bootstrap": 0.00015144946865312982
+    },
+    "round166_multiseed_second_reference": {
+      "152": 0.0009235829535158009
+    },
+    "round166_multiseed_second_increment_reference": {
+      "152": 0.0007775877979910296
+    },
+    "round167_multiseed_third_reference": {
+      "152": 0.001714866620803089
+    },
+    "round167_multiseed_third_increment_reference": {
+      "152": 0.0007912571425254836
+    },
+    "round168_multiseed_fourth_reference": {
+      "152": 0.002364777054903477
+    },
+    "round168_multiseed_fourth_increment_reference": {
+      "152": 0.0006498410491887151
+    },
+    "round169_multiseed_fifth_reference": {
+      "152": 0.003134271313321454
+    },
+    "round169_multiseed_fifth_increment_reference": {
+      "152": 0.0007694738836043981
+    },
+    "round170_multiseed_sixth_reference": {
+      "152": 0.0038791764918169936
+    },
+    "round170_multiseed_sixth_increment_reference": {
+      "152": 0.0007451024590371703
+    },
+    "round171_multiseed_seventh_reference": {
+      "152": 0.004600395387632945
+    },
+    "round171_multiseed_seventh_increment_reference": {
+      "152": 0.0007213444822600787
+    },
+    "round172_multiseed_eighth_reference": {
+      "152": 0.005178516329955164
+    },
+    "round172_multiseed_eighth_increment_reference": {
+      "152": 0.0005781199930860251
+    },
+    "round173_ninth_multiseed_reference": {
+      "152": 0.0055134709089220075
+    },
+    "round173_ninth_multiseed_increment_reference": {
+      "152": 0.0003349827548796225
+    },
+    "round174_tenth_multiseed_reference": {
+      "152": 0.005824771762144393
+    },
+    "round174_tenth_multiseed_increment_reference": {
+      "152": 0.000311264739567484
+    },
+    "round175_eleventh_multiseed_reference": {
+      "152": 0.006262093959992188
+    },
+    "round175_eleventh_multiseed_increment_reference": {
+      "152": 0.00043735647866173944
+    },
+    "round175_twelfth_seed151_reference": {
+      "twelfth_x4_error": 0.005827218559982333,
+      "twelfth_x8_error": 0.0007100241149083598,
+      "twelfth_increment": 0.0002981649653868096,
+      "pre_twelfth_bootstrap_error": 0.005529053594595524,
+      "eleventh_x4_error": 0.0055290830649979755,
+      "eleventh_x8_error": 0.0006751862486707034,
+      "eleventh_increment": 0.00046243231972230465,
+      "pre_eleventh_bootstrap_error": 0.005066650745275671,
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round174_eleventh_seed151_reference": {
+      "eleventh_x4_error": 0.0055290830649979755,
+      "eleventh_x8_error": 0.0006751862486707034,
+      "eleventh_increment": 0.00046243231972230465,
+      "pre_eleventh_bootstrap_error": 0.005066650745275671,
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round173_tenth_seed151_reference": {
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round172_ninth_seed151_reference": {
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round171_eighth_seed151_reference": {
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round170_seventh_seed151_reference": {
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round169_sixth_seed151_reference": {
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round176_twelfth_multiseed_reference": {
+      "152": 0.006716776053370912
+    },
+    "round176_twelfth_multiseed_increment_reference": {
+      "152": 0.00045454471496032215
+    },
+    "round177_thirteenth_multiseed_reference": {
+      "152": 0.007444853192245641
+    },
+    "round177_thirteenth_multiseed_increment_reference": {
+      "152": 0.0007280245598194372
+    },
+    "round178_fourteenth_multiseed_reference": {
+      "152": 0.008206911865873292
+    },
+    "round178_fourteenth_multiseed_increment_reference": {
+      "152": 0.0007620933321224235
+    },
+    "round179_fifteenth_multiseed_reference": {
+      "152": 0.00893052636301922
+    },
+    "round179_fifteenth_multiseed_increment_reference": {
+      "152": 0.0007235443815979872
+    },
+    "round180_sixteenth_multiseed_reference": {
+      "152": 0.009471455878060621
+    },
+    "round180_sixteenth_multiseed_increment_reference": {
+      "152": 0.0005408750567754399
+    },
+    "round180_sixteenth_multiseed_x8_reference": {
+      "152": 0.0012103584670409189
+    },
+    "round181_seventeenth_multiseed_reference": {
+      "152": 0.009934431304426606
+    },
+    "round181_seventeenth_multiseed_increment_reference": {
+      "152": 0.00046313188117917334
+    },
+    "round181_seventeenth_multiseed_x8_reference": {
+      "152": 0.001272745635095762
+    },
+    "round180_seventeenth_seed151_reference": {
+      "seventeenth_x4_error": 0.009136525987722658,
+      "seventeenth_x8_error": 0.001100492381211523,
+      "seventeenth_increment": 0.0006948512007075441,
+      "pre_seventeenth_bootstrap_error": 0.008441674787015114,
+      "sixteenth_x4_error": 0.008441616780866905,
+      "sixteenth_x8_error": 0.0010180723744388422,
+      "sixteenth_increment": 0.00047500416762592985,
+      "pre_sixteenth_bootstrap_error": 0.007966612613240975,
+      "fifteenth_x4_error": 0.007966497783432485,
+      "fifteenth_x8_error": 0.0009611675052334307,
+      "fifteenth_increment": 0.0006197325548540902,
+      "pre_fifteenth_bootstrap_error": 0.007346765228578395,
+      "fourteenth_x4_error": 0.00734671185450542,
+      "fourteenth_x8_error": 0.0008893491779280534,
+      "fourteenth_increment": 0.0008657260384367605,
+      "pre_fourteenth_bootstrap_error": 0.00648098581606866,
+      "thirteenth_x4_error": 0.006480954322609823,
+      "thirteenth_x8_error": 0.0007874390842286435,
+      "thirteenth_increment": 0.0006536293502731865,
+      "pre_thirteenth_bootstrap_error": 0.005827324972336637,
+      "twelfth_x4_error": 0.005827218559982333,
+      "twelfth_x8_error": 0.0007100241149083598,
+      "twelfth_increment": 0.0002981649653868096,
+      "pre_twelfth_bootstrap_error": 0.005529053594595524,
+      "eleventh_x4_error": 0.0055290830649979755,
+      "eleventh_x8_error": 0.0006751862486707034,
+      "eleventh_increment": 0.00046243231972230465,
+      "pre_eleventh_bootstrap_error": 0.005066650745275671,
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round178_fifteenth_seed151_reference": {
+      "fifteenth_x4_error": 0.007966497783432485,
+      "fifteenth_x8_error": 0.0009611675052334307,
+      "fifteenth_increment": 0.0006197325548540902,
+      "pre_fifteenth_bootstrap_error": 0.007346765228578395,
+      "fourteenth_x4_error": 0.00734671185450542,
+      "fourteenth_x8_error": 0.0008893491779280534,
+      "fourteenth_increment": 0.0008657260384367605,
+      "pre_fourteenth_bootstrap_error": 0.00648098581606866,
+      "thirteenth_x4_error": 0.006480954322609823,
+      "thirteenth_x8_error": 0.0007874390842286435,
+      "thirteenth_increment": 0.0006536293502731865,
+      "pre_thirteenth_bootstrap_error": 0.005827324972336637,
+      "twelfth_x4_error": 0.005827218559982333,
+      "twelfth_x8_error": 0.0007100241149083598,
+      "twelfth_increment": 0.0002981649653868096,
+      "pre_twelfth_bootstrap_error": 0.005529053594595524,
+      "eleventh_x4_error": 0.0055290830649979755,
+      "eleventh_x8_error": 0.0006751862486707034,
+      "eleventh_increment": 0.00046243231972230465,
+      "pre_eleventh_bootstrap_error": 0.005066650745275671,
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "round177_fourteenth_seed151_reference": {
+      "fourteenth_x4_error": 0.00734671185450542,
+      "fourteenth_x8_error": 0.0008893491779280534,
+      "fourteenth_increment": 0.0008657260384367605,
+      "pre_fourteenth_bootstrap_error": 0.00648098581606866,
+      "thirteenth_x4_error": 0.006480954322609823,
+      "thirteenth_x8_error": 0.0007874390842286435,
+      "thirteenth_increment": 0.0006536293502731865,
+      "pre_thirteenth_bootstrap_error": 0.005827324972336637,
+      "twelfth_x4_error": 0.005827218559982333,
+      "twelfth_x8_error": 0.0007100241149083598,
+      "twelfth_increment": 0.0002981649653868096,
+      "pre_twelfth_bootstrap_error": 0.005529053594595524,
+      "eleventh_x4_error": 0.0055290830649979755,
+      "eleventh_x8_error": 0.0006751862486707034,
+      "eleventh_increment": 0.00046243231972230465,
+      "pre_eleventh_bootstrap_error": 0.005066650745275671,
+      "tenth_x4_error": 0.0050668031013616326,
+      "tenth_x8_error": 0.0006196278327073566,
+      "tenth_increment": 0.0006393978812591263,
+      "pre_tenth_bootstrap_error": 0.004427405220102506,
+      "ninth_x4_error": 0.004427333496973317,
+      "ninth_x8_error": 0.0005424050547171232,
+      "ninth_increment": 0.0005922953976014275,
+      "pre_ninth_bootstrap_error": 0.0038350380993718894,
+      "eighth_x4_error": 0.0038349785191778827,
+      "eighth_x8_error": 0.00047124313946610564,
+      "eighth_increment": 0.0006024137354733701,
+      "pre_eighth_bootstrap_error": 0.0032325647837045126,
+      "seventh_x4_error": 0.0032325826620710277,
+      "seventh_x8_error": 0.00039869323228539755,
+      "seventh_increment": 0.0004784890358566032,
+      "pre_seventh_bootstrap_error": 0.0027540936262144245,
+      "sixth_x4_error": 0.0027539378861103996,
+      "sixth_x8_error": 0.00034030687843539356,
+      "sixth_increment": 0.0004053899270529812,
+      "pre_sixth_bootstrap_error": 0.0023485479590574184,
+      "fifth_x4_error": 0.0023484421496727838,
+      "fifth_x8_error": 0.00029098243670035336,
+      "fifth_increment": 0.0008349992806427778,
+      "fourth_x4_error": 0.0015134628519931582,
+      "fourth_x8_error": 0.00018834233630248722,
+      "fourth_increment": 0.0005545878052543162,
+      "third_x4_error": 0.0009590419498019656,
+      "third_x8_error": 0.00011948460124220867,
+      "third_increment": 0.00023599748701568326
+    },
+    "attempt_order": [
+      "nineteenth_seed152"
+    ]
+  },
+  "why_staged": "One bootstrap takes ~35-145 s at these moduli, so the 21 bootstraps below would take ~40-45 minutes live, over the ~5 minute demo cap. Precomputed once here; the demo loads this file and re-runs only the cheap plaintext analyses live.",
+  "nineteenth_seed152": {
+    "nineteenth_seed152": {
+      "config": {
+        "delta_bits": 26,
+        "delta": 67108864,
+        "seed": 152,
+        "bootstrap_modulus": 35692817778534951737695445762770501040770529830587861149905932075285550048825081734494321438192480404969314239487018787234799922132008929396218402638498598899775123559691417401785346502007376238073335781873635601966927810051127793037198544065750547986329077015509539673427110143574060773545234238021972893212002114946798845699785023574879447306073884710459646940054259285965822250783344951996344940165978569457847709798211447730554555601563945303517092811307420401601272534512011013925125422196295443215640115509205865197099643274923452412070037835032723764766615626540380805554827788609740576171721626560210209053061709309311067221269472875860106581020189133393101848786045833007782159333159473390921831153887046875146362736348282915577447349466428211725634132014959697542260541672748437612871103991989136908727663892665299169561272311091122786019535325101728912017957980743178893005469227692858909718200805982320519901666055447525802839336864136470339555880211209758762096698803726113702093806615907250105437543103953537136237841081247749298455904321784532966211856038093864646773272641336064849093577826536667671116007079298058330790821559520909457604888206316121964237415026390186974413928493281819163173383477633450221093872233262557501825267301056002653131711131849217750386965262091619343840214764441483913778882237826072576,
+        "bootstrap_modulus_bits": 4421,
+        "bootstrap_modulus_limbs": 553,
+        "keygen_seconds": 0.6,
+        "q_in_band": 268435456,
+        "q_in_band_bits": 29,
+        "q_enc_control_bits": 81,
+        "q_enc_fresh_bits": 107,
+        "fresh_scale_factor": 4,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "label": "nineteenth_seed152: fresh x^4 scaled x4 before its first bootstrap, scaled back, then a chained second bootstrap, then a chained third bootstrap, then a chained fourth bootstrap, then a chained fifth bootstrap, then a chained sixth bootstrap, then a chained seventh bootstrap, then a chained eighth bootstrap, then a chained ninth bootstrap, then a chained tenth bootstrap, then a chained eleventh bootstrap, then a chained twelfth bootstrap, then a chained thirteenth bootstrap, then a chained fourteenth bootstrap, then a chained fifteenth bootstrap, then a chained sixteenth bootstrap, then a chained seventeenth bootstrap, then a chained eighteenth bootstrap, then a chained nineteenth bootstrap",
+        "circuit": "4*x^4 (fresh) -> first bootstrap -> /4 -> exhaust to DELTA -> second bootstrap -> exhaust to DELTA -> third bootstrap -> exhaust to DELTA -> fourth bootstrap -> exhaust to DELTA -> fifth bootstrap -> exhaust to DELTA -> sixth bootstrap -> exhaust to DELTA -> seventh bootstrap -> exhaust to DELTA -> eighth bootstrap -> exhaust to DELTA -> ninth bootstrap -> exhaust to DELTA -> tenth bootstrap -> exhaust to DELTA -> eleventh bootstrap -> exhaust to DELTA -> twelfth bootstrap -> exhaust to DELTA -> thirteenth bootstrap -> exhaust to DELTA -> fourteenth bootstrap -> exhaust to DELTA -> fifteenth bootstrap -> exhaust to DELTA -> sixteenth bootstrap -> exhaust to DELTA -> seventeenth bootstrap -> exhaust to DELTA -> eighteenth bootstrap -> exhaust to DELTA -> nineteenth bootstrap",
+        "signal": "x4",
+        "signal_max": 0.0625
+      },
+      "control": {
+        "label": "stage 1: band bootstrap at q_in = 4*DELTA",
+        "q_in": 268435456,
+        "q_in_bits": 29,
+        "delta_bits": 26,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "pre_bootstrap_x4_max_error": 6.011239194726429e-08,
+        "stage1_x4_error": 0.0005538430372456443,
+        "stage1_x8_error": 2.880280607322343e-05,
+        "stage1_wrap_range": [
+          -4,
+          12
+        ],
+        "stage1_wrap_range_inside_minus16_16": true,
+        "output_modulus_bits": 391,
+        "bootstrap_seconds": 67.5,
+        "round157_reference_x4_error": 0.03557348974228781,
+        "round157_reference_x8_error": 0.003290841356769659,
+        "predicted_x4_error_under_inverse_delta_model": 0.000555835777223247,
+        "actual_over_predicted_x4_error": 0.9964148763730941,
+        "reproduces_round157": false
+      },
+      "first_bootstrap": {
+        "scale_factor": 4,
+        "q_enc_bits": 107,
+        "q_in_bits": 29,
+        "q_in": 268435456,
+        "delta_bits": 26,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_scale_up": 4.621844714105763e-08,
+        "scaled_x4_error_before_first_bootstrap": 1.8487378856423053e-07,
+        "first_bootstrap_wrap_range": [
+          -4,
+          8
+        ],
+        "first_bootstrap_seconds": 73.3,
+        "scaled_x4_error_after_first_bootstrap": 0.000584101623333857,
+        "x4_error_after_first_bootstrap_scaled_back": 0.00014601674219305848,
+        "output_modulus_bits_after_scale_back": 365,
+        "round160_d1_reference_scaled_back": 0.007523580813929774
+      },
+      "x4_error_before_second_bootstrap": 0.00014599515552477123,
+      "second_bootstrap": {
+        "label": "nineteenth_seed152: chained second bootstrap on scaled-back x^4",
+        "exhaustion_multiplies": 13,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -2.1586668287252014e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 75.0,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_second_bootstrap": 0.0009235829535158009,
+      "x8_error_after_second_bootstrap": 0.00011572523218495629,
+      "output_modulus_bits_after_second_bootstrap": 391,
+      "second_bootstrap_added_error": 0.0007775877979910296,
+      "predicted_second_bootstrap_under_inverse_delta_model": 0.0006873798959592589,
+      "actual_over_predicted_second_bootstrap": 1.3436281144459623,
+      "round160_d1_reference_second_bootstrap": 0.04399231334139257,
+      "usable_error_below_0.01": true,
+      "survives_error_at_most_half_signal": true,
+      "x4_error_before_third_bootstrap": 0.0009236094782776055,
+      "third_bootstrap": {
+        "label": "nineteenth_seed152: chained third bootstrap on the second-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 2.6524761804623716e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 86.5,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_third_bootstrap": 0.001714866620803089,
+      "x8_error_after_third_bootstrap": 0.00021480010196206313,
+      "output_modulus_bits_after_third_bootstrap": 391,
+      "third_bootstrap_added_error": 0.0007912571425254836,
+      "usable_error_below_0.01_third_bootstrap": true,
+      "survives_error_at_most_half_signal_third_bootstrap": true,
+      "x4_error_before_fourth_bootstrap": 0.0017149360057147618,
+      "fourth_bootstrap": {
+        "label": "nineteenth_seed152: chained fourth bootstrap on the third-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 6.938491167274123e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 71.9,
+        "wrap_range": [
+          -1,
+          4
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_fourth_bootstrap": 0.002364777054903477,
+      "x8_error_after_fourth_bootstrap": 0.0002966145390073852,
+      "output_modulus_bits_after_fourth_bootstrap": 391,
+      "fourth_bootstrap_added_error": 0.0006498410491887151,
+      "usable_error_below_0.01_fourth_bootstrap": true,
+      "survives_error_at_most_half_signal_fourth_bootstrap": true,
+      "fourth_increment_ratio_vs_third_increment": 0.8212766928265498,
+      "x4_error_before_fifth_bootstrap": 0.002364797429717056,
+      "fifth_bootstrap": {
+        "label": "nineteenth_seed152: chained fifth bootstrap on the fourth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 2.0374813578926537e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 71.7,
+        "wrap_range": [
+          -2,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_fifth_bootstrap": 0.003134271313321454,
+      "x8_error_after_fifth_bootstrap": 0.0003936361149799034,
+      "output_modulus_bits_after_fifth_bootstrap": 391,
+      "fifth_bootstrap_added_error": 0.0007694738836043981,
+      "usable_error_below_0.01_fifth_bootstrap": true,
+      "survives_error_at_most_half_signal_fifth_bootstrap": true,
+      "fifth_increment_ratio_vs_fourth_increment": 1.184095533153895,
+      "x4_error_before_sixth_bootstrap": 0.0031340740327798233,
+      "sixth_bootstrap": {
+        "label": "nineteenth_seed152: chained sixth bootstrap on the fifth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -1.9728054163068234e-07,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 72.3,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_sixth_bootstrap": 0.0038791764918169936,
+      "x8_error_after_sixth_bootstrap": 0.00048792344289839864,
+      "output_modulus_bits_after_sixth_bootstrap": 391,
+      "sixth_bootstrap_added_error": 0.0007451024590371703,
+      "usable_error_below_0.01_sixth_bootstrap": true,
+      "survives_error_at_most_half_signal_sixth_bootstrap": true,
+      "sixth_increment_ratio_vs_fifth_increment": 0.9683271582226206,
+      "x4_error_before_seventh_bootstrap": 0.0038790509053728663,
+      "seventh_bootstrap": {
+        "label": "nineteenth_seed152: chained seventh bootstrap on the sixth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.2,
+        "exhaustion_added_error": -1.2558644412732564e-07,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 74.1,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_seventh_bootstrap": 0.004600395387632945,
+      "x8_error_after_seventh_bootstrap": 0.0005789474618392037,
+      "output_modulus_bits_after_seventh_bootstrap": 391,
+      "seventh_bootstrap_added_error": 0.0007213444822600787,
+      "usable_error_below_0.01_seventh_bootstrap": true,
+      "survives_error_at_most_half_signal_seventh_bootstrap": true,
+      "seventh_increment_ratio_vs_sixth_increment": 0.9681144834660834,
+      "x4_error_before_eighth_bootstrap": 0.004600396336869139,
+      "eighth_bootstrap": {
+        "label": "nineteenth_seed152: chained eighth bootstrap on the seventh-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.2,
+        "exhaustion_added_error": 9.492361939880678e-10,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 76.7,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_eighth_bootstrap": 0.005178516329955164,
+      "x8_error_after_eighth_bootstrap": 0.0006544030338591598,
+      "output_modulus_bits_after_eighth_bootstrap": 391,
+      "eighth_bootstrap_added_error": 0.0005781199930860251,
+      "usable_error_below_0.01_eighth_bootstrap": true,
+      "survives_error_at_most_half_signal_eighth_bootstrap": true,
+      "eighth_increment_ratio_vs_seventh_increment": 0.8014478620182826,
+      "x4_error_before_ninth_bootstrap": 0.005178488154042385,
+      "ninth_bootstrap": {
+        "label": "nineteenth_seed152: chained ninth bootstrap on the eighth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -2.8175912779142276e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 75.1,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_ninth_bootstrap": 0.0055134709089220075,
+      "x8_error_after_ninth_bootstrap": 0.0006976057009712406,
+      "output_modulus_bits_after_ninth_bootstrap": 391,
+      "ninth_bootstrap_added_error": 0.0003349827548796225,
+      "usable_error_below_0.01_ninth_bootstrap": true,
+      "survives_error_at_most_half_signal_ninth_bootstrap": true,
+      "ninth_increment_ratio_vs_eighth_increment": 0.5794346483183753,
+      "x4_error_before_tenth_bootstrap": 0.005513507022576909,
+      "tenth_bootstrap": {
+        "label": "nineteenth_seed152: chained tenth bootstrap on the ninth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.0,
+        "exhaustion_added_error": 3.611365490159557e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 77.8,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_tenth_bootstrap": 0.005824771762144393,
+      "x8_error_after_tenth_bootstrap": 0.0007380821771514185,
+      "output_modulus_bits_after_tenth_bootstrap": 391,
+      "tenth_bootstrap_added_error": 0.000311264739567484,
+      "usable_error_below_0.01_tenth_bootstrap": true,
+      "survives_error_at_most_half_signal_tenth_bootstrap": true,
+      "tenth_increment_ratio_vs_ninth_increment": 0.929196309461776,
+      "x4_error_before_eleventh_bootstrap": 0.0058247374813304486,
+      "eleventh_bootstrap": {
+        "label": "nineteenth_seed152: chained eleventh bootstrap on the tenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -3.428081394446503e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 76.6,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_eleventh_bootstrap": 0.006262093959992188,
+      "x8_error_after_eleventh_bootstrap": 0.0007935654104822166,
+      "output_modulus_bits_after_eleventh_bootstrap": 391,
+      "eleventh_bootstrap_added_error": 0.00043735647866173944,
+      "usable_error_below_0.01_eleventh_bootstrap": true,
+      "survives_error_at_most_half_signal_eleventh_bootstrap": true,
+      "eleventh_increment_ratio_vs_tenth_increment": 1.4050948374989902,
+      "x4_error_before_twelfth_bootstrap": 0.0062622313384105895,
+      "twelfth_bootstrap": {
+        "label": "nineteenth_seed152: chained twelfth bootstrap on the eleventh-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 1.373784184015292e-07,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 73.1,
+        "wrap_range": [
+          0,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_twelfth_bootstrap": 0.006716776053370912,
+      "x8_error_after_twelfth_bootstrap": 0.0008515445952140868,
+      "output_modulus_bits_after_twelfth_bootstrap": 391,
+      "twelfth_bootstrap_added_error": 0.00045454471496032215,
+      "usable_error_below_0.01_twelfth_bootstrap": true,
+      "survives_error_at_most_half_signal_twelfth_bootstrap": true,
+      "twelfth_increment_ratio_vs_eleventh_increment": 1.0393002896657133,
+      "x4_error_before_thirteenth_bootstrap": 0.006716828632426204,
+      "thirteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained thirteenth bootstrap on the twelfth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 5.257905529194862e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 61.3,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_thirteenth_bootstrap": 0.007444853192245641,
+      "x8_error_after_thirteenth_bootstrap": 0.0009463108029133841,
+      "output_modulus_bits_after_thirteenth_bootstrap": 391,
+      "thirteenth_bootstrap_added_error": 0.0007280245598194372,
+      "usable_error_below_0.01_thirteenth_bootstrap": true,
+      "survives_error_at_most_half_signal_thirteenth_bootstrap": true,
+      "thirteenth_increment_ratio_vs_twelfth_increment": 1.601656637637922,
+      "x4_error_before_fourteenth_bootstrap": 0.007444818533750869,
+      "fourteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained fourteenth bootstrap on the thirteenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.0,
+        "exhaustion_added_error": -3.465849477204963e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 54.5,
+        "wrap_range": [
+          -2,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_fourteenth_bootstrap": 0.008206911865873292,
+      "x8_error_after_fourteenth_bootstrap": 0.0010456260740298086,
+      "output_modulus_bits_after_fourteenth_bootstrap": 391,
+      "fourteenth_bootstrap_added_error": 0.0007620933321224235,
+      "usable_error_below_0.01_fourteenth_bootstrap": true,
+      "survives_error_at_most_half_signal_fourteenth_bootstrap": true,
+      "fourteenth_increment_ratio_vs_thirteenth_increment": 1.0467961854356067,
+      "x4_error_before_fifteenth_bootstrap": 0.008206981981421233,
+      "fifteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained fifteenth bootstrap on the fourteenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 7.011554794059127e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 54.5,
+        "wrap_range": [
+          -1,
+          4
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_fifteenth_bootstrap": 0.00893052636301922,
+      "x8_error_after_fifteenth_bootstrap": 0.0011408433979502362,
+      "output_modulus_bits_after_fifteenth_bootstrap": 391,
+      "fifteenth_bootstrap_added_error": 0.0007235443815979872,
+      "usable_error_below_0.01_fifteenth_bootstrap": true,
+      "survives_error_at_most_half_signal_fifteenth_bootstrap": true,
+      "fifteenth_increment_ratio_vs_fourteenth_increment": 0.9494170216434281,
+      "a1_style_rebootstrap": {
+        "label": "nineteenth_seed152: A1-style re-bootstrap, second bootstrap of the pre-fifteenth exhausted input (stream alignment only, not the sixteenth)",
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 54.2,
+        "wrap_range": [
+          -1,
+          4
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_a1_style_rebootstrap": 0.008690947622431588,
+      "x8_error_after_a1_style_rebootstrap": 0.0011088829753260869,
+      "a1_style_rebootstrap_added_error": 0.0004839656410103553,
+      "usable_error_below_0.01_a1_style_rebootstrap": true,
+      "survives_error_at_most_half_signal_a1_style_rebootstrap": true,
+      "x4_error_before_sixteenth_bootstrap": 0.008930580821285181,
+      "sixteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained sixteenth bootstrap on the fifteenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 5.445826596096881e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 53.0,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_sixteenth_bootstrap": 0.009471455878060621,
+      "x8_error_after_sixteenth_bootstrap": 0.0012103584670409189,
+      "output_modulus_bits_after_sixteenth_bootstrap": 391,
+      "sixteenth_bootstrap_added_error": 0.0005408750567754399,
+      "usable_error_below_0.01_sixteenth_bootstrap": true,
+      "survives_error_at_most_half_signal_sixteenth_bootstrap": true,
+      "sixteenth_increment_ratio_vs_fifteenth_increment": 0.7475354249602325,
+      "x4_error_before_seventeenth_bootstrap": 0.009471299423247433,
+      "seventeenth_bootstrap": {
+        "label": "nineteenth_seed152: chained seventeenth bootstrap on the sixteenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -1.5645481318826704e-07,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 53.3,
+        "wrap_range": [
+          -1,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_seventeenth_bootstrap": 0.009934431304426606,
+      "x8_error_after_seventeenth_bootstrap": 0.001272745635095762,
+      "output_modulus_bits_after_seventeenth_bootstrap": 391,
+      "seventeenth_bootstrap_added_error": 0.00046313188117917334,
+      "usable_error_below_0.01_seventeenth_bootstrap": true,
+      "survives_error_at_most_half_signal_seventeenth_bootstrap": true,
+      "seventeenth_increment_ratio_vs_sixteenth_increment": 0.856264076846598,
+      "x4_error_before_eighteenth_bootstrap": 0.009934390074510066,
+      "eighteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained eighteenth bootstrap on the seventeenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -4.1229916539903266e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 52.6,
+        "wrap_range": [
+          0,
+          2
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_eighteenth_bootstrap": 0.01088973268848522,
+      "x8_error_after_eighteenth_bootstrap": 0.0013976567210760025,
+      "output_modulus_bits_after_eighteenth_bootstrap": 391,
+      "eighteenth_bootstrap_added_error": 0.0009553426139751534,
+      "usable_error_below_0.01_eighteenth_bootstrap": false,
+      "survives_error_at_most_half_signal_eighteenth_bootstrap": true,
+      "eighteenth_increment_ratio_vs_seventeenth_increment": 2.0627874106674957,
+      "x4_error_before_nineteenth_bootstrap": 0.010889745368082817,
+      "nineteenth_bootstrap": {
+        "label": "nineteenth_seed152: chained nineteenth bootstrap on the eighteenth-bootstrap output",
+        "exhaustion_multiplies": 14,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 1.2679597597570202e-08,
+        "q_in_bits": 27,
+        "q_in": 67108864,
+        "bootstrap_seconds": 53.5,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 391
+      },
+      "x4_error_after_nineteenth_bootstrap": 0.011581190152716707,
+      "x8_error_after_nineteenth_bootstrap": 0.00148980698089586,
+      "output_modulus_bits_after_nineteenth_bootstrap": 391,
+      "nineteenth_bootstrap_added_error": 0.0006914447846338902,
+      "usable_error_below_0.01_nineteenth_bootstrap": false,
+      "survives_error_at_most_half_signal_nineteenth_bootstrap": true,
+      "nineteenth_increment_ratio_vs_eighteenth_increment": 0.72376629548305,
+      "chain_advance": {
+        "tolerance": 1e-06,
+        "mis_chain_discriminator": 0.0001,
+        "steps": {
+          "second": {
+            "pre_bootstrap_error": 0.00014599515552477123,
+            "previous_bootstrap_total": 0.00014601674219305848,
+            "diff_vs_previous_bootstrap": -2.1586668287252014e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": null,
+            "diff_vs_bootstrap_before_last": null,
+            "input_is_not_bootstrap_before_last": null,
+            "mis_chain_test_applicable": null,
+            "pass": true
+          },
+          "third": {
+            "pre_bootstrap_error": 0.0009236094782776055,
+            "previous_bootstrap_total": 0.0009235829535158009,
+            "diff_vs_previous_bootstrap": 2.6524761804623716e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.00014601674219305848,
+            "diff_vs_bootstrap_before_last": 0.000777592736084547,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "fourth": {
+            "pre_bootstrap_error": 0.0017149360057147618,
+            "previous_bootstrap_total": 0.001714866620803089,
+            "diff_vs_previous_bootstrap": 6.938491167274123e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.0009235829535158009,
+            "diff_vs_bootstrap_before_last": 0.0007913530521989609,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "fifth": {
+            "pre_bootstrap_error": 0.002364797429717056,
+            "previous_bootstrap_total": 0.002364777054903477,
+            "diff_vs_previous_bootstrap": 2.0374813578926537e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.001714866620803089,
+            "diff_vs_bootstrap_before_last": 0.0006499308089139668,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "sixth": {
+            "pre_bootstrap_error": 0.0031340740327798233,
+            "previous_bootstrap_total": 0.003134271313321454,
+            "diff_vs_previous_bootstrap": -1.9728054163068234e-07,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.002364777054903477,
+            "diff_vs_bootstrap_before_last": 0.0007692969778763463,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "seventh": {
+            "pre_bootstrap_error": 0.0038790509053728663,
+            "previous_bootstrap_total": 0.0038791764918169936,
+            "diff_vs_previous_bootstrap": -1.2558644412732564e-07,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.003134271313321454,
+            "diff_vs_bootstrap_before_last": 0.0007447795920514123,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "eighth": {
+            "pre_bootstrap_error": 0.004600396336869139,
+            "previous_bootstrap_total": 0.004600395387632945,
+            "diff_vs_previous_bootstrap": 9.492361939880678e-10,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.0038791764918169936,
+            "diff_vs_bootstrap_before_last": 0.0007212198450521454,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "ninth": {
+            "pre_bootstrap_error": 0.005178488154042385,
+            "previous_bootstrap_total": 0.005178516329955164,
+            "diff_vs_previous_bootstrap": -2.8175912779142276e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.004600395387632945,
+            "diff_vs_bootstrap_before_last": 0.0005780927664094399,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "tenth": {
+            "pre_bootstrap_error": 0.005513507022576909,
+            "previous_bootstrap_total": 0.0055134709089220075,
+            "diff_vs_previous_bootstrap": 3.611365490159557e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.005178516329955164,
+            "diff_vs_bootstrap_before_last": 0.00033499069262174497,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "eleventh": {
+            "pre_bootstrap_error": 0.0058247374813304486,
+            "previous_bootstrap_total": 0.005824771762144393,
+            "diff_vs_previous_bootstrap": -3.428081394446503e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.0055134709089220075,
+            "diff_vs_bootstrap_before_last": 0.0003112665724084411,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "twelfth": {
+            "pre_bootstrap_error": 0.0062622313384105895,
+            "previous_bootstrap_total": 0.006262093959992188,
+            "diff_vs_previous_bootstrap": 1.373784184015292e-07,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.005824771762144393,
+            "diff_vs_bootstrap_before_last": 0.0004374595762661965,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "thirteenth": {
+            "pre_bootstrap_error": 0.006716828632426204,
+            "previous_bootstrap_total": 0.006716776053370912,
+            "diff_vs_previous_bootstrap": 5.257905529194862e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.006262093959992188,
+            "diff_vs_bootstrap_before_last": 0.00045473467243401563,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "fourteenth": {
+            "pre_bootstrap_error": 0.007444818533750869,
+            "previous_bootstrap_total": 0.007444853192245641,
+            "diff_vs_previous_bootstrap": -3.465849477204963e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.006716776053370912,
+            "diff_vs_bootstrap_before_last": 0.0007280424803799571,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "fifteenth": {
+            "pre_bootstrap_error": 0.008206981981421233,
+            "previous_bootstrap_total": 0.008206911865873292,
+            "diff_vs_previous_bootstrap": 7.011554794059127e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.007444853192245641,
+            "diff_vs_bootstrap_before_last": 0.000762128789175592,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "sixteenth": {
+            "pre_bootstrap_error": 0.008930580821285181,
+            "previous_bootstrap_total": 0.00893052636301922,
+            "diff_vs_previous_bootstrap": 5.445826596096881e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.008206911865873292,
+            "diff_vs_bootstrap_before_last": 0.0007236689554118887,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "seventeenth": {
+            "pre_bootstrap_error": 0.009471299423247433,
+            "previous_bootstrap_total": 0.009471455878060621,
+            "diff_vs_previous_bootstrap": -1.5645481318826704e-07,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.00893052636301922,
+            "diff_vs_bootstrap_before_last": 0.0005407730602282126,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "eighteenth": {
+            "pre_bootstrap_error": 0.009934390074510066,
+            "previous_bootstrap_total": 0.009934431304426606,
+            "diff_vs_previous_bootstrap": -4.1229916539903266e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.009471455878060621,
+            "diff_vs_bootstrap_before_last": 0.00046293419644944517,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          },
+          "nineteenth": {
+            "pre_bootstrap_error": 0.010889745368082817,
+            "previous_bootstrap_total": 0.01088973268848522,
+            "diff_vs_previous_bootstrap": 1.2679597597570202e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": 0.009934431304426606,
+            "diff_vs_bootstrap_before_last": 0.000955314063656211,
+            "input_is_not_bootstrap_before_last": true,
+            "mis_chain_test_applicable": true,
+            "pass": true
+          }
+        },
+        "all_pass": true
+      }
+    }
+  },
+  "bootstraps_precomputed": 21,
+  "staged_seconds": 1411.1,
+  "staged_at": "2026-12-19 03:24:54 UTC"
+}

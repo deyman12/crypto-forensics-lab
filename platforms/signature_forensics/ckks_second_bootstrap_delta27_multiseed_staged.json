@@ -1,0 +1,551 @@
+{
+  "seed": 152,
+  "input": [
+    0.5,
+    -0.25,
+    0.4,
+    0.1
+  ],
+  "config": {
+    "fresh_scale_factor": 4,
+    "evalmod_standard": {
+      "range": 16.0,
+      "sine_degree": 141,
+      "arcsin_degree": 9
+    },
+    "round157_reference_control_x4": 0.03557348974228781,
+    "round157_reference_control_x8": 0.003290841356769659,
+    "round160_d1_reference_second_bootstrap_x4": 0.04399231334139257,
+    "round160_d1_reference_first_scaled_back_x4": 0.007523580813929774,
+    "round165_e8_reference": {
+      "control_x4_error": 0.0007351695312154741,
+      "control_x8_error": 9.195712311261282e-05,
+      "first_scaled_back_x4_error": 0.0001514933789435872,
+      "second_bootstrap_x4_error": 0.0007231562235647124,
+      "second_bootstrap_x8_error": 9.015629880433087e-05,
+      "second_bootstrap_increment": 0.0005717067549115826
+    },
+    "round166_second_increment_delta26_by_seed": {
+      "151": 0.0005717067549115826,
+      "152": 0.0007775877979910296,
+      "153": 0.0004384717000675988,
+      "154": 0.00075562242461718
+    },
+    "round183_e9_seed151_reference": {
+      "control_x4_error": 0.0002284872193055319,
+      "control_x8_error": 2.1029835860399563e-05,
+      "first_scaled_back_x4_error": 7.733588826178599e-05,
+      "pre_second_bootstrap_x4_error": 7.739057122796818e-05,
+      "second_bootstrap_x4_error": 0.0003596108038287828,
+      "second_bootstrap_x8_error": 1.973918325514101e-05,
+      "second_bootstrap_increment": 0.0002822202326008146,
+      "chain_advance_diff": 5.468296618219416e-08,
+      "decomposition_fresh_x4_error": 0.0002592621025267445,
+      "decomposition_fresh_x8_error": 3.233794149412965e-05,
+      "decomposition_bootstrap2_own_added_error": 0.00025921722189511503,
+      "decomposition_fresh_x4_error_before_bootstrap": 4.488063162945736e-08
+    },
+    "attempt_order": [
+      "e9_seed151_reproduction",
+      "e9_seed152",
+      "e9_seed153",
+      "e9_seed154"
+    ]
+  },
+  "why_staged": "One bootstrap takes ~40-135 s at these moduli, so the 13 bootstraps below would take ~15-25 minutes live, over the ~5 minute demo cap. Precomputed once here; the demo loads this file and re-runs only the cheap plaintext analyses live.",
+  "attempts": {
+    "e9_seed151_reproduction": {
+      "config": {
+        "delta_bits": 27,
+        "delta": 134217728,
+        "seed": 151,
+        "bootstrap_modulus": 53417074303265170419903966723194940082039195590634211805000681164422471593591078586404101740878610295946517961840840044821430017392897536472711725344620182176629255081411543836743892870039347189632274579740085952571961764097687213739413571753648593361616753576817948615140337400842678005514514489210024108476674424947660795981099478495063820647249915542486735249623849721087358006237438649189671106313608703408678032784473442135705082160415637565437649201923033287351000748855413058199781114336353119490656617210205769045195474716885248022453883217439162075119068128925087253062809270441560562323701292026281876601076185320371699423626933320161897360864767929011073334522721776345788384045535971431457929585865567535782239323149045220666189244695311361638383070772405998276356159722666514762655666082636181296713442811707410927288607714206726897679138592014142215247953184794899991785914323595407842252506183246176873992947782256738988041397988181883352883168492286461083543606053998063553345406376850670865261461292388995512919300698927434394543911960640039461766570764181603796924151120624386873094088712303745357453999433495714966161092697786640372862515732686233028850300609930923520386489615390058681063219520838723102956970009093712581453390051581652507127566311587544086893293230328332043087901900082592253176021794491906507954179027039356147230599009970667875092904986804224,
+        "bootstrap_modulus_bits": 4591,
+        "bootstrap_modulus_limbs": 574,
+        "keygen_seconds": 0.2,
+        "q_in_band": 536870912,
+        "q_in_band_bits": 30,
+        "q_enc_control_bits": 84,
+        "q_enc_fresh_bits": 111,
+        "fresh_scale_factor": 4,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "label": "e9_seed151_reproduction: fresh x^4 scaled x4 before its first bootstrap, scaled back, then a chained second bootstrap",
+        "circuit": "4*x^4 (fresh) -> first bootstrap -> /4 -> exhaust to DELTA -> second bootstrap",
+        "signal": "x4",
+        "signal_max": 0.0625
+      },
+      "control": {
+        "label": "stage 1: band bootstrap at q_in = 4*DELTA",
+        "q_in": 536870912,
+        "q_in_bits": 30,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "pre_bootstrap_x4_max_error": 1.5128257632436595e-08,
+        "stage1_x4_error": 0.0002284872193055319,
+        "stage1_x8_error": 2.1029835860399563e-05,
+        "stage1_wrap_range": [
+          0,
+          12
+        ],
+        "stage1_wrap_range_inside_minus16_16": true,
+        "output_modulus_bits": 406,
+        "bootstrap_seconds": 36.2,
+        "round157_reference_x4_error": 0.03557348974228781,
+        "round157_reference_x8_error": 0.003290841356769659,
+        "predicted_x4_error_under_inverse_delta_model": 0.0002779178886116235,
+        "actual_over_predicted_x4_error": 0.8221393032559753,
+        "reproduces_round157": false
+      },
+      "first_bootstrap": {
+        "scale_factor": 4,
+        "q_enc_bits": 111,
+        "q_in_bits": 30,
+        "q_in": 536870912,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_scale_up": 2.3049403348348056e-08,
+        "scaled_x4_error_before_first_bootstrap": 9.219761339339223e-08,
+        "first_bootstrap_wrap_range": [
+          -4,
+          12
+        ],
+        "first_bootstrap_seconds": 63.1,
+        "scaled_x4_error_after_first_bootstrap": 0.0003093561455610652,
+        "x4_error_after_first_bootstrap_scaled_back": 7.733588826178599e-05,
+        "output_modulus_bits_after_scale_back": 379,
+        "round160_d1_reference_scaled_back": 0.007523580813929774
+      },
+      "x4_error_before_second_bootstrap": 7.739057122796818e-05,
+      "second_bootstrap": {
+        "label": "e9_seed151_reproduction: chained second bootstrap on scaled-back x^4",
+        "exhaustion_multiplies": 13,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 5.468296618219416e-08,
+        "q_in_bits": 28,
+        "q_in": 134217728,
+        "bootstrap_seconds": 84.1,
+        "wrap_range": [
+          1,
+          3
+        ],
+        "output_modulus_bits": 406
+      },
+      "x4_error_after_second_bootstrap": 0.0003596108038287828,
+      "x8_error_after_second_bootstrap": 1.973918325514101e-05,
+      "output_modulus_bits_after_second_bootstrap": 406,
+      "second_bootstrap_added_error": 0.0002822202326008146,
+      "predicted_second_bootstrap_under_inverse_delta_model": 0.00034368994797962947,
+      "actual_over_predicted_second_bootstrap": 1.0463233095490385,
+      "round160_d1_reference_second_bootstrap": 0.04399231334139257,
+      "usable_error_below_0.01": true,
+      "survives_error_at_most_half_signal": true,
+      "chain_advance": {
+        "tolerance": 1e-06,
+        "steps": {
+          "second": {
+            "pre_bootstrap_error": 7.739057122796818e-05,
+            "previous_bootstrap_total": 7.733588826178599e-05,
+            "diff_vs_previous_bootstrap": 5.468296618219416e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": null,
+            "diff_vs_bootstrap_before_last": null,
+            "input_is_not_bootstrap_before_last": null,
+            "mis_chain_test_applicable": null,
+            "pass": true
+          }
+        },
+        "all_pass": true,
+        "max_abs_diff_vs_previous": 5.468296618219416e-08
+      },
+      "decomposition_fresh_second_bootstrap": {
+        "label": "e9_seed151_reproduction: second bootstrap on a fresh encryption of the same x^4 at the same q_in = DELTA - isolates bootstrap-2's own added noise from the carried first-bootstrap error",
+        "q_enc_bits": 82,
+        "q_in_bits": 28,
+        "q_in": 134217728,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_bootstrap": 4.488063162945736e-08,
+        "bootstrap_seconds": 130.0,
+        "wrap_range": [
+          -1,
+          3
+        ],
+        "output_modulus_bits": 406,
+        "x4_error_after_fresh_second_bootstrap": 0.0002592621025267445,
+        "x8_error_after_fresh_second_bootstrap": 3.233794149412965e-05,
+        "bootstrap2_own_added_error": 0.00025921722189511503,
+        "chained_increment_for_comparison": 0.0002822202326008146,
+        "chained_total_for_comparison": 0.0003596108038287828,
+        "carried_error_before_chained_second_bootstrap": 7.739057122796818e-05
+      }
+    },
+    "e9_seed152": {
+      "config": {
+        "delta_bits": 27,
+        "delta": 134217728,
+        "seed": 152,
+        "bootstrap_modulus": 53417074303265170419903966723194940082039195590634211805000681164422471593591078586404101740878610295946517961840840044821430017392897536472711725344620182176629255081411543836743892870039347189632274579740085952571961764097687213739413571753648593361616753576817948615140337400842678005514514489210024108476674424947660795981099478495063820647249915542486735249623849721087358006237438649189671106313608703408678032784473442135705082160415637565437649201923033287351000748855413058199781114336353119490656617210205769045195474716885248022453883217439162075119068128925087253062809270441560562323701292026281876601076185320371699423626933320161897360864767929011073334522721776345788384045535971431457929585865567535782239323149045220666189244695311361638383070772405998276356159722666514762655666082636181296713442811707410927288607714206726897679138592014142215247953184794899991785914323595407842252506183246176873992947782256738988041397988181883352883168492286461083543606053998063553345406376850670865261461292388995512919300698927434394543911960640039461766570764181603796924151120624386873094088712303745357453999433495714966161092697786640372862515732686233028850300609930923520386489615390058681063219520838723102956970009093712581453390051581652507127566311587544086893293230328332043087901900082592253176021794491906507954179027039356147230599009970667875092904986804224,
+        "bootstrap_modulus_bits": 4591,
+        "bootstrap_modulus_limbs": 574,
+        "keygen_seconds": 0.9,
+        "q_in_band": 536870912,
+        "q_in_band_bits": 30,
+        "q_enc_control_bits": 84,
+        "q_enc_fresh_bits": 111,
+        "fresh_scale_factor": 4,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "label": "e9_seed152: fresh x^4 scaled x4 before its first bootstrap, scaled back, then a chained second bootstrap",
+        "circuit": "4*x^4 (fresh) -> first bootstrap -> /4 -> exhaust to DELTA -> second bootstrap",
+        "signal": "x4",
+        "signal_max": 0.0625
+      },
+      "control": {
+        "label": "stage 1: band bootstrap at q_in = 4*DELTA",
+        "q_in": 536870912,
+        "q_in_bits": 30,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "pre_bootstrap_x4_max_error": 3.533459242978186e-08,
+        "stage1_x4_error": 0.00025664543492390386,
+        "stage1_x8_error": 3.201337407963318e-05,
+        "stage1_wrap_range": [
+          -8,
+          16
+        ],
+        "stage1_wrap_range_inside_minus16_16": true,
+        "output_modulus_bits": 406,
+        "bootstrap_seconds": 80.5,
+        "round157_reference_x4_error": 0.03557348974228781,
+        "round157_reference_x8_error": 0.003290841356769659,
+        "predicted_x4_error_under_inverse_delta_model": 0.0002779178886116235,
+        "actual_over_predicted_x4_error": 0.9234577745463272,
+        "reproduces_round157": false
+      },
+      "first_bootstrap": {
+        "scale_factor": 4,
+        "q_enc_bits": 111,
+        "q_in_bits": 30,
+        "q_in": 536870912,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_scale_up": 1.9063868076758902e-08,
+        "scaled_x4_error_before_first_bootstrap": 7.625547230703561e-08,
+        "first_bootstrap_wrap_range": [
+          -4,
+          12
+        ],
+        "first_bootstrap_seconds": 77.7,
+        "scaled_x4_error_after_first_bootstrap": 0.00028947012024004785,
+        "x4_error_after_first_bootstrap_scaled_back": 7.235938162800649e-05,
+        "output_modulus_bits_after_scale_back": 379,
+        "round160_d1_reference_scaled_back": 0.007523580813929774
+      },
+      "x4_error_before_second_bootstrap": 7.238125406541776e-05,
+      "second_bootstrap": {
+        "label": "e9_seed152: chained second bootstrap on scaled-back x^4",
+        "exhaustion_multiplies": 13,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 2.1872437411273905e-08,
+        "q_in_bits": 28,
+        "q_in": 134217728,
+        "bootstrap_seconds": 78.7,
+        "wrap_range": [
+          0,
+          2
+        ],
+        "output_modulus_bits": 406
+      },
+      "x4_error_after_second_bootstrap": 0.00028808803029327227,
+      "x8_error_after_second_bootstrap": 3.593879172842853e-05,
+      "output_modulus_bits_after_second_bootstrap": 406,
+      "second_bootstrap_added_error": 0.0002157067762278545,
+      "predicted_second_bootstrap_under_inverse_delta_model": 0.00034368994797962947,
+      "actual_over_predicted_second_bootstrap": 0.8382207044075297,
+      "round160_d1_reference_second_bootstrap": 0.04399231334139257,
+      "usable_error_below_0.01": true,
+      "survives_error_at_most_half_signal": true,
+      "chain_advance": {
+        "tolerance": 1e-06,
+        "steps": {
+          "second": {
+            "pre_bootstrap_error": 7.238125406541776e-05,
+            "previous_bootstrap_total": 7.235938162800649e-05,
+            "diff_vs_previous_bootstrap": 2.1872437411273905e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": null,
+            "diff_vs_bootstrap_before_last": null,
+            "input_is_not_bootstrap_before_last": null,
+            "mis_chain_test_applicable": null,
+            "pass": true
+          }
+        },
+        "all_pass": true,
+        "max_abs_diff_vs_previous": 2.1872437411273905e-08
+      }
+    },
+    "e9_seed153": {
+      "config": {
+        "delta_bits": 27,
+        "delta": 134217728,
+        "seed": 153,
+        "bootstrap_modulus": 53417074303265170419903966723194940082039195590634211805000681164422471593591078586404101740878610295946517961840840044821430017392897536472711725344620182176629255081411543836743892870039347189632274579740085952571961764097687213739413571753648593361616753576817948615140337400842678005514514489210024108476674424947660795981099478495063820647249915542486735249623849721087358006237438649189671106313608703408678032784473442135705082160415637565437649201923033287351000748855413058199781114336353119490656617210205769045195474716885248022453883217439162075119068128925087253062809270441560562323701292026281876601076185320371699423626933320161897360864767929011073334522721776345788384045535971431457929585865567535782239323149045220666189244695311361638383070772405998276356159722666514762655666082636181296713442811707410927288607714206726897679138592014142215247953184794899991785914323595407842252506183246176873992947782256738988041397988181883352883168492286461083543606053998063553345406376850670865261461292388995512919300698927434394543911960640039461766570764181603796924151120624386873094088712303745357453999433495714966161092697786640372862515732686233028850300609930923520386489615390058681063219520838723102956970009093712581453390051581652507127566311587544086893293230328332043087901900082592253176021794491906507954179027039356147230599009970667875092904986804224,
+        "bootstrap_modulus_bits": 4591,
+        "bootstrap_modulus_limbs": 574,
+        "keygen_seconds": 0.8,
+        "q_in_band": 536870912,
+        "q_in_band_bits": 30,
+        "q_enc_control_bits": 84,
+        "q_enc_fresh_bits": 111,
+        "fresh_scale_factor": 4,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "label": "e9_seed153: fresh x^4 scaled x4 before its first bootstrap, scaled back, then a chained second bootstrap",
+        "circuit": "4*x^4 (fresh) -> first bootstrap -> /4 -> exhaust to DELTA -> second bootstrap",
+        "signal": "x4",
+        "signal_max": 0.0625
+      },
+      "control": {
+        "label": "stage 1: band bootstrap at q_in = 4*DELTA",
+        "q_in": 536870912,
+        "q_in_bits": 30,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "pre_bootstrap_x4_max_error": 5.2307017899660906e-08,
+        "stage1_x4_error": 0.0003831109910115309,
+        "stage1_x8_error": 4.203584972380445e-05,
+        "stage1_wrap_range": [
+          -8,
+          4
+        ],
+        "stage1_wrap_range_inside_minus16_16": true,
+        "output_modulus_bits": 406,
+        "bootstrap_seconds": 81.6,
+        "round157_reference_x4_error": 0.03557348974228781,
+        "round157_reference_x8_error": 0.003290841356769659,
+        "predicted_x4_error_under_inverse_delta_model": 0.0002779178886116235,
+        "actual_over_predicted_x4_error": 1.3785042514730297,
+        "reproduces_round157": false
+      },
+      "first_bootstrap": {
+        "scale_factor": 4,
+        "q_enc_bits": 111,
+        "q_in_bits": 30,
+        "q_in": 536870912,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_scale_up": 3.168737902787318e-08,
+        "scaled_x4_error_before_first_bootstrap": 1.267495161114927e-07,
+        "first_bootstrap_wrap_range": [
+          -12,
+          8
+        ],
+        "first_bootstrap_seconds": 83.9,
+        "scaled_x4_error_after_first_bootstrap": 0.00047516158706284537,
+        "x4_error_after_first_bootstrap_scaled_back": 0.00011880232385066642,
+        "output_modulus_bits_after_scale_back": 379,
+        "round160_d1_reference_scaled_back": 0.007523580813929774
+      },
+      "x4_error_before_second_bootstrap": 0.00011880918511736048,
+      "second_bootstrap": {
+        "label": "e9_seed153: chained second bootstrap on scaled-back x^4",
+        "exhaustion_multiplies": 13,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": 6.8612666940577214e-09,
+        "q_in_bits": 28,
+        "q_in": 134217728,
+        "bootstrap_seconds": 80.3,
+        "wrap_range": [
+          -3,
+          1
+        ],
+        "output_modulus_bits": 406
+      },
+      "x4_error_after_second_bootstrap": 0.0006833353604130135,
+      "x8_error_after_second_bootstrap": 6.22362238435778e-05,
+      "output_modulus_bits_after_second_bootstrap": 406,
+      "second_bootstrap_added_error": 0.0005645261752956531,
+      "predicted_second_bootstrap_under_inverse_delta_model": 0.00034368994797962947,
+      "actual_over_predicted_second_bootstrap": 1.9882320225830838,
+      "round160_d1_reference_second_bootstrap": 0.04399231334139257,
+      "usable_error_below_0.01": true,
+      "survives_error_at_most_half_signal": true,
+      "chain_advance": {
+        "tolerance": 1e-06,
+        "steps": {
+          "second": {
+            "pre_bootstrap_error": 0.00011880918511736048,
+            "previous_bootstrap_total": 0.00011880232385066642,
+            "diff_vs_previous_bootstrap": 6.8612666940577214e-09,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": null,
+            "diff_vs_bootstrap_before_last": null,
+            "input_is_not_bootstrap_before_last": null,
+            "mis_chain_test_applicable": null,
+            "pass": true
+          }
+        },
+        "all_pass": true,
+        "max_abs_diff_vs_previous": 6.8612666940577214e-09
+      }
+    },
+    "e9_seed154": {
+      "config": {
+        "delta_bits": 27,
+        "delta": 134217728,
+        "seed": 154,
+        "bootstrap_modulus": 53417074303265170419903966723194940082039195590634211805000681164422471593591078586404101740878610295946517961840840044821430017392897536472711725344620182176629255081411543836743892870039347189632274579740085952571961764097687213739413571753648593361616753576817948615140337400842678005514514489210024108476674424947660795981099478495063820647249915542486735249623849721087358006237438649189671106313608703408678032784473442135705082160415637565437649201923033287351000748855413058199781114336353119490656617210205769045195474716885248022453883217439162075119068128925087253062809270441560562323701292026281876601076185320371699423626933320161897360864767929011073334522721776345788384045535971431457929585865567535782239323149045220666189244695311361638383070772405998276356159722666514762655666082636181296713442811707410927288607714206726897679138592014142215247953184794899991785914323595407842252506183246176873992947782256738988041397988181883352883168492286461083543606053998063553345406376850670865261461292388995512919300698927434394543911960640039461766570764181603796924151120624386873094088712303745357453999433495714966161092697786640372862515732686233028850300609930923520386489615390058681063219520838723102956970009093712581453390051581652507127566311587544086893293230328332043087901900082592253176021794491906507954179027039356147230599009970667875092904986804224,
+        "bootstrap_modulus_bits": 4591,
+        "bootstrap_modulus_limbs": 574,
+        "keygen_seconds": 0.8,
+        "q_in_band": 536870912,
+        "q_in_band_bits": 30,
+        "q_enc_control_bits": 84,
+        "q_enc_fresh_bits": 111,
+        "fresh_scale_factor": 4,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "label": "e9_seed154: fresh x^4 scaled x4 before its first bootstrap, scaled back, then a chained second bootstrap",
+        "circuit": "4*x^4 (fresh) -> first bootstrap -> /4 -> exhaust to DELTA -> second bootstrap",
+        "signal": "x4",
+        "signal_max": 0.0625
+      },
+      "control": {
+        "label": "stage 1: band bootstrap at q_in = 4*DELTA",
+        "q_in": 536870912,
+        "q_in_bits": 30,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "pre_bootstrap_x4_max_error": 4.4297823258652407e-08,
+        "stage1_x4_error": 0.00041435087953894446,
+        "stage1_x8_error": 5.193204668682401e-05,
+        "stage1_wrap_range": [
+          -4,
+          4
+        ],
+        "stage1_wrap_range_inside_minus16_16": true,
+        "output_modulus_bits": 406,
+        "bootstrap_seconds": 85.4,
+        "round157_reference_x4_error": 0.03557348974228781,
+        "round157_reference_x8_error": 0.003290841356769659,
+        "predicted_x4_error_under_inverse_delta_model": 0.0002779178886116235,
+        "actual_over_predicted_x4_error": 1.4909111522431697,
+        "reproduces_round157": false
+      },
+      "first_bootstrap": {
+        "scale_factor": 4,
+        "q_enc_bits": 111,
+        "q_in_bits": 30,
+        "q_in": 536870912,
+        "delta_bits": 27,
+        "evalmod": {
+          "range": 16.0,
+          "sine_degree": 141,
+          "arcsin_degree": 9
+        },
+        "fresh_x4_error_before_scale_up": 3.058207232950807e-08,
+        "scaled_x4_error_before_first_bootstrap": 1.2232828931803228e-07,
+        "first_bootstrap_wrap_range": [
+          -4,
+          4
+        ],
+        "first_bootstrap_seconds": 84.1,
+        "scaled_x4_error_after_first_bootstrap": 0.00035994847721940263,
+        "x4_error_after_first_bootstrap_scaled_back": 8.998734411972451e-05,
+        "output_modulus_bits_after_scale_back": 379,
+        "round160_d1_reference_scaled_back": 0.007523580813929774
+      },
+      "x4_error_before_second_bootstrap": 8.997275530525339e-05,
+      "second_bootstrap": {
+        "label": "e9_seed154: chained second bootstrap on scaled-back x^4",
+        "exhaustion_multiplies": 13,
+        "exhaustion_seconds": 0.1,
+        "exhaustion_added_error": -1.4588814471129161e-08,
+        "q_in_bits": 28,
+        "q_in": 134217728,
+        "bootstrap_seconds": 82.3,
+        "wrap_range": [
+          -1,
+          1
+        ],
+        "output_modulus_bits": 406
+      },
+      "x4_error_after_second_bootstrap": 0.00041475806691238285,
+      "x8_error_after_second_bootstrap": 4.9557642684899385e-05,
+      "output_modulus_bits_after_second_bootstrap": 406,
+      "second_bootstrap_added_error": 0.0003247853116071295,
+      "predicted_second_bootstrap_under_inverse_delta_model": 0.00034368994797962947,
+      "actual_over_predicted_second_bootstrap": 1.206779742469994,
+      "round160_d1_reference_second_bootstrap": 0.04399231334139257,
+      "usable_error_below_0.01": true,
+      "survives_error_at_most_half_signal": true,
+      "chain_advance": {
+        "tolerance": 1e-06,
+        "steps": {
+          "second": {
+            "pre_bootstrap_error": 8.997275530525339e-05,
+            "previous_bootstrap_total": 8.998734411972451e-05,
+            "diff_vs_previous_bootstrap": -1.4588814471129161e-08,
+            "input_is_previous_output": true,
+            "bootstrap_before_last_total": null,
+            "diff_vs_bootstrap_before_last": null,
+            "input_is_not_bootstrap_before_last": null,
+            "mis_chain_test_applicable": null,
+            "pass": true
+          }
+        },
+        "all_pass": true,
+        "max_abs_diff_vs_previous": 1.4588814471129161e-08
+      }
+    }
+  },
+  "bootstraps_precomputed": 13,
+  "staged_seconds": 1051.1,
+  "staged_at": "2026-12-19 03:18:04 UTC",
+  "staged_started_at": "2026-12-19 03:00:33 UTC"
+}
