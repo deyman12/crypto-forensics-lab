@@ -12153,6 +12153,456 @@ def test_flagship_round186():
     assert fe["total_seconds"] < 60
 
 
+def test_flagship_round187():
+    # All float comparisons in this test use a 1e-9 tolerance,
+    # never exact == on a computed float: Python 3.12's
+    # builtin sum() uses Neumaier summation while 3.10/3.11
+    # use naive summation, so a least-squares fit differs by
+    # ~1 ULP (2e-19) across versions. Round 164's CI failed
+    # on 3.10/3.11 over exactly this; 1e-9 covers it. The
+    # real-data TVs below use a 1e-4 tolerance instead: they
+    # are sampling-noise statistics, not staged exact
+    # values. The z-statistics use a 0.01 tolerance.
+    # Third round built under the new per-round layout:
+    # modules live in platforms/signature_forensics/
+    # round_187/ with their staged JSONs alongside, and
+    # tests import from there. Cross-round staged JSON
+    # loads use explicit parent-relative paths.
+    # Track A1: sixth CKKS bootstrap on the clean DELTA
+    # 2^27 chained path, seed 151. Headline is NEGATIVE
+    # on the runway: the sixth increment GREW 31.2
+    # percent vs the fifth (+0.0001813 to +0.0002378,
+    # ratio 1.312), the opposite of DELTA 2^26, whose
+    # sixth increment FELL 51.4 percent (ratio 0.485).
+    # The flat fifth-pace projection of the sixth total
+    # missed low by 5.05 percent. Budget: 37.11
+    # refreshes remain at the sixth pace, crossing
+    # projected near the 43rd bootstrap, vs 49.99
+    # refreshes / near the 55th at the fifth pace, so
+    # the runway does NOT hold at the fifth pace, down
+    # 12.88 refreshes (-25.8 percent). Still 2.32x the
+    # DELTA 2^26 actual run, but 37.1 is itself an
+    # optimistic upper bound and a single-seed number.
+    # Carried error into bootstrap 6 is 0.00093830,
+    # 79.78 percent of the sixth total. The sixth
+    # increment is 0.917x bootstrap-2's own fresh
+    # noise, still below a fresh bootstrap's own
+    # noise. x4 now grows faster than x8 (ratios
+    # 1.253 vs 1.176), a reversal from the fifth
+    # step. Chain-advance check passes on all five
+    # steps (max abs diff 5.47e-08), tolerance 1e-6.
+    # The sixth step's mis-chain test APPLIES (the
+    # fifth and fourth totals sit 0.00018131 apart,
+    # above the 1e-4 discriminator) and PASSES.
+    from platforms.signature_forensics.round_187.ckks_sixth_bootstrap_delta27 import (
+        ckks_sixth_bootstrap_delta27_demo)
+    fa = ckks_sixth_bootstrap_delta27_demo()
+    assert fa["seed"] == 151
+    assert fa["configurations"]["e9_delta27_reproduction"]["delta_bits"] == 27
+    assert fa["configurations"]["e9_delta27_reproduction"]["delta"] == 134217728
+    assert fa["configurations"]["e9_delta27_reproduction"]["seed"] == 151
+    assert fa["configurations"]["e9_delta27_reproduction"]["bootstrap_modulus_limbs"] == 574
+    assert fa["configurations"]["e9_delta27_reproduction"]["q_in_band_bits"] == 30
+    assert fa["total_seconds"] < 60
+    _r186 = fa["reproduction_vs_round186"]
+    assert _r186["reproduces_round186_within_tolerance"] is True
+    assert abs(_r186["control_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["control_x8_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["first_scaled_back_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["second_bootstrap_x4_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["second_bootstrap_x8_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["second_bootstrap_increment_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["third_bootstrap_x4_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["third_bootstrap_x8_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["third_bootstrap_increment_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fourth_bootstrap_x4_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fourth_bootstrap_x8_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fourth_bootstrap_increment_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fifth_bootstrap_x4_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fifth_bootstrap_x8_delta_vs_round186"]) < 1e-9
+    assert abs(_r186["fifth_bootstrap_increment_delta_vs_round186"]) < 1e-9
+    _ca = fa["chain_advance_check"]["e9_delta27_reproduction"]
+    assert _ca["all_pass"] is True
+    assert abs(_ca["steps"]["second"]["diff_vs_previous_bootstrap"]
+               - 5.468296618219416e-08) < 1e-9
+    assert abs(_ca["steps"]["third"]["diff_vs_previous_bootstrap"]
+               - 3.795574030269512e-08) < 1e-9
+    assert abs(_ca["steps"]["fourth"]["diff_vs_previous_bootstrap"]
+               - (-2.7118308737255833e-08)) < 1e-9
+    assert abs(_ca["steps"]["fifth"]["diff_vs_previous_bootstrap"]
+               - 4.247926359171421e-08) < 1e-9
+    assert abs(_ca["steps"]["sixth"]["diff_vs_previous_bootstrap"]
+               - (-2.7672741484364646e-09)) < 1e-9
+    assert _ca["steps"]["sixth"]["mis_chain_test_applicable"] is True
+    assert _ca["steps"]["sixth"]["input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca["max_abs_diff_vs_previous"]
+               - 5.468296618219416e-08) < 1e-9
+    _t6 = fa["sixth_bootstrap_analysis"]
+    assert abs(_t6["sixth_bootstrap_x4_error"]
+               - 0.0011760663731849065) < 1e-9
+    assert abs(_t6["sixth_bootstrap_x8_error"]
+               - 9.760295786068764e-05) < 1e-9
+    assert abs(_t6["sixth_bootstrap_added_error"]
+               - 0.00023776152585347412) < 1e-9
+    assert abs(_t6["fifth_bootstrap_added_error"]
+               - 0.00018127230343532494) < 1e-9
+    assert abs(_t6["sixth_increment_ratio_vs_fifth_increment"]
+               - 1.3116263287198953) < 1e-9
+    assert abs(_t6["sixth_total_ratio_vs_fifth_total"]
+               - 1.2533910573445235) < 1e-9
+    assert abs(_t6["sixth_x8_ratio_vs_fifth_x8"]
+               - 1.1763893298578003) < 1e-9
+    assert abs(_t6["carried_error_into_sixth_bootstrap"]
+               - 0.0009383048473314324) < 1e-9
+    assert abs(_t6["carried_error_share_of_sixth_total"]
+               - 0.7978332420052179) < 1e-9
+    assert abs(_t6["sixth_increment_vs_bootstrap2_own_noise_fresh"]["sixth_increment_over_bootstrap2_own_noise"]
+               - 0.9172288944199766) < 1e-9
+    assert abs(_t6["sixth_increment_vs_delta26_sixth_increment"]["ratio_delta27_over_delta26"]
+               - 0.5865008230024438) < 1e-9
+    assert abs(_t6["sixth_increment_vs_delta26_sixth_increment"]["delta26_sixth_increment_ratio_vs_its_fifth"]
+               - 0.48549733688502617) < 1e-9
+    assert abs(_t6["sixth_increment_vs_delta26_sixth_increment"]["delta27_sixth_total_over_delta26_sixth_total"]
+               - 0.4270489828824558) < 1e-9
+    assert abs(_t6["fifth_pace_projection_of_sixth_total"]["projected_sixth_total_at_fifth_pace"]
+               - 0.0011195799180409058) < 1e-9
+    assert abs(_t6["fifth_pace_projection_of_sixth_total"]["measured_over_projected"]
+               - 1.0504532586140376) < 1e-9
+    assert abs(_t6["fifth_pace_projection_of_sixth_total"]["projection_miss_percent"]
+               - 5.04532586140376) < 1e-9
+    assert _t6["meets_usable_bar_x4"] is True
+    assert _t6["meets_relative_bar_x4"] is True
+    assert _t6["meets_relative_bar_x8"] is True
+    assert abs(_t6["usable_margin_x4"] - 0.008823933626815094) < 1e-9
+    _b27 = fa["budget_to_usable_bar"]
+    assert abs(_b27["delta_2_27_refreshes_remaining_at_sixth_pace"]
+               - 37.11253784707388) < 1e-9
+    assert abs(_b27["delta_2_27_projected_crossing_bootstrap"]
+               - 43.11253784707388) < 1e-9
+    assert abs(_b27["delta_2_27_refreshes_remaining_at_fifth_pace"]
+               - 49.98939282871465) < 1e-9
+    assert abs(_b27["delta_2_27_round186_projected_crossing_bootstrap"]
+               - 54.98939282871465) < 1e-9
+    assert abs(_b27["delta_2_27_refreshes_change_vs_fifth_pace"]
+               - (-12.876854981640768)) < 1e-9
+    assert abs(_b27["delta_2_27_vs_delta_2_26_refreshes_ratio"]
+               - 2.3195336154421176) < 1e-9
+    assert _b27["runway_holds_at_fifth_pace"] is False
+    assert fa["verdicts"]["e9_sixth_bootstrap_x4"]["usable_error_below_0.01"] is True
+    # Track A2: multi-seed spread of the DELTA 2^27
+    # fifth increment (seeds 152-154 measured fresh
+    # this round, 151 cited from Round 186). Headline
+    # is NEGATIVE on the 135.0 percent growth
+    # surviving as a general claim: the growth holds
+    # on 2 of 3 fresh seeds (152 grew 18.0 percent,
+    # 153 FELL 15.5 percent, 154 grew 3.0 percent),
+    # so it is a single-seed effect in the strict
+    # sense, and the direction is mixed (3 of 4 seeds
+    # grow, mean ratio vs fourth 1.35). The settled
+    # fifth increment is the mean +0.00033257, not
+    # the seed-151 point. Four-seed spread
+    # +0.00018127 to +0.00046710 (range 0.00028583,
+    # max/min 2.58x, against 6.60x for the fourth
+    # increment). Ratio of the means vs the DELTA
+    # 2^26 fifth-increment mean (+0.00063187) is
+    # 0.53, down 47.4 percent. 0 of 4 totals cross
+    # the 0.01 bar. Mean-pace budget 25.74
+    # refreshes, crossing near bootstrap 30.74,
+    # against Round 186's 28.4 on the fourth mean
+    # pace. Chain-advance check passes on all four
+    # chained steps of every seed, largest gap
+    # 8.69e-08, tolerance 1e-6. Seed 151's fifth
+    # step mis-chain test does NOT apply (the fourth
+    # and third totals sit only 0.0000771 apart,
+    # below the 1e-4 discriminator); seeds 152-154
+    # apply and pass.
+    from platforms.signature_forensics.round_187.ckks_fifth_bootstrap_delta27_multiseed import (
+        ckks_fifth_bootstrap_delta27_multiseed_demo)
+    fb = ckks_fifth_bootstrap_delta27_multiseed_demo()
+    assert fb["seed"] == 152
+    assert fb["delta_bits"] == 27
+    assert fb["delta"] == 134217728
+    assert fb["bootstrap_modulus_limbs"] == 574
+    assert fb["q_in_band_bits"] == 30
+    assert fb["total_seconds"] < 60
+    _r186b = fb["reproduction_vs_round186_fifth"]
+    assert _r186b["reproduces_round186_fifth_within_tolerance"] is True
+    assert abs(_r186b["control_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["control_x8_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["first_scaled_back_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["second_bootstrap_x4_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["second_bootstrap_x8_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["second_bootstrap_increment_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["third_bootstrap_x4_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["third_bootstrap_x8_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["third_bootstrap_increment_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fourth_bootstrap_x4_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fourth_bootstrap_x8_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fourth_bootstrap_increment_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fifth_bootstrap_x4_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fifth_bootstrap_x8_delta_vs_round186_fifth"]) < 1e-9
+    assert abs(_r186b["fifth_bootstrap_increment_delta_vs_round186_fifth"]) < 1e-9
+    assert fb["second_gate_all_pass"] is True
+    assert fb["third_gate_all_pass"] is True
+    assert fb["fourth_gate_all_pass"] is True
+    for _s in (151, 152, 153, 154):
+        assert abs(fb["second_bootstrap_gate_vs_round184"][_s]["max_abs_delta"]) < 1e-9
+        assert abs(fb["third_bootstrap_gate_vs_round185"][_s]["max_abs_delta"]) < 1e-9
+        assert abs(fb["fourth_bootstrap_gate_vs_round186"][_s]["max_abs_delta"]) < 1e-9
+    assert fb["chain_advance_all_pass"] is True
+    assert abs(fb["chain_advance"][151]["recomputed"]["max_abs_diff_vs_previous"]
+               - 5.468296618219416e-08) < 1e-9
+    assert abs(fb["chain_advance"][152]["recomputed"]["max_abs_diff_vs_previous"]
+               - 3.2971269700045845e-08) < 1e-9
+    assert abs(fb["chain_advance"][153]["recomputed"]["max_abs_diff_vs_previous"]
+               - 4.828040710150652e-08) < 1e-9
+    assert abs(fb["chain_advance"][154]["recomputed"]["max_abs_diff_vs_previous"]
+               - 8.691451926830934e-08) < 1e-9
+    assert fb["chain_advance"][151]["recomputed"]["steps"]["fifth"]["mis_chain_test_applicable"] is False
+    assert fb["chain_advance"][152]["recomputed"]["steps"]["fifth"]["mis_chain_test_applicable"] is True
+    assert fb["chain_advance"][153]["recomputed"]["steps"]["fifth"]["mis_chain_test_applicable"] is True
+    assert fb["chain_advance"][154]["recomputed"]["steps"]["fifth"]["mis_chain_test_applicable"] is True
+    _fm = fb["fifth_multiseed"]
+    assert abs(_fm["fifth_bootstrap_increment_by_seed"][151]
+               - 0.00018127230343532494) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_by_seed"][152]
+               - 0.00025179971913551235) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_by_seed"][153]
+               - 0.0004301127306633283) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_by_seed"][154]
+               - 0.000467104557032332) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_min"]
+               - 0.00018127230343532494) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_max"]
+               - 0.000467104557032332) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_mean"]
+               - 0.0003325723275666244) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_range"]
+               - 0.0002858322535970071) < 1e-9
+    assert abs(_fm["fifth_bootstrap_increment_max_over_min"]
+               - 2.576811505012885) < 1e-9
+    assert abs(_fm["fifth_bootstrap_x4_by_seed"][153]
+               - 0.001966742198483648) < 1e-9
+    assert abs(_fm["fifth_bootstrap_x4_mean"]
+               - 0.0014411281561450924) < 1e-9
+    assert abs(_fm["fifth_increment_ratio_vs_fourth_by_seed"][151]
+               - 2.3499696698311947) < 1e-9
+    assert abs(_fm["fifth_increment_ratio_vs_fourth_by_seed"][152]
+               - 1.1800341353892494) < 1e-9
+    assert abs(_fm["fifth_increment_ratio_vs_fourth_by_seed"][153]
+               - 0.8452404857326192) < 1e-9
+    assert abs(_fm["fifth_increment_ratio_vs_fourth_by_seed"][154]
+               - 1.029967305263526) < 1e-9
+    assert abs(_fm["fifth_increment_ratio_vs_fourth_mean"]
+               - 1.3513028990541474) < 1e-9
+    assert abs(_fm["delta26_fifth_increment_mean"]
+               - 0.0006318704724739603) < 1e-9
+    assert abs(_fm["fifth_increment_mean_over_delta26_fifth_mean"]
+               - 0.5263299078757472) < 1e-9
+    assert abs(_fm["fifth_increment_mean_over_seed151_fifth_increment"]
+               - 1.834656046533225) < 1e-9
+    assert abs(_fm["fresh_seed_fifth_increment_mean"]
+               - 0.00038300566894372426) < 1e-9
+    assert abs(_fm["fresh_seed_fifth_mean_over_seed151_fifth_increment"]
+               - 2.112874728710967) < 1e-9
+    assert _fm["fifth_increment_grew_vs_fourth_on_fresh_seeds"] == 2
+    assert _fm["fifth_increment_grew_vs_fourth_on_seeds"] == 3
+    assert _fm["fifth_increment_fell_vs_fourth_on_seeds"] == 1
+    assert _fm["usable_bar_crossed_count"] == 0
+    assert abs(_fm["worst_usable_margin"]
+               - 0.008033257801516352) < 1e-9
+    assert _fm["relative_bar_met_on_all_seeds"] is True
+    assert _fm["relative_bar_met_on_all_seeds_x8"] is True
+    assert abs(_fm["refreshes_remaining_by_seed"][151]
+               - 49.98939282871465) < 1e-9
+    assert abs(_fm["refreshes_remaining_by_seed"][152]
+               - 35.18931623760458) < 1e-9
+    assert abs(_fm["refreshes_remaining_by_seed"][153]
+               - 18.67709841819214) < 1e-9
+    assert abs(_fm["refreshes_remaining_by_seed"][154]
+               - 17.72596117647421) < 1e-9
+    assert abs(_fm["refreshes_remaining_at_mean_pace"]
+               - 25.735369826102882) < 1e-9
+    assert abs(_fm["projected_crossing_bootstrap_at_mean_pace"]
+               - 30.735369826102882) < 1e-9
+    assert abs(_fm["refreshes_remaining_at_fresh_mean_pace"]
+               - 21.90898380125025) < 1e-9
+    assert abs(_fm["carried_error_share_of_fifth_total_by_seed"][151]
+               - 0.8068093015407074) < 1e-9
+    assert abs(_fm["carried_error_share_of_fifth_total_by_seed"][152]
+               - 0.7789951138164668) < 1e-9
+    assert abs(_fm["carried_error_share_of_fifth_total_by_seed"][153]
+               - 0.7813070106519584) < 1e-9
+    assert abs(_fm["carried_error_share_of_fifth_total_by_seed"][154]
+               - 0.7284469639068185) < 1e-9
+    assert abs(_fm["fifth_increment_over_bootstrap2_own_noise_by_seed"][151]
+               - 0.6993065588391797) < 1e-9
+    assert abs(_fm["fifth_increment_over_bootstrap2_own_noise_by_seed"][152]
+               - 0.9713849924577775) < 1e-9
+    assert abs(_fm["fifth_increment_over_bootstrap2_own_noise_by_seed"][153]
+               - 1.6592752885738484) < 1e-9
+    assert abs(_fm["fifth_increment_over_bootstrap2_own_noise_by_seed"][154]
+               - 1.8019811863477682) < 1e-9
+    # Track B1: SeaSign 41-ary at the 78-bit prime.
+    # Headline is POSITIVE on viability and NEGATIVE
+    # on direction: (R, A) = (136, 114) derived from
+    # the ladder and verified, challenge 41^14 =
+    # 37,929,227,194,915,558,802,161 (75.01 bits,
+    # +1.01 bits vs 39-ary, 2.01x growth), acceptance
+    # 0.0835 measured vs 0.0854 expected over 45
+    # signatures / 539 trials, z = -0.16, 45/45
+    # verify, TV 0.0317. Thirteenth acceptance
+    # reading at the 78-bit prime and it runs BELOW
+    # expected, so the series now stands above, below,
+    # below, below, above, above, above, above, above,
+    # below, above, above, below, still no consistent
+    # directional pattern. Challenge hash uses the
+    # corrected offset -20, digits exactly -20..20.
+    # Mean-gap-after-synthetic +0.0672, did NOT trip
+    # the 0.4 demo bound, no re-run needed. Brief
+    # verification, not a correction: the brief
+    # candidate (229/273)^14, about 0.0854, recomputed
+    # to 0.08539249, so 0.0854 is correct; the fifth
+    # brief acceptance figure checked by
+    # recomputation, the Round 173, 183, and 185
+    # briefs were each found wrong, the 186 and 187
+    # briefs are right. Two defects in the Round 186
+    # base module were caught and fixed in this
+    # module's stage 3: it counted -18/18 while
+    # labelling them -19/19, and its scheme string
+    # and challenge-space description listed the
+    # digit range as {-18..18} instead of {-19..19}.
+    # The Round 186 demo was unaffected because it
+    # recomputes digits from the signatures.
+    from platforms.signature_forensics.round_187.csidh_seasign_78bit_41alphabet import (
+        csidh_seasign_78bit_41alphabet_demo)
+    fd = csidh_seasign_78bit_41alphabet_demo()
+    assert fd["prime"] == 154975701731876023378379
+    assert fd["prime_bits"] == 78
+    assert fd["challenge_space"] == 37929227194915558802161
+    assert abs(fd["challenge_space_bits"] - 75.01) < 1e-9
+    assert fd["challenge_digit_min"] == -20
+    assert fd["challenge_digit_max"] == 20
+    assert fd["challenge_digit_minus20_present"] is True
+    assert fd["challenge_digit_20_present"] is True
+    assert fd["expected_acceptance_formula"] == "(229/273)^14"
+    assert abs((229 / 273) ** 14 - 0.08539249) < 1e-8
+    assert abs(fd["expected_acceptance_rate"] - 0.0854) < 1e-9
+    assert abs(fd["acceptance_rate"] - 0.0835) < 1e-9
+    assert fd["total_signatures"] == 45
+    assert fd["total_trials"] == 539
+    _p41 = (229 / 273) ** 14
+    _z41 = (45 - 539 * _p41) / (539 * _p41 * (1 - _p41)) ** 0.5
+    assert abs(_z41 - (-0.16)) < 0.01
+    assert fd["verify_all_ok"] is True
+    assert fd["verify_ok"] == 45
+    assert fd["key_exchange_shared_j"] == 52390610343570529733709
+    assert fd["key_exchange_match"] is True
+    assert abs(fd["before_total_variation_minus2_vs_plus2"]
+               - 0.1034) < 1e-4
+    assert abs(fd["after_total_variation_minus2_vs_plus2_synthetic"]
+               - 0.0317) < 1e-4
+    assert abs(fd["after_mean_gap_minus2_vs_plus2_synthetic"]
+               - 0.0672) < 1e-4
+    assert abs(fd["after_mean_gap_minus2_vs_plus2_synthetic"]) < 0.4
+    assert fd["tamper_rejected"] is True
+    assert fd["tamper_message_rejected"] is True
+    assert fd["tamper_response_rejected"] is True
+    assert fd["tamper_challenge_rejected"] is True
+    assert fd["tamper_pubkey_rejected"] is True
+    assert fd["tamper_staged_agrees_with_live"] is True
+    assert abs(fd["mean_sign_seconds_staged"] - 34.584) < 1e-9
+    assert abs(fd["mean_verify_seconds_staged"] - 2.758) < 1e-9
+    assert abs(fd["max_sign_seconds_staged"] - 140.066) < 1e-9
+    assert abs(fd["challenge_bits_gained_vs_39ary_round186"]
+               - 1.01) < 1e-9
+    assert abs(fd["challenge_space_growth_vs_39ary_round186"]
+               - 2.01) < 1e-9
+    assert len(fd["staged_signatures_reverified_live"]) == 2
+    assert all(_e["verified"] for _e in
+               fd["staged_signatures_reverified_live"])
+    assert fd["live_verify_ok"] == 2
+    assert fd["total_seconds"] < 300
+    # Track B2: a second fresh secret at the 78-bit
+    # prime at the 37-ary parameters (seed 1764), the
+    # recorded next test from Round 186, because the
+    # 37-ary fresh-key question was OPEN: Round 185
+    # and seed 1763 both read above expected (pooled
+    # z = +1.62, p = 0.1054). Headline is NEGATIVE on
+    # the reading following fresh keys: the seed-1764
+    # fresh secret reads acceptance 0.0754 over 597
+    # trials, single-reading z = -0.63, BELOW expected
+    # 0.0825, 45/45 verify, None-commitments 0.
+    # Pooled 37-ary, Round 185 plus 1763 plus 1764:
+    # 135 successes over 1524 trials, observed 0.0886
+    # vs expected 0.0825, gap +9.34 successes, z =
+    # +0.87, p = 0.3846, back inside 2 sigma. The
+    # above-expected 37-ary reading does NOT follow
+    # fresh keys. The 37-ary fresh-key question is
+    # CLOSED; no third fresh 37-ary secret is run.
+    # Challenge hash uses the corrected offset -18,
+    # digits exactly -18..18, the Round 174 offset
+    # defect does not repeat.
+    from platforms.signature_forensics.round_187.csidh_seasign_78bit_acceptance_probe_seed1764 import (
+        csidh_seasign_78bit_acceptance_probe_seed1764_demo)
+    fe = csidh_seasign_78bit_acceptance_probe_seed1764_demo()
+    assert fe["prime_78"] == 154975701731876023378379
+    assert fe["prime_bits_78"] == 78
+    assert fe["fresh_seed_78"] == 1764
+    assert fe["fresh_secret_78"] == [-1, -2, 0, 1, 1, -1, -1, 0, -1, -2,
+                                     2, -1, 2, 2]
+    assert fe["expected_acceptance_formula"] == "(205/245)^14"
+    assert abs((205 / 245) ** 14 - 0.08245725) < 1e-8
+    assert abs(fe["expected_acceptance_recomputed"]
+               - 0.08245725511843638) < 1e-9
+    assert abs(fe["expected_acceptance_rate"] - 0.0825) < 1e-9
+    assert abs(fe["fresh78_acceptance_rate"] - 0.0754) < 1e-9
+    assert fe["fresh78_total_trials"] == 597
+    assert fe["fresh78_verify_ok"] == 45
+    assert fe["fresh78_none_commitments"] == 0
+    assert fe["fresh78_digit_min"] == -18
+    assert fe["fresh78_digit_max"] == 18
+    assert fe["fresh78_digit_minus18_count"] == 234
+    assert fe["fresh78_digit_plus18_count"] == 222
+    _p37 = (205 / 245) ** 14
+    _z1764 = (45 - 597 * _p37) / (597 * _p37 * (1 - _p37)) ** 0.5
+    assert abs(_z1764 - (-0.63)) < 0.01
+    assert abs(fe["round185_37ary_acceptance_rate"] - 0.0962) < 1e-9
+    assert abs(fe["round185_37ary_single_z"] - 1.08) < 0.01
+    assert fe["round185_37ary_total_trials"] == 468
+    assert abs(fe["pooled_37ary_round185"]["z"] - 1.08) < 0.01
+    assert abs(fe["pooled_37ary_round185"]["p_two_sided"]
+               - 0.2814) < 1e-4
+    assert fe["pooled_37ary_round185_plus_1763"]["trials"] == 927
+    assert fe["pooled_37ary_round185_plus_1763"]["successes"] == 90
+    assert abs(fe["pooled_37ary_round185_plus_1763"]["z"]
+               - 1.62) < 0.01
+    assert abs(fe["pooled_37ary_round185_plus_1763"]["p_two_sided"]
+               - 0.1054) < 1e-4
+    assert abs(fe["pooled_37ary_round185_plus_1763"]["gap_successes"]
+               - 13.56) < 1e-9
+    assert fe["pooled_37ary_round185_plus_1763_plus_1764"]["trials"] == 1524
+    assert fe["pooled_37ary_round185_plus_1763_plus_1764"]["successes"] == 135
+    assert abs(fe["pooled_37ary_round185_plus_1763_plus_1764"]["z"]
+               - 0.87) < 0.01
+    assert abs(fe["pooled_37ary_round185_plus_1763_plus_1764"]["p_two_sided"]
+               - 0.3846) < 1e-4
+    assert abs(fe["pooled_37ary_round185_plus_1763_plus_1764"]["gap_successes"]
+               - 9.34) < 1e-9
+    assert abs(fe["decomposition_78"]["chi2_positions_vs_uniform_df13"]
+               - 14.66) < 1e-9
+    assert abs(fe["decomposition_78"]["challenge_digit_chi2_vs_uniform"]
+               - 30.33) < 1e-9
+    assert fe["decomposition_78"]["challenge_digit_chi2_df"] == 36
+    assert abs(fe["decomposition_78"]["mean_failed_per_rejected_trial"]
+               - 2.53) < 1e-9
+    assert abs(fe["decomposition_78"]["expected_failed_per_rejected_trial"]
+               - 2.49) < 1e-9
+    assert fe["verdict"] == ("above-expected 37-ary reading does "
+                             "not follow fresh keys")
+    assert fe["live_tamper_message_rejected"] is True
+    assert fe["total_seconds"] < 60
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -12346,4 +12796,5 @@ if __name__ == "__main__":
     test_flagship_round184()
     test_flagship_round185()
     test_flagship_round186()
+    test_flagship_round187()
     print("all lab tests passed")
