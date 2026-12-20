@@ -872,7 +872,7 @@ if __name__ == "__main__":
     # Running the file directly (python3 <module>.py) needs
     # the repo root on sys.path for the package import.
     _repo_root = os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))
+        os.path.dirname(os.path.abspath(__file__)))))
     if _repo_root not in sys.path:
         sys.path.insert(0, _repo_root)
     _result = demo()

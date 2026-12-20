@@ -6748,6 +6748,220 @@ saved share from 13.9% to 50.4%. Full write-up:
   expected 2.51. Results shipped as two per-stage
   JSONs (stage1_fresh78_seed1762, stage2_analysis);
   the demo loads them and runs in 1.1 s.
+- **`round_186/ckks_fifth_bootstrap_delta27.py`**.
+  Fifth bootstrap at DELTA 2^27 (Round 186, F1):
+  the Round 185 next lever, continuing the chained
+  run forward toward the crossing and testing
+  whether the revised runway (about 120 refreshes
+  at the fourth pace) holds. Same seed-151 x and
+  EvalMod config (DELTA 2^27, modulus 2^4591, 574
+  limbs, q_in band 2^30, chained q_in 2^27).
+  Fifth bootstrap x4 0.00093831, x8 0.00008297,
+  increment **+0.00018127**, GREW 135.0 percent vs
+  the fourth (ratio 2.350), the same direction as
+  the DELTA 2^26 fifth, which grew 50.6 percent vs
+  its fourth (ratio 1.506), so the fourth-increment
+  fall did not continue. The flat fourth-pace
+  projection of the fifth total missed low by 12.49
+  percent (projected 0.00083413, measured
+  0.00093831). Budget: 49.99 refreshes remain at
+  the fifth pace, crossing projected near the
+  54.99th bootstrap, vs 119.82 refreshes / near
+  the 123.82nd at the fourth pace, so the runway
+  does NOT hold at the fourth pace, down 69.83
+  refreshes (-58.3 percent). Still 3.12x the DELTA
+  2^26 actual run, but 50.0 is itself an optimistic
+  upper bound and a single-seed number. Carried
+  error into bootstrap 5 is 0.00075704, 80.68
+  percent of the fifth total (1.11x the carried
+  error into bootstrap 4). The fifth increment is
+  0.699x bootstrap-2's own fresh noise (0.00025922),
+  still below a fresh bootstrap's own noise. x8
+  keeps growing faster than x4 (ratios 1.390 vs
+  1.240). The fifth total is 0.400x the DELTA 2^26
+  fifth total while the fifth increment is 0.217x
+  the DELTA 2^26 fifth increment. The chain-advance
+  check passes on all four steps (max abs diff
+  5.47e-08, tolerance 1e-6); the fifth step's
+  mis-chain test does NOT apply, because the fourth
+  and third totals sit only 0.0000771 apart, below
+  the 1e-4 discriminator, so the fifth step is
+  judged on its input-is-previous-output check
+  alone, stated accurately in the module, not
+  claimed as applicable-and-passed. The Round 185
+  fourth bootstrap is reproduced exactly, drift 0.0
+  on every gate. Results shipped as
+  `ckks_fifth_bootstrap_delta27_staged.json` (6
+  bootstraps precomputed once, 325.9 s); the demo
+  loads it and runs in 0.1 s.
+- **`round_186/ckks_fourth_bootstrap_delta27_multiseed.py`**.
+  Multi-seed spread of the DELTA 2^27 fourth
+  increment (Round 186, F1): the Round 185 next
+  lever, settling whether the 75.9 percent fall of
+  the fourth increment is systematic. Seeds 152-154
+  measured fresh this round, seed 151 cited from
+  Round 185. Fourth increments: seed 151
+  +0.00007714 (fell 75.9 percent, ratio 0.241),
+  seed 152 +0.00021338 (fell 44.7 percent, ratio
+  0.553), seed 153 +0.00050886 (GREW 47.8 percent,
+  ratio 1.478), seed 154 +0.00045351 (GREW 17.9
+  percent, ratio 1.179). Four-seed spread
+  +0.00007714 to +0.00050886, mean **+0.00031322**,
+  range 0.00043173, max/min 6.60x (wide, against
+  1.21x for the third increment). The fall holds on
+  only 1 of 3 fresh seeds, so the 75.9 percent fall
+  does NOT survive as a general claim: it is a
+  single-seed effect in the strict sense, and the
+  direction is mixed (2 of 4 seeds fall, mean ratio
+  vs third 0.86). The settled fourth increment is
+  the mean +0.00031322, not the seed-151 point.
+  Ratio of the means vs the DELTA 2^26
+  fourth-increment mean (+0.00050831, recomputed
+  from the Round 168 multiseed record plus seed 151)
+  is 0.62, down 38.4 percent; mean of per-seed
+  ratios 0.78. Fresh-seed mean +0.00039192, 5.08x
+  the seed-151 point; four-seed mean 4.06x seed
+  151. 0 of 4 totals cross the 0.01 bar (worst
+  0.00153658, margin 0.00846342); all four meet the
+  relative bar on x4 and x8 (worst x8 0.00016287,
+  8.3 percent of its relative bar). Budgets at
+  measured pace: 119.8 (151), 42.7 (152), 16.6
+  (153), 19.3 (154) refreshes. Mean-pace budget 28.4
+  refreshes, crossing projected near bootstrap 32,
+  against Round 185's 25.7 on the third mean pace;
+  fresh-mean pace 22.4, crossing near bootstrap 26.
+  Budget is not settled: per-seed range 16.6 to
+  119.8, worst seed crosses near the 21st
+  bootstrap, best near the 124th. Carried-error
+  shares of fourth totals: 89.8, 76.0, 66.9, 63.8
+  percent. Fourth increment sits above bootstrap-2
+  own fresh noise on only 2 of 4 seeds (0.30x,
+  0.82x, 1.96x, 1.75x). The chain-advance check
+  passes on all three chained steps of every seed
+  (largest gap 5.51e-08, tolerance 1e-6). Results
+  shipped as
+  `ckks_fourth_bootstrap_delta27_multiseed_staged.json`
+  (20 bootstraps precomputed once, 1093.9 s); the
+  demo loads it and runs in 0.0 s.
+- **`round_186` `__main__` fix (28 files)**. The
+  refactor leftover disclosed in Round 185, fixed
+  this round, mechanical, no new science: 27
+  SeaSign modules in rounds 171-184 computed the
+  repo root in their `__main__` block with 3x
+  dirname, which post-refactor resolves to
+  `platforms/` instead of the repo root, plus one
+  more stale file the brief count missed,
+  `round_030/centered.py`, which used parents[2]
+  at module top level. Two Round 185 SeaSign files
+  already used 4x dirname and were left alone.
+  Total fixed: 28 files, each a one-line depth
+  change (3x to 4x dirname, or parents[2] to
+  parents[3] for centered.py) and nothing else:
+  no numerics, no logic, no staged data. Count
+  verified by grep, not trusted from the brief.
+  Direct runs of the fixed Round 184 35-ary module
+  (25.9 s, acceptance 0.0754 over 597 trials) and
+  Round 171 21-ary module (63.0 s, acceptance
+  0.0684 over 658 trials) now exit 0 with no
+  ModuleNotFoundError, and the Round 184 flagship
+  still passes (44.4 s). Reverse-diff proof:
+  re-applying the inverse edit to each fixed file
+  reproduces its pre-fix SHA256 exactly, all 28
+  match. No CKKS module needed the fix: no CKKS
+  file computes a repo root. This fix changes
+  existing files and adds no new modules, so it
+  does not change the module count.
+- **`round_186/csidh_seasign_78bit_39alphabet.py`**.
+  SeaSign 39-ary at the 78-bit prime (Round 186,
+  F1): the Round 185 next lever, widening the
+  challenge alphabet one more step. Challenge
+  39^14 = 18,832,349,194,131,742,609,041 (74.00
+  bits, +1.06 bits vs 37-ary, 2.09x growth).
+  Parameters (R, A) = (129, 108) derived and
+  verified, R - A = 21 matching max shift 19 + 2.
+  Expected acceptance (217/259)^14 = 0.0840,
+  recomputed from the formula (0.08399232).
+  BRIEF VERIFICATION, not a correction: the brief
+  candidate, about 0.0840, recomputed to
+  0.08399232, so 0.0840 is correct; this is the
+  fourth brief acceptance figure checked by
+  recomputation, the Round 173, 183, and 185
+  briefs were each found wrong, this one is right,
+  disclosed as a verification in the module
+  docstring. Measured acceptance **0.0913** vs
+  0.0840 expected over 45 signatures / 493 trials,
+  z = +0.58, 45/45 verify, TV 0.0313. This is the
+  twelfth acceptance reading at the 78-bit prime
+  and it runs ABOVE expected, so the series now
+  stands above, below, below, below, above, above,
+  above, above, above, below, above, above, still
+  no consistent directional pattern. The challenge
+  hash uses the corrected offset -19, digits
+  exactly -19..19 (digit -19 appears 15 times,
+  digit 19 appears 13 times); the Round 174 offset
+  defect does not repeat. Leak TV before 0.1085
+  (theoretical 4/39 = 0.1026), after synthetic
+  0.0313 (bound 0.05 passed), after real 0.5381
+  (noise-dominated at n = 210, expected about
+  0.50). Mean-gap-after-synthetic -0.1978, does
+  NOT trip the 0.4 demo bound; no re-run was
+  needed. Real mean gap -9.8762 is sampling noise
+  at n = 210; all per-secret real means stayed
+  inside the 13.5 bound. Tamper 4/4 rejected,
+  live and staged agree. Key exchange shared j =
+  52390610343570529733709, matching Rounds
+  175-185. Mean sign 24.573 s, max 137.734 s; mean
+  verify 2.18 s. Results shipped as six per-stage
+  JSONs (prime_search, stage1_kex through
+  stage5_tamper), no aggregated staged JSON,
+  matching the Round 172/173 76-bit layout; the
+  demo loads them and runs in 21.2 s. Two defects
+  caught and fixed during the build: renamed demo
+  fields still divided by 35^14 instead of 37^14,
+  reporting 4.55x / 2.19 bits, fixed to 37^14, now
+  2.09x / 1.06 bits; and a blanket "1.06 more
+  bits" to "1.01" rename wrongly changed the
+  trade-off's 39-vs-37 comparison, fixed back to
+  1.06, the 41-ary next-step gain stays 1.01.
+  BRIEF DISCREPANCY flagged by the worker: the
+  brief stated the Round 185 B1 stage 3 took
+  1762.8 s, but the shipped Round 185 stage3 JSON
+  records 1161.5 s; 1762.8 s was Round 184's stage
+  3. The module cites 1161.5 s.
+- **`round_186/csidh_seasign_78bit_acceptance_probe_seed1763.py`**.
+  Fresh secret at the 78-bit prime at the 37-ary
+  parameters (Round 186, F1): the Round 185 next
+  lever, testing whether the above-expected 37-ary
+  reading (0.0962 vs 0.0825, z = +1.08) follows
+  fresh keys. Fresh secret (seed 1763), first draw
+  of random.Random(1763) in [-2, 2]^14: [2, 0, 0,
+  -1, -1, 1, -1, 2, -1, -2, -1, 1, -1, 1].
+  Expected acceptance (205/245)^14 = 0.0825
+  (recomputed 0.08245725, cross-checked against
+  the Round 185 37-ary module, no correction
+  applies). A fresh secret reads **0.0980** over
+  45 signatures / 459 trials (z = +1.21), ABOVE
+  expected, the same direction as Round 185,
+  45/45 verify, None-commitments 0. Pooled 37-ary,
+  Round 185 plus 1763: 90 successes over 927
+  trials, observed 0.0971 vs expected 0.0825, gap
+  +13.56 successes, z = +1.62, p = 0.1054.
+  Verdict: **the fresh secret reads above expected
+  like the Round 185 reading**. Two above-expected
+  readings in a row, one fixed and one fresh,
+  point at the prime or the parameters rather than
+  the old keys, so the recorded next test is a
+  second fresh 37-ary secret, seed 1764, at the
+  same parameters. Rejections are uniform across
+  positions (chi2 12.49, df 13), challenge digits
+  are uniform (chi2 49.89, df 36), digit range
+  -18..18 with digit -18 appearing 178 times and
+  18 appearing 163 times, confirming the corrected
+  offset -18, and there were zero None-commitments.
+  Mean failed positions per rejected trial 2.43 vs
+  expected 2.49. Results shipped as two per-stage
+  JSONs (stage1_fresh78_seed1763, stage2_analysis);
+  the demo loads them and runs in 1.8 s.
 
 ## Round 28 audit log, number-consistency check
 

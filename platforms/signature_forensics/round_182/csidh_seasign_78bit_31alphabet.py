@@ -1296,7 +1296,7 @@ if __name__ == "__main__":
     # the repo root on sys.path for the live ideal-order
     # re-derivation import inside the demo.
     _repo_root = os.path.dirname(os.path.dirname(os.path.dirname(
-        os.path.abspath(__file__))))
+        os.path.dirname(os.path.abspath(__file__)))))
     if _repo_root not in sys.path:
         sys.path.insert(0, _repo_root)
     _result = demo()
