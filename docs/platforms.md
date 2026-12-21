@@ -8334,3 +8334,323 @@ class JSON records its key-exchange Alice secret as
 [0, 1, 1, 1, 2, 1, 1, 0, 2, 0, -1, -1, 1, 1]; the
 module asserts the fresh secret differs from both
 vectors rather than picking one.
+
+## Round 190, Ninth CKKS bootstrap at DELTA 2^27 with multi-seed spread of the eighth increment, SeaSign at the 78-bit prime with the 47-ary challenge alphabet, parameters-side probe of the open 39-ary question at the 78-bit prime
+
+**Multi-seed spread of the DELTA 2^27 eighth
+increment** (F1,
+`round_190/ckks_eighth_bootstrap_delta27_multiseed.py`):
+the Round 189 next lever, settling whether the
+123.3 percent growth of the eighth increment is
+systematic. Seeds 152-154 measured fresh this
+round, seed 151 cited from Round 189. Eighth
+increments: seed 151 +0.00030365 (grew 123.3
+percent, ratio 2.233), seed 152 +0.00022507
+(grew 30.8 percent, ratio 1.308), seed 153
++0.00045576 (fell 10.4 percent, ratio 0.896),
+seed 154 +0.00026828 (fell 9.8 percent, ratio
+0.902). Four-seed spread +0.00022507 to
++0.00045576, mean +0.00031319, range 0.00023069,
+max/min 2.02x (narrower, against 3.74x for the
+seventh increment). The growth holds on 1 of 3
+fresh seeds, so the 123.3 percent growth does NOT
+survive as a general claim: it is a single-seed
+effect in the strict sense, and the direction is
+mixed (2 of 4 seeds grow, mean of per-seed ratios
+vs seventh 1.33). The settled eighth increment is
+the mean +0.00031319, not the seed-151 point.
+Ratio of the means vs the DELTA 2^26
+eighth-increment mean (+0.00044942) is 0.70, down
+30.3 percent. Fresh-seed mean +0.00031637, 1.04x
+the seed-151 point; four-seed mean 1.03x seed
+151. 0 of 4 totals cross the 0.01 bar (worst
+0.00340602, margin 0.006594); all four meet the
+relative bar on x4 and x8 (worst x8 0.00031637,
+16.2 percent of its relative bar). Budgets at
+measured pace: 27.61 (151), 36.07 (152), 14.47
+(153), 28.16 (154) refreshes. Mean-pace budget
+24.47 refreshes, crossing projected near bootstrap
+32.47, against Round 189's 28.63 on the seventh
+mean pace; fresh-mean pace 23.46, crossing near
+bootstrap 31.46. Budget is not settled: per-seed
+range 14.47 to 36.07, worst seed crosses near the
+22nd bootstrap, best near the 44th. Carried-error
+shares of eighth totals: 81.2, 88.0, 86.6, 89.0
+percent. Eighth increment sits above bootstrap-2
+own fresh noise on 3 of 4 seeds (1.171x, 0.868x,
+1.758x, 1.035x). The chain-advance check passes
+on all seven chained steps of every seed (largest
+gap 8.69e-08, tolerance 1e-6). The eighth step's
+mis-chain test applies and passes on all four
+seeds; the seventh and sixth steps' apply and pass
+on all four; seed 151's fifth-step mis-chain test
+does NOT apply (the fourth and third totals sit
+only 0.0000771 apart); seeds 152-154 apply and
+pass. Results shipped as
+`ckks_eighth_bootstrap_delta27_multiseed_staged.json`
+(36 bootstraps precomputed once, 1880.1 s in four
+time-boxed stages); the demo loads it and runs in
+0.0 s. Two interruptions, both recovered without
+loss: a VM restart killed stage 3 during its
+control bootstrap (relaunched from scratch,
+resume is per config), and the first stage-4
+attempt raised at the seventh gate. The gate
+failure was the worker's own wrong embedded
+constant, not drifted machinery:
+ROUND189_SEVENTH_X8_DELTA27[154] was written
+0.00023327514532203364 while the shipped Round
+189 record is 0.00023330221812792524, a difference
+of exactly 2.707e-08; fixed, then every embedded
+constant in the driver and module was verified
+against the shipped staged files, and the stage-4
+re-run passed all gates with max delta 0.0. Two
+base-module defects were fixed in the transform:
+the seventh-multiseed docstring said "modulus
+2**4591, 574 limbs" (the modulus is 2**4590 with
+bit length 4591); this module says "modulus
+2**4590, 574 limbs" and records
+bootstrap_modulus_bits: 4591. Its
+reproduction-gate comment was duplicated (one
+block citing Round 187 sixth, one Round 188
+seventh); this module carries one correct comment.
+The Round 189 eighth base module's docstring said
+"q_in band 2**29"; the config value is 30, and
+this module says 2**30.
+
+**Ninth CKKS bootstrap at DELTA 2^27** (F1,
+`round_190/ckks_ninth_bootstrap_delta27.py`): the
+Round 189 next lever, continuing the chained run
+forward toward the crossing and testing whether
+the revised runway (about 28 refreshes at the
+eighth pace) holds. Same seed-151 x and EvalMod
+config (DELTA 2^27, modulus 2^4590, 574 limbs,
+q_in band 2^30, chained q_in 2^27). Ninth
+bootstrap x4 0.00175293, x8 0.00012234, increment
++0.00013720, FELL 54.8 percent vs the eighth
+(ratio 0.452), the same direction as DELTA 2^26,
+whose ninth increment FELL 1.7 percent vs its
+eighth (ratio 0.983), so the eighth's 123.3
+percent growth did not repeat. The flat
+eighth-pace projection of the ninth total missed
+high by 8.67 percent (projected 0.00191934,
+measured 0.00175293). Budget: 60.11 refreshes
+remain at the ninth pace, crossing projected near
+the 69th bootstrap, vs 27.61 refreshes / near the
+36th at the eighth pace, so the runway HOLDS and
+grows by 32.50 refreshes (+117.7 percent). Still
+3.76x the DELTA 2^26 actual run, but 60.1 is
+itself an optimistic upper bound and a single-seed
+number. Carried error into bootstrap 9 is
+0.00161572, 92.17 percent of the ninth total
+(1.23x the carried error into bootstrap 8). The
+ninth increment is 0.529x bootstrap-2's own fresh
+noise (0.00025922), back BELOW a fresh bootstrap's
+own noise (the eighth was 1.171x). x4 grew faster
+than x8 at the ninth step (ratios 1.085 vs 1.036).
+The ninth total is 0.396x the DELTA 2^26 ninth
+total (0.00442733) while the ninth increment is
+0.232x the DELTA 2^26 ninth increment (0.00059230).
+The chain-advance check passes on all eight steps
+(max abs diff 5.47e-08, tolerance 1e-6); the ninth
+step's mis-chain test APPLIES, because the eighth
+and seventh totals sit 0.00030363 apart, above the
+1e-4 discriminator, and PASSES; the fifth step's
+mis-chain test does NOT apply (the fourth and
+third totals sit only 0.0000771 apart) and is
+asserted as not applicable, never claimed as
+passed. The Round 189 eighth bootstrap is
+reproduced exactly, drift 0.0 on every gate.
+Results shipped as
+`ckks_ninth_bootstrap_delta27_staged.json` (10
+bootstraps precomputed once, 791.5 s); the demo
+loads it and runs in 0.0 s. Defects found and
+fixed during the build: a sixth-analysis caveat
+said the sixth increment is settled "before a
+sixth bootstrap is trusted" (the next is the
+seventh); the seventh said "before a seventh"
+(the next is the eighth). Both fixed. A demo gate
+comment said it checks "the reproduced control,
+second and third totals" while the gate checks
+through the seventh; fixed to list through the
+eighth. The q_in band wording: the base docstring
+"q_in band 2**29" is the value (correct) while its
+config-check comment said "q_in band 2**30" (the
+bit length, loose); the new docstring says "q_in
+band 2**29, bit length 30" and the comment records
+both readings. The worker's staged-driver
+derivation initially had the ninth step exhausting
+the wrong output (out7/out9 instead of out8);
+caught by assertion before the run and fixed. A
+wording bug ("still adds less than more than a
+fresh bootstrap would") was fixed in the module.
+The eighth analysis in the base module compared
+the DELTA 2^27 eighth against the DELTA 2^26
+seventh (ROUND170), while every other analysis
+compares same ordinal; fixed here to the eighth
+(ROUND171), so the eighth increment ratio vs DELTA
+2^26 is 0.504 and the total ratio 0.421, not 0.635
+and 0.500. The same defect stands in the shipped
+Round 189 module and its docs, deliberately not
+rewritten (Round 174/179 precedent), disclosed
+here and in the Round 191 docs. Ordinals are
+computed from the number via the `_ordinal()`
+helper, so the crossing renders "69th" with no
+"%.0fth" format left.
+
+**SeaSign 47-ary at the 78-bit prime** (F1,
+`round_190/csidh_seasign_78bit_47alphabet.py`): the
+Round 189 next lever, widening the challenge
+alphabet one more step. Challenge 47^14 =
+256,666,986,187,667,409,334,369 (77.76 bits, +0.88
+bits vs 45-ary, 1.84x growth). Parameters (R, A) =
+(157, 132) derived and verified, R - A = 25
+matching max shift 23 + 2. Expected acceptance
+(265/315)^14 = 0.0889, recomputed from the formula
+(0.08893946). BRIEF CORRECTION, caught by the
+worker recomputing from the formula: the brief
+stated (265/315)^14 as about 0.0890, but the true
+value is 0.08893946, so 0.0889 is correct and the
+brief value is high by about 0.00006. The module
+uses the recomputed 0.0889 and discloses the
+correction in its docstring; the wrong value
+appears nowhere as a value. This is the eighth
+brief acceptance figure checked by recomputation;
+the Round 173, 183, 185, 188, 189, and 190 briefs
+were each found wrong, the 186 and 187 briefs are
+right. Measured acceptance 0.1098 vs 0.0889
+expected over 45 signatures / 410 trials, z =
++1.48, 45/45 verify, TV 0.0344. This is the
+sixteenth acceptance reading at the 78-bit prime
+and it runs ABOVE expected, so the series now
+stands above, below, below, below, above, above,
+above, above, above, below, above, above, below,
+above, below, above, still no consistent
+directional pattern. The challenge hash uses the
+corrected offset -23, digits exactly -23..23
+(digit -23 appears 13 times, digit 23 appears 14
+times); the Round 174 offset defect does not
+repeat. Leak TV before 0.0917 (theoretical 4/47 =
+0.0851), after synthetic 0.0344 (bound 0.05
+passed), after real 0.5905 (noise-dominated at n =
+210, expected about 0.50). Mean-gap-after-synthetic
++0.218, does NOT trip the 0.4 demo bound; no
+re-run was needed. Tamper 4/4 rejected, live and
+staged agree. Key exchange shared j =
+52390610343570529733709, matching Rounds 175-189.
+Mean sign 34.93 s, max 167.378 s; mean verify
+3.832 s. Results shipped as six per-stage JSONs
+(prime_search, stage1_kex through stage5_tamper),
+no aggregated staged JSON, matching the Round
+172/173 76-bit layout; the demo loads them and
+runs in 46.5 s. Stage 3 took 2036.3 s cumulative;
+a VM restart killed the driver mid-stage-3 at
+all_plus2 6 (elapsed 1105.0 s), and stage 3
+resumed from stage3_signatures_partial.json as
+designed: all_minus2 (complete) kept, all_plus2
+dropped and re-run from scratch with rng re-seeded
+from 1904, elapsed stayed cumulative. One defect
+in the Round 189 base module was caught and fixed
+in this module: its remaining_toy_simplifications
+said the accepted box is 243^14, but the 45-ary
+box is 253^14 (2A+1 = 253); 243 matches no ladder
+pair (it would need A = 121). Label-only, no
+computed value used it. The Round 189 demo was
+unaffected. DISCLOSURE, bound trip on a legitimate
+draw, data NOT re-rolled: the demo's before-mean
+bound 0.05 tripped on the staged mixed secret
+(mean -0.1991 vs expected -0.1429, diff 0.0562,
+2.18 sigma). Per-value std is sqrt(186) = 13.64,
+so the mean over 280,000 values has std about
+0.0258 and 0.05 was only a about 1.9 sigma margin.
+The bound was recalibrated to 0.08 (about 3.1
+sigma) in the module with a disclosure comment,
+following the Round 188 chi2 precedent. Before-TV
+bound set from the theoretical TV at 0.075
+(theoretical 4/47 = 0.0851), lowered from the
+carried 0.08 to keep margin, per the Round 171
+precedent; measured 0.0917 passes it. Timing note:
+per-trial cost 3.83 s ran above the 3.16 s
+projection and mean verify 3.832 s above Round
+189's 2.909 s; the VM was shared with the parallel
+A-track during the run, so this reads as
+contention, not a parameter effect. Stage 3 total
+2036.3 s is still slightly below Round 189's
+2053.1 s.
+
+**Parameters-side probe of the open 39-ary
+question at the 78-bit prime** (F1,
+`round_190/csidh_seasign_78bit_39alphabet_parameter_probe_seed1907.py`):
+the recorded next test from Round 189, because
+the prime-side probe was inconclusive and no
+second fresh 39-ary secret is run at either
+prime. Design: a shifted acceptance window at the
+same 78-bit prime, (R, A) = (129, 108) moved to
+(139, 118), both bounds up by 10, same 39-ary
+alphabet, same corrected challenge-hash offset
+-19, same secret bound [-2, 2], same signing and
+verification logic, fresh secret from seed 1907.
+The new pair collides with no ladder pair: it
+sits strictly between the 41-ary pair (136, 114)
+and the 43-ary pair (143, 120). R - A = 21 is
+preserved, so the uniformity argument stays
+intact. Hypothesis: the pooled +1.46 excess is
+caused by the specific (129, 108) window.
+Prediction under the hypothesis: the
+shifted-window reading is normal (single-reading
+z inside 1). Prediction under a prime-side or
+parameter-invariant mechanism: the shifted reading
+still runs above its own recomputed expected (z
+above +1), because prime, alphabet, and offset
+are unchanged. Expected acceptance (237/279)^14 =
+0.1019, recomputed from the formula (0.10186336);
+old (217/259)^14 = 0.0840. A fresh secret reads
+0.1087 over 45 signatures / 414 trials (z =
++0.46), ABOVE its own expected 0.1019, 45/45
+verify, None-commitments 0, observed-over-expected
+ratio 1.067 (vs pooled old ratio 1.128). Pooled
+four readings (heterogeneous expected values):
+180 successes over 1839 trials, expected 161.86,
+gap +18.14 successes, z = +1.49, p = 0.1353, still
+inside 2 sigma. Verdict: parameter shift removes
+the excess, points at the original (129, 108)
+parameters. Caveat, carried in the evidence: one
+normal reading cannot prove the parameters
+direction against fluctuation alone, and no second
+shifted-window secret is run to chase it.
+Rejections are uniform across positions (chi2
+11.94, df 13), challenge digits are uniform (chi2
+33.88, df 38), digit range -19..19 with digit -19
+appearing 159 times and 19 appearing 164 times,
+confirming the corrected offset -19, and there
+were zero None-commitments. Mean failed positions
+per rejected trial 2.42 vs expected 2.35. Results
+shipped as two per-stage JSONs
+(stage1_fresh78_seed1907, stage2_analysis); the
+demo loads them and runs in 1.6 s. Stage 1
+signing took 1764.2 s cumulative (mean sign
+34.521 s, max 94.916 s; mean verify 3.745 s),
+restart-safe with per-signature checkpoints: a VM
+restart killed the driver at 27/45 (elapsed 1129
+s), and it resumed cleanly from the per-signature
+checkpoint with no work lost, the same signatures
+reproduced. Candidates evaluated and rejected,
+documented in the module docstring: an offset
+shift (-18 or -20) moves the digit range to
+{-18..20} or {-20..18}, so max |e_i - sk_i|
+becomes 22, larger than R - A = 21, and
+per-coordinate acceptance is no longer (2A + 1) /
+(2R + 1) uniformly, so it confounds offset with
+window validity; a shifted (R, A) at the 76-bit
+prime changes prime and parameters together, so
+no outcome could attribute the reading to one of
+them; changing the R - A gap itself (for example
+(129, 107), gap 22) breaks the uniform-acceptance
+argument, so the formula expected value does not
+apply. Base-module note: the Round 188 base
+background called the Round 186 39-ary reading
+the twelfth acceptance reading while listing
+thirteen values in its series; the series count is
+not carried forward, only the three verified 39-ary
+readings are stated. No correction to this round's
+brief applies: every brief number recomputed
+correctly.
