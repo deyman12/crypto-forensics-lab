@@ -30,7 +30,7 @@ Bitcoin: the platforms now cover signature schemes and
 threshold cryptography, zero-knowledge proofs, post-quantum
 and homomorphic encryption, privacy protocols, rollup and
 data-availability design, MEV and governance economics, and
-the wallet formats of a dozen chains, 627 modules, each with
+the wallet formats of a dozen chains, 631 modules, each with
 a runnable demo and a test. The Bitcoin wallet-forensics core
 remains the foundation everything else grew from.
 
