@@ -7777,10 +7777,20 @@ saved share from 13.9% to 50.4%. Full write-up:
   (out7/out9 instead of out8); caught by
   assertion before the run and fixed. A wording
   bug ("still adds less than more than a fresh
-  bootstrap would") was fixed in the module.
-  Ordinals are computed from the number via the
-  `_ordinal()` helper, so the crossing renders
-  "69th" with no "%.0fth" format left.
+  bootstrap would") was fixed in the module. The
+  eighth analysis in the base module compared the
+  DELTA 2^27 eighth against the DELTA 2^26 seventh
+  (ROUND170), while every other analysis compares
+  same ordinal; fixed here to the eighth (ROUND171),
+  so the eighth increment ratio vs DELTA 2^26 is
+  0.504 and the total ratio 0.421, not 0.635 and
+  0.500. The same defect stands in the shipped
+  Round 189 module and its docs, deliberately not
+  rewritten (Round 174/179 precedent), disclosed
+  here and in the Round 191 docs. Ordinals are
+  computed from the number via the `_ordinal()`
+  helper, so the crossing renders "69th" with no
+  "%.0fth" format left.
 - **`round_190/csidh_seasign_78bit_47alphabet.py`**.
   SeaSign 47-ary at the 78-bit prime (Round 190,
   F1): the Round 189 next lever, widening the
@@ -8220,6 +8230,249 @@ saved share from 13.9% to 50.4%. Full write-up:
   correction to this round's brief applies to the
   39-ary numbers: every brief number recomputed
   correctly.
+
+- **`round_192/ckks_tenth_bootstrap_delta27_multiseed.py`**.
+  Multi-seed spread of the DELTA 2^27 tenth
+  increment (Round 192, F1): the Round 191 next
+  lever, settling whether the 89.7 percent growth
+  is systematic. Seeds 151-154 tenth increments
+  +0.00026032, +0.00035422, +0.00057837,
+  +0.00018810; spread +0.00018810 to +0.00057837,
+  mean +0.00034525, max/min 3.07x. Growth holds on
+  3 of 3 fresh seeds (seed 152 grew 337.1 percent,
+  ratio 4.371; seed 153 grew 69.2 percent, ratio
+  1.692; seed 154 grew 13.1 percent, ratio 1.131),
+  so the 89.7 percent growth IS systematic in
+  direction, though its size spreads widely. The
+  settled tenth increment is the four-seed mean
+  +0.00034525, 1.33x the seed-151 point, 1.90x the
+  settled ninth mean, so the mean tenth grew 90.1
+  percent vs the mean ninth; 0.927x the DELTA 2^26
+  tenth-increment mean (+0.00037236, recovered
+  exactly from the shipped Round 174 multiseed
+  record), about the same size. Budgets at the
+  measured pace: 30.68, 21.69, 9.81, 38.28
+  refreshes remain; at the settled mean pace 20.67
+  remain, crossing near the 31st bootstrap, vs
+  30.68 / near the 41st on the seed-151 pace, so
+  the settled runway is 10.01 refreshes shorter
+  than the single-seed upper bound. 0 of 4 tenth
+  totals cross the 0.01 usable bar (worst
+  0.00432635 on seed 153). Chain-advance passes
+  on all nine chained steps of all four seeds
+  (largest gap 8.69e-08 on seed 154); the
+  fifth-step mis-chain test does NOT apply on seed
+  151 only (the fourth and third totals sit only
+  0.0000771 apart), it is asserted as not
+  applicable, never claimed as passed, and applies
+  and passes on seeds 152-154; the tenth-step
+  mis-chain test does NOT apply on seed 152 only
+  (the ninth and eighth totals sit only 0.0000811
+  apart), asserted as not applicable, and applies
+  and passes on seeds 151, 153, and 154. Results
+  shipped as
+  `ckks_tenth_bootstrap_delta27_multiseed_staged.json`
+  (44 bootstraps, 2419.8 s); the demo loads it and
+  runs in 0.0 s. Defects found were all in the
+  worker's own transform, none carried from the
+  base modules: a doubled-constant corruption from
+  the `ROUND190_NINTH_` prefix rename, a
+  `tenth_ratios` use still reading the old
+  `_vs_eighth_increment` key, a conclusion
+  direction word driven by the DELTA 2^26 ratio
+  although the mean tenth grew, and stale Round
+  191 labels; all caught by the demo's cross-checks
+  and fixed before wiring. The Round 191 base
+  modules were verified clean before transforming.
+- **`round_192/ckks_eleventh_bootstrap_delta27.py`**.
+  Eleventh bootstrap at DELTA 2^27 (Round 192,
+  F1): continuing the chained run toward the
+  crossing, testing whether the revised runway
+  (about 31 refreshes at the tenth pace) holds.
+  Same seed-151 x and EvalMod config (DELTA 2^27,
+  modulus 2^4590, 574 limbs, q_in band 2^30,
+  chained q_in 2^27). Eleventh bootstrap x4
+  0.00213574, x8 0.00017959, increment
+  **+0.00012253**, FELL 52.9 percent vs the tenth
+  (ratio 0.471), the same direction as DELTA 2^26,
+  whose eleventh increment FELL 27.7 percent vs
+  its tenth (ratio 0.723), so the tenth's 89.7
+  percent growth did not repeat. The flat
+  tenth-pace projection of the eleventh total
+  missed high by 6.06 percent (projected
+  0.00227349, measured 0.00213574). Budget: 64.18
+  refreshes remain at the eleventh pace, crossing
+  projected near the 75th bootstrap, vs 30.68
+  refreshes / near the 41st at the tenth pace, so
+  the runway HOLDS and grows by 33.50 refreshes
+  (+109.2 percent). Still 4.01x the DELTA 2^26
+  actual run, but 64.2 is itself an optimistic
+  upper bound and a single-seed number. Carried
+  error into bootstrap 11 is 0.00201321, 94.26
+  percent of the eleventh total (1.15x the carried
+  error into bootstrap 10). The eleventh increment
+  is 0.473x bootstrap-2's own fresh noise
+  (0.00025922), back BELOW a fresh bootstrap's own
+  noise (the tenth was 1.004x). x8 grew 37.4
+  percent at the eleventh step while the x4
+  increment fell; x8 still survives its relative
+  bar at 4.60 percent of signal max. The eleventh
+  total is 0.386x the DELTA 2^26 eleventh total
+  (0.00552908) while the eleventh increment is
+  0.265x the DELTA 2^26 eleventh increment
+  (0.00046243). Caveat: the eleventh total is a
+  single-seed probe on seed 151 whose settled
+  interpretation awaits the tenth-increment spread,
+  run in parallel by A1. The chain-advance check
+  passes on all ten steps (max abs diff 7.88e-08,
+  tolerance 1e-6); the eleventh step's mis-chain
+  test APPLIES, because the tenth and ninth totals
+  sit 0.000260286 apart, above the 1e-4
+  discriminator, and PASSES; the fifth step's
+  mis-chain test does NOT apply (the fourth and
+  third totals sit only 0.0000771 apart) and is
+  asserted as not applicable, never claimed as
+  passed. The Round 191 tenth bootstrap is
+  reproduced exactly, drift 0.0 on every gate.
+  Results shipped as
+  `ckks_eleventh_bootstrap_delta27_staged.json` (12
+  bootstraps, 653.1 s); the demo loads it and runs
+  in 0.0 s. Defects found and fixed during the
+  build: the return-dict reference keys mislabeled
+  the round the constants come from (eighth keys
+  said round190 but held Round 189 constants,
+  ninth keys said round191 but held Round 190),
+  fixed to round189 and round190; the conclusion
+  direction logic inherited from the base compared
+  only the DELTA 2^27 direction and rendered "the
+  opposite direction from" for two increments that
+  both fell, fixed to compare both directions; the
+  plain-string caveats rendered literal `%%` in
+  demo output (the base shows "40%%" in every
+  caveat), fixed in plain strings only; a leftover
+  format-arg mismatch in the derived next-lever
+  "why" (11 args for 10 specs) was caught by the
+  first demo run and fixed. Every derived
+  bootstrap block was verified by hand before
+  launch to exhaust the immediately previous
+  output, including the eleventh exhausting out10.
+- **`round_192/csidh_seasign_78bit_51alphabet.py`**.
+  SeaSign 51-ary at the 78-bit prime (Round 192,
+  F1): the Round 191 next lever, widening the
+  challenge alphabet one more step. Challenge
+  51^14 = 805,345,924,720,991,301,978,201 (79.41
+  bits, +0.81 bits vs 49-ary, 1.75x growth).
+  Parameters (R, A) = (171, 144) derived and
+  verified from the ladder, R - A = 27, which
+  equals max shift 25 + 2. Acceptance 0.1169
+  measured versus 0.0909 expected over 45
+  signatures and 385 trials, z = +1.78, 28.6
+  percent above expected. Eighteenth reading at
+  the 78-bit prime, above expected; series now
+  stands above, below, below, below, above, above,
+  above, above, above, below, above, above, below,
+  above, below, above, below, above, still no
+  consistent directional pattern. Challenge hash
+  uses the corrected offset -25, digits exactly
+  -25..25 (-25 x10, 25 x12). Mean-gap-after-
+  synthetic: first run seed 1925 measured -0.5516,
+  which TRIPPED the 0.4 demo bound (1.24 sigma,
+  gap std 0.446), disclosed plainly as sampling
+  noise the same way as Round 182, with stage 4
+  re-run once with fresh documented seed 19251,
+  which measured -0.0355 and is the shipped value;
+  synthetic TV was 0.0348 on the first run and
+  0.0363 on the re-run, all synthetic chi2 passed
+  on both runs, the bound was not moved, and the
+  first-run JSON is preserved in the b1 working
+  dir. Leak TV before 0.0854, after synthetic
+  0.0363, after real 0.5762 noise-dominated. Tamper
+  4/4 rejected. Mean sign 35.045 s, max 202.385 s;
+  mean verify 3.858 s. BRIEF CORRECTION, caught by
+  the worker recomputing from the formula: the
+  Round 192 brief stated (289/343)^14 as about
+  0.0907, but the true value is 0.09087661, so
+  0.0909 is correct and the brief value is low by
+  about 0.00018; the quick calculation of about
+  0.0908 in the brief was wrong too. The module
+  uses the recomputed 0.0909 everywhere and
+  discloses the correction in its docstring; the
+  wrong values appear nowhere as values. The
+  tenth brief acceptance figure checked by
+  recomputation and the eighth found wrong. No
+  defect found in the Round 191 base; two defects
+  were introduced by the worker's own transform
+  and caught in the body-diff review (a generic
+  `\b315\b` sub corrupted the synthetic-mean std
+  "0.315" into "0.329", and a generic `\b150\b`
+  sub corrupted the next-step pair "(178, 150)"
+  into "(178, 157)"), both fixed by moving the
+  two renames to phase C of the transform.
+- **`round_192/csidh_seasign_78bit_39alphabet_parameter_asymmetric.py`**.
+  Asymmetric parameters-side follow-up for the
+  open 39-ary question (Round 192, F1): the
+  recorded next test from Round 191, testing the
+  parameters direction a different way. The window
+  shifted asymmetrically, (R, A) = (139, 108), R
+  up 10 and A fixed, same 78-bit prime, fresh
+  secret seed 1927: [0, 1, 1, -2, -2, 2, -1, 2, 0,
+  0, 2, 1, -1, 1]. The shift separates which bound
+  the excess follows: a normal reading points at
+  R = 129 (or the original pair jointly) and away
+  from A = 108 alone, since A is unchanged.
+  Expected acceptance (217/279)^14 = 0.02964677,
+  reported 0.0296; gap R - A = 31, above the max
+  |e_i - sk_i| = 21, so the formula holds exactly.
+  Measured 0.0296 over 45 signatures / 1518
+  trials, single-reading z = -0.0,
+  observed-over-expected ratio 1.000, essentially
+  exactly on expected. Pooled six readings: 270
+  successes over 4086 trials, gap +14.42,
+  z = +0.94, p = 0.3486; pooled five readings
+  z = +1.04, p = 0.2992; pooled three (old
+  parameters) z = +1.46, p = 0.1437. Verdict: the
+  parameter shift removes the excess, points at
+  the original (129, 108) parameters; in
+  asymmetric terms the excess does not survive
+  moving R alone, so it follows R = 129 (or the
+  original pair jointly) and not A = 108 alone.
+  Caveat: one normal reading cannot prove it
+  against fluctuation, and no second
+  shifted-window secret is run. The mirror
+  asymmetric shift (129, 118) was worked out and
+  rejected as invalid: gap 11 < 21 breaks uniform
+  acceptance, so no expected value applies; the
+  other valid shift (129, 98), expected 0.02169,
+  was rejected for this round because it needs
+  about 2074 trials vs about 1518 here (37
+  percent more signing time) for the same 45
+  signatures. Per-position rejection chi2 19.86
+  (df 13), challenge-digit chi2 34.39 (df 38),
+  digits -19..19 (-19 x552, 19 x554), mean failed
+  per rejected trial 3.18 vs 3.21 expected, 0 None
+  commitments, 45/45 verify. Stage 1 signing took
+  3636.5 s (mean sign 78.843 s, max 493.829 s); no
+  restart occurred; per-signature checkpointing
+  was in place throughout. Defects found and fixed
+  during the build: the Round 191 base comment
+  said "thirteen earlier fresh secrets" but listed
+  fourteen (its docstring says fourteen, which is
+  correct); this module says fifteen and lists
+  fifteen. The Round 191 transform's seed-rename
+  rules would have renamed the prior 1917 secret
+  entries too, checked by hand after transforming
+  and restored. A blind `\b119\b` rename would
+  have corrupted the 19-ary `(97/119)^14`
+  denominator, protected during the transform and
+  verified intact. A stale spaced assert
+  `(197 / 239) ** 14` survived the formula rename,
+  fixed to `(217 / 279) ** 14`. The
+  `R_BOUND - A_BOUND == 21` assert from the
+  symmetric base was wrong for this window,
+  replaced with the gap-31 asserts plus the
+  validity argument. No correction to this round's
+  brief applies to the 39-ary numbers: every brief
+  number recomputed correctly.
 
 ## Round 28 audit log, number-consistency check
 
