@@ -1,0 +1,133 @@
+{
+  "control": {
+    "candidates_per_second": 47771.6,
+    "candidates_tried": 1048576,
+    "found": false,
+    "found_timer": null,
+    "seconds": 21.95
+  },
+  "device": {
+    "device_id_hex": "1a2b3c4d",
+    "rtc_subsec_hex": "0000abcd",
+    "rtc_time_hex": "00120530",
+    "timer_window_bits": 20,
+    "timer_window_size": 1048576,
+    "timer_window_start": 0,
+    "wrong_device_id_hex": "5e6f7a8b"
+  },
+  "entropy": {
+    "candidates_per_second": 43637.5,
+    "consecutive_pairs": 1048575,
+    "distinct_first_words": 1048576,
+    "distinct_full_seeds": 1048576,
+    "first_word_collisions": 0,
+    "full_seed_collisions": 0,
+    "hamming_le4_count": 851968,
+    "hamming_max": 15,
+    "hamming_mean": 3.8015,
+    "hamming_min": 3,
+    "hamming_zero_count": 0,
+    "measured_bits_first_word": 20.0,
+    "measured_bits_full_seed": 20.0,
+    "seconds": 24.029,
+    "window_bits": 20,
+    "window_size": 1048576,
+    "word_position_hamming": {
+      "consecutive_timer_hamming_by_word": {
+        "word_0": {
+          "max_hamming": 13,
+          "mean_hamming": 3.8011,
+          "min_hamming": 3
+        },
+        "word_1": {
+          "max_hamming": 26,
+          "mean_hamming": 14.7756,
+          "min_hamming": 5
+        },
+        "word_2": {
+          "max_hamming": 26,
+          "mean_hamming": 15.9609,
+          "min_hamming": 6
+        },
+        "word_3": {
+          "max_hamming": 27,
+          "mean_hamming": 16.0039,
+          "min_hamming": 5
+        },
+        "word_7": {
+          "max_hamming": 27,
+          "mean_hamming": 15.9767,
+          "min_hamming": 5
+        }
+      },
+      "reading": "Consecutive timer values produce strongly related first output words (mean Hamming about 3.8 of 32, against 16 for independent random words), because the first Yasmarang step moves the small low-bit timer difference into a few bit positions only. The mixing recovers quickly: word 1 averages about 14.8 and words 3 and 7 average about 16.0. The related structure does not create collisions: all 1,048,576 full seeds in the window are distinct.",
+      "sample_timers": 20000,
+      "stage_metadata": {
+        "command": "python3 stage_a2_followup.py",
+        "duration_seconds": 0.499,
+        "started_utc": "2026-12-21T22:27:27Z"
+      },
+      "word_0_far_apart_lag_5000": {
+        "max_hamming": 18,
+        "mean_hamming": 10.9397,
+        "min_hamming": 6
+      }
+    }
+  },
+  "enumeration": {
+    "candidates_per_second": 46310.5,
+    "candidates_tried": 700001,
+    "found": true,
+    "found_timer": 700000,
+    "seconds": 15.115
+  },
+  "mk4_mk5_q": {
+    "mk2_mk3_space_bits": 40,
+    "mk4_mk5_q_space_bits": 72,
+    "mk4_raw_hex": "5e1804ef08224b2419006e6cf4c7eced6e35249bfd2b2eda16db8f8b11d275c1",
+    "mk4_seed_differs_from_mk2_seed": true,
+    "mk4_sha256_hex": "0f5e492b59cdb82895d12dc141aa4dd715ded3472de2673263989ca81a20cfd5",
+    "mk4_sha256d_hex": "33e5712ec30c68bc80be3a786aac5a9bab595bc1996c092a5fcee091194a6bc7",
+    "reseed_bits": 32,
+    "reseed_value_hex": "60f7b968",
+    "space_multiplier_from_reseed": 4294967296
+  },
+  "recomputation": {
+    "brief_figure_2_40_at_1e8_seconds": 11160.0,
+    "brief_figure_2_40_at_1e9_seconds": 1080.0,
+    "brief_figure_2_72_at_1e9_years": 150000.0,
+    "brief_figures_match": true,
+    "measured_rate_candidates_per_second": 46310.5,
+    "relative_diff_2_40_at_1e8": 0.014774527082437256,
+    "relative_diff_2_40_at_1e9": 0.018066322014814878,
+    "relative_diff_2_72_at_1e9": 0.0023815746719976112,
+    "space_2_40": 1099511627776,
+    "space_2_72": 4722366482869645213696,
+    "time_2_40_at_1e8_per_second_human": "3.05 hours",
+    "time_2_40_at_1e8_per_second_seconds": 10995.11627776,
+    "time_2_40_at_1e9_per_second_human": "18.3 minutes",
+    "time_2_40_at_1e9_per_second_seconds": 1099.511627776,
+    "time_2_40_at_measured_rate_human": "274.8 days",
+    "time_2_40_at_measured_rate_seconds": 23742167.063106637,
+    "time_2_72_at_1e8_per_second_seconds": 47223664828696.45,
+    "time_2_72_at_1e8_per_second_years": 1496427.6379920037,
+    "time_2_72_at_1e9_per_second_human": "149643 years",
+    "time_2_72_at_1e9_per_second_seconds": 4722366482869.6455,
+    "time_2_72_at_1e9_per_second_years": 149642.76379920036,
+    "time_2_72_at_measured_rate_human": "3231292338 years",
+    "time_2_72_at_measured_rate_seconds": 1.0197183107221138e+17,
+    "time_2_72_at_measured_rate_years": 3231292337.5735598
+  },
+  "seed": 700000,
+  "stage_metadata": {
+    "command": "python3 stage_a2.py",
+    "duration_seconds": 61.101,
+    "started_utc": "2026-12-21T22:26:02Z"
+  },
+  "target": {
+    "raw_hex": "1e40be81347f8274147ca2bc726b35eb1d75ee540edbfbaf8ba0f9dc57b3ffa8",
+    "sha256_hex": "be6510a0611bdbf6a787a194b731a8d027791d88f65b1e11731bfb0f910e46f8",
+    "sha256d_hex": "520e98a9ffd3f164086eeede2900377a9aa9bb6f0c707cf6a55f9e393340cb14"
+  },
+  "why_staged": "The full 20-bit timer-window enumeration, the wrong device identifier control, and the full-window entropy measurement take minutes on this machine, so they run once here and ship as staged numbers. The demo loads this file and runs only a small live 16-bit proof."
+}

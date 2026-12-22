@@ -1,0 +1,1079 @@
+{
+  "seed": 536883257,
+  "pure_window_base": 536870912,
+  "pure_window_size": 65536,
+  "pure_seed_space": 4294967296,
+  "timestamp_base": 1325376000,
+  "timestamp_window_seconds": 2000,
+  "timestamp_range_start": 1293840000.0,
+  "timestamp_range_end": 1451606399.0,
+  "timestamp_range_seconds": 157766399,
+  "timestamp_millisecond_candidates": 157766399000,
+  "synthetic_address_list": {
+    "pure_count": 100,
+    "timestamp_count": 100,
+    "total_count": 200,
+    "pure_offsets": [
+      12345,
+      648,
+      1279,
+      1910,
+      2541,
+      3172,
+      3803,
+      4434,
+      5065,
+      5696,
+      6327,
+      6958,
+      7589,
+      8220,
+      8851,
+      9482,
+      10113,
+      10744,
+      11375,
+      12006,
+      12637,
+      13268,
+      13899,
+      14530,
+      15161,
+      15792,
+      16423,
+      17054,
+      17685,
+      18316,
+      18947,
+      19578,
+      20209,
+      20840,
+      21471,
+      22102,
+      22733,
+      23364,
+      23995,
+      24626,
+      25257,
+      25888,
+      26519,
+      27150,
+      27781,
+      28412,
+      29043,
+      29674,
+      30305,
+      30936,
+      31567,
+      32198,
+      32829,
+      33460,
+      34091,
+      34722,
+      35353,
+      35984,
+      36615,
+      37246,
+      37877,
+      38508,
+      39139,
+      39770,
+      40401,
+      41032,
+      41663,
+      42294,
+      42925,
+      43556,
+      44187,
+      44818,
+      45449,
+      46080,
+      46711,
+      47342,
+      47973,
+      48604,
+      49235,
+      49866,
+      50497,
+      51128,
+      51759,
+      52390,
+      53021,
+      53652,
+      54283,
+      54914,
+      55545,
+      56176,
+      56807,
+      57438,
+      58069,
+      58700,
+      59331,
+      59962,
+      60593,
+      61224,
+      61855,
+      62486
+    ],
+    "timestamp_offsets": [
+      7,
+      26,
+      45,
+      64,
+      83,
+      102,
+      121,
+      140,
+      159,
+      178,
+      197,
+      216,
+      235,
+      254,
+      273,
+      292,
+      311,
+      330,
+      349,
+      368,
+      387,
+      406,
+      425,
+      444,
+      463,
+      482,
+      501,
+      520,
+      539,
+      558,
+      577,
+      596,
+      615,
+      634,
+      653,
+      672,
+      691,
+      710,
+      729,
+      748,
+      767,
+      786,
+      805,
+      824,
+      843,
+      862,
+      881,
+      900,
+      919,
+      938,
+      957,
+      976,
+      995,
+      1014,
+      1033,
+      1052,
+      1071,
+      1090,
+      1109,
+      1128,
+      1147,
+      1166,
+      1185,
+      1204,
+      1223,
+      1242,
+      1261,
+      1280,
+      1299,
+      1318,
+      1337,
+      1356,
+      1375,
+      1394,
+      1413,
+      1432,
+      1451,
+      1470,
+      1489,
+      1508,
+      1527,
+      1546,
+      1565,
+      1584,
+      1603,
+      1622,
+      1641,
+      1660,
+      1679,
+      1698,
+      1717,
+      1736,
+      1755,
+      1774,
+      1793,
+      1812,
+      1831,
+      1850,
+      1869,
+      1888
+    ]
+  },
+  "pure_enumeration": {
+    "candidates_tried": 65536,
+    "elapsed_seconds": 462.94705605506897,
+    "candidates_per_second": 141.5626239390197,
+    "candidates_to_first_match": 649,
+    "matches_found": 100,
+    "found": [
+      {
+        "seed": 536871560,
+        "address": "19fo3ei89hbAN4sVE4TWHcpcbakzaWBzwL"
+      },
+      {
+        "seed": 536872191,
+        "address": "1CDtL22PtwwyUX5vkbDRPmUcAuktwmbkYj"
+      },
+      {
+        "seed": 536872822,
+        "address": "18vmZkbN4ahmgrqNTZESmHPZLUCpxURtSR"
+      },
+      {
+        "seed": 536873453,
+        "address": "1AzbbzKJgFBun8GmrqigXSUJtXXGqwM48W"
+      },
+      {
+        "seed": 536874084,
+        "address": "1CJTUYw1qaHfc9nRD64ySBXKbMtSAC4RoJ"
+      },
+      {
+        "seed": 536874715,
+        "address": "1DGk3N2KE8MLXjeWXMfnTif2h6HtYusgyS"
+      },
+      {
+        "seed": 536875346,
+        "address": "18aZ5NZm1kp5PsCbnLxqxYJDMr1MvmwLKP"
+      },
+      {
+        "seed": 536875977,
+        "address": "1BtmBvk3GmQWPvZKcdnGkVAjw48vD5mFS8"
+      },
+      {
+        "seed": 536876608,
+        "address": "1fyaDZHspWwRU7oZZncTtEB8XZrMW3AUX"
+      },
+      {
+        "seed": 536877239,
+        "address": "15T3g3SU1CXbpXcHUCZqeQhaKCQSVyQ7zT"
+      },
+      {
+        "seed": 536877870,
+        "address": "1Kk9kGvfnx3jeVnkiZkzyu4LttjbuAgkaj"
+      },
+      {
+        "seed": 536878501,
+        "address": "14DHvePZdAjjY4NNLb8EYwrGEAmeBEgDoy"
+      },
+      {
+        "seed": 536879132,
+        "address": "19cyStfDRixXHJiMVnZA76f9sRAbpcC71j"
+      },
+      {
+        "seed": 536879763,
+        "address": "15YQvvTAhR2N1TwttCigZF32Agv6GVv1eo"
+      },
+      {
+        "seed": 536880394,
+        "address": "1AcwtN2gW8VUHrRXWSV9GKvdYuZqyPJrQv"
+      },
+      {
+        "seed": 536881025,
+        "address": "1PDPwtw5Pk78MqfimHM2FNfNADrdkHLcPQ"
+      },
+      {
+        "seed": 536881656,
+        "address": "1AgyZzrm3bDak3hWee7fvVpUsoptaiHCdH"
+      },
+      {
+        "seed": 536882287,
+        "address": "1GaUBTEEJasrhUSe5SZd1wKQoW54sYANka"
+      },
+      {
+        "seed": 536882918,
+        "address": "15KTfyougeHtGSCNrkomdadKq6ff3zbrw9"
+      },
+      {
+        "seed": 536883257,
+        "address": "1Km7pXYa2yhdqte9CSu88FReEi3pU9t1kP"
+      },
+      {
+        "seed": 536883549,
+        "address": "18AyqTgE8cscMsdxoaCxwU7qordfDzQqgn"
+      },
+      {
+        "seed": 536884180,
+        "address": "1NTC3hhRaz3BS54mvBNANRizszpJDnijv4"
+      },
+      {
+        "seed": 536884811,
+        "address": "1CYsXY9Vg5zX9117eL1PJHLCJ6LZXg6Nnu"
+      },
+      {
+        "seed": 536885442,
+        "address": "1D4cdp1QjMgeRGwo23u7CxUjpUZyqo3E7G"
+      },
+      {
+        "seed": 536886073,
+        "address": "1NRMVZS9gEh4G6jkXoA6fghEeBjKMcC8nw"
+      },
+      {
+        "seed": 536886704,
+        "address": "1KT9jqW8jhL2K7tAM4fmv6eXDZamC7FHvB"
+      },
+      {
+        "seed": 536887335,
+        "address": "15g58ZjJjy8e7ZYcauJcg6nHDQK8chZsYw"
+      },
+      {
+        "seed": 536887966,
+        "address": "1DJxyKM5nmM75SZpkY1x4tbnjo1R5CAKu6"
+      },
+      {
+        "seed": 536888597,
+        "address": "1BwdpdrJjJsUbKqS46urHQd4JQCWyCKYG9"
+      },
+      {
+        "seed": 536889228,
+        "address": "1H5nkLmcoJTM69XEGFLjLULdU2DX6H8irP"
+      },
+      {
+        "seed": 536889859,
+        "address": "1vbAj6tvbWNqxThrjsvMJg8bhHb8Vb9ak"
+      },
+      {
+        "seed": 536890490,
+        "address": "1EXqhZ5qwzC3Dmdf4G2LGFCL4qFsaTLZBP"
+      },
+      {
+        "seed": 536891121,
+        "address": "13Zsj4EtdKqyyhxfnDLXDsFkMS7wvNuYvM"
+      },
+      {
+        "seed": 536891752,
+        "address": "12KAPiVxG7DWCfnMZ3WbjXyRwXETb5YKpP"
+      },
+      {
+        "seed": 536892383,
+        "address": "1Fpg11uTFeNXHe7jRA6ygTqh18Fs2rqerZ"
+      },
+      {
+        "seed": 536893014,
+        "address": "1NLCaG4eV94e5Zu5J7XXh4Z626Meas1HgN"
+      },
+      {
+        "seed": 536893645,
+        "address": "1KMF4yMERonCfD7wnzp8vxK71tZZtVTNVm"
+      },
+      {
+        "seed": 536894276,
+        "address": "1G8pumedxUPxGYbUvhtjf7uKifDugp21gH"
+      },
+      {
+        "seed": 536894907,
+        "address": "17J72CnhmMv99srEzp4GV3iKGhtxnvXCL2"
+      },
+      {
+        "seed": 536895538,
+        "address": "1EKnDHEihBVBqfh6YecVvY7maKt1P49woD"
+      },
+      {
+        "seed": 536896169,
+        "address": "1DpJ6Jet1JixEcJXyzsWGPRZ1JUUAsQsHM"
+      },
+      {
+        "seed": 536896800,
+        "address": "1G5xZKNPbJwgmTZvWK1qKdAx3LCSm3iT2E"
+      },
+      {
+        "seed": 536897431,
+        "address": "1BBmvVM9oE5ctgysQfhrZJ9YbydgJFZoYT"
+      },
+      {
+        "seed": 536898062,
+        "address": "1ML3HocWKeq1N3JkhN27bfp68qfXJUEuYP"
+      },
+      {
+        "seed": 536898693,
+        "address": "18fKkvXZoUTvTzUKU9EEVaMLQwdoRkVdDP"
+      },
+      {
+        "seed": 536899324,
+        "address": "1BxVKcNY3in3isDUq3q5MzoVNKutJrZpq4"
+      },
+      {
+        "seed": 536899955,
+        "address": "16medeJPtGuRZRFKHFFFvbsmte2q8EARCx"
+      },
+      {
+        "seed": 536900586,
+        "address": "1M2b28wPqsYKbRkdvdXbbZPCTMYSyfSaKR"
+      },
+      {
+        "seed": 536901217,
+        "address": "1Q1cnH4rHWwhpxT98CMLcN3zKJHZX6ZtGY"
+      },
+      {
+        "seed": 536901848,
+        "address": "1JzvfViWXY9pDAnKRuVKMvceyVWhK51PED"
+      },
+      {
+        "seed": 536902479,
+        "address": "1P86owLJ1hAq98dQoA8SpF5xU6At2dLRP2"
+      },
+      {
+        "seed": 536903110,
+        "address": "1EcekPj9ksyDDCsueR6zmmYRBBVHqV59Yh"
+      },
+      {
+        "seed": 536903741,
+        "address": "1hT68yC3W4E9XgMPyQUXaJYdeibdDWP96"
+      },
+      {
+        "seed": 536904372,
+        "address": "1uKDY62yTASVdtNDn573SGCWDLtj5WfTx"
+      },
+      {
+        "seed": 536905003,
+        "address": "1EjQFU3GjumAk3jaSKUpwjtJBDzpBRQYsy"
+      },
+      {
+        "seed": 536905634,
+        "address": "18x1tFFomfMTAAxMKCtb8BMWqfygJB8bEE"
+      },
+      {
+        "seed": 536906265,
+        "address": "1B6Por2BBhS7aZfw1DeAsVy4rug7YCzKcZ"
+      },
+      {
+        "seed": 536906896,
+        "address": "1CCjAgFJzaPyTBPAXMMAzoKGWJ9SyirkCC"
+      },
+      {
+        "seed": 536907527,
+        "address": "1BY6T85qLt9itSJ8qrvGH5UXxVxPhZA8Wf"
+      },
+      {
+        "seed": 536908158,
+        "address": "12XeWpkaXvB6PsDFs9umk2EagcrHK4oBoy"
+      },
+      {
+        "seed": 536908789,
+        "address": "1AVmVprruAxs94E7F13CpYjXMAyBM8JfjY"
+      },
+      {
+        "seed": 536909420,
+        "address": "1HfrnQbGfXZA4soHQ7NzSfWuVCQEASxJxz"
+      },
+      {
+        "seed": 536910051,
+        "address": "1GKdbQBmpMgZZ76yPu5ovie2K7WJUndDqU"
+      },
+      {
+        "seed": 536910682,
+        "address": "16q8vSb4y6f34XGuYo8GbX6xw2rV5njCDJ"
+      },
+      {
+        "seed": 536911313,
+        "address": "18wXFsiCGAxXYyavmCg3NqdZbzjBLfiKtD"
+      },
+      {
+        "seed": 536911944,
+        "address": "14vgH7c4UTx1DCvQzwBvRdy8sPAKkes9Zf"
+      },
+      {
+        "seed": 536912575,
+        "address": "1DxryzDekNRx63Am28VeKJ6YBudGbkVVxB"
+      },
+      {
+        "seed": 536913206,
+        "address": "1N2TkNkD9BpNNiw5asmQA1NcLvo172HyRQ"
+      },
+      {
+        "seed": 536913837,
+        "address": "1B4J8gfXKXhK37gF6yn3n1YphUkxqcd4EH"
+      },
+      {
+        "seed": 536914468,
+        "address": "1A6ZELpPP3Z75dMLUxKNi6qmLgKUpEdzKG"
+      },
+      {
+        "seed": 536915099,
+        "address": "1EgrFHVWWZGwECZ736KSDPTBemBLXnhEMS"
+      },
+      {
+        "seed": 536915730,
+        "address": "1MKSJXN9twmeYgbhkNnAhz7YxAmkd9p6hM"
+      },
+      {
+        "seed": 536916361,
+        "address": "1PfeAmu5ACHKY2NpRPp1A3jM1AUaRmnSz3"
+      },
+      {
+        "seed": 536916992,
+        "address": "14TMk3YhnTrxSEHtcso51dvmXNuSGQ5XJP"
+      },
+      {
+        "seed": 536917623,
+        "address": "1B74MD2NAeq321q2YDjaUfQ7ysyMThgUkQ"
+      },
+      {
+        "seed": 536918254,
+        "address": "1Ay91HoeDrGETN3K54XNay3e92T44z525h"
+      },
+      {
+        "seed": 536918885,
+        "address": "1MPadbnyZz8eJMvD6imnQHH6jr6bA7gHu4"
+      },
+      {
+        "seed": 536919516,
+        "address": "1eWdoLBa5VuAEZKfgUgd9kmMd2UeNGiWK"
+      },
+      {
+        "seed": 536920147,
+        "address": "1GSi7oyKr6ULzN1a9VK3DTnxBpbmdryizN"
+      },
+      {
+        "seed": 536920778,
+        "address": "1MLvGyQzsMjF1humoegXNbdqmSYCbf8t4N"
+      },
+      {
+        "seed": 536921409,
+        "address": "16esR4XiwrXvMvJGES6r8USWYs7wh1ewr6"
+      },
+      {
+        "seed": 536922040,
+        "address": "16kuP2Zc3SwpFjMbdMnm3TwwDj65erdCU5"
+      },
+      {
+        "seed": 536922671,
+        "address": "1HYo42Q8FipS9EEddcys39XMWF4NPWsEDQ"
+      },
+      {
+        "seed": 536923302,
+        "address": "1NyevPpd4aanP1hu54L8nSuFnVZmLMHqhL"
+      },
+      {
+        "seed": 536923933,
+        "address": "1e6jiiHLPM2zfiF5aJfe9ZUdpRwBgewBL"
+      },
+      {
+        "seed": 536924564,
+        "address": "1FZZjp2SD5kmMTXSiPcAEKxRd8x6wZYZuc"
+      },
+      {
+        "seed": 536925195,
+        "address": "1Bm1W44zHJL9mj3phdt8aa3VRhQ6TVPA68"
+      },
+      {
+        "seed": 536925826,
+        "address": "1CcyJxZrfKqUMBFW8pN1jSV6YybrfKQzd9"
+      },
+      {
+        "seed": 536926457,
+        "address": "185qhCLNSqr1J7gb2cv7DyDPLzVbdBrwGp"
+      },
+      {
+        "seed": 536927088,
+        "address": "1N3F4QFidspBVt6fqwaNhMvY6wsnuLrQLe"
+      },
+      {
+        "seed": 536927719,
+        "address": "12RXKYzv83EthpCDZDxc9qQeXCN3Nfd71Z"
+      },
+      {
+        "seed": 536928350,
+        "address": "19r9hkK7YV8GjeSGrBU3GCr5kou7YihFep"
+      },
+      {
+        "seed": 536928981,
+        "address": "1GuG6Y4SSvwCaJE3BUmw6L9ZmB8hotkex1"
+      },
+      {
+        "seed": 536929612,
+        "address": "1KkvhDYqbEXiPc6N2pZQr1CnYojSSFEVLm"
+      },
+      {
+        "seed": 536930243,
+        "address": "1LKm6kevd3uNzoFUrYWiNZfPYMVLn9iM2M"
+      },
+      {
+        "seed": 536930874,
+        "address": "1K8cfpvq1KP3hetAoPnYPsn6WUdu3berhB"
+      },
+      {
+        "seed": 536931505,
+        "address": "1GUhN8pifMpDQQu8rFFtuFSerjqCrXn1Ze"
+      },
+      {
+        "seed": 536932136,
+        "address": "15ndbjSwBR5PTti2HxK1AcoqptZXuruWVq"
+      },
+      {
+        "seed": 536932767,
+        "address": "13V2BVZxJFvu7PqaZy6pUszxitv5MnAVoK"
+      },
+      {
+        "seed": 536933398,
+        "address": "1FJgHSRu9D49UK5bV3ZuKE641qDYcUQv3w"
+      }
+    ]
+  },
+  "timestamp_enumeration": {
+    "candidates_tried": 2000,
+    "elapsed_seconds": 12.889796018600464,
+    "candidates_per_second": 155.1614934102855,
+    "candidates_to_first_match": 8,
+    "matches_found": 100,
+    "found": [
+      {
+        "timestamp": 1325376007,
+        "address": "18FxXfTEMEy7eBft6mez1JQub6HK9cBnxW"
+      },
+      {
+        "timestamp": 1325376026,
+        "address": "143NBKPZNgjuBYVc4ucadWsaVLzRcyB677"
+      },
+      {
+        "timestamp": 1325376045,
+        "address": "17LaCdPTv7E5XaLxN6fNCVsKhxVM5fSbCc"
+      },
+      {
+        "timestamp": 1325376064,
+        "address": "1LaGCjcaoJ6LxDwDf2dqHavUNhfhqrZEL"
+      },
+      {
+        "timestamp": 1325376083,
+        "address": "1LFyct63JjLhYDtHhtEMGL7YaaNqrEESh7"
+      },
+      {
+        "timestamp": 1325376102,
+        "address": "1F7fyCPdpDvj1rL7VSTKibqGtYczEh25E5"
+      },
+      {
+        "timestamp": 1325376121,
+        "address": "1HUruJSPLKcef2pu1jAUiKExXg9gNj2L3v"
+      },
+      {
+        "timestamp": 1325376140,
+        "address": "1GZSsLAhxq5wuugJncoJLKfK1NwdXgSEJf"
+      },
+      {
+        "timestamp": 1325376159,
+        "address": "1HVPJnttT48zaCXzgYykF4HaDkPmeBwCDS"
+      },
+      {
+        "timestamp": 1325376178,
+        "address": "1HLG9g6T7qPc8ppiWLVbUAjp7wbCAJG7sB"
+      },
+      {
+        "timestamp": 1325376197,
+        "address": "1ATs5P49xUHxGVyX1KGcmmv53QKxxpnX4T"
+      },
+      {
+        "timestamp": 1325376216,
+        "address": "1JuRg4cHk9Km9qsRDkYwK4dewaw8Zkz4fi"
+      },
+      {
+        "timestamp": 1325376235,
+        "address": "1PykEETPtTt64vKese5nrKN2pPy4ehLUXT"
+      },
+      {
+        "timestamp": 1325376254,
+        "address": "1McppViLsdYSycxt7pCyigM8dxDRLLKQSy"
+      },
+      {
+        "timestamp": 1325376273,
+        "address": "1LE4oMrrtNU5WQrMbVvfdTDR9aiRUw2142"
+      },
+      {
+        "timestamp": 1325376292,
+        "address": "13ek1vbtVewnAL1z56wut5diGDH8qzfL1d"
+      },
+      {
+        "timestamp": 1325376311,
+        "address": "1PepicnFWxxJYDjpAXi2ZcZTDV4L5RJVhd"
+      },
+      {
+        "timestamp": 1325376330,
+        "address": "19PCQ6c3bxBxWkJ2eSbqz8WQwWrNhkWA77"
+      },
+      {
+        "timestamp": 1325376349,
+        "address": "1CXY8xdAnqhyBG4pVrAX4bPNYR82LaN7bX"
+      },
+      {
+        "timestamp": 1325376368,
+        "address": "1LnUkzKAXa4w9d3uZnjFoCtvEajeywYgkY"
+      },
+      {
+        "timestamp": 1325376387,
+        "address": "1JEULH9VKeP2wTe3dCFwVeShTDsDgPcS1b"
+      },
+      {
+        "timestamp": 1325376406,
+        "address": "1LJksxRY5NgCyhGDZZG9PHBNj1tQ2uQEEc"
+      },
+      {
+        "timestamp": 1325376425,
+        "address": "1JkZ47A6X8P3E2NqiKRNredohnoScv4bz4"
+      },
+      {
+        "timestamp": 1325376444,
+        "address": "1Nmuy2bAuTki8Qj61QySwoMWip751hg9o"
+      },
+      {
+        "timestamp": 1325376463,
+        "address": "18Wgr8ZVRdMZqZF1YoMYRNmWTsW8sJYMHS"
+      },
+      {
+        "timestamp": 1325376482,
+        "address": "1NPnGHa6QQYB6rEKzxjfymGzYdxHPM98xw"
+      },
+      {
+        "timestamp": 1325376501,
+        "address": "15TFwTvrbqX7tWyQABMxBWbUpXoYSpWxwT"
+      },
+      {
+        "timestamp": 1325376520,
+        "address": "1NA1YquBKBPR1dLSdjPTrcaCER7jmsqMww"
+      },
+      {
+        "timestamp": 1325376539,
+        "address": "1PibaUtgZCcphg6tUatrdm18ujUK4dXsMn"
+      },
+      {
+        "timestamp": 1325376558,
+        "address": "1BjWknPNtz1X95J3SpyVRMQGJT9oNftMsD"
+      },
+      {
+        "timestamp": 1325376577,
+        "address": "1H7ucubwmpVpcvkiHXV3hyvM3FNhykoJJQ"
+      },
+      {
+        "timestamp": 1325376596,
+        "address": "1BDVAckJJYTSezRRARLw5eoNwTcp522Rsk"
+      },
+      {
+        "timestamp": 1325376615,
+        "address": "123jsUB7RVrdWCkAQyMVSkgXF6XjZbBjfV"
+      },
+      {
+        "timestamp": 1325376634,
+        "address": "14cgm7BLbrht9LQxzRFG6AFibGDDbiawk9"
+      },
+      {
+        "timestamp": 1325376653,
+        "address": "1LgBSoLjRbx8fvYiXvL8bzogZpre7UYU9K"
+      },
+      {
+        "timestamp": 1325376672,
+        "address": "1AbtDyBgWv9k3WHEkcZ1Tyxv5WAwMDqooF"
+      },
+      {
+        "timestamp": 1325376691,
+        "address": "1Fd1WK8cariCUUCJUymRFs4CBwdTSxfXyq"
+      },
+      {
+        "timestamp": 1325376710,
+        "address": "19ipyLpQvge3ktHmmP1Y13sKqFc8ECrxeT"
+      },
+      {
+        "timestamp": 1325376729,
+        "address": "1EyPF25XU2Jj65qPTNQnLvHM38zTPQ19qd"
+      },
+      {
+        "timestamp": 1325376748,
+        "address": "186f81LTqNnPts7gv4ZSQ5h7oAsy5w4e2J"
+      },
+      {
+        "timestamp": 1325376767,
+        "address": "1SapJ2MNZKmJKupVvZvBoEYwFn561wgt6"
+      },
+      {
+        "timestamp": 1325376786,
+        "address": "1NBRwQbHaP52NVbrTGQUWamswm1atPeLHS"
+      },
+      {
+        "timestamp": 1325376805,
+        "address": "1KXSevwMzyxTMzLSpVfw1np7FammKTJ1VV"
+      },
+      {
+        "timestamp": 1325376824,
+        "address": "1C56dNEX6eEGKLnLqgXzRq2T69gBrje2w3"
+      },
+      {
+        "timestamp": 1325376843,
+        "address": "1M4cuGbkHuqjxer3VRQF5xRiT3iGkC1cES"
+      },
+      {
+        "timestamp": 1325376862,
+        "address": "1CLCaY12XBUtdwnXZHvV2PCjs8ZL9Ko6Fc"
+      },
+      {
+        "timestamp": 1325376881,
+        "address": "1HJFEwre58Pv8UYqAuWxBs8hMTMLVqM9TE"
+      },
+      {
+        "timestamp": 1325376900,
+        "address": "1CjFVK1DZenFiUdKNsMw3UWCsRjDN3QoAy"
+      },
+      {
+        "timestamp": 1325376919,
+        "address": "1JdkwDrDKEABLH3yipw5iVvQLKsAoaPBLT"
+      },
+      {
+        "timestamp": 1325376938,
+        "address": "13ujLZEvoRfzMFNXwvPj6TgACgB7Nq64WJ"
+      },
+      {
+        "timestamp": 1325376957,
+        "address": "1HefDH1JsvHwWPgse5Z9h5MGUt2hAd9TX"
+      },
+      {
+        "timestamp": 1325376976,
+        "address": "1FMqzCEu1MynMyd8som6Xk1ajvTSWpiYah"
+      },
+      {
+        "timestamp": 1325376995,
+        "address": "18TWKWNn9PQyA8vgxWV25vhrYQbMZchorh"
+      },
+      {
+        "timestamp": 1325377014,
+        "address": "17rFFsqf88YRFJK8SeS9DGShSdox4atrX5"
+      },
+      {
+        "timestamp": 1325377033,
+        "address": "1CT9zXn2uAQSbvo6g6FhasUkZmwFdGhtw8"
+      },
+      {
+        "timestamp": 1325377052,
+        "address": "1G8dDeLYgnZsaLhiWtkmw5Shi8D6pbxABu"
+      },
+      {
+        "timestamp": 1325377071,
+        "address": "15iv7uDBV6XR7RQc94RzyDrkubZqpLBGG5"
+      },
+      {
+        "timestamp": 1325377090,
+        "address": "1Gm8dreNGTqAjuY9t43nM3ag7weFis3mFw"
+      },
+      {
+        "timestamp": 1325377109,
+        "address": "12JMubpAkoLkAPuV6h1mFkLpwaSDQTLGwr"
+      },
+      {
+        "timestamp": 1325377128,
+        "address": "1Bknkka3iDbQMeWeqgTpJS8rh2XR2NqBH3"
+      },
+      {
+        "timestamp": 1325377147,
+        "address": "1GzaBMEV7ErxwaoNDqQP9wPRiMQfXDMpiE"
+      },
+      {
+        "timestamp": 1325377166,
+        "address": "1KwmrhdeXkYaxh8MnoWmkTg4oonpCwjnjV"
+      },
+      {
+        "timestamp": 1325377185,
+        "address": "18N9RHkjCnMC4Yj97kFUFugez9j47w6hKx"
+      },
+      {
+        "timestamp": 1325377204,
+        "address": "1EcTGzsbiGaV5keeLYia3qbu8EyVEQT6Hq"
+      },
+      {
+        "timestamp": 1325377223,
+        "address": "1FuDyUeP5h3kXRXD6jSpN496kP8ETJun8y"
+      },
+      {
+        "timestamp": 1325377242,
+        "address": "1K6CSJc8KVPVQdu5itNptq39x17m6tXeCP"
+      },
+      {
+        "timestamp": 1325377261,
+        "address": "1JircppBoByKkBbBrQa2giNVDg8MRL67Hu"
+      },
+      {
+        "timestamp": 1325377280,
+        "address": "1LFHa5MF8SimaGr1bzbNrLDX3uUmMEK19k"
+      },
+      {
+        "timestamp": 1325377299,
+        "address": "1GoyjYMNXvYHP8rTFh7pz22sLKAMUiv7ij"
+      },
+      {
+        "timestamp": 1325377318,
+        "address": "1M17N8xyBNJSk14jAW6NxnfzG6ScEnJ45N"
+      },
+      {
+        "timestamp": 1325377337,
+        "address": "1PNACkyj823wcHmdkHY6HgnoXqzzbNK4nH"
+      },
+      {
+        "timestamp": 1325377356,
+        "address": "1Jbv7TceneVohtGfH8aHu84Ao1jRpBxhiM"
+      },
+      {
+        "timestamp": 1325377375,
+        "address": "1CkpABgs8hJTLPFTHN9Ceho6pmxYNX6e5f"
+      },
+      {
+        "timestamp": 1325377394,
+        "address": "13WJh1VajnhqHy3kF8mXiK2miKAiYF6QVg"
+      },
+      {
+        "timestamp": 1325377413,
+        "address": "1GixLzA4hqYmKccLPuCUiqjQtzjCPMaRZv"
+      },
+      {
+        "timestamp": 1325377432,
+        "address": "1Q5rZe2uPR35CEqdTV7mH8747t1bxjWkZ6"
+      },
+      {
+        "timestamp": 1325377451,
+        "address": "17jbcQbFn2r6BoqTE7x5kqhHvHKZy65RRp"
+      },
+      {
+        "timestamp": 1325377470,
+        "address": "183AALQ9UQMJoxV1h9Si3iBJADzHk5LdXk"
+      },
+      {
+        "timestamp": 1325377489,
+        "address": "1Ezs6MyWmHEo46panVseePd1Z2xZRqbKB9"
+      },
+      {
+        "timestamp": 1325377508,
+        "address": "1FA8DQ6wn67ddAZXJQmazkg3zUovzo4jNt"
+      },
+      {
+        "timestamp": 1325377527,
+        "address": "1Ke3Fx8ZmoMSWuqVuSE7oUAAybRxUWg4QM"
+      },
+      {
+        "timestamp": 1325377546,
+        "address": "1CkcApz5tu3ebHwZZWmEMUeBCJpVWG4tGd"
+      },
+      {
+        "timestamp": 1325377565,
+        "address": "1AwVNXjBRFpovyWHhsbgJYwztvx2j9sJTN"
+      },
+      {
+        "timestamp": 1325377584,
+        "address": "16ZppBQxY24QsHti8YymYYV9QvmooJYe7s"
+      },
+      {
+        "timestamp": 1325377603,
+        "address": "1Efu9WrDMmis9wYbnfxXnSXLHrrDP6gTMQ"
+      },
+      {
+        "timestamp": 1325377622,
+        "address": "16CjJyrLrt3nt4EzZAV3ywmL1NdMk8TMSX"
+      },
+      {
+        "timestamp": 1325377641,
+        "address": "1JHPzDxEDU1XZpRtUJZ26o8DURHgHvxsrn"
+      },
+      {
+        "timestamp": 1325377660,
+        "address": "1PzWfVbXpzuH2GtsYnSm7vdSUHgSqv27qK"
+      },
+      {
+        "timestamp": 1325377679,
+        "address": "1Mj7REh1rgopPZFuE8cHYJKEiLYj8GNV9B"
+      },
+      {
+        "timestamp": 1325377698,
+        "address": "1AjzgsSkZoYBxdBLZ8RK7ZDF5NmL3X6jnH"
+      },
+      {
+        "timestamp": 1325377717,
+        "address": "1LUgw64W9VoUuLX3E6w71Y6kjf48zGTQFJ"
+      },
+      {
+        "timestamp": 1325377736,
+        "address": "1NuqMRcHDWwChzz7d5pZpwFgWHmF4S9KEN"
+      },
+      {
+        "timestamp": 1325377755,
+        "address": "1PY9u2ZUqkG37f8iCjXcfSabgQvEMxyK1H"
+      },
+      {
+        "timestamp": 1325377774,
+        "address": "1NAJQBgFq2ugWkxzYd5tjPDA2hx58ZUszv"
+      },
+      {
+        "timestamp": 1325377793,
+        "address": "1KG7YQqzPhx8Exarf7dy9bxUjvjuNBdwUk"
+      },
+      {
+        "timestamp": 1325377812,
+        "address": "1PRdricjDhNf1cCT2jU85MMTHT9pecMgn9"
+      },
+      {
+        "timestamp": 1325377831,
+        "address": "17TCieaKioPQcTKkTEsc7XjVYrRVy1VJLk"
+      },
+      {
+        "timestamp": 1325377850,
+        "address": "1NpZwC2tkCvN1dUMGQkXgWCdtf6EUJyF3X"
+      },
+      {
+        "timestamp": 1325377869,
+        "address": "19naMBTepT6YrbkemG1KP3bjP7L6bt4MZp"
+      },
+      {
+        "timestamp": 1325377888,
+        "address": "1D8EjfRgnnsTWsQhVgPahRS5KgdXb9JPEu"
+      }
+    ]
+  },
+  "per_candidate_cost": {
+    "sample_candidates": 500,
+    "mwc_stream_seconds": 0.0019698143005371094,
+    "ec_address_seconds": 4.584888458251953,
+    "mwc_seconds_per_candidate": 3.939628601074219e-06,
+    "ec_seconds_per_candidate": 0.009169776916503907,
+    "total_seconds_per_candidate": 0.00917371654510498,
+    "mwc_share_of_total": 0.0004294473871853357,
+    "ec_share_of_total": 0.9995705526128147
+  },
+  "keyspace_time_table": {
+    "pure_2_32_seed_space": {
+      "candidates": 4294967296,
+      "seconds_at_measured_rate": 30339698.265625004,
+      "readable_at_measured_rate": "351.15 days",
+      "seconds_at_1e+06_per_second": 4294.967296,
+      "readable_at_1e+06_per_second": "1.19 hours",
+      "seconds_at_1e+07_per_second": 429.4967296,
+      "readable_at_1e+07_per_second": "7.16 minutes",
+      "seconds_at_1e+08_per_second": 42.94967296,
+      "readable_at_1e+08_per_second": "42.9 seconds"
+    },
+    "timestamp_millisecond_space": {
+      "candidates": 157766399000,
+      "seconds_at_measured_rate": 1114463652.9763699,
+      "readable_at_measured_rate": "35.32 years",
+      "seconds_at_1e+06_per_second": 157766.399,
+      "readable_at_1e+06_per_second": "1.83 days",
+      "seconds_at_1e+07_per_second": 15776.6399,
+      "readable_at_1e+07_per_second": "4.38 hours",
+      "seconds_at_1e+08_per_second": 1577.66399,
+      "readable_at_1e+08_per_second": "26.29 minutes"
+    }
+  },
+  "stage_metadata": {
+    "command": "run_staged_b1.py",
+    "start_time": "2026-12-21T22:24:25",
+    "duration_seconds": 482.65620160102844
+  },
+  "why_staged": "The full pure 2^32 seed space and the full 1.58 x 10^11 timestamp-millisecond space cannot be enumerated with the lab pure-Python address derivation at about 10^2 candidates per second, so the enumeration runs once over deliberately reduced windows (2^16 pure seeds, 2,000 timestamp seconds) and the full-space times are extrapolations from the measured rate. The demo loads this file and runs only a small live proof."
+}

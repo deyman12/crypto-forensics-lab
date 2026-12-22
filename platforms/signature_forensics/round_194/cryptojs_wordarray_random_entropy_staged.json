@@ -1,0 +1,213 @@
+{
+  "seed": 11044943,
+  "seed_bits": 24,
+  "target_entropy_hex": "6308bf104e525f116aaae2076e3c7ad3",
+  "target_mnemonic": "glide echo series original chalk master primary fox alter impose burger poem",
+  "target_first_address": "1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy",
+  "enumeration": {
+    "space_bits": 24,
+    "space_size": 16777216,
+    "found_seed": 11044943,
+    "candidates_tried": 11044944,
+    "seconds": 10.896067506999998,
+    "candidates_per_second": 1013663.3232957082,
+    "full_generation_sample": {
+      "candidates": 5000,
+      "seconds": 0.0733872829999882,
+      "candidates_per_second": 68131.69524208715,
+      "microseconds_per_candidate": 14.67745659999764
+    }
+  },
+  "end_to_end_proof": {
+    "recovered_entropy_hex": "6308bf104e525f116aaae2076e3c7ad3",
+    "recovered_mnemonic": "glide echo series original chalk master primary fox alter impose burger poem",
+    "recovered_first_address": "1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy",
+    "address_matches_target": true,
+    "mnemonic_matches_target": true
+  },
+  "full_pipeline_sample": {
+    "candidates": 200,
+    "seconds": 6.385013804999971,
+    "seconds_per_candidate": 0.03192506902499986,
+    "candidates_per_second": 31.323346527987795
+  },
+  "controls": {
+    "a_fresh_seed": {
+      "seed": 10923078,
+      "found_seed": 10923078,
+      "candidates_tried": 10923079,
+      "seconds": 10.704205459000036,
+      "candidates_per_second": 1020447.4345936564
+    },
+    "b_full_entropy_target": {
+      "target_entropy_hex": "1913faa2c382b9ddc0e0935f1ea270b8",
+      "candidates_tried": 16777216,
+      "found_seed": null,
+      "seconds": 17.53579731600007,
+      "candidates_per_second": 956740.985178477
+    }
+  },
+  "sign_accounting": {
+    "base_seed": 123456789,
+    "last_call_sign_flip_unchanged": true,
+    "effective_sign_bits_changed": 6,
+    "effective_space_bits_128": 39,
+    "effective_space_bits_256": 47
+  },
+  "extrapolations": {
+    "at_enumeration_rate": {
+      "space_2_39_seconds": 542345.5710132505,
+      "space_2_39_days": 6.277147812653363,
+      "space_2_39_years": 0.017185894079817556,
+      "space_2_47_seconds": 138840466.17939213,
+      "space_2_47_days": 1606.9498400392608,
+      "space_2_47_years": 4.399588884433294
+    },
+    "at_full_generation_rate": {
+      "space_2_39_seconds": 8069017.0989375,
+      "space_2_39_days": 93.39140160807293,
+      "space_2_39_years": 0.25569172240403265,
+      "space_2_47_seconds": 2065668377.328,
+      "space_2_47_days": 23908.19881166667,
+      "space_2_47_years": 65.45708093543236
+    },
+    "at_end_to_end_rate": {
+      "space_2_39_seconds": 17550992305.269375,
+      "space_2_39_days": 203136.48501469183,
+      "space_2_39_years": 556.1573853927224,
+      "space_2_47_seconds": 4493054030148.96,
+      "space_2_47_days": 52002940.16376111,
+      "space_2_47_years": 142376.29066053694
+    }
+  },
+  "report_figure_check": {
+    "space_2_39_at_1e9_per_s_minutes": {
+      "recomputed": 9.162596898133334,
+      "stated": 9.0,
+      "relative_difference": 0.018066322014814853,
+      "within_5_percent": true
+    },
+    "space_2_39_at_1e6_per_s_days": {
+      "recomputed": 6.362914512592592,
+      "stated": 6.4,
+      "relative_difference": 0.005794607407407504,
+      "within_5_percent": true
+    },
+    "space_2_47_at_1e9_per_s_days": {
+      "recomputed": 1.6289061152237039,
+      "stated": 1.6,
+      "relative_difference": 0.018066322014814867,
+      "within_5_percent": true
+    },
+    "space_2_47_at_1e6_per_s_years": {
+      "recomputed": 4.45970188972951,
+      "stated": 4.5,
+      "relative_difference": 0.008955135615664349,
+      "within_5_percent": true
+    },
+    "all_within_5_percent": true
+  },
+  "stage_metadata": {
+    "command": "run_staged_a1.py",
+    "started": "2026-12-21T22:27:48.257320+00:00",
+    "duration_seconds": 45.64576498700001,
+    "stages": [
+      {
+        "stage": "setup",
+        "started": "2026-12-21T22:27:48.257320+00:00",
+        "duration_seconds": 0.02605096499996762,
+        "notes": {
+          "target_seed": 11044943,
+          "target_address": "1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy",
+          "control_a_seed": 10923078,
+          "word0_cross_checks": 200
+        }
+      },
+      {
+        "stage": "main_enumeration",
+        "started": "2026-12-21T22:27:59.179669+00:00",
+        "duration_seconds": 10.896114207999972,
+        "notes": {
+          "found_seed": 11044943,
+          "candidates_tried": 11044944,
+          "seconds": 10.896067506999998,
+          "candidates_per_second": 1013663.3232957082
+        }
+      },
+      {
+        "stage": "end_to_end_proof",
+        "started": "2026-12-21T22:27:59.203267+00:00",
+        "duration_seconds": 0.023361588999932792,
+        "notes": {
+          "recovered_address": "1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy",
+          "address_matches_target": true
+        }
+      },
+      {
+        "stage": "full_generation_sample",
+        "started": "2026-12-21T22:27:59.276761+00:00",
+        "duration_seconds": 0.0734210330000451,
+        "notes": {
+          "candidates": 5000,
+          "seconds": 0.0733872829999882,
+          "candidates_per_second": 68131.69524208715
+        }
+      },
+      {
+        "stage": "full_pipeline_sample",
+        "started": "2026-12-21T22:28:05.662005+00:00",
+        "duration_seconds": 6.385054805999971,
+        "notes": {
+          "candidates": 200,
+          "seconds": 6.385013804999971,
+          "candidates_per_second": 31.323346527987795
+        }
+      },
+      {
+        "stage": "control_a_fresh_seed",
+        "started": "2026-12-21T22:28:16.366502+00:00",
+        "duration_seconds": 10.70427974100005,
+        "notes": {
+          "seed": 10923078,
+          "found_seed": 10923078,
+          "candidates_tried": 10923079,
+          "seconds": 10.704205459000036,
+          "candidates_per_second": 1020447.4345936564
+        }
+      },
+      {
+        "stage": "control_b_full_entropy",
+        "started": "2026-12-21T22:28:33.902544+00:00",
+        "duration_seconds": 17.535846590000006,
+        "notes": {
+          "found_seed": null,
+          "candidates_tried": 16777216,
+          "seconds": 17.53579731600007,
+          "candidates_per_second": 956740.985178477
+        }
+      },
+      {
+        "stage": "sign_accounting",
+        "started": "2026-12-21T22:28:33.902924+00:00",
+        "duration_seconds": 0.0001155930000322769,
+        "notes": {
+          "last_call_sign_flip_unchanged": true,
+          "effective_sign_bits_changed": 6
+        }
+      },
+      {
+        "stage": "extrapolations",
+        "started": "2026-12-21T22:28:33.903017+00:00",
+        "duration_seconds": 3.8999000025796704e-05,
+        "notes": {
+          "recomputed_2_39_at_1e9_minutes": 9.162596898133334,
+          "recomputed_2_39_at_1e6_days": 6.362914512592592,
+          "recomputed_2_47_at_1e9_days": 1.6289061152237039,
+          "recomputed_2_47_at_1e6_years": 4.45970188972951,
+          "all_within_5_percent": true
+        }
+      }
+    ]
+  },
+  "why_staged": "The full 2^24 enumeration and the two controls take on the order of a minute live on this machine, over the demo cap, so the numbers are precomputed once here and the demo loads them and re-runs only the cheap live checks. The 24-bit seed space is a deliberate reduction for measurability; the real spaces are 2^39 and 2^47, reached only by extrapolation from the measured rates."
+}

@@ -1,0 +1,87 @@
+{
+  "base_timestamp": 1325376000,
+  "cross_matrix": {
+    "attacks": {
+      "attack_a_timestamp_replay": {
+        "build_seconds": 45.85137748718262,
+        "candidates": 5000,
+        "window": 5000
+      },
+      "attack_b_raw_seed_enumeration": {
+        "build_seconds": 38.98023223876953,
+        "candidates": 5000,
+        "window": 5000
+      }
+    },
+    "cells": {
+      "attack_a_timestamp_replay_vs_pipeline_a_offset": {
+        "lookup_seconds": 1.6450881958007812e-05,
+        "match_rate": 0.0,
+        "matches": 0,
+        "targets": 50
+      },
+      "attack_a_timestamp_replay_vs_pipeline_a_timestamp": {
+        "lookup_seconds": 4.887580871582031e-05,
+        "match_rate": 1.0,
+        "matches": 50,
+        "targets": 50
+      },
+      "attack_a_timestamp_replay_vs_pipeline_b_raw_seed": {
+        "lookup_seconds": 1.9550323486328125e-05,
+        "match_rate": 0.0,
+        "matches": 0,
+        "targets": 50
+      },
+      "attack_b_raw_seed_enumeration_vs_pipeline_a_offset": {
+        "lookup_seconds": 1.0013580322265625e-05,
+        "match_rate": 0.0,
+        "matches": 0,
+        "targets": 50
+      },
+      "attack_b_raw_seed_enumeration_vs_pipeline_a_timestamp": {
+        "lookup_seconds": 1.0967254638671875e-05,
+        "match_rate": 0.0,
+        "matches": 0,
+        "targets": 50
+      },
+      "attack_b_raw_seed_enumeration_vs_pipeline_b_raw_seed": {
+        "lookup_seconds": 2.1696090698242188e-05,
+        "match_rate": 1.0,
+        "matches": 50,
+        "targets": 50
+      }
+    },
+    "control": {
+      "attack": "attack_a_timestamp_replay",
+      "lookup_seconds": 1.0967254638671875e-05,
+      "match_rate": 0.0,
+      "matches": 0,
+      "targets": 50
+    },
+    "generation_seconds": 1.5210843086242676,
+    "headline": {
+      "raw_seed_enumerator_false_negative_rate_vs_timestamp_keys": 1.0,
+      "timestamp_only_scanner_false_negative_rate_vs_offset_keys": 1.0,
+      "timestamp_only_scanner_false_negative_rate_vs_raw_seed_keys": 1.0
+    },
+    "total_seconds": 86.35338091850281
+  },
+  "keys_per_set": 50,
+  "offset_seconds": 1000000,
+  "raw_seed_base": 700000,
+  "raw_window": 5000,
+  "real_spaces": {
+    "pure_seed_space": 4294967296,
+    "timestamp_millisecond_space_2011_2015": 157766399000
+  },
+  "seed": 1942211,
+  "stage_metadata": {
+    "command": "timeout 600 python3 run_staged_b2.py",
+    "duration_seconds": 86.4,
+    "started_at": "2026-12-21T22:23:04"
+  },
+  "staged_at": "2026-12-21T22:23:04",
+  "staged_seconds": 86.4,
+  "why_staged": "The full 50-key cross matrix over 5000-candidate windows is precomputed once because the demo cap is 60 seconds and the demo must run with a clean HOME; the demo loads this file and runs only a small 10-key live proof over 200-candidate windows.",
+  "window_seconds": 5000
+}

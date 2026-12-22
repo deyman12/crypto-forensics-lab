@@ -8689,6 +8689,300 @@ saved share from 13.9% to 50.4%. Full write-up:
   round's brief applies to the 39-ary numbers: the
   brief figure 0.02169 recomputes exactly, the third
   brief acceptance figure found right.
+- **`round_194/cryptojs_wordarray_random_entropy.py`**.
+  WordArray.random entropy model (Round 194, F1): an
+  entropy-collapse reproduction of the 3.x generator
+  behind CVE-2026-71851 (GHSA-rg76-677x-56q9, CVSS
+  9.0). The generator is a Marsaglia multiply-with-
+  carry variant seeded from a single Math.random()
+  draw, not from a cryptographic source, verified
+  against the crypto-js 3.x source (commit ff1f003):
+  m_z init 0x3ade68b1, multipliers 0x9069 and 0x4650,
+  mask 0xffffffff, rcache factor 0x3ade67b7, one fresh
+  MWC instance per word. Each generator call also
+  consumes a further Math.random() draw for its sign,
+  so a 16-byte output consumes 9 draws total and the
+  effective unknown bits are 32 + 7, not 32: sign
+  accounting at base seed 123456789 shows flipping
+  the final word's first-call sign leaves the output
+  unchanged while flipping each of the other six
+  effective sign bits changes it, giving effective
+  spaces 2^39 for a 128-bit request and 2^47 for a
+  256-bit request. The demo space is deliberately
+  reduced to 24 bits for measurability. Synthetic
+  target seed 11044943, target entropy hex
+  6308bf104e525f116aaae2076e3c7ad3, target first
+  address 1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy: main
+  enumeration found the seed after 11,044,944
+  candidates in 10.90 s at 1,013,663 candidates/s;
+  the end-to-end proof recovers the entropy, the
+  phrase, and the first address exactly. Full-
+  generation sample with no early exit: 5,000
+  candidates at 68,132/s, 14.68 microseconds per
+  candidate. Full-pipeline sample: 200 candidates in
+  6.385 s, 31.93 ms per candidate, 31.32/s; that rate
+  counts the PBKDF2 inside the lab's own BIP39
+  helper as well as the explicit generator step, so
+  it is an end-to-end pipeline rate, not a clean
+  single-generator rate. Control (a), a fresh
+  os.urandom 24-bit seed 10923078: found after
+  10,923,079 candidates in 10.70 s at 1,020,447/s,
+  so recoverability comes from the 24-bit space, not
+  the generator family. Control (b), a full-entropy
+  os.urandom 16-byte target: full 16,777,216
+  candidate scan, no match, 17.54 s at 956,741/s.
+  Extrapolations from measured rates: at the
+  enumeration rate 2^39 is 6.28 days and 2^47 is 4.40
+  years; at the full-generation rate 93.39 days and
+  65.46 years; at the end-to-end rate 556.16 years
+  and 142,376 years. Report figures recomputed from
+  the formula and all within 5 percent: 2^39 at
+  10^9/s is 9.1626 minutes (stated about 9, diff
+  1.81 percent), at 10^6/s is 6.3629 days (stated
+  about 6.4, diff 0.58 percent); 2^47 at 10^9/s is
+  1.6289 days (stated about 1.6, diff 1.81 percent),
+  at 10^6/s is 4.4597 years (stated about 4.5, diff
+  0.90 percent). Practical consequence stated in the
+  docstring: the 9-minute figure needs 10^9
+  generator candidates per second, an optimized
+  native or GPU rate, while this pure-Python
+  implementation reaches about 10^6 per second and
+  the full BIP39 pipeline only about 31 per second.
+  Sources verified: crypto-js 3.x source, Coinspect
+  technical disclosure (version history 3.1.2-4 June
+  2014, absent in 3.2.0 and 3.2.1, reverted in 3.3.0,
+  fixed in 4.0.0 February 2020, ferrumnet/bip39 React
+  Native path with no commits after November 2019),
+  GHSA-rg76-677x-56q9. The NVD publication date 7
+  August 2026 was taken from advisory text, not
+  fetched from NVD directly. Could not verify: the
+  public disclosure states 2^39 and 2^47 without
+  publishing the bit-by-bit derivation, so the
+  32 + 2n - 1 reconstruction is the worker's,
+  consistent with the reported figures and verified
+  live by the sign-flip checks, but not quoted from
+  the disclosure. Drain loss totals are not stated
+  in the module because public sources differ
+  (advisory lower bound near 5 million dollars as of
+  13 July 2026, other coverage near 5.7 million
+  dollars). No third-party code was copied,
+  downloaded, or executed; the Python is original
+  code from the documented algorithm, cross-checked
+  by two independent Python implementations agreeing
+  on 2000 random seeds plus 200 word0 cross-checks.
+  Results shipped as
+  `cryptojs_wordarray_random_entropy_staged.json`
+  (staged driver total 45.6 s); the demo loads it,
+  runs a 16-bit live proof (live seed 34895, found
+  after 34,896 tried in 0.022 s), and runs in 0.1 s.
+- **`round_194/coldcard_yasmarang_seed_entropy.py`**.
+  Yasmarang seed entropy model (Round 194, F1): an
+  entropy-collapse reproduction of the software PRNG
+  fallback used for wallet-seed generation from 29
+  March 2021 to 30 July 2026, when the firmware
+  defined MICROPY_HW_ENABLE_RNG as 0 and the
+  linkage guard only checked whether the setting was
+  defined, not whether its value was true, so the
+  build silently linked the deterministic software
+  fallback instead of the hardware RNG. Synthetic
+  target: device ID 0x1a2b3c4d, timer seed 700000,
+  raw seed hex
+  1e40be81347f8274147ca2bc726b35eb1d75ee540edbfbaf8
+  ba0f9dc57b3ffa8, SHA-256 and double SHA-256 of the
+  same raw material both reported. Attack with the
+  known device ID and a reduced 20-bit window of
+  1,048,576 values: found timer 700000 after 700,001
+  candidates in 15.115 s at 46,310.5/s. Control with
+  wrong device ID 0x5e6f7a8b, same window: not found
+  after 1,048,576 candidates in 21.95 s at 47,771.6/s,
+  so the attack depends on the device ID being known.
+  Entropy over the full 20-bit window: 1,048,576
+  distinct first words and 1,048,576 distinct full
+  seeds, zero collisions, measured 20.0000 bits in
+  both. Collision-structure finding: consecutive
+  first words are strongly related, mean Hamming
+  distance 3.8015 of 32, min 3, max 15, 851,968 of
+  1,048,575 pairs at distance 4 or less, zero exact
+  collisions. Follow-up on 20,000 timers: word 1
+  mean 14.7756, word 2 mean 15.9609, word 3 mean
+  16.0039, word 7 mean 15.9767, against 16 for
+  independent random words, so the related structure
+  is confined to the first output word and creates no
+  seed collisions. Mk4, Mk5, and Q distinction:
+  synthetic 32-bit boot reseed value 60f7b968 makes
+  the reseeded seed differ from the Mk2 seed for the
+  same device ID and timer, confirming the reseed
+  multiplies the space by 2^32, from about 2^40 to
+  about 2^72. Recomputation from the measured rate:
+  2^40 takes 274.8 days at the measured Python rate,
+  18.3 minutes at 10^9/s, 3.05 hours at 10^8/s; 2^72
+  takes 3,231,292,338 years at the measured rate,
+  149,643 years at 10^9/s, 1,496,428 years at 10^8/s,
+  so the 72-bit space is not practically enumerable.
+  Brief figures match within tolerance (relative
+  differences 0.0181, 0.0148, 0.0024). Sources
+  verified: Coinkite seed-generation incident
+  postmortem, 23 November 2026, read in full
+  (affected window, define-only guard, fix 31 July
+  2026, Keylabs review 15 October 2026 closing the
+  defect in Mk5 5.6.3 and 5.6.2 and Q 1.5.3Q and
+  1.5.2Q, firmware upgrade does not repair existing
+  seeds, 1,778.84 BTC from more than 8,600 addresses
+  as of 14 August 2026, 8,865 attributed addresses
+  as of 24 August 2026, about 300 tickets from 242
+  accounts as of 18 November 2026); Yasmarang
+  algorithm from MicroPython extmod/modrandom.c and
+  ports/stm32/rng.c, quoted in three independent
+  technical write-ups; libNgU ngu/random.c second
+  stream with fixed pad 0x0a8ce26f. Could not verify:
+  the first-wave figure of 594 BTC from about 500
+  addresses in 25 minutes does not appear in the
+  postmortem, which instead records at least 328
+  distinct seed roots reconstructed from the first
+  wave, so the module does not repeat that figure as
+  established; the postmortem publishes no bit-level
+  derivation of the 40 and 72 bit figures, which are
+  Coinkite internal estimates, and the 72-bit figure
+  has not been independently established; the exact
+  body of the libngu reseed function was not verified
+  against a primary source, the module models it as
+  a pad assignment with other state reset to
+  published defaults, and the entropy conclusion (at
+  most 32 fresh bits) does not depend on that detail.
+  The 40 plus 32 decomposition of the 72-bit figure
+  is the worker's reconstruction from the reseed
+  code, not a postmortem-published derivation, and
+  the docstring says so. Disclosed in the docstring:
+  the vendor 40-bit figure is disputed by
+  independent technical analyses arguing the
+  searchable space is smaller than 2^40 because the
+  pad is a single 32-bit word, RTC reads are static
+  on cold boot, and ID bits carry little
+  information; the module implements the source
+  construction, not the vendor estimate. The module
+  models the libngu second stream from fixed boot
+  constants as published; real firmware advances
+  that stream with prior calls, which is
+  deterministic boot behavior and does not change
+  entropy accounting, and the modeling choice is
+  stated in the docstring. Yasmarang implementation
+  cross-checked against an independent rotate-based
+  step implementation, 3 seeds by 1000 steps, all
+  matching. Results shipped as
+  `coldcard_yasmarang_seed_entropy_staged.json`
+  (staged driver total 61.1 s); the demo loads it,
+  runs a 16-bit live proof (timer 44640, found after
+  44,641 tried), and runs in 0.9 to 1.4 s.
+- **`round_194/randstorm_mwc1616_pure_model.py`**.
+  Pure MWC1616 Randstorm model (Round 194, F1): the
+  pure-seed expansion of Experiment 03, adding a
+  raw-32-bit-seed model alongside the existing
+  timestamp model. Pure-seed and timestamp models
+  share the generator (s0 = seed32, s1 = seed32 XOR
+  0x9E3779B9, multipliers 18273 and 36909, same
+  32-byte key derivation) and differ only in seed
+  choice. Synthetic address list: 100 pure-seed
+  addresses plus 100 timestamp-seeded addresses.
+  Windows are deliberately reduced and stated
+  plainly: pure window 2^16 seeds (65,536) instead
+  of the full 2^32, timestamp window 2,000 s instead
+  of the full 157,766,399 s span, because a pre-run
+  benchmark showed pure-Python address derivation
+  at about 133 candidates/s, so 2^20 seeds would
+  have taken about 2.2 hours, not minutes. Pure
+  enumeration: 65,536 candidates in 462.9 s at 141.6
+  candidates/s, first match after 649 candidates,
+  100/100 matches found. Timestamp enumeration:
+  2,000 candidates in 12.9 s at 155.2/s, first match
+  after 8 candidates, 100/100 matches. Per-candidate
+  cost breakdown on a 500-candidate sample: MWC1616
+  stream 0.00000394 s per candidate (0.043 percent
+  of cost), EC address derivation 0.00917 s per
+  candidate (99.957 percent), so the extrapolation
+  is dominated by measured EC cost, not by the
+  generator. Recomputed keyspace times at the
+  measured rate (141.6/s): pure 2^32
+  (4,294,967,296 candidates) is 351.15 days, the
+  timestamp-millisecond space (157,766,399,000
+  candidates) is 35.32 years. At reference rates:
+  pure 2^32 is 1.19 hours at 10^6/s, 7.16 minutes
+  at 10^7/s, 42.9 seconds at 10^8/s;
+  timestamp-millisecond is 1.83 days at 10^6/s,
+  4.38 hours at 10^7/s, 26.29 minutes at 10^8/s.
+  No real discrepancy against the reference figures:
+  2^32 at 10^6/s is 4,295.0 s (1.193 h) vs about 1.2
+  hours (relative diff 0.58 percent);
+  timestamp-millisecond at 10^6/s is 157,766.4 s
+  (1.826 days) vs about 1.8 days (1.44 percent), at
+  10^7/s 15,776.6 s (4.38 h) vs about 4.4 hours
+  (0.40 percent), at 10^8/s 1,577.7 s (26.29 min) vs
+  about 26 minutes (1.13 percent); the two gaps
+  above 1 percent are pure rounding of the
+  two-significant-figure wording, so the demo's
+  reference check uses a 2 percent tolerance,
+  documented in the code, and all four checks pass.
+  One defect found and fixed during the build: the
+  first seed offset (123456) exceeded the 2^16
+  window, so the staged driver asserted; the seed
+  was corrected to offset 12345 and forced as the
+  first target. Seed is explicit: SEED = 0x20003039
+  (536883257), pure window base 0x20000000 plus
+  12345. Results shipped as
+  `randstorm_mwc1616_pure_model_staged.json` (staged
+  driver total 482.7 s); the demo loads it, verifies
+  determinism and that the staged seed address
+  reproduces live, runs a 2,048-seed live proof
+  (12.8 s, 159.6/s, 3 matches), recomputes the
+  keyspace table live and cross-checks it against
+  the staged table, and runs in 12.8 to 13.1 s.
+- **`round_194/randstorm_pipeline_mismatch.py`**.
+  Randstorm pipeline-mismatch false negatives (Round
+  194, F1): measures how many false negatives result
+  when the pipeline used does not match the pipeline
+  that generated the key, on synthetic data only.
+  Seed 1942211, 50 keys per set, 5,000-candidate
+  windows. Attack A is timestamp replay over
+  1325376000 to 1325380999; attack B is raw-seed
+  enumeration over 700000 to 704999; A-offset keys
+  are timestamp-seeded at base plus 1,000,000 s.
+  Staged cross matrix: attack A vs pipeline A
+  timestamp 50/50, rate 1.0; attack A vs pipeline B
+  raw seed 0/50, rate 0.0; attack A vs pipeline
+  A-offset 0/50, rate 0.0; attack B vs pipeline A
+  timestamp 0/50, rate 0.0; attack B vs pipeline B
+  raw seed 50/50, rate 1.0; attack B vs pipeline
+  A-offset 0/50, rate 0.0. Headline false-negative
+  rates: timestamp-only scanner vs raw-seed keys
+  1.0, raw-seed enumerator vs timestamp keys 1.0,
+  timestamp-only scanner vs mis-centered window keys
+  1.0. Control: attack A against 50 full-entropy keys
+  from os.urandom, never through MWC1616, recovered
+  0/50, so recovery comes from the weak generator,
+  not from address matching. Candidate counts and
+  wall times: attack A candidate map 5,000
+  candidates, build 45.9 s; attack B candidate map
+  5,000 candidates, build 39.0 s; per-cell lookup
+  about 0.000 s because each map is built once per
+  attack; key generation for 200 synthetic keys took
+  1.5 s; full staged cross matrix total 86.4 s.
+  Measurement note: address derivation ran at about
+  8.5 ms each in the staged run, slower than a
+  100-address micro-benchmark suggested at 0.9 ms
+  each, which is why the 10,200-derivation staged
+  run took 86.4 s rather than about 10 s; all numbers
+  are measured, not estimates. Real spaces stated
+  plainly in the module and staged JSON: pure-seed
+  space 2^32 = 4,294,967,296, 2011 to 2015
+  timestamp-millisecond space 157,766,399,000;
+  reduced windows of 5,000 stated plainly. Shared
+  construction matches the companion pure model by
+  grep: identical MWC1616 init, multipliers 18273
+  and 36909, output formula, and key derivation,
+  identical to Experiment 03. Results shipped as
+  `randstorm_pipeline_mismatch_staged.json` (staged
+  driver total 86.4 s); the demo loads it and runs a
+  10-key-per-cell live proof over 200-candidate
+  windows in 3.8 s.
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners

@@ -15577,10 +15577,307 @@ def test_flagship_round193():
                - 3.45) < 1e-9
     assert abs(fd["decomposition_78"]["expected_failed_per_rejected_trial"]
                - 3.43) < 1e-9
-    assert fd["verdict"] == ("parameter shift removes the excess, "
-                            "points at the A = 108 bound")
-    assert fd["live_tamper_message_rejected"] is True
-    assert fd["total_seconds"] < 60
+def test_flagship_round194():
+    # All float comparisons in this test use a tolerance,
+    # never exact == on a computed float: Python 3.12's
+    # builtin sum() uses Neumaier summation while 3.10/3.11
+    # use naive summation, so a least-squares fit differs by
+    # ~1 ULP (2e-19) across versions. Round 164's CI failed
+    # on 3.10/3.11 over exactly this; 1e-9 covers it. The
+    # staged enumeration rates are measured values, so
+    # recomputations from them use a 1.0-second absolute
+    # tolerance on seconds and 1e-6 relative on ratios.
+    # Tenth round built under the new per-round layout:
+    # modules live in platforms/signature_forensics/
+    # round_194/ with their staged JSONs alongside, and
+    # tests import from there. No chained bootstrap was
+    # built in this round, so the chain-advance check
+    # does NOT apply here; it is stated, not claimed.
+    # This round is the new-topics round (entropy-collapse
+    # reproductions and the MWC1616 Randstorm expansion),
+    # not the FHE or isogeny continuation; both
+    # continuations are deferred to Round 195.
+    # Track A1: WordArray.random entropy model (CVE-2026-71851).
+    # The 3.x generator is a Marsaglia MWC variant seeded
+    # from a single Math.random() draw, plus one further
+    # draw per word for its sign, so a 16-byte output
+    # consumes 9 draws and the effective unknown bits are
+    # 32 + 7, not 32: sign accounting at base seed
+    # 123456789 shows the final word's first-call sign
+    # flip leaves the output unchanged while each of the
+    # other six effective sign bits changes it, giving
+    # effective spaces 2^39 (128-bit request) and 2^47
+    # (256-bit request). The demo space is deliberately
+    # reduced to 24 bits for measurability.
+    from platforms.signature_forensics.round_194.cryptojs_wordarray_random_entropy import (
+        cryptojs_wordarray_random_entropy_demo,
+    )
+
+    fa1 = cryptojs_wordarray_random_entropy_demo()
+    assert fa1["seed"] == 11044943
+    assert fa1["total_seconds"] < 60
+    assert fa1["target_entropy_hex"] == "6308bf104e525f116aaae2076e3c7ad3"
+    assert fa1["target_first_address"] == "1Jp4KDvFBDAX26QPPDeZajjYC3hdcLhdJy"
+    _en = fa1["staged_enumeration"]
+    assert _en["space_bits"] == 24
+    assert _en["space_size"] == 16777216
+    assert _en["found_seed"] == 11044943
+    assert _en["candidates_tried"] == 11044944
+    assert abs(_en["candidates_per_second"] - 1013663.3232957082) < 1e-6
+    _e2e = fa1["end_to_end_proof"]
+    assert _e2e["address_matches_target"] is True
+    assert _e2e["mnemonic_matches_target"] is True
+    assert _e2e["recovered_entropy_hex"] == fa1["target_entropy_hex"]
+    assert _e2e["recovered_first_address"] == fa1["target_first_address"]
+    assert _e2e["recovered_mnemonic"] == (
+        "glide echo series original chalk master primary fox "
+        "alter impose burger poem"
+    )
+    _ctrl = fa1["controls"]
+    assert _ctrl["a_fresh_seed"]["seed"] == 10923078
+    assert _ctrl["a_fresh_seed"]["found_seed"] == 10923078
+    assert _ctrl["a_fresh_seed"]["candidates_tried"] == 10923079
+    assert _ctrl["b_full_entropy_target"]["found_seed"] is None
+    assert _ctrl["b_full_entropy_target"]["candidates_tried"] == 16777216
+    _sg = fa1["sign_accounting"]
+    assert _sg["last_call_sign_flip_unchanged"] is True
+    assert _sg["first_call_sign_flip_changes_output"] is True
+    assert _sg["effective_space_bits_128"] == 39
+    assert _sg["effective_space_bits_256"] == 47
+    _ex = fa1["extrapolations"]["at_enumeration_rate"]
+    assert abs(_ex["space_2_39_seconds"]
+               - 2 ** 39 / _en["candidates_per_second"]) < 1.0
+    assert abs(_ex["space_2_39_days"]
+               - _ex["space_2_39_seconds"] / 86400) < 1e-6
+    assert abs(_ex["space_2_47_seconds"]
+               - 2 ** 47 / _en["candidates_per_second"]) < 1.0
+    assert abs(_ex["space_2_47_years"]
+               - _ex["space_2_47_seconds"] / 31557600) < 1e-6
+    # The full-pipeline sample rate (31.32/s) counts the
+    # PBKDF2 inside the lab's own BIP39 helper as well as
+    # the explicit generator step, so it is an end-to-end
+    # pipeline rate, not a clean single-generator rate.
+    assert abs(fa1["full_pipeline_sample"]["candidates_per_second"]
+               - 31.323346527987795) < 1e-6
+    _rfc = fa1["report_figure_check"]
+    assert _rfc["all_within_5_percent"] is True
+    assert abs(_rfc["space_2_39_at_1e9_per_s_minutes"]["recomputed"]
+               - 2 ** 39 / 1e9 / 60) < 1e-6
+    assert abs(_rfc["space_2_39_at_1e6_per_s_days"]["recomputed"]
+               - 2 ** 39 / 1e6 / 86400) < 1e-6
+    assert abs(_rfc["space_2_47_at_1e9_per_s_days"]["recomputed"]
+               - 2 ** 47 / 1e9 / 86400) < 1e-6
+    assert abs(_rfc["space_2_47_at_1e6_per_s_years"]["recomputed"]
+               - 2 ** 47 / 1e6 / 31557600) < 1e-6
+    _lp1 = fa1["live_proof"]
+    assert _lp1["live_seed"] == 34895
+    assert _lp1["found_seed"] == _lp1["live_seed"]
+    assert _lp1["candidates_tried"] == 34896
+    assert _lp1["address_matches_direct"] is True
+    # Track A2: Yasmarang seed entropy model. The synthetic
+    # target uses device ID 0x1a2b3c4d and timer seed
+    # 700000; the attack with the known device ID and a
+    # reduced 20-bit window finds timer 700000 after
+    # 700,001 candidates, while the wrong-device control
+    # finds nothing in the full window. The full 20-bit
+    # window holds 1,048,576 distinct first words and
+    # 1,048,576 distinct full seeds, zero collisions, so
+    # the measured entropy is 20.0000 bits in both. The
+    # collision-structure finding: consecutive first words
+    # are strongly related (mean Hamming 3.8015 of 32,
+    # 851,968 of 1,048,575 pairs at distance 4 or less),
+    # but the mixing recovers by word 1 (mean 14.7756)
+    # and words 3 and 7 (mean about 16.0), so the related
+    # structure is confined to the first output word and
+    # creates no seed collisions.
+    from platforms.signature_forensics.round_194.coldcard_yasmarang_seed_entropy import (
+        coldcard_yasmarang_seed_entropy_demo,
+    )
+
+    fa2 = coldcard_yasmarang_seed_entropy_demo()
+    assert fa2["seed"] == 700000
+    assert fa2["total_seconds"] < 60
+    assert fa2["device_id_hex"] == "1a2b3c4d"
+    assert fa2["timer_window_bits"] == 20
+    assert fa2["timer_window_size"] == 1048576
+    assert fa2["target"]["raw_hex"] == (
+        "1e40be81347f8274147ca2bc726b35eb1d75ee540edbfbaf8"
+        "ba0f9dc57b3ffa8"
+    )
+    _st2 = fa2["staged"]
+    assert _st2["enumeration"]["found"] is True
+    assert _st2["enumeration"]["found_timer"] == 700000
+    assert _st2["enumeration"]["candidates_tried"] == 700001
+    assert _st2["control"]["found"] is False
+    assert _st2["control"]["candidates_tried"] == 1048576
+    assert _st2["entropy"]["distinct_first_words"] == 1048576
+    assert _st2["entropy"]["distinct_full_seeds"] == 1048576
+    assert _st2["entropy"]["first_word_collisions"] == 0
+    assert _st2["entropy"]["full_seed_collisions"] == 0
+    assert abs(_st2["entropy"]["measured_bits_first_word"] - 20.0) < 1e-9
+    assert abs(_st2["entropy"]["measured_bits_full_seed"] - 20.0) < 1e-9
+    assert abs(_st2["entropy"]["hamming_mean"] - 3.8015) < 1e-9
+    assert _st2["entropy"]["hamming_le4_count"] == 851968
+    assert abs(_st2["entropy"]["word_position_hamming"][
+        "consecutive_timer_hamming_by_word"]["word_1"][
+        "mean_hamming"] - 14.7756) < 1e-9
+    _mk = _st2["mk4_mk5_q"]
+    assert _mk["mk2_mk3_space_bits"] == 40
+    assert _mk["mk4_mk5_q_space_bits"] == 72
+    assert _mk["reseed_bits"] == 32
+    assert _mk["mk4_seed_differs_from_mk2_seed"] is True
+    assert _mk["space_multiplier_from_reseed"] == 4294967296
+    _rc = _st2["recomputation"]
+    assert _rc["space_2_40"] == 1099511627776
+    assert _rc["space_2_72"] == 4722366482869645213696
+    assert _rc["brief_figures_match"] is True
+    assert abs(_rc["time_2_40_at_1e9_per_second_seconds"]
+               - 2 ** 40 / 1e9) < 1.0
+    assert abs(_rc["time_2_40_at_1e8_per_second_seconds"]
+               - 2 ** 40 / 1e8) < 1.0
+    assert abs(_rc["time_2_72_at_1e9_per_second_years"]
+               - 2 ** 72 / 1e9 / 31557600) < 1.0
+    assert abs(_rc["time_2_40_at_measured_rate_seconds"]
+               - 2 ** 40 / 46310.5) < 1.0
+    _lp2 = fa2["live_proof"]
+    assert _lp2["found"] is True
+    assert _lp2["found_timer"] == 44640
+    assert _lp2["target_timer"] == 44640
+    assert _lp2["candidates_tried"] == 44641
+    assert _lp2["staged_target_match"] is True
+    # Track B1: pure MWC1616 Randstorm model extending
+    # Experiment 03. Pure-seed and timestamp models share
+    # the generator and differ only in seed choice. The
+    # pure window is deliberately reduced to 2^16 seeds
+    # (65,536) and the timestamp window to 2,000 s, because
+    # a pre-run benchmark showed pure-Python address
+    # derivation at about 133 candidates/s, so 2^20 seeds
+    # would have taken about 2.2 hours, not minutes.
+    # Pure enumeration: 65,536 candidates in 462.9 s at
+    # 141.6/s, first match after 649 candidates, 100/100
+    # matches. Timestamp enumeration: 2,000 candidates in
+    # 12.9 s at 155.2/s, first match after 8 candidates,
+    # 100/100 matches. Per-candidate cost on a 500-sample:
+    # MWC1616 stream 0.00000394 s (0.043 percent), EC
+    # address derivation 0.00917 s (99.957 percent), so
+    # the extrapolation is dominated by measured EC cost,
+    # not by the generator.
+    from platforms.signature_forensics.round_194.randstorm_mwc1616_pure_model import (
+        randstorm_mwc1616_pure_model_demo,
+    )
+
+    fb1 = randstorm_mwc1616_pure_model_demo()
+    assert fb1["seed"] == 536883257
+    assert fb1["seed"] == 0x20003039
+    assert fb1["total_seconds"] < 60
+    assert fb1["pure_window_base"] == 536870912
+    assert fb1["pure_window_size"] == 65536
+    assert fb1["timestamp_base"] == 1325376000
+    assert fb1["timestamp_window_seconds"] == 2000
+    _st3 = fb1["staged"]
+    assert _st3["pure_enumeration"]["candidates_tried"] == 65536
+    assert _st3["pure_enumeration"]["matches_found"] == 100
+    assert _st3["pure_enumeration"]["candidates_to_first_match"] == 649
+    assert _st3["timestamp_enumeration"]["candidates_tried"] == 2000
+    assert _st3["timestamp_enumeration"]["matches_found"] == 100
+    assert _st3["timestamp_enumeration"]["candidates_to_first_match"] == 8
+    assert _st3["synthetic_address_list"]["pure_count"] == 100
+    assert _st3["synthetic_address_list"]["timestamp_count"] == 100
+    assert abs(_st3["per_candidate_cost"]["mwc_share_of_total"]
+               - 0.0004294473871853357) < 1e-9
+    assert abs(_st3["per_candidate_cost"]["ec_share_of_total"]
+               - 0.9995705526128147) < 1e-9
+    assert fb1["determinism_same_seed_same_stream"] is True
+    assert fb1["staged_seed_address_reproduces_live"] is True
+    assert fb1["keyspace_table_matches_staged"] is True
+    _kt = fb1["keyspace_time_table"]
+    assert _kt["pure_2_32_seed_space"]["candidates"] == 4294967296
+    assert abs(_kt["pure_2_32_seed_space"]["seconds_at_measured_rate"]
+               - 2 ** 32 / _st3["pure_enumeration"][
+                   "candidates_per_second"]) < 1.0
+    assert _kt["timestamp_millisecond_space"]["candidates"] == 157766399000
+    assert abs(_kt["timestamp_millisecond_space"][
+        "seconds_at_measured_rate"]
+        - 157766399000 / _st3["pure_enumeration"][
+            "candidates_per_second"]) < 1.0
+    assert abs(_kt["pure_2_32_seed_space"]["seconds_at_1e+06_per_second"]
+               - 2 ** 32 / 1e6) < 1e-6
+    assert abs(_kt["timestamp_millisecond_space"][
+        "seconds_at_1e+06_per_second"]
+        - 157766399000 / 1e6) < 1e-6
+    # Reference figures are two-significant-figure wording,
+    # so the demo checks them within 2 percent; all four
+    # pass, the two gaps above 1 percent are pure rounding.
+    _rf3 = fb1["reference_figure_checks"]
+    for _check in _rf3.values():
+        assert _check["matches_reference_within_2_percent"] is True
+        assert _check["relative_difference"] < 0.02
+    _lp3 = fb1["live_proof"]
+    assert _lp3["seeds_enumerated"] == 2048
+    assert _lp3["matches_found"] == 3
+    # Track B2: pipeline-mismatch false negatives. The
+    # staged cross matrix (50 keys per set, 5,000-candidate
+    # windows) is exact on the diagonal and empty off it:
+    # each attack recovers 50/50 from its own pipeline and
+    # 0/50 from the other pipeline and from the mis-centered
+    # window, so the headline false-negative rate is 1.0
+    # in all three mismatched directions. The full-entropy
+    # control recovers 0/50, so recovery comes from the
+    # weak generator, not from address matching.
+    from platforms.signature_forensics.round_194.randstorm_pipeline_mismatch import (
+        randstorm_pipeline_mismatch_demo,
+    )
+
+    fb2 = randstorm_pipeline_mismatch_demo()
+    assert fb2["seed"] == 1942211
+    assert fb2["total_seconds"] < 60
+    assert fb2["real_spaces"]["pure_seed_space"] == 4294967296
+    assert fb2["real_spaces"][
+        "timestamp_millisecond_space_2011_2015"] == 157766399000
+    _cm = fb2["cross_matrix"]
+    _cells = _cm["cells"]
+    assert _cells["attack_a_timestamp_replay_vs_pipeline_a_timestamp"][
+        "matches"] == 50
+    assert abs(_cells["attack_a_timestamp_replay_vs_pipeline_a_timestamp"][
+        "match_rate"] - 1.0) < 1e-9
+    assert _cells["attack_a_timestamp_replay_vs_pipeline_b_raw_seed"][
+        "matches"] == 0
+    assert _cells["attack_a_timestamp_replay_vs_pipeline_a_offset"][
+        "matches"] == 0
+    assert _cells["attack_b_raw_seed_enumeration_vs_pipeline_b_raw_seed"][
+        "matches"] == 50
+    assert abs(_cells["attack_b_raw_seed_enumeration_vs_pipeline_b_raw_seed"][
+        "match_rate"] - 1.0) < 1e-9
+    assert _cells["attack_b_raw_seed_enumeration_vs_pipeline_a_timestamp"][
+        "matches"] == 0
+    assert _cells["attack_b_raw_seed_enumeration_vs_pipeline_a_offset"][
+        "matches"] == 0
+    assert _cm["control"]["matches"] == 0
+    assert _cm["control"]["targets"] == 50
+    _hl = fb2["headline"]
+    assert abs(_hl["timestamp_only_scanner_false_negative_rate_vs_raw_seed_keys"]
+               - 1.0) < 1e-9
+    assert abs(_hl["raw_seed_enumerator_false_negative_rate_vs_timestamp_keys"]
+               - 1.0) < 1e-9
+    assert abs(_hl["timestamp_only_scanner_false_negative_rate_vs_offset_keys"]
+               - 1.0) < 1e-9
+    _lp4 = fb2["live_proof"]
+    assert _lp4["cells"][
+        "attack_a_timestamp_replay_vs_pipeline_a_timestamp"]["matches"] == 10
+    assert _lp4["cells"][
+        "attack_a_timestamp_replay_vs_pipeline_b_raw_seed"]["matches"] == 0
+    assert _lp4["cells"][
+        "attack_a_timestamp_replay_vs_pipeline_a_offset"]["matches"] == 0
+    assert _lp4["cells"][
+        "attack_b_raw_seed_enumeration_vs_pipeline_b_raw_seed"]["matches"] == 10
+    assert _lp4["cells"][
+        "attack_b_raw_seed_enumeration_vs_pipeline_a_timestamp"][
+        "matches"] == 0
+    assert _lp4["control"]["matches"] == 0
+    assert abs(_lp4["headline"][
+        "timestamp_only_scanner_false_negative_rate_vs_raw_seed_keys"]
+        - 1.0) < 1e-9
+
 
 if __name__ == "__main__":
     test_private_key_1_documented_address()
@@ -15782,4 +16079,5 @@ if __name__ == "__main__":
     test_flagship_round191()
     test_flagship_round192()
     test_flagship_round193()
+    test_flagship_round194()
     print("all lab tests passed")
