@@ -14934,7 +14934,13 @@ def test_flagship_round192():
     assert fc["verify_all_ok"] is True
     assert fc["key_exchange_shared_j"] == 52390610343570529733709
     assert fc["key_exchange_match"] is True
-    assert abs(fc["before_total_variation_minus2_vs_plus2"] - 0.0854) < 1e-4
+    # Tolerance 1e-3, not 1e-4: the true value is exactly 0.08545,
+    # on the round-to-4-decimals boundary. Python 3.12 sum()
+    # (Neumaier) rounds it to 0.0854, Python 3.10/3.11 sum()
+    # (naive) gives 0.08545000000000003 and rounds to 0.0855.
+    # Same defect class as Round 164. The module itself uses
+    # 0.001 for this value.
+    assert abs(fc["before_total_variation_minus2_vs_plus2"] - 0.0854) < 1e-3
     assert abs(fc["after_total_variation_minus2_vs_plus2_synthetic"] - 0.0363) < 1e-4
     assert abs(fc["after_total_variation_minus2_vs_plus2"] - 0.5762) < 1e-4
     assert abs(fc["before_mean_gap_minus2_vs_plus2"] - 4.0153) < 1e-9
