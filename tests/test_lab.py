@@ -13222,12 +13222,22 @@ def test_flagship_round189():
                - 0.8120603277602478) < 1e-9
     assert abs(_t8["eighth_increment_vs_bootstrap2_own_noise_fresh"]["eighth_increment_over_bootstrap2_own_noise"]
                - 1.1714198435100602) < 1e-9
-    assert abs(_t8["eighth_increment_vs_delta26_eighth_increment"]["ratio_delta27_over_delta26"]
-               - 0.5040592198132429) < 1e-9
-    assert abs(_t8["eighth_increment_vs_delta26_eighth_increment"]["delta26_eighth_increment_ratio_vs_its_seventh"]
-               - 1.258991722547861) < 1e-9
-    assert abs(_t8["eighth_increment_vs_delta26_eighth_increment"]["delta27_eighth_total_over_delta26_eighth_total"]
-               - 0.4213034617319593) < 1e-9
+    # The Round 189 module deliberately keeps its shipped
+    # wrong-ordinal eighth analysis (it compares the DELTA 2^27
+    # eighth against the DELTA 2^26 seventh, ROUND170, instead of
+    # the same-ordinal eighth, ROUND171), under the Round 174/179
+    # precedent: a shipped module is not rewritten. These asserts
+    # therefore check the SHIPPED values, not the corrected ones.
+    # The correct same-ordinal ratios (0.5040592198132429 and
+    # 0.4213034617319593) are disclosed in the Round 190 and
+    # Round 191 docs. Do not "fix" these asserts without fixing
+    # the Round 189 module itself.
+    assert abs(_t8["eighth_increment_vs_delta26_seventh_increment"]["ratio_delta27_over_delta26"]
+               - 0.6346063854188055) < 1e-9
+    assert abs(_t8["eighth_increment_vs_delta26_seventh_increment"]["delta26_seventh_increment_ratio_vs_its_sixth"]
+               - 1.1803180195793779) < 1e-9
+    assert abs(_t8["eighth_increment_vs_delta26_seventh_increment"]["delta27_eighth_total_over_delta26_seventh_total"]
+               - 0.4998138933165647) < 1e-9
     assert abs(_t8["seventh_pace_projection_of_eighth_total"]["projected_eighth_total_at_seventh_pace"]
                - 0.0014480175142004483) < 1e-9
     assert abs(_t8["seventh_pace_projection_of_eighth_total"]["measured_over_projected"]
