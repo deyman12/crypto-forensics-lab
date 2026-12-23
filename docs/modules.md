@@ -8983,6 +8983,108 @@ saved share from 13.9% to 50.4%. Full write-up:
   driver total 86.4 s); the demo loads it and runs a
   10-key-per-cell live proof over 200-candidate
   windows in 3.8 s.
+  Twelfth-increment spread at DELTA 2^27 (Round 195, F1): the
+  multi-seed spread of the twelfth increment on seeds 152-154,
+  to settle the twelfth increment the same way Round 193
+  settled the eleventh. Seed-151 twelfth increment +0.00031154
+  GREW 154.3 percent vs the eleventh (ratio 2.543). Fresh seeds
+  read +0.00017640 (seed 152, fell 32.0 percent, ratio 0.680),
+  +0.00053939 (seed 153, grew 32.3 percent, ratio 1.323), and
+  +0.00031652 (seed 154, fell 24.4 percent, ratio 0.756), so the
+  growth holds on only 1 of 3 fresh seeds and the 154.3 percent
+  growth does NOT survive as a general claim. Settled twelfth
+  increment is the four-seed mean +0.00033596 (spread
+  +0.00017640 to +0.00053939, max/min 3.06x), 1.078x the
+  seed-151 point and 1.112x the settled eleventh mean
+  (+0.00030212), 0.857x the DELTA 2^26 twelfth-increment mean
+  (+0.00039204), down 14.3 percent, so DELTA 2^27 is no longer
+  ahead on the multi-seed mean. Twelfth totals: seed 151
+  0.00244729, seed 152 0.00275268, seed 153 0.00527335, seed 154
+  0.00353404, mean 0.00350184; 0 of 4 totals cross the 0.01 bar
+  (worst 0.00527335 on seed 153, margin 0.00472665). Mean pace
+  19.34 refreshes remain, crossing near the 31st bootstrap, vs
+  24.24 / near the 36th on the seed-151 pace, so the settled
+  runway is SHORTER than the seed-151 pace. Carried-error
+  shares of the twelfth totals: 87.27, 93.59, 89.77, 91.04
+  percent. Twelfth increment over bootstrap-2 own noise
+  (0.00025922): 1.202x, 0.681x, 2.081x, 1.221x, mean 1.296x.
+  Chain-advance passes on all eleven chained steps on every
+  seed (tolerance 1e-6, largest gap 1.21e-07 on seed 154); the
+  mis-chain test does NOT apply on the second step on any seed,
+  does NOT apply on the fifth step on seed 151 only, does NOT
+  apply on the tenth step on seed 152 only, and applies and
+  passes on the twelfth step on all four seeds. Seed 151
+  reproduced the Round 193 A2 twelfth record exactly (drift
+  0.0), and every fresh seed's second through eleventh
+  bootstraps match their Round 184 through Round 193 staged
+  values exactly. Staged run 2191.7 s, 52 bootstraps; the demo
+  loads the staged JSON and runs in 0.0 s.
+  Thirteenth bootstrap at DELTA 2^27 (Round 195, F1): the
+  thirteenth-bootstrap probe on seed 151, budgeted on the
+  settled eleventh-increment mean (+0.00030212). x4
+  0.00276904, x8 0.00023677, increment +0.00032176, GREW 3.3
+  percent vs the twelfth (ratio 1.033). Flat twelfth-pace
+  projection missed low by 0.37 percent (projected 0.00275883,
+  measured 0.00276904). Budget: 22.47 refreshes remain at the
+  thirteenth pace, crossing near the 35th bootstrap, vs 24.24 /
+  near the 36th at the twelfth pace, down 1.77 refreshes
+  (-7.3 percent), so the runway does NOT hold at the twelfth
+  pace, still 1.40x the DELTA 2^26 actual run. Carried error
+  0.00244729, 88.38 percent of the thirteenth total. Thirteenth
+  increment 1.241x bootstrap-2 own noise, ABOVE a fresh
+  bootstrap's own noise. Same-ordinal cross-DELTA comparison
+  (thirteenth vs thirteenth, DELTA 2^26 thirteenth verified
+  from the shipped Round 176 staged JSON: x4 0.00648095,
+  increment +0.00065363): total 0.427x, increment 0.492x, x8
+  0.301x. The DELTA 2^26 thirteenth increment GREW 119.2
+  percent vs its twelfth (ratio 2.192), same direction as the
+  DELTA 2^27 thirteenth but a very different magnitude, and
+  per-step noise at DELTA 2^27 is back below DELTA 2^26 at the
+  thirteenth ordinal after the twelfth step ran larger. The
+  thirteenth total survives both bars on x4 (margin 0.007231)
+  and the relative bar on x8 (ratio 0.0606 vs the 0.5000 bar,
+  margin 0.001716, about 87.9 percent of the bar left).
+  Chain-advance passes on all twelve chained steps (max abs
+  diff 7.88e-08); the thirteenth-step mis-chain test APPLIES
+  and PASSES, proving the thirteenth block exhausts the twelfth
+  output and not the eleventh, and the fifth step does NOT
+  apply, asserted as not applicable. Twelfth bootstrap
+  reproduced exactly (drift 0.0). Staged run 687.3 s, 14
+  bootstraps; the demo loads the staged JSON and runs in
+  0.0 s.
+  SeaSign 55-ary at the 78-bit prime (Round 195, F1): the
+  alphabet ladder continues one step from 53-ary (178, 150) to
+  parameters (R, A) = (185, 156), R - A = 29 = 27 + 2, corrected
+  challenge-hash offset -27. Challenge 55^14 =
+  2,317,809,042,866,461,181,640,625 (80.94 bits, +0.75 bits vs
+  53-ary, 1.68x). Expected acceptance (313/371)^14 recomputed
+  from the formula = 0.09255204, reported 0.0926: the brief
+  candidate was RIGHT, the fourth brief figure found right, so
+  thirteen figures have now been checked in total (nine wrong,
+  four right). Measured acceptance 0.0708 over 45 signatures /
+  636 trials, z = -1.90, below expected, twentieth reading; the
+  series now stands at 10 above and 10 below, still no
+  consistent directional pattern. Digits exactly -27..27 (-27
+  x12, 27 x9, counted from the staged signatures, not from the
+  count fields). Verification 45/45 staged, 2/2 live. Leak TV
+  before 0.0798 (theoretical 4/55 = 0.0727), synthetic TV after
+  0.0367, real TV 0.6381 noise-dominated. Mean-gap-after-
+  synthetic -0.1584, seed 1955, 0.33 sigma, did NOT trip the 0.4
+  bound, so no re-run was needed and none was run. Tamper 4/4
+  rejected. Mean sign 43.69 s (max 194.02 s), mean verify 3.231
+  s. Stage runtimes: stage 3 signatures 2111.7 s, driver total
+  2133.6 s. CORRECTION disclosed in this round: the Round 193
+  B1 staged JSON fields challenge_digit_minus26_count (14) and
+  challenge_digit_26_count (16) actually counted the adjacent
+  digits -25 (14) and 25 (16); the true staged counts are -26
+  x8 and 26 x12, verified by counting the 630 staged challenge
+  digits in the Round 193 stage-3 JSON. The digit range itself
+  (-26..26) was correct. The Round 193 module and its docs keep
+  the shipped values, deliberately NOT rewritten (Round 174/179
+  precedent). The Round 195 flagship test guards the defect
+  class by asserting the count fields equal the digits counted
+  from the staged signatures. Demo loads the staged JSONs and
+  runs in 22.4 s.
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
