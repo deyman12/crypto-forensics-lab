@@ -9085,6 +9085,117 @@ saved share from 13.9% to 50.4%. Full write-up:
   class by asserting the count fields equal the digits counted
   from the staged signatures. Demo loads the staged JSONs and
   runs in 22.4 s.
+  Thirteenth-increment spread at DELTA 2^27 (Round 196, F1):
+  the multi-seed spread of the thirteenth increment on seeds
+  152-154, to settle the thirteenth increment the same way
+  Round 195 settled the twelfth. Seed-151 thirteenth increment
+  +0.00032176 GREW 3.3 percent vs the twelfth (ratio 1.033).
+  Fresh seeds read +0.00020051 (seed 152, grew 13.7 percent,
+  ratio 1.137), +0.00035586 (seed 153, fell 34.0 percent, ratio
+  0.660), and +0.00032265 (seed 154, grew 1.9 percent, ratio
+  1.019), so the growth holds on only 2 of 3 fresh seeds and
+  the 3.3 percent growth does NOT survive as a general claim.
+  Settled thirteenth increment is the four-seed mean +0.00030019
+  (spread +0.00020051 to +0.00035586, max/min 1.77x), 0.933x the
+  seed-151 point and 0.894x the settled twelfth mean
+  (+0.00033596), 0.635x the DELTA 2^26 thirteenth-increment mean
+  (+0.00047267), down 36.5 percent, so DELTA 2^27 stays behind
+  on the multi-seed mean. Thirteenth totals: seed 151 0.00276904,
+  seed 152 0.00295323, seed 153 0.00562921, seed 154 0.00385674,
+  mean 0.00380206; 0 of 4 totals cross the 0.01 bar (worst
+  0.00562921 on seed 153, margin 0.00437079). Mean pace 20.65
+  refreshes remain, crossing near the 34th bootstrap, vs 22.47 /
+  near the 35th on the seed-151 pace, so the settled runway is
+  SHORTER than the seed-151 pace. Carried-error shares of the
+  thirteenth totals: 88.38, 93.21, 93.68, 91.63 percent.
+  Thirteenth increment over bootstrap-2 own noise (0.00025922):
+  1.241x, 0.774x, 1.373x, 1.245x, mean 1.158x. Chain-advance
+  passes on all twelve chained steps on every seed (tolerance
+  1e-6, largest gap 1.21e-07 on seed 154); the mis-chain test
+  applies and passes on the sixth through ninth and eleventh
+  through thirteenth steps on all four seeds, and does NOT apply
+  on the tenth step on seed 152 only. Seed 151 reproduced the
+  Round 195 A2 thirteenth record exactly (drift 0.0), and every
+  fresh seed's second through twelfth bootstraps match their
+  Round 184 through Round 193 and Round 195 A1 staged values
+  exactly. Staged run 1485.2 s, 42 bootstraps; the demo loads
+  the staged JSON and runs in 0.0 s.
+  Fourteenth bootstrap at DELTA 2^27 (Round 196, F1): the
+  fourteenth-bootstrap probe on seeds 151, 152, and 153, chained
+  from the A1 thirteenth outputs in this same round, budgeted on
+  the settled twelfth-increment mean (+0.00033596). Seed 151: x4
+  0.00306859, x8 0.00025930, increment +0.00029954, FELL 6.9
+  percent vs its thirteenth (ratio 0.931); flat thirteenth-pace
+  projection missed high by 0.72 percent (projected 0.00309080,
+  measured 0.00306859); carried error 90.24 percent of the total;
+  increment 1.156x bootstrap-2 own noise; pace 23.14 refreshes.
+  Seed 152: x4 0.00302988, x8 0.00036977, increment +0.00007666,
+  FELL 61.8 percent (ratio 0.382); flat projection missed high by
+  3.93 percent (projected 0.00315374); carried error 97.47
+  percent; increment 0.296x bootstrap-2 own noise, BELOW a fresh
+  bootstrap's own noise; pace 90.93 refreshes. Seed 153: x4
+  0.00616692, x8 0.00057965, increment +0.00053772, GREW 51.1
+  percent (ratio 1.511); flat projection missed low by 3.04
+  percent (projected 0.00598508); carried error 91.28 percent;
+  increment 2.074x bootstrap-2 own noise; pace 7.13 refreshes.
+  The three-seed mean increment +0.00030464 sits 1.015x the
+  settled thirteenth mean (+0.00030019) and 0.907x the settled
+  twelfth mean (+0.00033596); the spread runs +0.00007666 to
+  +0.00053772 (range 0.00046106, max/min 7.01x), and growth held
+  on only 1 of 2 fresh seeds, so the DELTA 2^26-style growth
+  does NOT survive as a general claim. Budget: 19.40 refreshes
+  remain at the mean pace, crossing near the 33rd bootstrap, vs
+  20.65 / near the 34th on the thirteenth mean pace, down 1.24
+  refreshes. 0 of 3 fourteenth totals cross the 0.01 bar (worst
+  0.00616692 on seed 153, margin 0.00383308); all three meet the
+  relative bar on x4 and x8. Same-ordinal cross-DELTA comparison
+  (fourteenth vs fourteenth, DELTA 2^26 fourteenth verified from
+  the shipped Round 177 staged JSON: x4 0.00734671, x8 0.00088935,
+  increment +0.00086573): the three-seed mean increment is 0.352x
+  that point, down 64.8 percent, and the mean total is 0.557x;
+  the DELTA 2^26 fourteenth increment GREW 32.4 percent vs its
+  thirteenth (ratio 1.324), the opposite direction from the
+  DELTA 2^27 mean, which sits 1.015x its thirteenth mean.
+  Chain-advance passes on all thirteen chained steps of every
+  measured seed (max abs diff 7.88e-08); the mis-chain test
+  applies and passes on the sixth through ninth and eleventh
+  through fourteenth steps on all three seeds, and does NOT apply
+  on the tenth step on seed 152 only. Thirteenth bootstrap
+  reproduced exactly on all four seeds (drift 0.0). Staged run
+  1269.7 s, 45 bootstraps; the demo loads the staged JSON and
+  runs in 0.0 s.
+  SeaSign 57-ary at the 78-bit prime (Round 196, F1): the
+  alphabet ladder continues one step from 55-ary (185, 156) to
+  parameters (R, A) = (192, 162), R - A = 30 = 28 + 2, corrected
+  challenge-hash offset -28. Challenge 57^14 =
+  3,821,624,208,892,275,481,335,249 (81.66 bits, +0.72 bits vs
+  55-ary, 1.65x). Expected acceptance (325/385)^14 recomputed
+  from the formula = 0.09330756, reported 0.0933: the brief
+  candidate was RIGHT, the fifth brief figure found right, so
+  fourteen figures have now been checked in total (nine wrong,
+  five right). Measured acceptance 0.0795 over 45 signatures /
+  566 trials, z = -1.13, below expected, twenty-first reading.
+  CORRECTION disclosed in this round: the brief said the series
+  stood at 10 above and 10 below over 20 readings, but
+  recomputation from the Round 195 module's own per-reading
+  record gives 11 above and 9 below over 20 readings (above:
+  Rounds 175, 179 through 183, 185, 186, 188, 190, 192; below:
+  Rounds 176 through 178, 184, 187, 189, 191, 193, 195). After
+  this run the series stands at 11 above and 10 below over 21
+  readings, still no consistent directional pattern. Digits
+  exactly -28..28 (-28 x11, 28 x13, counted from the staged
+  signatures, not from the count fields). Verification 45/45
+  staged, 2/2 live. Leak TV before 0.0767 (theoretical 4/57 =
+  0.0702), synthetic TV after 0.041, real TV 0.6286
+  noise-dominated. Mean-gap-after-synthetic -0.1191, seed 1965,
+  0.24 sigma, did NOT trip the 0.4 bound, so no re-run was needed
+  and none was run. Tamper 4/4 rejected. Mean sign 32.71 s (max
+  119.84 s), mean verify 2.553 s. Stage runtimes: stage 3
+  signatures 1587.2 s, driver total 1601.5 s. The Round 196
+  flagship test guards the Round 193 B1 count-field defect class
+  by asserting the count fields equal the digits counted from the
+  staged signatures. Demo loads the staged JSONs and runs in
+  24.8 s.
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
