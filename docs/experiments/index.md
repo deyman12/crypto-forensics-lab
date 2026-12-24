@@ -10,6 +10,14 @@ the lab's argument one measured step at a time. Each page
 follows the same structure: purpose, mechanism, how to run
 it, the measured results, what it proves, and its limits.
 
+## The 200 rounds
+
+The seventeen experiments above are the lab's fixed topic
+pages. The 200 research rounds that followed them are indexed
+separately: the [Module index](../modules.md) lists all 661
+modules across Rounds 13-200, and [Platforms](../platforms.md)
+documents the per-round results.
+
 ## Foundations
 
 | # | Experiment | One-line claim | Runtime |
