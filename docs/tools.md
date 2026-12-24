@@ -6,7 +6,7 @@ title: Production Tools Catalog
 # Production Tools Catalog
 
 The lab's experiments graduate into standalone production tools:
-53 small, offline, standard-library-only Python packages, each
+62 small, offline, standard-library-only Python packages, each
 with its own repository, tests, CI, and release. Nothing here
 touches the network, and every tool that handles secrets reads
 them with hidden input and never stores them.
@@ -46,6 +46,14 @@ pip install git+https://github.com/deyman12/<tool>.git
   See what your own brainwallet passphrase derives and how
   grindable it is, so you can move funds off it.
 
+- **[Kangaroo Solver](https://github.com/deyman12/kangaroo-solver)** v1.0.0.
+  Pollard kangaroo and BSGS discrete-log solver for a known
+  interval, for recovering your own key with a known range.
+- **[HNP Lattice](https://github.com/deyman12/hnp-lattice)** v1.0.0.
+  Hidden Number Problem lattice attack: recover your own key
+  from signatures with biased nonces, with an exact Fraction
+  LLL.
+
 ## Addresses and derivation
 
 - **[ChainKeys](https://github.com/deyman12/chainkeys)** v1.0.0.
@@ -69,6 +77,10 @@ pip install git+https://github.com/deyman12/<tool>.git
   tries computed exactly; impossible prefixes rejected.
 - **[OnionGen](https://github.com/deyman12/oniongen)** v1.0.0.
   Tor v3 onion addresses with optional vanity prefix.
+
+- **[Burn Address](https://github.com/deyman12/burn-address)** v1.0.0.
+  Construct provably unspendable burn addresses with proof
+  of unspendability, plus a list of known burn addresses.
 
 ## Signing and transactions
 
@@ -122,6 +134,11 @@ pip install git+https://github.com/deyman12/<tool>.git
   Merkle root, inclusion proofs, and verification; single
   or double SHA256.
 
+- **[CKKS Bootstrap Bench](https://github.com/deyman12/ckks-bootstrap-bench)** v1.0.0.
+  Measure CKKS bootstrap noise growth on the lab's
+  pure-Python toy engine, with the settled DELTA 2^27
+  ladder as reference. Not OpenFHE or SEAL.
+
 
 ## Wallet operations
 
@@ -158,6 +175,14 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[Pedersen Commit](https://github.com/deyman12/pedersen-commit)** v1.0.0.
   Homomorphic commitments with opening proofs.
 
+- **[SeaSign](https://github.com/deyman12/seasign)** v1.0.0.
+  SeaSign isogeny signatures in pure Python: keygen, sign,
+  and verify at the 78-bit prime with the 65-ary challenge.
+- **[CSIDH Tool](https://github.com/deyman12/csidh-tool)** v1.0.0.
+  CSIDH key exchange in pure Python at the 62-bit and
+  78-bit primes: keygen, shared-secret derivation, and an
+  Alice/Bob demo.
+
 ## Other chains
 
 - **[Cardano Address](https://github.com/deyman12/cardano-address)** v1.0.0.
@@ -190,10 +215,22 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[TOTP Tool](https://github.com/deyman12/totp-tool)** v1.0.0.
   RFC 6238 two-factor codes: generate, verify, provision.
 
+- **[Randstorm Auditor](https://github.com/deyman12/randstorm-auditor)** v1.0.0.
+  Audit your own keys, entropy, and seeds for
+  Randstorm-vulnerable RNG: MWC1616 windows, CryptoJS
+  WordArray.random, and Yasmarang timer windows.
+- **[Wallet Dat Auditor](https://github.com/deyman12/wallet-dat-auditor)** v1.0.0.
+  Scan your own wallet.dat for the known mass-produced
+  fake-file marker and Berkeley DB sanity.
+- **[Coldcard Entropy Auditor](https://github.com/deyman12/coldcard-entropy-auditor)** v1.0.0.
+  Audit your own seed against the vulnerable Coldcard
+  firmware entropy model (Yasmarang software PRNG,
+  firmware 29 Mar 2021 to 30 Jul 2026).
+
 ## Desktop GUI
 
 - **[Crypto Tools GUI](https://github.com/deyman12/crypto-tools-gui)**.
-  All 53 tools in one offline desktop window: searchable
+  All 62 tools in one offline desktop window: searchable
   sidebar by category, masked secret fields, and the same
   commands the CLIs run.
 
