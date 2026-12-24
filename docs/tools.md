@@ -49,7 +49,7 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[Kangaroo Solver](https://github.com/deyman12/kangaroo-solver)** v1.0.0.
   Pollard kangaroo and BSGS discrete-log solver for a known
   interval, for recovering your own key with a known range.
-- **[HNP Lattice](https://github.com/deyman12/hnp-lattice)** v1.0.0.
+- **[HNP Lattice](https://github.com/deyman12/hnp-lattice)** v1.0.1.
   Hidden Number Problem lattice attack: recover your own key
   from signatures with biased nonces, with an exact Fraction
   LLL.
