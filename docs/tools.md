@@ -26,7 +26,7 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[SeedSplit](https://github.com/deyman12/seedsplit)** v1.0.0.
   Split a seed phrase into SLIP39 shares and recombine them,
   with groups and passphrase support.
-- **[SeedForge](https://github.com/deyman12/seedforge)** v1.0.0.
+- **[SeedForge](https://github.com/deyman12/seedforge)** v1.0.1.
   BIP85 deterministic child entropy: derive mnemonics, WIF
   keys, xprvs, hex, and passwords from one master seed.
 - **[WIF Rescue](https://github.com/deyman12/wif-rescue)** v1.0.0.
@@ -72,7 +72,7 @@ pip install git+https://github.com/deyman12/<tool>.git
 - **[Monero Address](https://github.com/deyman12/monero-address)** v1.0.0.
   Derive a Monero address and subaddresses from a spend
   secret; parse and validate addresses.
-- **[Vanity Address](https://github.com/deyman12/vanity-address)** v1.0.0.
+- **[Vanity Address](https://github.com/deyman12/vanity-address)** v1.0.1.
   Bitcoin legacy addresses with a chosen prefix. Expected
   tries computed exactly; impossible prefixes rejected.
 - **[OnionGen](https://github.com/deyman12/oniongen)** v1.0.0.
@@ -124,13 +124,13 @@ pip install git+https://github.com/deyman12/<tool>.git
 
 ## Encryption and data
 
-- **[SealBox](https://github.com/deyman12/sealbox)** v1.0.0.
+- **[SealBox](https://github.com/deyman12/sealbox)** v1.0.1.
   Encrypt files to a public key (X25519) or passphrase
   (scrypt), ChaCha20-Poly1305 authenticated encryption.
-- **[TimeCapsule](https://github.com/deyman12/timecapsule)** v1.0.0.
+- **[TimeCapsule](https://github.com/deyman12/timecapsule)** v1.0.1.
   Encrypt a message to the future with an RSW timelock
   puzzle. No trusted party.
-- **[Merkle Tree](https://github.com/deyman12/merkle-tree)** v1.0.0.
+- **[Merkle Tree](https://github.com/deyman12/merkle-tree)** v1.0.1.
   Merkle root, inclusion proofs, and verification; single
   or double SHA256.
 
@@ -142,7 +142,7 @@ pip install git+https://github.com/deyman12/<tool>.git
 
 ## Wallet operations
 
-- **[Address Validator](https://github.com/deyman12/address-validator)** v1.0.0.
+- **[Address Validator](https://github.com/deyman12/address-validator)** v1.0.1.
   Validate and classify addresses across chains, with
   checksum verification wherever the format carries one.
 - **[Tx Decoder](https://github.com/deyman12/tx-decoder)** v1.0.0.
@@ -209,7 +209,7 @@ pip install git+https://github.com/deyman12/<tool>.git
   Bitcoin Puzzle interval sizes, scan times, economics.
 - **[Hash Toolkit](https://github.com/deyman12/hash-toolkit)** v1.0.0.
   SHA-2, SHA-3, Keccak-256, Blake2, Hash160.
-- **[Base Converter](https://github.com/deyman12/base-converter)** v1.0.0.
+- **[Base Converter](https://github.com/deyman12/base-converter)** v1.0.1.
   Hex, base64, base58check, and bech32 conversion with
   checksum verification.
 - **[TOTP Tool](https://github.com/deyman12/totp-tool)** v1.0.0.
