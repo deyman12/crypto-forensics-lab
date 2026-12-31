@@ -23946,6 +23946,952 @@ def test_flagship_round206():
     assert _t31[:30] == _t30
     assert fc["acceptance_rate"] < fc["expected_acceptance_rate"]
 
+def test_flagship_round207():
+    # All float comparisons in this test use a tolerance,
+    # never exact == on a computed float: Python 3.12's
+    # builtin sum() uses Neumaier summation while 3.10/3.11
+    # use naive summation, so a least-squares fit differs by
+    # ~1 ULP (2e-19) across versions. Round 164's CI failed
+    # on 3.10/3.11 over exactly this; 1e-9 covers it.
+    # Round 207 is the seventh round after the lab reopened
+    # on 2026-12-29, following the pause at Round 200
+    # (ordered 2026-12-23), and the first round of 2027.
+    # Modules live in
+    # platforms/signature_forensics/round_207/ with their
+    # staged JSONs alongside, and tests import from there.
+    # Track A1: multi-seed spread of the DELTA 2^27
+    # twenty-fourth increment on seeds 151-154, to settle
+    # the twenty-fourth increment the same way Round 206
+    # settled the twenty-third. Seeds 151 and 154 are
+    # measured fresh this round (full chain re-runs,
+    # 2368.5 s live in one stage, 48 bootstraps: seed
+    # 151 1330.9 s, seed 154 956.4 s); seeds 152-153 are
+    # the Round 206 A2 twenty-fourth record, cited not
+    # re-run, drift 0.0. Build defects were fixed before
+    # the staged run: the driver meta-shift dropped
+    # "twenty-first" from every ordinal sequence, the
+    # module build corrupted additive reps and collapsed
+    # the demo loader ladder, and the CHAIN_STEP_NAMES
+    # list had "twenty-third" twice and no
+    # "twenty-fourth" (a mis-chain), all repaired in
+    # place and documented in the Round 207 A1 report.
+    # Seed 151 twenty-fourth increment +0.00029381 GREW
+    # 26.05 percent vs its twenty-third (ratio 1.261).
+    # Seed 152 +0.00041343 GREW 61.17 percent (1.612).
+    # Seed 153 +0.00036944 FELL 3.06 percent (0.969).
+    # Seed 154 +0.00028348 GREW 17.78 percent (1.178).
+    # Settled four-seed mean +0.00034004, 0.869x the
+    # two-seed mean (+0.00039143), so the two-seed mean
+    # does NOT settle within 5 percent (13.13 percent
+    # below). Spread runs +0.00028348 to +0.00041343
+    # (range 0.00012995, max/min 1.458x). Mean pace
+    # 7.56 refreshes remain, crossing near the 32nd
+    # bootstrap (31.56), vs 4.41 / near the 28.4th on
+    # the two-seed pace, so the settled runway is LONGER
+    # than the two-seed pace. 1 of 4 twenty-fourth
+    # totals cross the 0.01 bar (seed 153 at 0.01042960,
+    # margin 0.00042960 above, the second probe-total
+    # crossing for seed 153). The twenty-fourth mean
+    # GREW 22.38 percent vs the settled twenty-third
+    # mean (ratio 1.224). Chain-advance passes on all
+    # twenty-three chained steps on every seed
+    # (tolerance 1e-6, largest gap 1.21e-07 on seed
+    # 154). The mis-chain test applies and passes on
+    # the third, fourth, sixth through ninth, eleventh
+    # through fourteenth, sixteenth, seventeenth,
+    # eighteenth, nineteenth, twentieth, twenty-first,
+    # twenty-second, twenty-third, and twenty-fourth
+    # steps on all four seeds; the fifth step does NOT
+    # apply on seed 151 only, and the tenth and
+    # fifteenth steps do NOT apply on seed 152 only,
+    # and the second step does NOT apply on any seed
+    # (no earlier bootstrap to mis-chain from), all
+    # asserted as not applicable, never claimed as
+    # passed.
+    # Defect guard: the shipped Round 199 A1 module
+    # reused shared variable names across its
+    # fifteenth and sixteenth analysis blocks, so its
+    # fifteenth dict read sixteenth values (D26 ratio
+    # 0.535171, settle ratio 1.350091, pace 16.956898,
+    # crossing 31.956898, fresh increments
+    # [0.00054287182]; true fifteenth values are
+    # 0.629348, 1.078492, 14.507425, 29.507425,
+    # [0.00046046109]). The shipped Round 199 module
+    # is NOT changed, per precedent. This round
+    # snapshots each ordinal's shared variables right
+    # after its analysis block, and this test asserts
+    # the fifteenth dict reads the true values.
+    # Defect found in the shipped Round 202 A1 module,
+    # NOT fixed there per precedent: its spread verdict
+    # says "settled eighteenth mean" but divides by
+    # SETTLED_SEVENTEENTH_INCREMENT_MEAN, so its
+    # printed ratio was nineteenth over seventeenth
+    # (1.19x), not nineteenth over eighteenth (1.11x).
+    # This round's verdict divides by
+    # SETTLED_TWENTY_THIRD_INCREMENT_MEAN, so its
+    # printed ratio is twenty-fourth over twenty-third
+    # (1.22x).
+    # Defect in this round's A1 module, disclosed, NOT
+    # fixed here (wiring only): the demo computes the
+    # twenty-second gate and enforces it (it raises on
+    # failure), but the return dict never exposes
+    # twenty_second_gate_all_pass or the
+    # twenty_second_bootstrap_gate_vs_round205_a1
+    # per-seed dict, the same omission class as the
+    # nineteenth and twentieth gates in the shipped
+    # Round 206 A2 module. Both keys are asserted
+    # absent below.
+
+    from platforms.signature_forensics.round_207.ckks_twenty_fourth_bootstrap_delta27_multiseed import (
+        ckks_twenty_fourth_bootstrap_delta27_multiseed_demo)
+    fa = ckks_twenty_fourth_bootstrap_delta27_multiseed_demo()
+    assert fa["seed"] == 151
+    assert fa["delta_bits"] == 27
+    assert fa["delta"] == 134217728
+    assert fa["bootstrap_modulus_limbs"] == 574
+    assert fa["q_in_band_bits"] == 30
+    assert fa["total_seconds"] < 60
+    assert fa["second_gate_all_pass"] is True
+    assert fa["third_gate_all_pass"] is True
+    assert fa["fourth_gate_all_pass"] is True
+    assert fa["fifth_gate_all_pass"] is True
+    assert fa["sixth_gate_all_pass"] is True
+    assert fa["seventh_gate_all_pass"] is True
+    assert fa["eighth_gate_all_pass"] is True
+    assert fa["ninth_gate_all_pass"] is True
+    assert fa["tenth_gate_all_pass"] is True
+    assert fa["eleventh_gate_all_pass"] is True
+    assert fa["twelfth_gate_all_pass"] is True
+    assert fa["thirteenth_gate_all_pass"] is True
+    assert fa["fourteenth_gate_all_pass"] is True
+    assert fa["fifteenth_gate_all_pass"] is True
+    assert fa["sixteenth_gate_all_pass"] is True
+    assert fa["seventeenth_gate_all_pass"] is True
+    assert fa["eighteenth_gate_all_pass"] is True
+    assert fa["nineteenth_gate_all_pass"] is True
+    assert fa["twentieth_gate_all_pass"] is True
+    assert fa["twenty_first_gate_all_pass"] is True
+    assert fa["twenty_third_gate_all_pass"] is True
+    # The twenty-second gate is computed and enforced
+    # by the demo, but its all-pass flag and its
+    # per-seed gate dict are missing from the return
+    # dict (disclosed defect above). Asserted absent.
+    assert "twenty_second_gate_all_pass" not in fa
+    assert "twenty_second_bootstrap_gate_vs_round205_a1" not in fa
+    assert fa["references_match_loaded_staged_records"] is True
+    assert fa["cited_twenty_fourth_reference_vs_round206_a2"][152]["matches_round205_a2_within_tolerance"] is True
+    assert abs(fa["cited_twenty_fourth_reference_vs_round206_a2"][152]["max_abs_delta_vs_round205_a2"] - 0.0) < 1e-9
+    assert fa["cited_twenty_fourth_reference_vs_round206_a2"][153]["matches_round205_a2_within_tolerance"] is True
+    assert abs(fa["cited_twenty_fourth_reference_vs_round206_a2"][153]["max_abs_delta_vs_round205_a2"] - 0.0) < 1e-9
+    _tm = fa["twenty_fourth_multiseed"]
+    assert abs(_tm["twenty_fourth_bootstrap_increment_by_seed"][151] - 0.0002938081977377927) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_by_seed"][152] - 0.0004134251945845475) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_by_seed"][153] - 0.00036943737263536204) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_by_seed"][154] - 0.00028347507090362677) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_by_seed"][151] - 0.005276931041337746) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_by_seed"][152] - 0.006114785864637476) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_by_seed"][153] - 0.010429597645131508) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_by_seed"][154] - 0.007898694989991814) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_by_seed"][151] - 0.0004480841837297986) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_by_seed"][152] - 0.0007277184440946096) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_by_seed"][153] - 0.0011017216017661876) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_by_seed"][154] - 0.0008580388468448168) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_by_seed"][151] - 1.2605061398204718) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_by_seed"][152] - 1.6116747578815676) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_by_seed"][153] - 0.9693788021964476) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_by_seed"][154] - 1.1778242945958208) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_over_bootstrap2_own_noise_by_seed"][151] - 1.133443972548529) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_over_bootstrap2_own_noise_by_seed"][152] - 1.594898639689258) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_over_bootstrap2_own_noise_by_seed"][153] - 1.4252038114382868) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_over_bootstrap2_own_noise_by_seed"][154] - 1.093581162667992) < 1e-9
+    assert abs(_tm["carried_error_share_of_twenty_fourth_total_by_seed"][151] - 0.9443221456872952) < 1e-9
+    assert abs(_tm["carried_error_share_of_twenty_fourth_total_by_seed"][152] - 0.9323892604358505) < 1e-9
+    assert abs(_tm["carried_error_share_of_twenty_fourth_total_by_seed"][153] - 0.9645779841940677) < 1e-9
+    assert abs(_tm["carried_error_share_of_twenty_fourth_total_by_seed"][154] - 0.9641111511125814) < 1e-9
+    assert abs(_tm["refreshes_remaining_by_seed"][151] - 16.07534777799947) < 1e-9
+    assert abs(_tm["refreshes_remaining_by_seed"][152] - 9.3976230434306) < 1e-9
+    assert abs(_tm["refreshes_remaining_by_seed"][153] - -1.1628429524251847) < 1e-9
+    assert abs(_tm["refreshes_remaining_by_seed"][154] - 7.412662437334988) < 1e-9
+    assert _tm["seeds"] == [151, 152, 153, 154]
+    assert _tm["fresh_seeds"] == [151, 154]
+    assert _tm["cited_seeds"] == [152, 153]
+    assert abs(_tm["twenty_fourth_bootstrap_increment_min"] - 0.00028347507090362677) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_max"] - 0.0004134251945845475) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_mean"] - 0.00034003645896533226) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_range"] - 0.00012995012368092074) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_min"] - 0.005276931041337746) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_max"] - 0.010429597645131508) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x4_mean"] - 0.007430002385274636) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_min"] - 0.0004480841837297986) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_max"] - 0.0011017216017661876) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_x8_mean"] - 0.0007838907691088532) < 1e-9
+    assert abs(_tm["twenty_third_bootstrap_increment_mean"] - 0.0002778476719791905) < 1e-9
+    assert abs(_tm["sixteenth_bootstrap_increment_mean"] - 0.0003053397600025948) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_min"] - 0.9693788021964476) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_max"] - 1.6116747578815676) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_ratio_vs_twenty_third_mean"] - 1.254845998623577) < 1e-9
+    assert abs(_tm["twenty_fourth_increment_mean_over_twenty_third_increment_mean"] - 1.2238233149234354) < 1e-9
+    assert _tm["twenty_fourth_increment_ratio_vs_delta26_by_seed"] is None
+    assert _tm["twenty_fourth_increment_ratio_vs_delta26_min"] is None
+    assert _tm["twenty_fourth_increment_ratio_vs_delta26_max"] is None
+    assert _tm["twenty_fourth_increment_ratio_vs_delta26_mean"] is None
+    assert _tm["twenty_fourth_increment_mean_over_delta26_twenty_fourth_seed151"] is None
+    assert _tm["delta26_twenty_fourth_record_exists"] is False
+    assert _tm["delta26_twenty_fourth_increment_seed151"] is None
+    assert _tm["delta26_twenty_fourth_x4_seed151"] is None
+    assert _tm["delta26_twenty_third_increment_seed151"] is None
+    assert _tm["delta26_twenty_third_x4_seed151"] is None
+    assert abs(_tm["delta26_seventeenth_increment_seed151"] - 0.0006948512007075441) < 1e-9
+    assert abs(_tm["delta26_seventeenth_x4_seed151"] - 0.009136525987722658) < 1e-9
+    assert abs(_tm["delta26_sixteenth_increment_seed151"] - 0.00047500416762592985) < 1e-9
+    assert abs(_tm["delta26_sixteenth_x4_seed151"] - 0.008441616780866905) < 1e-9
+    assert abs(_tm["delta26_fifteenth_increment_seed151"] - 0.0006197325548540902) < 1e-9
+    assert abs(_tm["delta26_fifteenth_x4_seed151"] - 0.007966497783432485) < 1e-9
+    assert abs(_tm["delta26_fourteenth_increment_seed151"] - 0.0008657260384367605) < 1e-9
+    assert abs(_tm["delta26_fourteenth_x4_seed151"] - 0.00734671185450542) < 1e-9
+    assert abs(_tm["delta26_thirteenth_increment_mean"] - 0.0004726662849771836) < 1e-9
+    assert abs(_tm["delta26_thirteenth_x4_mean"] - 0.006131051421292813) < 1e-9
+    assert _tm["twenty_fourth_total_mean_over_delta26_twenty_fourth_seed151_total"] is None
+    assert abs(_tm["twenty_fourth_increment_mean_over_seed151_twenty_fourth_increment"] - 1.1573416316613319) < 1e-9
+    assert abs(_tm["seed151_twenty_fourth_increment"] - 0.0002938081977377927) < 1e-9
+    assert _tm["two_seed_twenty_fourth_increments"] == [0.0004134251945845475, 0.00036943737263536204]
+    assert abs(_tm["two_seed_twenty_fourth_increment_mean"] - 0.0003914312836099548) < 1e-9
+    assert abs(_tm["four_seed_mean_over_two_seed_mean"] - 0.8687002628644385) < 1e-9
+    assert abs(_tm["four_seed_mean_minus_two_seed_mean"] - -5.1394824644622515e-05) < 1e-9
+    assert _tm["two_seed_mean_settles_within_5_percent"] is False
+    assert _tm["fresh_seed_twenty_fourth_increments"] == [0.0002938081977377927, 0.00028347507090362677]
+    assert abs(_tm["fresh_seed_twenty_fourth_increment_mean"] - 0.00028864163432070974) < 1e-9
+    assert abs(_tm["fresh_seed_twenty_fourth_mean_over_seed151_twenty_fourth_increment"] - 0.9824151829089063) < 1e-9
+    assert abs(_tm["fresh_seed_twenty_fourth_mean_over_two_seed_mean"] - 0.7374005257288768) < 1e-9
+    assert _tm["fresh_seed_twenty_fourth_totals"] == [0.005276931041337746, 0.007898694989991814]
+    assert abs(_tm["fresh_seed_twenty_fourth_total_mean"] - 0.00658781301566478) < 1e-9
+    assert _tm["twenty_fourth_increment_grew_vs_twenty_third_on_seeds"] == 3
+    assert _tm["twenty_fourth_increment_grew_vs_twenty_third_on_fresh_seeds"] == 2
+    assert _tm["twenty_fourth_increment_fell_vs_twenty_third_on_seeds"] == 1
+    assert _tm["twenty_fourth_increment_fell_vs_twenty_third_on_fresh_seeds"] == 0
+    assert _tm["usable_bar_crossed_count"] == 1
+    assert _tm["usable_bar_met_on_all_seeds"] is False
+    assert abs(_tm["worst_usable_margin"] - -0.00042959764513150756) < 1e-9
+    assert _tm["relative_bar_met_on_all_seeds"] is True
+    assert _tm["relative_bar_met_on_all_seeds_x8"] is True
+    assert abs(_tm["worst_x8_over_relative_bar"] - 0.5640814601042881) < 1e-9
+    assert abs(_tm["refreshes_remaining_at_mean_pace"] - 7.558006051896286) < 1e-9
+    assert abs(_tm["projected_crossing_bootstrap_at_mean_pace"] - 31.558006051896285) < 1e-9
+    assert abs(_tm["refreshes_remaining_at_fresh_mean_pace"] - 11.821534313182065) < 1e-9
+    assert abs(_tm["projected_crossing_bootstrap_at_fresh_mean_pace"] - 35.82153431318206) < 1e-9
+    assert abs(_tm["round206a2_budget_mean_refreshes"] - 4.414078070564229) < 1e-9
+    assert abs(_tm["twenty_fourth_bootstrap_increment_max_over_min"] - 1.4584181715403821) < 1e-9
+    # No DELTA 2^26 twenty-fourth record exists (the Round
+    # 180 staged files carry no twenty-fourth key), so
+    # the twenty-fourth cross-DELTA ratios are None.
+    assert _tm["delta26_twenty_fourth_increment_seed151"] is None
+    assert _tm["delta26_twenty_fourth_x4_seed151"] is None
+    assert _tm["delta26_twenty_third_increment_seed151"] is None
+    assert _tm["delta26_twenty_third_x4_seed151"] is None
+    _f15 = fa["fifteenth_multiseed"]
+    assert abs(_f15["fifteenth_bootstrap_increment_by_seed"][151] - 0.0003496316244803242) < 1e-9
+    assert abs(_f15["fifteenth_bootstrap_increment_by_seed"][152] - 0.00021276091481910652) < 1e-9
+    assert abs(_f15["fifteenth_bootstrap_increment_by_seed"][153] - 0.0004889149917613562) < 1e-9
+    assert abs(_f15["fifteenth_bootstrap_increment_by_seed"][154] - 0.0004604610851623491) < 1e-9
+    assert abs(_f15["fifteenth_bootstrap_increment_mean"] - 0.000377942154055784) < 1e-9
+    assert abs(_f15["fifteenth_increment_mean_over_delta26_fifteenth_mean"] - 0.6293482700317398) < 1e-9
+    assert abs(_f15["four_seed_mean_over_three_seed_mean"] - 1.0784917150011302) < 1e-9
+    assert abs(_f15["refreshes_remaining_at_mean_pace"] - 14.50742459319981) < 1e-9
+    assert abs(_f15["projected_crossing_bootstrap_at_mean_pace"] - 29.507424593199808) < 1e-9
+    assert abs(_f15["fresh_seed_fifteenth_increment_mean"] - 0.0004604610851623491) < 1e-9
+    assert abs(_f15["seed151_fifteenth_increment"] - 0.0003496316244803242) < 1e-9
+    assert _f15["fresh_seed_fifteenth_increments"] == [0.0004604610851623491]
+    # Seed 154 fifteenth increment is the TRUE fifteenth value,
+    # not the sixteenth value the shipped Round 199 A1 module
+    # reads through variable reuse (0.000542871819532751).
+    assert abs(_f15["fifteenth_bootstrap_increment_by_seed"][154] - 0.0004604610851623491) < 1e-9
+    assert abs(fa["sixteenth_multiseed"]["sixteenth_bootstrap_increment_by_seed"][154] - 0.000542871819532751) < 1e-9
+    _d26_17 = fa["round180_seventeenth_delta26_reference"]
+    assert abs(_d26_17["seventeenth_bootstrap_x4_error"] - 0.009136525987722658) < 1e-9
+    assert abs(_d26_17["seventeenth_bootstrap_x8_error"] - 0.001100492381211523) < 1e-9
+    assert abs(_d26_17["seventeenth_bootstrap_increment"] - 0.0006948512007075441) < 1e-9
+    assert fa["chain_advance_all_pass"] is True
+    _ca1 = fa["chain_advance"]
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["all_pass"] is True
+    assert abs(_ca1[151]["recomputed"]["max_abs_diff_vs_previous"] - 9.82439765677065e-08) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["max_abs_diff_vs_previous"] - 7.416768625515338e-08) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["max_abs_diff_vs_previous"] - 5.4168068315107315e-08) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["max_abs_diff_vs_previous"] - 1.2129269118862224e-07) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["second"][
+            "mis_chain_test_applicable"] is None
+    assert _ca1[151]["recomputed"]["steps"]["fifth"][
+        "mis_chain_test_applicable"] is False
+    for _s in (152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["fifth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["fifth"][
+            "input_is_not_bootstrap_before_last"] is True
+    for _s in (151, 152, 153, 154):
+        for _step in ("third", "fourth", "sixth", "seventh",
+                      "eighth", "ninth", "eleventh", "twelfth",
+                      "thirteenth", "fourteenth"):
+            assert _ca1[_s]["recomputed"]["steps"][_step][
+                "mis_chain_test_applicable"] is True
+            assert _ca1[_s]["recomputed"]["steps"][_step][
+                "input_is_not_bootstrap_before_last"] is True
+    assert _ca1[152]["recomputed"]["steps"]["tenth"][
+        "mis_chain_test_applicable"] is False
+    for _s in (151, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["tenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["tenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert _ca1[152]["recomputed"]["steps"]["fifteenth"][
+        "mis_chain_test_applicable"] is False
+    for _s in (151, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["fifteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["fifteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 0.0002996062960372815) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 7.668550615496554e-05) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 0.0005377105450710077) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 0.00043413661351328825) < 1e-9
+    assert abs(_ca1[151]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.0003497043892135561) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.00021281123624868233) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.000488954769435182) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.0004604434920378684) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["sixteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["sixteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.00019754827846617858) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.00029146611848370266) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.0001895875435918978) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.0005428615719348306) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["seventeenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["seventeenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.0002964000030831358) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.0002695386867261366) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.00041831744853763984) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.00025609691270896823) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["eighteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["eighteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.000157777530364318) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.00033432645708786606) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.00041571498213996763) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.00041756935046431687) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["nineteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["nineteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.00022143998896193527) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.0003137602795117928) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.0005365273780106516) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.0003992012995041984) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["twentieth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["twentieth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.00013500642197498882) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.00029028160348509337) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.0005011779666534624) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.000467562191091943) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-first"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-first"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.000152142910581788) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.00036570036877616504) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.0004317367708090887) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.00030441176522244713) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-second"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-second"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.00017150177512492704) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.0003371269817128916) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.0005302207182384042) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.00023553847449295142) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-third"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-third"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca1[151]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.00023310343340613576) < 1e-9
+    assert abs(_ca1[152]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.00025653626907255495) < 1e-9
+    assert abs(_ca1[153]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.0003810812355343491) < 1e-9
+    assert abs(_ca1[154]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.00024067196629669243) < 1e-9
+    for _s in (151, 152, 153, 154):
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-fourth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca1[_s]["recomputed"]["steps"]["twenty-fourth"][
+            "input_is_not_bootstrap_before_last"] is True
+    # Track A2: twenty-fifth bootstrap at DELTA 2^27 on seeds
+    # 152 and 153, chained from the Round 206 A2 twenty-fourth
+    # totals, budgeted on the settled twenty-fourth-increment
+    # mean (+0.00034004, four-seed, Round 207 A1). Seed 152:
+    # x4 0.00642844, increment +0.00031361, FELL 24.1 percent
+    # vs its twenty-fourth (ratio 0.759); flat two-seed
+    # twenty-fourth-pace projection missed low by 1.20
+    # percent. Seed 153: x4 0.01071084, increment +0.00028125,
+    # FELL 23.9 percent vs its twenty-fourth (ratio 0.761);
+    # flat projection missed low by 1.02 percent. Growth
+    # held on 0 of 2 seeds. The two-seed mean increment
+    # +0.00029743 sits 0.76x the two-seed twenty-fourth mean
+    # (+0.00039143), down 24.0 percent. Budget HEADLINE at
+    # the settled twenty-fourth mean pace: 4.21 refreshes
+    # remain, crossing near the 29th bootstrap (29.21); the
+    # provisional budget at the twenty-fifth two-seed mean
+    # pace is 4.81 refreshes, crossing near the 29.8th,
+    # disclosed, not headlined. 1 of 2 twenty-fifth totals
+    # cross the 0.01 bar (seed 153 at 0.01071084, margin
+    # 0.00071084 above, the second round above the bar).
+    # No DELTA 2^26 twenty-fifth record exists, so there is
+    # no same-ordinal cross-DELTA comparison for the
+    # twenty-fifth increment; the module carries explicit
+    # None ratios and a False flag, and none is claimed.
+    # Chain-advance passes on all twenty-four chained
+    # steps of both measured seeds (largest gap
+    # 7.42e-08), tolerance 1e-6. The mis-chain test applies
+    # and passes on the third through ninth, eleventh
+    # through fourteenth, sixteenth, seventeenth,
+    # eighteenth, nineteenth, twentieth, twenty-first,
+    # twenty-second, twenty-third, twenty-fourth, and
+    # twenty-fifth steps on both seeds, except the tenth
+    # and fifteenth steps, which do NOT apply on seed 152
+    # only, and the second step, which does NOT apply on
+    # either seed, all asserted as not applicable, never
+    # claimed as passed. Eighteenth, nineteenth,
+    # twentieth, twenty-first, twenty-second, twenty-third,
+    # and twenty-fourth bootstraps reproduced exactly on
+    # both seeds (drift 0.0).
+    # Defects in the shipped Round 207 A2 module, disclosed,
+    # NOT fixed here (wiring only): the demo computes
+    # nineteenth_gate_all_pass, twentieth_gate_all_pass, and
+    # twenty_first_gate_all_pass and enforces all three,
+    # but the return dict never exposes any of them, so all
+    # three gates are asserted through their per-seed gate
+    # dicts below, and all three missing keys are asserted
+    # absent. The twenty-fifth block carries no
+    # delta26_twenty_fifth_x4_seed151 key and no
+    # twenty_fifth_total_mean_over_delta26_twenty_fifth_
+    # seed151_total key, while the twenty-fourth set carries
+    # its delta26_twenty_fourth_x4_seed151 key (None); the
+    # same asymmetry was disclosed for the twenty-fourth
+    # set in Round 206. The stale key name
+    # round201a2_budget_mean_refreshes is kept by precedent
+    # with the Round 206 A2 provisional value
+    # 4.414078070564229. The Round 199 gate key propagates
+    # as twenty_first_bootstrap_gate_vs_round199_a2:
+    # seventeenth_gate.
+
+    from platforms.signature_forensics.round_207.ckks_twenty_fifth_bootstrap_delta27 import (
+        ckks_twenty_fifth_bootstrap_delta27_demo)
+    fb = ckks_twenty_fifth_bootstrap_delta27_demo()
+    assert fb["seed"] == 153
+    assert fb["total_seconds"] < 60
+    assert fb["second_gate_all_pass"] is True
+    assert fb["third_gate_all_pass"] is True
+    assert fb["fourth_gate_all_pass"] is True
+    assert fb["fifth_gate_all_pass"] is True
+    assert fb["sixth_gate_all_pass"] is True
+    assert fb["seventh_gate_all_pass"] is True
+    assert fb["eighth_gate_all_pass"] is True
+    assert fb["ninth_gate_all_pass"] is True
+    assert fb["tenth_gate_all_pass"] is True
+    assert fb["eleventh_gate_all_pass"] is True
+    assert fb["twelfth_gate_all_pass"] is True
+    assert fb["thirteenth_gate_all_pass"] is True
+    assert fb["fourteenth_gate_all_pass"] is True
+    assert fb["fifteenth_gate_all_pass"] is True
+    assert fb["sixteenth_gate_all_pass"] is True
+    assert fb["seventeenth_gate_all_pass"] is True
+    assert fb["eighteenth_gate_all_pass"] is True
+    assert fb["twenty_second_gate_all_pass"] is True
+    assert fb["twenty_third_gate_all_pass"] is True
+    assert fb["twenty_fourth_gate_all_pass"] is True
+    # The nineteenth, twentieth, and twenty-first gates
+    # are computed and enforced by the demo, but their
+    # all-pass flags are missing from the return dict
+    # (disclosed defects above). Assert the per-seed
+    # gate dicts instead, and the absences.
+    assert "nineteenth_gate_all_pass" not in fb
+    assert "twentieth_gate_all_pass" not in fb
+    assert "twenty_first_gate_all_pass" not in fb
+    assert fb["nineteenth_bootstrap_gate_vs_round201_a2"][152]["passes_within_tolerance"] is True
+    assert abs(fb["nineteenth_bootstrap_gate_vs_round201_a2"][152]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["twentieth_bootstrap_gate_vs_round202_a2"][152]["passes_within_tolerance"] is True
+    assert abs(fb["twentieth_bootstrap_gate_vs_round202_a2"][152]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["twenty_first_bootstrap_gate_vs_round203_a2"][152]["passes_within_tolerance"] is True
+    assert abs(fb["twenty_first_bootstrap_gate_vs_round203_a2"][152]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["nineteenth_bootstrap_gate_vs_round201_a2"][153]["passes_within_tolerance"] is True
+    assert abs(fb["nineteenth_bootstrap_gate_vs_round201_a2"][153]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["twentieth_bootstrap_gate_vs_round202_a2"][153]["passes_within_tolerance"] is True
+    assert abs(fb["twentieth_bootstrap_gate_vs_round202_a2"][153]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["twenty_first_bootstrap_gate_vs_round203_a2"][153]["passes_within_tolerance"] is True
+    assert abs(fb["twenty_first_bootstrap_gate_vs_round203_a2"][153]["max_abs_delta"] - 0.0) < 1e-9
+    assert fb["references_match_round206_a2_and_round196_a1_staged"] is True
+    assert fb["seed154_thirteenth_reference_vs_round196_a1"]["matches_round196_a1_within_tolerance"] is True
+    assert abs(fb["seed154_thirteenth_reference_vs_round196_a1"]["max_abs_delta_vs_round196_a1"] - 0.0) < 1e-9
+    _fm = fb["twenty_fifth_multiseed"]
+    assert abs(_fm["twenty_fifth_bootstrap_increment_by_seed"][152] - 0.00031360572396854376) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_increment_by_seed"][153] - 0.0002812476538745969) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_by_seed"][152] - 0.0064284383415858445) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_by_seed"][153] - 0.010710843151226668) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x8_by_seed"][152] - 0.0007630274021462863) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x8_by_seed"][153] - 0.0011627211662207306) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_ratio_vs_twenty_fourth_by_seed"][152] - 0.758554940715907) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_ratio_vs_twenty_fourth_by_seed"][153] - 0.7612864174199042) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_over_bootstrap2_own_noise_by_seed"][152] - 1.2098182430773659) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_over_bootstrap2_own_noise_by_seed"][153] - 1.0849883037030459) < 1e-9
+    assert abs(_fm["carried_error_share_of_twenty_fifth_total_by_seed"][152] - 0.9512158774332773) < 1e-9
+    assert abs(_fm["carried_error_share_of_twenty_fifth_total_by_seed"][153] - 0.9737417820517345) < 1e-9
+    assert abs(_fm["refreshes_remaining_by_seed"][152] - 11.388700477840773) < 1e-9
+    assert abs(_fm["refreshes_remaining_by_seed"][153] - -2.527463399014234) < 1e-9
+    assert _fm["seeds"] == [152, 153]
+    assert abs(_fm["twenty_fifth_bootstrap_increment_min"] - 0.0002812476538745969) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_increment_max"] - 0.00031360572396854376) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_increment_mean"] - 0.00029742668892157034) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_increment_range"] - 3.235807009394683e-05) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_min"] - 0.0064284383415858445) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_max"] - 0.010710843151226668) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_mean"] - 0.008569640746406256) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x8_min"] - 0.0007630274021462863) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x8_max"] - 0.0011627211662207306) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x8_mean"] - 0.0009628742841835084) < 1e-9
+    assert abs(_fm["twenty_fourth_bootstrap_increment_mean"] - 0.0003914312836099548) < 1e-9
+    assert abs(_fm["twenty_third_bootstrap_increment_mean"] - 0.0003188131670571492) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_ratio_vs_twenty_fourth_min"] - 0.758554940715907) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_ratio_vs_twenty_fourth_max"] - 0.7612864174199042) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_ratio_vs_twenty_fourth_mean"] - 0.7599206790679056) < 1e-9
+    assert abs(_fm["twenty_fifth_increment_mean_over_twenty_fourth_increment_mean"] - 0.7598439403681997) < 1e-9
+    assert _fm["twenty_fifth_increment_ratio_vs_delta26_by_seed"] is None
+    assert _fm["twenty_fifth_increment_ratio_vs_delta26_min"] is None
+    assert _fm["twenty_fifth_increment_ratio_vs_delta26_max"] is None
+    assert _fm["twenty_fifth_increment_ratio_vs_delta26_mean"] is None
+    assert _fm["twenty_fifth_increment_mean_over_delta26_twenty_fifth_seed151"] is None
+    assert _fm["delta26_twenty_fifth_record_exists"] is False
+    assert _fm["delta26_twenty_fifth_increment_seed151"] is None
+    assert _fm["twenty_fourth_increment_ratio_vs_delta26_by_seed"] is None
+    assert _fm["twenty_fourth_increment_ratio_vs_delta26_min"] is None
+    assert _fm["twenty_fourth_increment_ratio_vs_delta26_max"] is None
+    assert _fm["twenty_fourth_increment_ratio_vs_delta26_mean"] is None
+    assert _fm["twenty_fourth_increment_mean_over_delta26_twenty_fourth_seed151"] is None
+    assert _fm["delta26_twenty_fourth_record_exists"] is False
+    assert _fm["delta26_twenty_fourth_increment_seed151"] is None
+    assert _fm["delta26_twenty_fourth_x4_seed151"] is None
+    assert abs(_fm["delta26_seventeenth_increment_seed151"] - 0.0006948512007075441) < 1e-9
+    assert abs(_fm["delta26_seventeenth_x4_seed151"] - 0.009136525987722658) < 1e-9
+    assert abs(_fm["delta26_sixteenth_increment_seed151"] - 0.00047500416762592985) < 1e-9
+    assert abs(_fm["delta26_sixteenth_x4_seed151"] - 0.008441616780866905) < 1e-9
+    assert abs(_fm["delta26_fifteenth_increment_seed151"] - 0.0006197325548540902) < 1e-9
+    assert abs(_fm["delta26_fifteenth_x4_seed151"] - 0.007966497783432485) < 1e-9
+    assert abs(_fm["delta26_fourteenth_increment_seed151"] - 0.0008657260384367605) < 1e-9
+    assert abs(_fm["delta26_fourteenth_x4_seed151"] - 0.00734671185450542) < 1e-9
+    assert abs(_fm["delta26_thirteenth_increment_mean"] - 0.0004726662849771836) < 1e-9
+    assert abs(_fm["delta26_thirteenth_x4_mean"] - 0.006131051421292813) < 1e-9
+    assert _fm["twenty_fourth_total_mean_over_delta26_twenty_fourth_seed151_total"] is None
+    assert abs(_fm["twenty_fifth_increment_mean_over_seed152_twenty_fifth_increment"] - 0.9484096309141467) < 1e-9
+    assert abs(_fm["seed152_twenty_fifth_increment"] - 0.00031360572396854376) < 1e-9
+    assert _fm["fresh_seed_twenty_fifth_increments"] == [0.00031360572396854376, 0.0002812476538745969]
+    assert abs(_fm["fresh_seed_twenty_fifth_increment_mean"] - 0.00029742668892157034) < 1e-9
+    assert abs(_fm["fresh_seed_twenty_fifth_mean_over_seed152_twenty_fifth_increment"] - 0.9484096309141467) < 1e-9
+    assert _fm["fresh_seed_twenty_fifth_totals"] == [0.0064284383415858445, 0.010710843151226668]
+    assert abs(_fm["fresh_seed_twenty_fifth_total_mean"] - 0.008569640746406256) < 1e-9
+    assert _fm["twenty_fifth_increment_grew_vs_twenty_fourth_on_seeds"] == 0
+    assert _fm["twenty_fifth_increment_grew_vs_twenty_fourth_on_fresh_seeds"] == 0
+    assert _fm["twenty_fifth_increment_fell_vs_twenty_fourth_on_seeds"] == 2
+    assert _fm["twenty_fifth_increment_fell_vs_twenty_fourth_on_fresh_seeds"] == 2
+    assert _fm["usable_bar_crossed_count"] == 1
+    assert _fm["usable_bar_met_on_all_seeds"] is False
+    assert abs(_fm["worst_usable_margin"] - -0.0007108431512266675) < 1e-9
+    assert _fm["relative_bar_met_on_all_seeds"] is True
+    assert _fm["relative_bar_met_on_all_seeds_x8"] is True
+    assert abs(_fm["worst_x8_over_relative_bar"] - 0.595313237105014) < 1e-9
+    assert abs(_fm["refreshes_remaining_at_mean_pace"] - 4.206487909990774) < 1e-9
+    assert abs(_fm["projected_crossing_bootstrap_at_mean_pace"] - 29.206487909990773) < 1e-9
+    assert abs(_fm["refreshes_remaining_at_fresh_mean_pace"] - 4.809115344625046) < 1e-9
+    assert abs(_fm["projected_crossing_bootstrap_at_fresh_mean_pace"] - 29.809115344625045) < 1e-9
+    assert abs(_fm["round201a2_budget_mean_refreshes"] - 4.414078070564229) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_increment_max_over_min"] - 1.115051875626933) < 1e-9
+    # Defect in the shipped Round 207 A2 module, disclosed,
+    # NOT fixed here (wiring only): the twenty-fifth block
+    # carries no delta26_twenty_fifth_x4_seed151 key and no
+    # twenty_fifth_total_mean_over_delta26_twenty_fifth_
+    # seed151_total key, while the twenty-fourth set carries
+    # its delta26_twenty_fourth_x4_seed151 key (None); the same
+    # asymmetry was disclosed for the twenty-fourth set in
+    # Round 206. Asserted absent, never claimed as present.
+    assert "delta26_twenty_fifth_x4_seed151" not in _fm
+    assert "twenty_fifth_total_mean_over_delta26_twenty_fifth_seed151_total" not in _fm
+    assert _fm["twenty_fifth_increment_ratio_vs_delta26_by_seed"] is None
+    assert _fm["twenty_fifth_increment_mean_over_delta26_twenty_fifth_seed151"] is None
+    assert _fm["delta26_twenty_fifth_record_exists"] is False
+    assert _fm["delta26_twenty_fifth_increment_seed151"] is None
+    assert _fm["delta26_twenty_fourth_record_exists"] is False
+    assert _fm["delta26_twenty_fourth_increment_seed151"] is None
+    assert _fm["delta26_twenty_fourth_x4_seed151"] is None
+    assert _fm["twenty_fourth_increment_ratio_vs_delta26_by_seed"] is None
+    assert _fm["twenty_fourth_increment_mean_over_delta26_twenty_fourth_seed151"] is None
+    assert _fm["twenty_fourth_total_mean_over_delta26_twenty_fourth_seed151_total"] is None
+    assert _fm["seeds"] == [152, 153]
+    assert _fm["fresh_seed_twenty_fifth_increments"] == [0.00031360572396854376, 0.0002812476538745969]
+    _p152 = _fm["twenty_fourth_bootstrap_x4_by_seed"][152] + _fm[
+        "twenty_fourth_bootstrap_increment_by_seed"][152]
+    _p153 = _fm["twenty_fourth_bootstrap_x4_by_seed"][153] + _fm[
+        "twenty_fourth_bootstrap_increment_by_seed"][153]
+    assert abs(_p152 - 0.006528211059222024) < 1e-9
+    assert abs((_fm["twenty_fifth_bootstrap_x4_by_seed"][152] - _p152) / _p152 * 100
+               - (-1.528331678174471)) < 1e-6
+    assert abs(_p153 - 0.01079903501776687) < 1e-9
+    assert abs((_fm["twenty_fifth_bootstrap_x4_by_seed"][153] - _p153) / _p153 * 100
+               - (-0.8166643259801117)) < 1e-6
+    _q152 = _fm["twenty_fourth_bootstrap_x4_by_seed"][152] + 0.00034003645896533226
+    _q153 = _fm["twenty_fourth_bootstrap_x4_by_seed"][153] + 0.00034003645896533226
+    assert abs(_q152 - 0.006454822323602808) < 1e-9
+    assert abs((_fm["twenty_fifth_bootstrap_x4_by_seed"][152] - _q152) / _q152 * 100
+               - (-0.40874838522646534)) < 1e-6
+    assert abs(_q153 - 0.01076963410409684) < 1e-9
+    assert abs((_fm["twenty_fifth_bootstrap_x4_by_seed"][153] - _q153) / _q153 * 100
+               - (-0.5458955457716846)) < 1e-6
+    assert abs(_fm["twenty_fifth_bootstrap_x4_by_seed"][152] + 0.00029742668892157034 - 0.006725865030507415) < 1e-9
+    assert abs(_fm["twenty_fifth_bootstrap_x4_by_seed"][153] + 0.00029742668892157034 - 0.011008269840148239) < 1e-9
+    assert abs(_fm["twenty_fourth_bootstrap_x4_by_seed"][152] + 0.0003914312836099548 - 0.006506217148247432) < 1e-9
+    assert abs(_fm["twenty_fourth_bootstrap_x4_by_seed"][153] + 0.0003914312836099548 - 0.010821028928741462) < 1e-9
+    assert abs((_fm["twenty_fourth_bootstrap_x4_by_seed"][152] + _fm[
+        "twenty_fourth_bootstrap_increment_mean"]) - 0.00650622) < 1e-8
+    assert abs((_fm["twenty_fourth_bootstrap_x4_by_seed"][153] + _fm[
+        "twenty_fourth_bootstrap_increment_mean"]) - 0.01082103) < 1e-8
+    _d26_17 = fb["round180_seventeenth_delta26_reference"]
+    assert abs(_d26_17["seventeenth_bootstrap_x4_error"] - 0.009136525987722658) < 1e-9
+    assert abs(_d26_17["seventeenth_bootstrap_x8_error"] - 0.001100492381211523) < 1e-9
+    assert abs(_d26_17["seventeenth_bootstrap_increment"] - 0.0006948512007075441) < 1e-9
+    assert fb["chain_advance_all_pass"] is True
+    _ca2 = fb["chain_advance"]
+    for _s in (152, 153):
+        assert _ca2[_s]["all_pass"] is True
+    assert abs(_ca2[152]["recomputed"]["max_abs_diff_vs_previous"] - 7.416768625515338e-08) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["max_abs_diff_vs_previous"] - 5.4168068315107315e-08) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["second"][
+            "mis_chain_test_applicable"] is None
+    for _s in (152, 153):
+        for _step in ("third", "fourth", "fifth", "sixth",
+                      "seventh", "eighth", "ninth", "eleventh",
+                      "twelfth", "thirteenth", "fourteenth"):
+            assert _ca2[_s]["recomputed"]["steps"][_step][
+                "mis_chain_test_applicable"] is True
+            assert _ca2[_s]["recomputed"]["steps"][_step][
+                "input_is_not_bootstrap_before_last"] is True
+    assert _ca2[152]["recomputed"]["steps"]["tenth"][
+        "mis_chain_test_applicable"] is False
+    assert _ca2[153]["recomputed"]["steps"]["tenth"][
+        "mis_chain_test_applicable"] is True
+    assert _ca2[153]["recomputed"]["steps"]["tenth"][
+        "input_is_not_bootstrap_before_last"] is True
+    assert _ca2[152]["recomputed"]["steps"]["fifteenth"][
+        "mis_chain_test_applicable"] is False
+    assert _ca2[153]["recomputed"]["steps"]["fifteenth"][
+        "mis_chain_test_applicable"] is True
+    assert _ca2[153]["recomputed"]["steps"]["fifteenth"][
+        "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 7.668550615496554e-05) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["fifteenth"]["diff_vs_bootstrap_before_last"] - 0.0005377105450710077) < 1e-9
+    assert abs(_ca2[152]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.00021281123624868233) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["sixteenth"]["diff_vs_bootstrap_before_last"] - 0.000488954769435182) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["sixteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["sixteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.00029146611848370266) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["seventeenth"]["diff_vs_bootstrap_before_last"] - 0.0001895875435918978) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["seventeenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["seventeenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.0002695386867261366) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["eighteenth"]["diff_vs_bootstrap_before_last"] - 0.00041831744853763984) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["eighteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["eighteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.00033432645708786606) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["nineteenth"]["diff_vs_bootstrap_before_last"] - 0.00041571498213996763) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["nineteenth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["nineteenth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.0003137602795117928) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twentieth"]["diff_vs_bootstrap_before_last"] - 0.0005365273780106516) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twentieth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twentieth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.00029028160348509337) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twenty-first"]["diff_vs_bootstrap_before_last"] - 0.0005011779666534624) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-first"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-first"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.00036570036877616504) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twenty-second"]["diff_vs_bootstrap_before_last"] - 0.0004317367708090887) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-second"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-second"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.0003371269817128916) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twenty-third"]["diff_vs_bootstrap_before_last"] - 0.0005302207182384042) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-third"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-third"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.00025653626907255495) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twenty-fourth"]["diff_vs_bootstrap_before_last"] - 0.0003810812355343491) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-fourth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-fourth"][
+            "input_is_not_bootstrap_before_last"] is True
+    assert abs(_ca2[152]["recomputed"]["steps"]["twenty-fifth"]["diff_vs_bootstrap_before_last"] - 0.0004134695636498903) < 1e-9
+    assert abs(_ca2[153]["recomputed"]["steps"]["twenty-fifth"]["diff_vs_bootstrap_before_last"] - 0.00036941300939055156) < 1e-9
+    for _s in (152, 153):
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-fifth"][
+            "mis_chain_test_applicable"] is True
+        assert _ca2[_s]["recomputed"]["steps"]["twenty-fifth"][
+            "input_is_not_bootstrap_before_last"] is True
+    # Track B1: SeaSign 79-ary at the 78-bit prime.
+    # Parameters (R, A) = (269, 228), following the
+    # ladder (R +7, A +6 per step from 77-ary (262, 222)).
+    # Challenge 79^14 = 368,790,120,348,678,391,253,573,281
+    # (88.25 bits, +0.52 bits vs 77-ary, 1.43x).
+    # Expected acceptance (457/539)^14 recomputed from
+    # the formula = 0.09921654, reported 0.0992: the
+    # brief candidate was RIGHT, the sixteenth brief
+    # figure found right, so twenty-five figures have
+    # now been checked in total (nine wrong, sixteen
+    # right). Measured acceptance 0.0998 over 45
+    # signatures / 451 trials, z = +0.04, above expected,
+    # thirty-second reading. The series now stands at 15
+    # above and 17 below over 32 readings (the docstring
+    # 31-reading list counts 14 above and 17 below, and
+    # this run is above), still no consistent
+    # directional pattern. Corrected offset -39, digits
+    # exactly -39..39 (-39 x11, 39 x5, counted from the
+    # staged signatures, not from the count fields).
+    # Mean-gap-after-synthetic: one draw, seed 2075
+    # measured -0.1882, inside the 0.4 bound, and is the
+    # shipped value; no re-run was needed. The
+    # synthetic-mean bound 1.38 and chi2 bound 555 were
+    # kept: max |mean| 0.6711, chi2 max 456.66 inside the
+    # 555 bound. Mean sign 50.461 s (max 218.986 s), mean
+    # verify 5.167 s (max 9.616 s). Stage 3 ran with NO
+    # timeout cap (Round 198 lesson), 2503.5 s, all
+    # stages 2528.8 s; no VM restart killed any stage
+    # this round, so no checkpoint resume was needed.
+    # This test guards the Round 193 B1 count-field
+    # defect class by asserting the Round 207 count
+    # fields equal the digits counted from the staged
+    # signatures. Defect found in the shipped Round 204
+    # base module, NOT fixed in the shipped module per
+    # precedent: its challenge growth over 5^14 reads
+    # 19,995,855,100,272,082x, but the exact quotient
+    # 73^14 / 5^14 is 19,995,855,100,272,081.09, so the
+    # exact figure is 19,995,855,100,272,081x, 1 lower.
+    # This round's figure, 60,422,573,317,927,468x, is
+    # the exact rounded value (79^14 / 5^14 =
+    # 60,422,573,317,927,467.62; a float division would
+    # give ...464x, wrong by 4), asserted below.
+    # Defect found in the shipped Round 202 B1 module
+    # docstring, NOT fixed in the shipped module per
+    # precedent: its rejection-sampling paragraph says
+    # randomness r in [-227, 227]^14, but R = 234, so
+    # it must read [-234, 234]^14 (a stale Round 201 R
+    # value). This round's module reads [-269, 269]^14.
+    # Defect found in the shipped Round 200 B1 module
+    # docstring, NOT fixed in the shipped module per
+    # precedent: its 24-reading sequence list has 23
+    # tokens (11 above, 12 below) while its counts
+    # phrase says eleven above and thirteen below over
+    # twenty-four readings; the Round 199 "below" was
+    # dropped from the list. This round's docstring
+    # carries the corrected 31-token sequence (14 above,
+    # 17 below) and the corrected 32-token sequence
+    # (15 above, 17 below), asserted below.
+
+    from platforms.signature_forensics.round_207.csidh_seasign_78bit_79alphabet import (
+        csidh_seasign_78bit_79alphabet_demo)
+    fc = csidh_seasign_78bit_79alphabet_demo()
+    assert fc["prime"] == 154975701731876023378379
+    assert fc["prime_bits"] == 78
+    assert fc["challenge_base"] == 79
+    assert fc["challenge_space"] == 368790120348678391253573281
+    assert abs(fc["challenge_space_bits"] - 88.25) < 1e-9
+    assert abs(fc["challenge_bits_gained_vs_77ary_round206"] - 0.52) < 1e-9
+    assert abs(fc["challenge_space_growth_vs_77ary_round206"] - 1.43) < 1e-9
+    assert fc["challenge_digit_min"] == -39
+    assert fc["challenge_digit_max"] == 39
+    assert fc["challenge_digit_minus39_present"] is True
+    assert fc["challenge_digit_39_present"] is True
+    assert fc["expected_acceptance_formula"] == '(457/539)^14'
+    assert abs(fc["expected_acceptance_rate"] - 0.0992) < 1e-9
+    assert abs((457 / 539) ** 14 - 0.09921654243197552) < 1e-9
+    assert abs(fc["acceptance_rate"] - 0.0998) < 1e-9
+    assert fc["total_signatures"] == 45
+    assert fc["total_trials"] == 451
+    assert fc["verify_ok"] == 45
+    assert fc["verify_all_ok"] is True
+    assert fc["key_exchange_shared_j"] == 52390610343570529733709
+    assert fc["key_exchange_match"] is True
+    assert abs(fc["before_total_variation_minus2_vs_plus2"] - 0.0598) < 1e-4
+    assert abs(fc["after_total_variation_minus2_vs_plus2_synthetic"] - 0.0443) < 1e-4
+    assert abs(fc["after_total_variation_minus2_vs_plus2"] - 0.6905) < 1e-4
+    assert abs(fc["before_mean_gap_minus2_vs_plus2"] - 3.9838) < 1e-9
+    assert abs(fc["after_mean_gap_minus2_vs_plus2_synthetic"] - -0.1882) < 1e-9
+    assert abs(fc["after_mean_gap_minus2_vs_plus2_synthetic"]) < 0.4
+    assert fc["tamper_rejected"] is True
+    assert fc["tamper_message_rejected"] is True
+    assert fc["tamper_response_rejected"] is True
+    assert fc["tamper_challenge_rejected"] is True
+    assert fc["tamper_pubkey_rejected"] is True
+    assert fc["tamper_staged_agrees_with_live"] is True
+    assert abs(fc["mean_sign_seconds_staged"] - 50.461) < 1e-9
+    assert abs(fc["max_sign_seconds_staged"] - 218.986) < 1e-9
+    assert abs(fc["mean_verify_seconds_staged"] - 5.167) < 1e-9
+    assert abs(fc["max_verify_seconds_staged"] - 9.616) < 1e-9
+    assert fc["live_verify_ok"] == 2
+    assert fc["acceptance_reading"] == '32nd acceptance reading at the 78-bit prime'
+    assert fc["total_seconds"] < 300
+    import math as _math
+    _p79 = (457 / 539) ** 14
+    _z79 = (45 / 451 - _p79) / _math.sqrt(_p79 * (1 - _p79) / 451)
+    assert abs(_z79 - (0.039903607353232805)) < 1e-6
+    # The Round 207 growth figure over 5^14 is the exact
+    # rounded value: 79^14 / 5^14 = 60,422,573,317,927,467.62,
+    # so the exact figure is 60,422,573,317,927,468x; a float
+    # division would give ...464x, wrong by 4.
+    assert 79 ** 14 // 5 ** 14 == 60422573317927467
+    from fractions import Fraction as _Fraction
+    assert round(_Fraction(79 ** 14, 5 ** 14)) == 60422573317927468
+    assert abs(fc["challenge_space_growth_vs_5ary_this_prime"] - 60422573317927468) < 10
+    _syn = fc["after_response_stats_synthetic"]
+    assert abs(_syn["all_minus2"]["mean"] - 0.4829) < 1e-9
+    assert abs(_syn["all_plus2"]["mean"] - 0.6711) < 1e-9
+    assert abs(_syn["mixed"]["mean"] - 0.2679) < 1e-9
+    assert abs(_syn["all_minus2"]["chi2_vs_uniform"] - 456.66) < 1e-9
+    assert abs(_syn["all_plus2"]["chi2_vs_uniform"] - 422.63) < 1e-9
+    assert abs(_syn["mixed"]["chi2_vs_uniform"] - 445.22) < 1e-9
+    assert _syn["all_minus2"]["chi2_vs_uniform"] < 555
+    assert _syn["all_plus2"]["chi2_vs_uniform"] < 555
+    assert _syn["mixed"]["chi2_vs_uniform"] < 555
+    assert abs(_syn["all_minus2"]["mean"]) < 1.38
+    assert abs(_syn["all_plus2"]["mean"]) < 1.38
+    assert abs(_syn["mixed"]["mean"]) < 1.38
+    # Cross-round references carried by the demo.
+    assert abs(fc["expected_acceptance_77ary_round206"] - 0.0988) < 1e-9
+    assert abs(fc["measured_acceptance_77ary_round206"] - 0.0959) < 1e-9
+    assert abs(fc["mean_sign_seconds_77ary_round206"] - 44.291) < 1e-9
+    assert abs(fc["mean_verify_seconds_77ary_round206"] - 4.284) < 1e-9
+    import json as _json
+
+    _b1_dir = ROOT / "platforms" / "signature_forensics" / "round_207"
+    _b1_stage1 = _json.loads(
+        (_b1_dir / "csidh_seasign_78bit_79alphabet_stage1_kex.json").read_text()
+    )
+    assert _b1_stage1["seed"] == 2071
+    assert _b1_stage1["key_exchange_shared_j"] == 52390610343570529733709
+    assert _b1_stage1["key_exchange_match"] is True
+    _b1_stage2 = _json.loads(
+        (_b1_dir / "csidh_seasign_78bit_79alphabet_stage2_before.json").read_text()
+    )
+    assert _b1_stage2["seed"] == {"synthetic": 2072, "real": 2073}
+    _b1_stage3 = _json.loads(
+        (
+            _b1_dir / "csidh_seasign_78bit_79alphabet_stage3_signatures.json"
+        ).read_text()
+    )
+    assert _b1_stage3["seed"] == 2074
+    assert _b1_stage3["total_trials"] == 451
+    assert _b1_stage3["expected_acceptance_rate"] == 0.0992
+    assert _b1_stage3["acceptance_rate"] == 0.0998
+    assert _b1_stage3["challenge_digit_min"] == -39
+    assert _b1_stage3["challenge_digit_max"] == 39
+    # Count the staged challenge digits directly: the
+    # Round 193 B1 count fields held the counts of the
+    # adjacent digits (-25/25) instead of -26/26, so the
+    # fields are checked against the digits themselves.
+    _digits = []
+    for _group in _b1_stage3["signatures"].values():
+        for _sig in _group:
+            _digits.extend(_sig["challenge"])
+    assert len(_digits) == 630
+    assert min(_digits) == -39
+    assert max(_digits) == 39
+    assert _digits.count(-39) == 11
+    assert _digits.count(39) == 5
+    assert _b1_stage3["challenge_digit_minus39_count"] == 11
+    assert _b1_stage3["challenge_digit_39_count"] == 5
+    _b1_stage4 = _json.loads(
+        (
+            _b1_dir / "csidh_seasign_78bit_79alphabet_stage4_after_synth.json"
+        ).read_text()
+    )
+    # Stage 4 is the first draw (fresh seed 2075): it
+    # measured a mean gap of -0.1882, inside the 0.4
+    # bound, so no re-run was needed; the first run is
+    # preserved only in the goal workspace, not shipped.
+    assert _b1_stage4["seed"] == 2075
+    _b1_stage5 = _json.loads(
+        (_b1_dir / "csidh_seasign_78bit_79alphabet_stage5_tamper.json").read_text()
+    )
+    assert _b1_stage5["seed"] == 2076
+    # The docstring 31-reading sequence carries the
+    # corrected 31 tokens (14 above, 17 below), and
+    # the 32-reading sequence carries 32 tokens
+    # (15 above, 17 below): the shipped Round 200
+    # module lists only 23 tokens in its 24-reading
+    # list, missing the Round 199 "below". The
+    # 32-reading list is a prefix-consistent extension
+    # of the 31-reading list, and this run is above, so
+    # the series stands at 15 above and 17 below over
+    # 32 readings.
+    import re as _re
+    _doc = (_b1_dir / "csidh_seasign_78bit_79alphabet.py").read_text()
+    _m31 = _re.search(
+        r"series now stands ((?:above|below)(?:,[\n ]*(?:above|below))*), "
+        r"fourteen above and seventeen below over\nthirty-one readings", _doc)
+    assert _m31 is not None
+    _t31 = [t for t in _re.split(r",[\n ]*", _m31.group(1))]
+    assert len(_t31) == 31
+    assert _t31.count("above") == 14
+    assert _t31.count("below") == 17
+    _m32 = _re.search(
+        r"series now stands ((?:above|below)(?:,[\n ]*(?:above|below))*), "
+        r"fifteen above and seventeen below over\nthirty-two readings", _doc)
+    assert _m32 is not None
+    _t32 = [t for t in _re.split(r",[\n ]*", _m32.group(1))]
+    assert len(_t32) == 32
+    assert _t32.count("above") == 15
+    assert _t32.count("below") == 17
+    assert _t32[:31] == _t31
+    assert fc["acceptance_rate"] > fc["expected_acceptance_rate"]
+
 if __name__ == "__main__":
     test_private_key_1_documented_address()
     test_wif_vector()
@@ -24159,4 +25105,5 @@ if __name__ == "__main__":
     test_flagship_round204()
     test_flagship_round205()
     test_flagship_round206()
+    test_flagship_round207()
     print("all lab tests passed")

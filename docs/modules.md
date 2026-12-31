@@ -10679,6 +10679,185 @@ saved share from 13.9% to 50.4%. Full write-up:
   sequence (14 above, 16 below) and the corrected 31-token sequence
   (14 above, 17 below), asserted by the Round 206 flagship test.
   Demo loads the staged JSONs and runs in 85.5 s.
+  Twenty-fourth-increment spread at DELTA 2^27 (Round 207, F1): the
+  multi-seed spread of the twenty-fourth increment on seeds 151-154,
+  to settle the twenty-fourth increment the same way Round 206
+  settled the twenty-third. Seeds 151 and 154 are measured fresh
+  this round (full chain re-runs, 2368.5 s live in one stage, 48
+  bootstraps: seed 151 1330.9 s, seed 154 956.4 s); seeds 152-153
+  are the Round 206 A2 twenty-fourth record, cited not re-run, drift
+  0.0. Seed-151 twenty-fourth increment +0.00029381 GREW 26.05
+  percent vs its twenty-third (ratio 1.261); x4 total 0.00527693, x8
+  0.00044808. Seed-152 increment +0.00041343 GREW 61.17 percent
+  (ratio 1.612); x4 total 0.00611479, x8 0.00072772. Seed-153
+  increment +0.00036944 FELL 3.06 percent (ratio 0.969); x4 total
+  0.01042960, x8 0.00110172. Seed-154 increment +0.00028348 GREW
+  17.78 percent (ratio 1.178); x4 total 0.00789869, x8 0.00085804.
+  Settled four-seed mean +0.00034004, 0.869x the two-seed mean
+  (+0.00039143), so the two-seed mean does NOT settle within 5
+  percent (13.13 percent below). Spread runs +0.00028348 to
+  +0.00041343 (range 0.00012995, max/min 1.458x). Twenty-fourth
+  totals: seed 151 0.00527693, seed 152 0.00611479, seed 153
+  0.01042960, seed 154 0.00789869, mean 0.00743000; 1 of 4 totals
+  cross the 0.01 bar (seed 153 at 0.01042960, margin 0.00042960
+  above, the second probe-total crossing for seed 153). Mean pace
+  7.56 refreshes remain, crossing near the 32nd bootstrap (31.56),
+  vs 4.41 / near the 28.4th on the two-seed pace, so the settled
+  runway is LONGER than the two-seed pace; fresh-seed (151 and 154)
+  pace 11.82 refreshes, crossing near the 36th. Carried-error shares
+  of the twenty-fourth totals: 94.43, 93.24, 96.46, 96.41 percent.
+  Twenty-fourth increment over bootstrap-2 own noise (0.00025922):
+  1.133x, 1.595x, 1.425x, 1.094x, mean 1.312x. Cross-DELTA: no DELTA
+  2^26 twenty-fourth record exists in the shipped Round 180 staged
+  files, so there is no same-ordinal cross-DELTA comparison for the
+  twenty-fourth increment; the module carries explicit None
+  cross-DELTA ratios and a False flag, and none is claimed. The
+  DELTA 2^27 twenty-fourth mean GREW 22.38 percent vs its settled
+  twenty-third mean (1.224x). Grew vs the twenty-third: seeds 151,
+  152, and 154 grew 26.05, 61.17, and 17.78 percent, seed 153 fell
+  3.06 percent, so 3 of 4 grew. Flat settled-twenty-third-mean
+  projections: seed 151 projected 0.00526094, measured 0.00527693,
+  missed low by 0.30 percent; seed 152 projected 0.00597921,
+  measured 0.00611479, missed low by 2.27 percent; seed 153
+  projected 0.01033803, measured 0.01042960, missed low by 0.89
+  percent; seed 154 projected 0.00789308, measured 0.00789869,
+  missed low by 0.07 percent. Chain-advance passes on all
+  twenty-three chained steps on every seed (tolerance 1e-6, largest
+  gap 1.21e-07 on seed 154); the mis-chain test applies and passes
+  on the third, fourth, sixth through ninth, eleventh through
+  fourteenth, sixteenth, seventeenth, eighteenth, nineteenth,
+  twentieth, twenty-first, twenty-second, twenty-third, and
+  twenty-fourth steps on all four seeds, and does NOT apply on the
+  fifth step on seed 151 only, on the tenth and fifteenth steps on
+  seed 152 only, or on the second step on any seed. Defect guard:
+  the shipped Round 199 A1 module reused shared variable names
+  across its fifteenth and sixteenth analysis blocks, so its
+  fifteenth dict read sixteenth values (D26 ratio 0.535171, settle
+  ratio 1.350091, pace 16.956898, crossing 31.956898, fresh
+  increments [0.00054287182]; true fifteenth values are 0.629348,
+  1.078492, 14.507425, 29.507425, [0.00046046109]); the shipped
+  Round 199 module is NOT changed, per precedent. This round
+  snapshots each ordinal's shared variables right after its analysis
+  block, and its fifteenth dict reads the true values, asserted by
+  the Round 207 flagship test. Defect found in the shipped Round 202
+  A1 module, NOT fixed there per precedent: its spread verdict says
+  "settled eighteenth mean" but divides by
+  SETTLED_SEVENTEENTH_INCREMENT_MEAN, so its printed ratio was
+  nineteenth over seventeenth (1.19x), not nineteenth over
+  eighteenth (1.11x). This round's verdict divides by
+  SETTLED_TWENTY_THIRD_INCREMENT_MEAN, so its printed ratio is
+  twenty-fourth over twenty-third (1.22x). Defect in this round's A1
+  module, disclosed: the demo computes the twenty-second gate and
+  enforces it, but the return dict never exposes
+  twenty_second_gate_all_pass or the
+  twenty_second_bootstrap_gate_vs_round205_a1 per-seed dict, so the
+  Round 207 flagship test asserts both keys absent. The demo loads
+  the staged JSON and runs in 0.1 s.
+  Twenty-fifth bootstrap at DELTA 2^27 (Round 207, F1): the
+  twenty-fifth-bootstrap probe on seeds 152 and 153, chained from
+  the Round 206 A2 twenty-fourth totals, budgeted on the settled
+  twenty-fourth-increment mean (+0.00034004, four-seed, Round 207
+  A1). Seed 152: x4 0.00642844, x8 0.00076303, increment
+  +0.00031361, FELL 24.1 percent vs its twenty-fourth (ratio 0.759);
+  flat two-seed-twenty-fourth-pace projection missed low by 1.20
+  percent (projected 0.00650622, measured 0.00642844, short by
+  0.00007778); carried error 95.12 percent of the total; increment
+  1.210x bootstrap-2 own noise; pace 11.39 refreshes. Seed 153: x4
+  0.01071084, x8 0.00116272, increment +0.00028125, FELL 23.9
+  percent vs its twenty-fourth (ratio 0.761); flat projection missed
+  low by 1.02 percent (projected 0.01082103, measured 0.01071084,
+  short by 0.00011019); carried error 97.37 percent; increment
+  1.085x bootstrap-2 own noise; pace negative, the seed already
+  crossed the bar. The two-seed mean increment +0.00029743 sits
+  0.76x the two-seed twenty-fourth mean (+0.00039143), down 24.0
+  percent; the spread runs +0.00028125 to +0.00031361 (range
+  0.00003236, max/min 1.12x), and growth held on 0 of 2 seeds.
+  Budget HEADLINE at the settled twenty-fourth mean pace: 4.21
+  refreshes remain, crossing near the 29th bootstrap (29.21); the
+  provisional budget at the twenty-fifth two-seed mean pace is 4.81
+  refreshes, crossing near the 29.8th, disclosed, not headlined. 1
+  of 2 twenty-fifth totals cross the 0.01 bar (seed 153 at
+  0.01071084, margin 0.00071084 above, the second round above the
+  bar; seed 152 at 0.00642844, margin 0.00357156 below). At the
+  two-seed twenty-fifth pace the expected twenty-sixth totals are
+  0.00672587 on seed 152 and 0.01100827 on seed 153. No DELTA 2^26
+  twenty-fifth record exists, so there is no same-ordinal
+  cross-DELTA comparison for the twenty-fifth increment; the module
+  carries explicit None cross-DELTA ratios and a False flag, and
+  none is claimed. Chain-advance passes on all twenty-four chained
+  steps of both measured seeds (tolerance 1e-6, largest gap
+  7.42e-08); the mis-chain test applies and passes on the third
+  through ninth, eleventh through fourteenth, sixteenth,
+  seventeenth, eighteenth, nineteenth, twentieth, twenty-first,
+  twenty-second, twenty-third, twenty-fourth, and twenty-fifth steps
+  on both seeds, and does NOT apply on the tenth and fifteenth steps
+  on seed 152 only, or on the second step on either seed.
+  Eighteenth, nineteenth, twentieth, twenty-first, twenty-second,
+  twenty-third, and twenty-fourth bootstraps reproduced exactly on
+  both seeds (drift 0.0). Defect in this round's A2 module,
+  disclosed: the demo computes nineteenth_gate_all_pass,
+  twentieth_gate_all_pass, and twenty_first_gate_all_pass and
+  enforces all three, but the return dict never exposes any of them,
+  so the Round 207 flagship test asserts all three gates through
+  their per-seed gate dicts and asserts all three keys absent.
+  Defect in this round's A2 module, disclosed: the twenty-fifth
+  block carries no delta26_twenty_fifth_x4_seed151 key and no
+  twenty_fifth_total_mean_over_delta26_twenty_fifth_seed151_total
+  key, while the twenty-fourth set carries its
+  delta26_twenty_fourth_x4_seed151 key (None), the same asymmetry
+  disclosed for the twenty-fourth set in Round 206; the Round 207
+  flagship test asserts both absent, and the fix is left to the
+  coordinator. Staged run 2182.7 s, 50 bootstraps; the demo loads
+  the staged JSON and runs in 0.0 s.
+  SeaSign 79-ary at the 78-bit prime (Round 207, F1): the alphabet
+  ladder continues one step from 77-ary (262, 222) to parameters (R,
+  A) = (269, 228), R - A = 41 = 39 + 2, corrected challenge-hash
+  offset -39. Challenge 79^14 = 368,790,120,348,678,391,253,573,281
+  (88.25 bits, +0.52 bits vs 77-ary, 1.43x). Expected acceptance
+  (457/539)^14 recomputed from the formula = 0.09921654, reported
+  0.0992: the brief candidate was RIGHT, the sixteenth brief figure
+  found right, so twenty-five figures have now been checked in total
+  (nine wrong, sixteen right). Measured acceptance 0.0998 over 45
+  signatures / 451 trials, z = +0.04, above expected, thirty-second
+  reading. The series now stands at 15 above and 17 below over 32
+  readings (counted from the module's own per-reading record), still
+  no consistent directional pattern. Digits exactly -39..39 (-39
+  x11, 39 x5, counted from the staged signatures, not from the count
+  fields). Verification 45/45 staged, 2/2 live. Leak TV before
+  0.0598 (3347/56000), synthetic TV after 0.0443 (3103/70000), real
+  TV 0.6905 (29/42) noise-dominated. Mean-gap-after-synthetic: one
+  documented draw, seed 2075 measured -0.1882, inside the 0.4 bound,
+  and is the shipped value; no re-run was needed. The synthetic-mean
+  bound 1.38 and chi2 bound 555 were kept: means 0.4829, 0.6711,
+  0.2679, chi2 456.66, 422.63, 445.22, all inside the 555 bound.
+  Tamper 4/4 rejected staged and live. Mean sign 50.461 s (max
+  218.986 s), mean verify 5.167 s (max 9.616 s). Stage runtimes:
+  stage 3 signatures 2503.5 s with NO timeout cap (Round 198
+  lesson), all stages 2528.8 s; no VM restart killed any stage this
+  round, so no checkpoint resume was needed. The Round 207 flagship
+  test guards the Round 193 B1 count-field defect class by asserting
+  the count fields equal the digits counted from the staged
+  signatures. Defect found in the shipped Round 204 base module, NOT
+  fixed in the shipped module per precedent: its challenge growth
+  over 5^14 reads 19,995,855,100,272,082x, but the exact quotient
+  73^14 / 5^14 is 19,995,855,100,272,081.09, so the exact figure is
+  19,995,855,100,272,081x, 1 lower. This round's figure,
+  60,422,573,317,927,468x, is the exact rounded value (79^14 / 5^14
+  = 60,422,573,317,927,467.62; a float division would give ...464x,
+  wrong by 4), asserted by the Round 207 flagship test. Defect found
+  in the shipped Round 202 B1 module docstring, NOT fixed in the
+  shipped module per precedent: its rejection-sampling paragraph
+  says randomness r in [-227, 227]^14, but R = 234, so it must read
+  [-234, 234]^14 (a stale Round 201 R value). This round's module
+  reads [-269, 269]^14. Defect found in the shipped Round 200 B1
+  module docstring, NOT fixed in the shipped module per precedent:
+  its 24-reading sequence list has 23 tokens (11 above, 12 below)
+  while its counts phrase says eleven above and thirteen below over
+  twenty-four readings; the Round 199 "below" was dropped from the
+  list. This round's docstring carries the corrected 31-token
+  sequence (14 above, 17 below) and the corrected 32-token sequence
+  (15 above, 17 below), asserted by the Round 207 flagship test.
+  Demo loads the staged JSONs and runs in 121.5 s.
 ## Round 28 audit log, number-consistency check
 
 Round 28 re-ran the test suite and the five platform runners
