@@ -25831,9 +25831,18 @@ def test_flagship_round208():
     assert fc["verify_all_ok"] is True
     assert fc["key_exchange_shared_j"] == 52390610343570529733709
     assert fc["key_exchange_match"] is True
-    assert abs(fc["before_total_variation_minus2_vs_plus2"] - 0.0589) < 1e-4
-    assert abs(fc["after_total_variation_minus2_vs_plus2_synthetic"] - 0.0438) < 1e-4
-    assert abs(fc["after_total_variation_minus2_vs_plus2"] - 0.7095) < 1e-4
+    # The leak TVs are asserted against their exact rational
+    # values, not the rounded staged display values: the before
+    # TV is exactly 1177/20000 = 0.05885, a 4-decimal rounding
+    # tie, and the demo's round(..., 4) flips with the summation
+    # algorithm (Python 3.12 Neumaier sum gives 0.0589, the
+    # 3.10/3.11 naive sum gives 0.0588), which failed CI run
+    # 53085524194 on 3.11. The 1e-4 band covers both roundings.
+    # The synthetic and real TVs are not ties and round the same
+    # on every version.
+    assert abs(fc["before_total_variation_minus2_vs_plus2"] - 0.05885) < 1e-4
+    assert abs(fc["after_total_variation_minus2_vs_plus2_synthetic"] - 0.043757142857142856) < 1e-4
+    assert abs(fc["after_total_variation_minus2_vs_plus2"] - 0.7095238095238096) < 1e-4
     assert abs(fc["before_mean_gap_minus2_vs_plus2"] - 4.0342) < 1e-9
     assert abs(fc["after_mean_gap_minus2_vs_plus2_synthetic"] - -0.2032) < 1e-9
     assert abs(fc["after_mean_gap_minus2_vs_plus2_synthetic"]) < 0.4
